@@ -18,6 +18,7 @@ extra_javascript:
 
 nav:
   - Home: index.md
+  - Import your hardware: learning/hardware.md
   - Use with a coding agent: learning/coding-agent.md
   - Set up the CLI: learning/setup.md
   - Build a system:

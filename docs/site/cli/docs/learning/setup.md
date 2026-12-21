@@ -7,44 +7,36 @@
 ## Install the Apple Silicon preview
 
 On macOS 14 or later with [Homebrew](https://brew.sh/), install the
-[prebuilt CLI](https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.2).
-The preview includes the CLI, designs, libraries and specifications.
-The [nine runnable examples](runnable-examples.md) use Python 3.9 or later
-with its standard library. You can also use the CLI directly without Python.
+[prebuilt CLI](https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.3).
+Local and cable-sheet imports need only the CLI. Kubernetes discovery uses
+your configured `kubectl` context.
 
 ```sh
 brew install computwin/tap/computwin
-export PATH="$(brew --prefix computwin)/bin:$PATH"
-computwin --version
+computwin import local
 ```
 
-[Trace the first connection](https://computwin.org/#get-started) or
-[follow the request and reply](coding-agent.md#trace-a-byte-on-a-circuit-board).
+[Explore your computer, cluster or cable sheet](hardware.md). The optional
+[nine example walkthroughs](runnable-examples.md) use Python 3.9 or later.
 
 ## Upgrade the preview
-
-If you already installed the preview, update the tap and upgrade the formula.
 
 ```sh
 brew update
 brew upgrade computwin/tap/computwin
-"$(brew --prefix computwin)/bin/computwin" --version
+computwin --version
 ```
 
-Expect `0.2.0-preview.2` or later for the example runner and JSON failure
-reports. If a valid new model looks incomplete or the shell asks for
-`system-model.json`, check for an older executable.
+Look for `0.2.0-preview.3` or later. If the shell reports an older version,
+put the Homebrew installation first for this terminal session.
 
 ```sh
-command -v computwin
+export PATH="$(brew --prefix computwin)/bin:$PATH"
 computwin --version
-"$(brew --prefix computwin)/bin/computwin" --version
 ```
 
-Use the explicit path from the last line or put the Homebrew directory first
-in this shell with `export PATH="$(brew --prefix computwin)/bin:$PATH"`.
-Give your agent the same executable and the full graph path. No other
-installation needs to be removed.
+Keep your original CLI for any saved models that need it. Give your agent
+the matching executable and the full graph path.
 
 ## Build the current CLI
 

@@ -875,6 +875,7 @@ fn observed_connector_facts(connector_type: &str) -> Option<(u16, fabric_model::
         // Legacy copper labels give geometry only, never a protocol role:
         // NVLink comes from declared terminals of the desired design.
         "CopperNvlink" | "CopperDac" => (1, CableMedium::Copper),
+        "RJ45" => (8, CableMedium::Copper),
         "Simplex" | "Fc" | "Sc" => (1, CableMedium::Fiber),
         "LcDuplex" | "Cs" | "Mdc" | "Sn" => (2, CableMedium::Fiber),
         "Mpo8" | "Mtp8" => (8, CableMedium::Fiber),

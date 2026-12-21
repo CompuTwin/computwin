@@ -55,14 +55,32 @@ const SWITCH_TIERS: [&str; 8] = [
     "nvlink",
 ];
 
+#[derive(clap::Args)]
+#[command(
+    after_help = "See computwin init --help for a CSV header, a sample row and the device roles JSON."
+)]
 pub(crate) struct BootstrapArgs {
+    /// CSV with one physical link per row.
     pub sheet: PathBuf,
+    /// New directory for the editable design and TODO.md.
+    #[arg(long = "design", default_value = "network")]
     pub out_dir: PathBuf,
+    #[arg(
+        long,
+        help = "Explicit device roles in a computwin.cutsheet-devices/v1 JSON document"
+    )]
     pub devices: Option<PathBuf>,
+    #[arg(long, help = "Optional vendor specification bindings")]
     pub bind: Option<PathBuf>,
+    #[arg(long, help = "Common medium if omitted from the sheet")]
     pub medium: Option<fabric_model::CableMedium>,
+    /// Ignore these extra CSV columns, separated by commas.
+    #[arg(long = "ignore-column", value_delimiter = ',')]
     pub ignored_columns: Vec<String>,
+    /// Name of the generated design.
+    #[arg(long, default_value = "cutsheet")]
     pub name: String,
+    #[command(flatten)]
     pub import: CutSheetImportArgs,
 }
 
@@ -398,7 +416,7 @@ struct Row {
     connector_a: String,
     connector_b: String,
     strands: u16,
-    length_mm: u64,
+    length_mm: Option<u64>,
     medium: String,
     modes: Vec<Mode>,
 }
@@ -449,7 +467,7 @@ fn read_rows(
         column("connector_a")?,
         column("connector_b")?,
         column("strands")?,
-        column("length_m")?,
+        field("length_m"),
         field("medium"),
         field("status"),
     );
@@ -464,14 +482,21 @@ fn read_rows(
         {
             continue;
         }
-        let length_m: f64 = cell(length)
-            .parse()
-            .with_context(|| format!("row {row_number}: length_m"))?;
-        let millimetres = length_m * 1000.0;
-        ensure!(
-            (millimetres - millimetres.round()).abs() < 1e-6 && millimetres >= 1.0,
-            "row {row_number}: length {length_m} m is not a whole number of millimetres; a link's LENGTH_MM is exact"
-        );
+        let length_mm = if let Some(raw) =
+            length.and_then(|i| record.get(i)).filter(|v| !v.is_empty())
+        {
+            let metres: f64 = raw
+                .parse()
+                .with_context(|| format!("row {row_number}: length_m"))?;
+            let mm = metres * 1000.0;
+            ensure!(
+                (mm - mm.round()).abs() < 1e-6 && mm >= 1.0 && mm < u64::MAX as f64,
+                "row {row_number}: length {metres} m is not a whole number of millimetres; a link's LENGTH_MM is exact"
+            );
+            Some(mm.round() as u64)
+        } else {
+            None
+        };
         let medium_cell = medium_column.map(&cell).filter(|text| !text.is_empty());
         let row = Row {
             row_number,
@@ -485,7 +510,7 @@ fn read_rows(
             strands: cell(strands)
                 .parse()
                 .with_context(|| format!("row {row_number}: strands"))?,
-            length_mm: millimetres.round() as u64,
+            length_mm,
             medium: medium_cell
                 .or_else(|| medium.map(str::to_string))
                 .map(|text| text.to_lowercase())
@@ -601,7 +626,7 @@ fn link_modes(row: &Row, bindings: &Bindings) -> Result<Vec<Mode>> {
 
 /// One kind of cable the sheet names: the connector of each end, strand count, medium and the
 /// modes its ends share.
-type CableKey = (String, String, u16, String, String);
+type CableKey = (String, String, u16, String, String, bool);
 
 struct CableKind {
     spec_id: String,
@@ -618,6 +643,7 @@ fn cable_key(row: &Row) -> CableKey {
         row.strands,
         row.medium.clone(),
         serde_json::to_string(&row.modes).expect("modes serialize"),
+        row.length_mm.is_some(),
     )
 }
 
@@ -750,6 +776,31 @@ pub(crate) fn run(args: BootstrapArgs) -> Result<()> {
             path: port_path(device, &terminal),
         })
     };
+    let mut csv = csv::Reader::from_reader(bytes.as_slice());
+    let mapping = fabric_model::FieldMapping::default();
+    let fields: BTreeSet<_> = csv
+        .headers()?
+        .iter()
+        .map(|name| mapping.resolve(name))
+        .collect();
+    if fields.contains("connector_type") {
+        bail!("{}", fabric_model::cutsheet::CUT_SHEET_ONE_CONNECTOR);
+    }
+    let missing = [
+        "cable_id",
+        "a_device",
+        "a_port",
+        "b_device",
+        "b_port",
+        "connector_a",
+        "connector_b",
+        "strands",
+        "medium",
+    ]
+    .into_iter()
+    .filter(|name| !(fields.contains(*name) || (*name == "medium" && args.medium.is_some())))
+    .collect::<Vec<_>>();
+    ensure!(missing.is_empty(), "Missing cut-sheet columns: {}. Use --medium for a common medium. See computwin init --help for a CSV header and device roles.", missing.join(", "));
     let qualified = qualify_ports(&bytes, &args.import, &mut resolve)?;
     for device in &qualified.devices {
         verilog_name(device)?;
@@ -984,6 +1035,16 @@ pub(crate) fn run(args: BootstrapArgs) -> Result<()> {
         unresolved,
         rows.len()
     );
+    if unresolved > 0 {
+        println!("Device roles missing. The placeholder computers can cause misleading reachability failures. Specify each compute or switch role with --devices devices.json in a new import. See computwin init --help.");
+    }
+    let unmeasured = rows.iter().filter(|r| r.length_mm.is_none()).count();
+    if unmeasured > 0 {
+        println!(
+            "{unmeasured} cable(s) with unknown length. Check stock and reach before ordering."
+        );
+    }
+    println!("A checked build verifies connectivity in the current design. Before maintenance, test each switch separately with computwin simulate GRAPH --fail-scope SWITCH --json. Require survivors.complete and inspect cut_off and degraded.");
     println!(
         "design.v is now the source; nothing re-imports over your edits. TODO.md lists what the sheet could not say.\n\nNext:\n  computwin validate {}\n  {}",
         args.out_dir.join("design.v").display(),
@@ -1120,7 +1181,7 @@ fn render_specifications(
         }
         components.push(component);
     }
-    for ((connector_a, connector_b, strands, medium, _), kind) in cable_kinds {
+    for ((connector_a, connector_b, strands, medium, _, measured), kind) in cable_kinds {
         let spec_id = &kind.spec_id;
         let mode_ids: Vec<&String> = kind.modes.iter().map(|(id, _)| id).collect();
         let connector = if connector_a == connector_b {
@@ -1134,9 +1195,13 @@ fn render_specifications(
         });
         if medium == "fiber" {
             cable["fiber_strands"] = json!({"literal": strands});
-        } else {
-            cable["copper_lanes"] = json!({"literal": strands});
         }
+        // Contact positions alone do not establish a copper lane count.
+        let length = if *measured {
+            json!({"parameter": "LENGTH_MM"})
+        } else {
+            json!({"unknown": fabric_model::cutsheet::SURVEY_LENGTH_UNKNOWN})
+        };
         components.push(json!({
             "id": spec_id,
             "revision": "1",
@@ -1153,7 +1218,7 @@ fn render_specifications(
             ],
             "modes": kind.modes.iter().map(|(_, definition)| definition).collect::<Vec<_>>(),
             "cable": cable,
-            "facts": {"length": {"value": {"parameter": "LENGTH_MM"}, "unit": "millimeters"}},
+            "facts": {"length": {"value": length, "unit": "millimeters"}},
             "stand_ins": kind.modes.iter().map(|(id, _)| json!({
                 "fact": format!("/modes[id={id}]/protocol"),
                 "actual": "the link protocol and rate are not in the cut sheet",
@@ -1214,10 +1279,15 @@ fn render_design(
             );
         }
     }
-    for kind in cable_kinds.values() {
+    for ((_, _, _, _, _, measured), kind) in cable_kinds {
+        let parameter = if *measured {
+            " #(parameter LENGTH_MM=0)"
+        } else {
+            ""
+        };
         let _ = writeln!(
             v,
-            "\n(* blackbox, rt_spec=\"{}\" *)\nmodule {} #(parameter LENGTH_MM=0)(inout wire a, b); endmodule",
+            "\n(* blackbox, rt_spec=\"{}\" *)\nmodule {}{parameter}(inout wire a, b); endmodule",
             kind.spec_id, kind.module
         );
     }
@@ -1290,8 +1360,10 @@ fn render_design(
         };
         let _ = writeln!(
             v,
-            "    {module} #(.LENGTH_MM({})) {}(.a({}), .b({}));  // row {}",
-            row.length_mm,
+            "    {module}{} {}(.a({}), .b({}));  // row {}",
+            row.length_mm
+                .map(|mm| format!(" #(.LENGTH_MM({mm}))"))
+                .unwrap_or_default(),
             verilog_name(&row.cable_id)?,
             end(&row.a_device, &row.a_label)?,
             end(&row.b_device, &row.b_label)?,
@@ -1438,7 +1510,7 @@ fn render_todo(todo: &Todo) -> String {
             device.ports.len()
         );
     }
-    for ((connector_a, connector_b, strands, medium, _), kind) in todo.cable_kinds {
+    for ((connector_a, connector_b, strands, medium, _, _), kind) in todo.cable_kinds {
         let spec_id = &kind.spec_id;
         let connector = if connector_a == connector_b {
             connector_a.clone()

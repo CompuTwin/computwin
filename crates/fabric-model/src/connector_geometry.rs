@@ -653,6 +653,17 @@ impl CheckedConnectorCatalog {
 fn builtin_connector_profiles() -> BTreeMap<String, ConnectorSpec> {
     let mut profiles = optical_connector_profiles();
     profiles.extend(crate::electrical_contacts::electrical_contact_catalog());
+    // TE Connectivity 133167-E, drawing ENG_CD_133167-E_A1, retrieved 2026-12-21.
+    // https://www.te.com/en/product-133167-E.html — RJ45 8P8C. Survey geometry only.
+    // No contacts assigned to directional optical TX/RX pairs or breakout lanes.
+    profiles.insert(
+        "RJ45".into(),
+        ConnectorSpec {
+            position_count: 8,
+            active_pairs: vec![],
+            unused_positions: (0..8).collect(),
+        },
+    );
     profiles
 }
 

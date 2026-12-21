@@ -2,6 +2,9 @@
 
 A provider emits a single JSON document describing observations from one source. CompuTwin previews what those observations would change, then builds the selected changes before writing an editable design. This walkthrough uses synthetic data and runs offline on macOS or Linux with Python 3.8+, Git, and the normal CompuTwin build toolchain. [Toolchain installation](../../tools/verilog/README.md)
 
+For common hardware, start with [the built-in imports](../../docs/site/cli/docs/learning/hardware.md).
+A provider is optional. Only the example scripts in this walkthrough require Python.
+
 ## Emit an observation
 
 From the repository root, build the CLI and run the sample executable. These commands use a fresh temporary directory.
@@ -60,7 +63,14 @@ The built model at `$work/wired.graph/model.sqlite` now contains one cable. Its 
 
 ## Explore a Kubernetes node group
 
-Choose a kubectl label selector from your cluster. Pass it to the provider after `--`. This example previews nodes labeled `pool=example` using the current kubectl context.
+For node names and identities, the CLI reads the current kubectl context directly.
+
+```sh
+computwin import kubernetes -l pool=example
+```
+
+The optional provider below also supports Node Feature Discovery filters.
+Pass a selector to the provider after `--`.
 
 ```sh
 ct="$PWD/target/debug/computwin"

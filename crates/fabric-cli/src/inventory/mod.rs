@@ -1,14 +1,61 @@
-use std::{
-    path::{Path, PathBuf},
-    process::Command,
-};
+mod input;
+mod local;
+mod project;
+mod render;
+mod review;
+mod transaction;
+
+pub(crate) use project::project;
+use serde_json::{json, Value};
+use std::{collections::BTreeMap, path::PathBuf, process::Command};
 
 use anyhow::{ensure, Context, Result};
 use clap::Args;
 
+const RECORD: &str = "import-record.json";
+const KINDS: [&str; 3] = ["hosts", "interfaces", "cables"];
+type Files = BTreeMap<String, String>;
+
+#[derive(clap::Subcommand)]
+enum Source {
+    /// Capture this Apple silicon Mac or Linux host into a new local target.
+    #[command(after_help = "The capture and checked model stay on this computer.")]
+    Local {
+        /// New private directory for the observations, editable design and host.graph.
+        #[arg(default_value = "my-computer")]
+        output: PathBuf,
+    },
+    /// Preview a node group using the current kubectl context. No cluster writes.
+    Kubernetes {
+        /// Node label selector, for example kubernetes.io/os=linux.
+        #[arg(short = 'l', long)]
+        selector: String,
+        /// Use this kubectl context instead of the current one.
+        #[arg(long)]
+        context: Option<String>,
+        /// Local design directory. The preview writes no files.
+        #[arg(long, default_value = "cluster")]
+        design: PathBuf,
+        /// Apply reviewed changes locally using the preview digest.
+        #[arg(long, requires = "select")]
+        apply: Option<String>,
+        /// Comma-separated review IDs, or all for all nonconflicting changes.
+        #[arg(long, requires = "apply")]
+        select: Option<String>,
+    },
+    /// Turn a cable survey into an editable design. Review any unclassified devices.
+    Sheet(crate::cutsheet_bootstrap::BootstrapArgs),
+}
+
 #[derive(Args)]
+#[command(
+    before_help = "Start here:\n  computwin import local\n  computwin import kubernetes -l kubernetes.io/os=linux\n  computwin import sheet links.csv --devices devices.json"
+)]
+#[command(subcommand_negates_reqs = true, args_conflicts_with_subcommands = true)]
 #[command(group(clap::ArgGroup::new("input").required(true).args(["plugin", "from_inventory"])))]
 pub struct Import {
+    #[command(subcommand)]
+    source: Option<Source>,
     /// Inventory provider executable
     #[arg(long)]
     plugin: Option<PathBuf>,
@@ -35,80 +82,86 @@ pub struct Import {
     select: Option<String>,
 }
 
-pub fn run(args: Import) -> Result<()> {
-    let mut cmd = Command::new("python3");
-    cmd.args([
-        "-I",
-        "-c",
-        include_str!("import.py"),
-        include_str!("inventory.schema.json"),
-    ]);
-    cmd.arg("--computwin").arg(std::env::current_exe()?);
-    if let Some(plugin) = args.plugin {
-        cmd.arg("--plugin").arg(plugin);
-    }
-    if let Some(file) = args.from_inventory {
-        cmd.arg("--from-inventory").arg(file);
-    }
-    if let Some(dir) = args.design {
-        cmd.arg("--design").arg(dir);
-    }
-    if let Some(map) = args.identity_map {
-        cmd.arg("--identity-map").arg(map);
-    }
-    if let Some(token) = args.apply {
-        cmd.arg("--apply").arg(token);
-    }
-    if let Some(ids) = args.select {
-        cmd.arg("--select").arg(ids);
-    }
+pub fn run(mut args: Import) -> Result<()> {
+    let doc = match args.source.take() {
+        Some(Source::Local { output }) => return local::run(&output),
+        Some(Source::Sheet(sheet)) => return crate::cutsheet_bootstrap::run(sheet),
+        Some(Source::Kubernetes {
+            selector,
+            context,
+            design,
+            apply,
+            select,
+        }) => {
+            args.design = Some(design);
+            args.apply = apply;
+            args.select = select;
+            input::kubernetes(&selector, context)?
+        }
+        None => {
+            let raw = if let Some(path) = &args.plugin {
+                let result = Command::new(path)
+                    .args(&args.provider_args)
+                    .stderr(std::process::Stdio::inherit())
+                    .output()
+                    .with_context(|| format!("starting provider {}", path.display()))?;
+                ensure!(
+                    result.status.success(),
+                    "provider {} failed ({})",
+                    path.display(),
+                    result.status
+                );
+                result.stdout
+            } else {
+                let path = args
+                    .from_inventory
+                    .as_deref()
+                    .context("provide an inventory file or provider")?;
+                std::fs::read(path).with_context(|| format!("reading {}", path.display()))?
+            };
+            input::load(&raw)?
+        }
+    };
+    input::validate(&doc)?;
     if args.check {
-        cmd.arg("--check");
+        println!("valid computwin.inventory.v1");
+        return Ok(());
     }
-    cmd.arg("--").args(args.provider_args);
-    let status = cmd
-        .status()
-        .context("starting the Python 3 inventory importer")?;
-    ensure!(status.success(), "inventory import failed");
+    let dir = args
+        .design
+        .as_deref()
+        .context("provide --design DIR for a review")?;
+    let mappings = match &args.identity_map {
+        Some(path) => input::load(&std::fs::read(path)?)?,
+        None => json!({}),
+    };
+    let review = transaction::run(
+        dir,
+        &doc,
+        &mappings,
+        args.apply.as_deref().zip(args.select.as_deref()),
+    )?;
+    println!("{review:#}");
     Ok(())
 }
 
-/// Project observations with the same physical reader shipped with the CLI. Only inventory
-/// projects need Python here. The project supplies data and has no part in selecting the reader.
-pub(crate) fn project(snapshot: &Path, project_root: &Path) -> Result<Vec<u8>> {
-    let runtime = tempfile::tempdir()?;
-    let root = runtime.path();
-    std::fs::create_dir(root.join("engine"))?;
-    for (name, source) in [
-        ("inventory_kit.py", include_str!("import.py")),
-        ("project_snapshot.py", include_str!("project_snapshot.py")),
-        (
-            "engine/model.py",
-            include_str!("../../../../physical/engine/model.py"),
-        ),
-        (
-            "engine/physical_port.sql",
-            include_str!("../../../../physical/engine/physical_port.sql"),
-        ),
-        (
-            "engine/topology.py",
-            include_str!("../../../../physical/engine/topology.py"),
-        ),
-    ] {
-        std::fs::write(root.join(name), source)?;
+// Keep the v1 preview digest and generated project byte-compatible, including
+// Python's sorted keys, ASCII string escapes and trailing newline.
+fn dump(value: &Value) -> String {
+    let mut sorted = value.clone();
+    sorted.sort_all_objects();
+    let pretty = format!("{sorted:#}\n");
+    if pretty.bytes().all(|b| b < 127) {
+        return pretty;
     }
-    let output = Command::new("python3")
-        .args(["-I", "-B", "-c", "import sys; sys.path.insert(0, sys.argv.pop(1)); import project_snapshot; project_snapshot.main()"])
-        .arg(root)
-        .arg(snapshot)
-        .arg(project_root)
-        .env("COMPUTWIN_BIN", std::env::current_exe()?)
-        .output()
-        .context("starting the physical inventory reader")?;
-    ensure!(
-        output.status.success(),
-        "{}",
-        String::from_utf8_lossy(&output.stderr).trim()
-    );
-    Ok(output.stdout)
+    let mut result = String::with_capacity(pretty.len());
+    for unit in pretty.encode_utf16() {
+        if unit < 127 {
+            result.push(unit as u8 as char)
+        } else {
+            use std::fmt::Write;
+            write!(&mut result, "\\u{unit:04x}").unwrap();
+        }
+    }
+    result
 }

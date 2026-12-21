@@ -1,5 +1,7 @@
 # Observe CSV or NetBox data
 
+Starting from a spreadsheet? [Import a cable sheet](../learning/hardware.md#cable-sheet) to create your first design.
+
 Try [a local cable survey](#try-a-local-cable-survey) to see how a missing
 observation appears in the plan. Only the CLI and Python are needed.
 

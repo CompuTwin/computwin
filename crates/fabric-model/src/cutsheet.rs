@@ -1240,7 +1240,7 @@ impl CableStatus {
     /// for a spelling the cut-sheet reader does not know.
     pub fn from_cell(cell: &str) -> Option<Self> {
         match cell.trim().to_lowercase().as_str() {
-            "active" => Some(Self::Active),
+            "active" | "installed" => Some(Self::Active),
             "planned" | "pending" => Some(Self::Planned),
             "decommissioned" | "decom" | "removed" | "inactive" => Some(Self::Decommissioned),
             _ => None,
@@ -1251,17 +1251,20 @@ impl CableStatus {
 fn parse_status(s: &str, row: usize) -> Result<CableStatus> {
     CableStatus::from_cell(s).ok_or_else(|| {
         TierError::CutSheet(format!(
-            "row {row}: status has unknown value '{}'",
+            "row {row}: status has unknown value '{}'. Use active, installed, planned or decommissioned",
             s.trim().to_lowercase()
         ))
     })
 }
 
+/// Shared provenance when survey data does not establish cable stock length.
+pub const SURVEY_LENGTH_UNKNOWN: &str = "length_m not supplied in the cut sheet";
+
 /// Parse a `length_m` CSV cell.
 ///
 /// An empty (or whitespace-only) cell means "not specified" and yields
-/// `Ok(None)`. Exact import rejects that absence; explicit inference fills it
-/// before calling this parser.
+/// `Ok(None)`. A survey retains that absence as unknown. Explicit inference
+/// can fill it before calling this parser.
 /// A *present but unparseable* value (a European `10,5` decimal, a value
 /// with a unit like `15 m`, a stray footage column, ...) used to be
 /// silently mapped to `None` via `.ok()`, which then took the same
@@ -1329,8 +1332,7 @@ fn parse_csv(
         .ok_or_else(|| TierError::CutSheet("missing 'connector_b' column".into()))?;
     let strands_col =
         col("strands").ok_or_else(|| TierError::CutSheet("missing 'strands' column".into()))?;
-    let length_col =
-        col("length_m").ok_or_else(|| TierError::CutSheet("missing 'length_m' column".into()))?;
+    let length_col = col("length_m");
     let cable_type_col = col("cable_type");
     let bundle_col = col("bundle");
     let status_col = col("status");
@@ -1423,10 +1425,8 @@ fn parse_csv(
             }
         }
 
-        let length_raw = record.get(length_col).unwrap_or("").to_string();
-        let length_m = parse_length_cell(&length_raw, row_number)?.ok_or_else(|| {
-            TierError::CutSheet(format!("row {row_number}: length_m must be authored"))
-        })?;
+        let length_raw = length_col.and_then(|i| record.get(i)).unwrap_or("");
+        let length_m = parse_length_cell(length_raw, row_number)?;
 
         let status = get_opt(status_col)
             .map(|value| parse_status(&value, row_number))
@@ -1448,6 +1448,11 @@ fn parse_csv(
             None => options.medium,
         };
 
+        if connector_type == "RJ45" && medium == Some(CableMedium::Fiber) {
+            return Err(TierError::CutSheet(format!(
+                "row {row_number}: RJ45 requires copper"
+            )));
+        }
         if status == Some(CableStatus::Decommissioned) {
             match options.decommissioned {
                 None => {
@@ -1498,7 +1503,7 @@ fn parse_csv(
             },
             connector_type,
             strands,
-            length_m: Some(length_m),
+            length_m,
             cable_type: get_opt(cable_type_col),
             bundle: get_opt(bundle_col),
             status,
@@ -2115,10 +2120,7 @@ fn trace_links(rows: &[CableRow], warnings: &mut Vec<String>) -> Result<Vec<Trac
 
             if far_end.port_type == PortType::Interface {
                 // Reached the other active device — link complete
-                let total = segments
-                    .iter()
-                    .filter_map(|s| s.length_m)
-                    .reduce(|a, b| a + b);
+                let total = segments.iter().map(|s| s.length_m).sum::<Option<f64>>();
                 traced.push(TracedLink {
                     src_device: iface_end.device.clone(),
                     src_port: iface_end.port.clone(),
@@ -2350,27 +2352,26 @@ fn emit_fabric_def(
                 src_path, dst_path
             )));
         }
-        let length_nm =
-            link.segments
-                .iter()
-                .try_fold(crate::length::Length::ZERO, |total, segment| {
-                    let length_m = segment.length_m.ok_or_else(|| {
-                        TierError::CutSheet(format!(
-                            "cable '{}' has no exact length_m",
-                            segment.cable_id
-                        ))
-                    })?;
-                    let length =
-                        crate::numeric::positive_exact_length(length_m).ok_or_else(|| {
-                            TierError::CutSheet(format!(
-                                "cable '{}' length_m {} is not a positive whole-nanometer value",
-                                segment.cable_id, length_m
-                            ))
-                        })?;
-                    total
-                        .checked_add(length)
-                        .ok_or_else(|| TierError::CutSheet("logical path length overflows".into()))
-                })?;
+        // Validate every measured segment, even when another segment is unmeasured.
+        let mut length_nm = Some(crate::length::Length::ZERO);
+        for segment in &link.segments {
+            let Some(metres) = segment.length_m else {
+                length_nm = None;
+                continue;
+            };
+            let length = crate::numeric::positive_exact_length(metres).ok_or_else(|| {
+                TierError::CutSheet(format!(
+                    "cable '{}' length_m {} is not a positive whole-nanometer value",
+                    segment.cable_id, metres
+                ))
+            })?;
+            if let Some(total) = length_nm {
+                length_nm =
+                    Some(total.checked_add(length).ok_or_else(|| {
+                        TierError::CutSheet("logical path length overflows".into())
+                    })?);
+            }
+        }
 
         let segment_cable_ids = link
             .segments
@@ -2395,8 +2396,8 @@ fn emit_fabric_def(
             src_path,
             dst_path,
             positions: strands,
-            length_nm: Some(length_nm),
-            length_unknown: None,
+            length_nm,
+            length_unknown: length_nm.is_none().then(|| SURVEY_LENGTH_UNKNOWN.into()),
             cable_name: None,
             bundle_name: link.segments.iter().find_map(|s| s.bundle.clone()),
             medium,

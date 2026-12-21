@@ -5,6 +5,10 @@ its connections and use those facts in code. You can check its answer against
 the same snapshot. Any coding agent with permission to run local commands can
 do this through the CLI. An editor extension is optional.
 
+**Start with your computer.** Run `computwin import local` in your project folder.
+[Ask your agent to check for cache line sharing](hardware.md#this-computer)
+or [import a cluster](hardware.md#kubernetes).
+
 [Run one of nine examples with a ready-to-copy prompt](runnable-examples.md).
 The Homebrew preview includes the designs and the runner.
 

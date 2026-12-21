@@ -1,6 +1,7 @@
 """Black-box regressions for the published provider contract and CLI."""
 import json
 import os
+import platform
 import re
 from pathlib import Path
 import sqlite3
@@ -33,6 +34,66 @@ class InventoryKit(unittest.TestCase):
         else:
             self.assertEqual(proc.returncode, 0, proc.stderr)
         return proc.stdout
+
+    @unittest.skipUnless(sys.platform == "linux" or
+                         (sys.platform == "darwin" and platform.machine() == "arm64"), "local host")
+    def test_local_without_interpreter(self):
+        with patch.dict(os.environ, PATH=str(self.root)):
+            proc = subprocess.run([CLI, "import", "local"], cwd=self.root,
+                                  capture_output=True, text=True)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            target = self.root / "my-computer"
+            self.assertTrue((target / "design/host.json").is_file())
+            self.assertIn(b"host", subprocess.check_output(
+                [CLI, "target", "brief", target / "host.graph"]))
+
+    def test_only_explicit_provider_and_kubectl_need_an_external_program(self):
+        kubectl = self.root / "kubectl"
+        kubectl.write_text("""#!/bin/sh
+case "$*" in
+    "config current-context") echo lab ;;
+    "--context lab --request-timeout=30s get namespace kube-system -o jsonpath={.metadata.uid}") echo lab-uid ;;
+    "--context lab --request-timeout=30s get nodes --selector pool=example -o json")
+        echo '{"items":[{"metadata":{"name":"worker","uid":"uid-1"}}]}' ;;
+    *) exit 2 ;;
+esac
+""")
+        kubectl.chmod(0o755)
+        with patch.dict(os.environ, PATH=str(self.root)):
+            cmd = ["kubernetes", "-l", "pool=example", "--design", self.design]
+            review = json.loads(self.invoke(cmd))
+            self.assertFalse(self.design.exists())
+            self.assertEqual(review["new_objects"][0]["object"], "k8s-lab-uid:uid-1")
+            self.invoke([*cmd, "--apply", review["preview"], "--select", "all"])
+            self.assertFalse(json.loads(self.invoke(cmd))["new_objects"])
+            self.assertEqual(self.links("nodes"), 0)
+            with sqlite3.connect(self.root / "nodes/model.sqlite") as db:
+                self.assertEqual(db.execute("SELECT value FROM observation WHERE name='name'").fetchall(),
+                                 [('"worker"',)])
+            plugin = self.root / "custom probe"
+            plugin.write_text("""#!/bin/sh
+test "$1" = '--team' && test "$2" = 'a b' || exit 3
+echo '{"format":"computwin.inventory.v1","source":"example","hosts":[],"interfaces":[],"cables":[]}'
+""")
+            plugin.chmod(0o755)
+            self.assertIn("valid computwin.inventory.v1", self.invoke(
+                ["--plugin", plugin, "--check", "--", "--team", "a b"]))
+
+    def test_local_does_not_overwrite_files(self):
+        self.design.mkdir()
+        saved = self.design / "source"
+        saved.write_text("keep")
+        self.invoke(["local", self.design], "already exists")
+        self.assertEqual(self.files(), {"source": b"keep"})
+
+    @unittest.skipUnless(sys.platform == "darwin" and platform.machine() == "arm64", "Apple silicon")
+    def test_local_target_reopens_and_matches_cache_line(self):
+        out = self.root / "dev box"
+        self.invoke(["local", out])
+        host = json.loads((out / "design/host.json").read_text())
+        line = int(subprocess.check_output(["/usr/sbin/sysctl", "-n", "hw.cachelinesize"]))
+        self.assertEqual(host["cachelinesize"], line)
+        self.assertIn(b"host", subprocess.check_output([CLI, "target", "brief", out / "host.graph"]))
 
     def review(self, source):
         return json.loads(self.invoke([*source, "--design", self.design]))
@@ -98,6 +159,9 @@ else:
             preview = json.loads(self.invoke([*base, *args]))
             by_selector = json.loads(self.invoke([*base, "--", "-l", "pool=example"]))
             self.assertEqual(preview, by_selector)
+            builtin = ["kubernetes", "--selector", "pool=example", "--design", self.design]
+            self.assertEqual(preview, json.loads(self.invoke(builtin)))
+            self.assertFalse(self.design.exists())
             self.assertEqual({c["object"] for c in preview["new_objects"]},
                              {f"k8s-lab-uid:uid-{i}" for i in range(1, 5)})
             self.invoke([*base, "--apply", preview["preview"], "--select", "all", *args])

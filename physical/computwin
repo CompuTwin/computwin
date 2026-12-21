@@ -53,21 +53,11 @@ def validate(source, constraints):
 
 
 def main():
-    if sys.argv[1:2] in (["build"], ["route"], ["simulate"], ["trace"]):
+    if sys.argv[1:2] in (["build"], ["route"], ["simulate"], ["trace"], ["import"]):
         return subprocess.run([os.environ.get("COMPUTWIN_BIN", "computwin"), *sys.argv[1:]]).returncode
     parser = argparse.ArgumentParser()
     commands = parser.add_subparsers(dest="action", required=True)
-    imp = commands.add_parser(
-        "import", help="preview and apply provider observations as an editable design"
-    )
-    inputs = imp.add_mutually_exclusive_group(required=True)
-    inputs.add_argument("--from-inventory", type=Path)
-    inputs.add_argument("--plugin")
-    imp.add_argument("--design", type=Path, required=True)
-    imp.add_argument("--identity-map", type=Path)
-    imp.add_argument("--apply")
-    imp.add_argument("--select")
-    imp.add_argument("provider_args", nargs="*")
+    commands.add_parser("import", help="import local hardware, Kubernetes nodes, sheets or provider data with the CLI")
     pair = commands.add_parser("select-pair", help="find two hosts with a verified direct link")
     pair.add_argument("snapshot", type=Path)
     pair.add_argument("--min-bps", type=int, required=True)
@@ -118,11 +108,6 @@ def main():
         cmd.add_argument("snapshot", type=Path)
         cmd.add_argument("address")
     args = parser.parse_args()
-    if args.action == "import":
-        from engine.inventory import run
-
-        run(args, Path(__file__).resolve())
-        return 0
     if args.action == "validate":
         rows, status = validate(args.source, args.constraints)
         print(json.dumps(rows, indent=2))

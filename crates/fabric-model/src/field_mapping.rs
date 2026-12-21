@@ -147,15 +147,15 @@ impl FieldMapping {
 pub fn builtin_normalize(normalized: &str) -> &'static str {
     match normalized {
         "cable_id" | "cableid" | "cable" | "id" | "cable_name" => "cable_id",
-        "a_device" | "a_side_device" | "side_a_device" | "device_a" | "source_device"
-        | "src_device" => "a_device",
-        "a_port" | "a_side_port" | "side_a_port" | "port_a" | "source_port" | "src_port"
-        | "a_interface" => "a_port",
+        "from_device" | "a_device" | "a_side_device" | "side_a_device" | "device_a"
+        | "source_device" | "src_device" => "a_device",
+        "from_port" | "a_port" | "a_side_port" | "side_a_port" | "port_a" | "source_port"
+        | "src_port" | "a_interface" => "a_port",
         "a_type" | "a_side_type" | "side_a_type" | "a_port_type" | "source_type" => "a_type",
-        "b_device" | "b_side_device" | "side_b_device" | "device_b" | "dest_device"
-        | "dst_device" | "destination_device" => "b_device",
-        "b_port" | "b_side_port" | "side_b_port" | "port_b" | "dest_port" | "dst_port"
-        | "b_interface" | "destination_port" => "b_port",
+        "to_device" | "b_device" | "b_side_device" | "side_b_device" | "device_b"
+        | "dest_device" | "dst_device" | "destination_device" => "b_device",
+        "to_port" | "b_port" | "b_side_port" | "side_b_port" | "port_b" | "dest_port"
+        | "dst_port" | "b_interface" | "destination_port" => "b_port",
         "b_type" | "b_side_type" | "side_b_type" | "b_port_type" | "dest_type" => "b_type",
         "connector_a" | "a_connector" | "a_side_connector" | "side_a_connector"
         | "connector_type_a" | "a_connector_type" | "source_connector" | "src_connector" => {

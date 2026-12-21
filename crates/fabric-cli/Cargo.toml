@@ -102,6 +102,7 @@ fabric-verify = { path = "../fabric-verify", version = "0.1.0" }
 fabric-viewer = { path = "../fabric-viewer", version = "0.1.0" }
 
 anyhow.workspace = true
+chrono.workspace = true
 clap.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true

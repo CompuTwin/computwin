@@ -740,3 +740,104 @@ fn init_never_overwrites_and_cutsheet_options_need_the_cutsheet() {
     ));
     assert!(error.contains("--panels is not supported"), "{error}");
 }
+
+#[test]
+fn bring_hardware_imports_mixed_lengths_and_rj45_without_inventing_lanes() {
+    let tmp = tempfile::tempdir().unwrap();
+    let run = |args: &[&str]| {
+        let out = computwin()
+            .current_dir(tmp.path())
+            .args(args)
+            .output()
+            .unwrap();
+        assert!(
+            out.status.success(),
+            "{args:?} {}",
+            String::from_utf8_lossy(&out.stderr)
+        );
+        String::from_utf8(out.stdout).unwrap()
+    };
+    fs::write(tmp.path().join("links.csv"), "cable_id,a_device,a_port,b_device,b_port,medium,connector_a,connector_b,strands,length_m,status\nA,node1,p,sw,p1,copper,RJ45,RJ45,8,,installed\nB,node2,p,sw,p2,copper,RJ45,RJ45,8,3,active\n").unwrap();
+    fs::write(tmp.path().join("devices.json"), r#"{"format":"computwin.cutsheet-devices/v1","devices":[{"name":"node1","type":"compute"},{"name":"node2","type":"compute"},{"name":"sw","type":"switch","tier":"leaf"}]}"#).unwrap();
+    let intro = run(&[
+        "init",
+        "lab",
+        "--from-cutsheet",
+        "links.csv",
+        "--devices",
+        "devices.json",
+    ]);
+    assert!(intro.contains("simulate") && intro.contains("unknown length"));
+    let specs = fs::read_to_string(tmp.path().join("lab/specifications.json")).unwrap();
+    assert!(!specs.contains("copper_lanes"));
+    run(&[
+        "build",
+        "lab/design.v",
+        "--require-checked",
+        "-o",
+        "lab.graph",
+    ]);
+    let trace = run(&["trace", "lab.graph", "--from", "node1/p", "--to", "node2/p"]);
+    assert!(
+        trace.contains("unknown") && trace.contains("3 m"),
+        "{trace}"
+    );
+    let diff = run(&[
+        "diff",
+        "lab/design.v",
+        "links.csv",
+        "--local-port-names",
+        "--wiring-only",
+        "--devices",
+        "devices.json",
+    ]);
+    assert!(diff.contains("Matched: 2"), "{diff}");
+}
+
+#[test]
+fn bring_hardware_lists_missing_fields_together() {
+    let tmp = tempfile::tempdir().unwrap();
+    fs::write(
+        tmp.path().join("links.csv"),
+        "cable_id,a_device,a_port,b_device,b_port\nA,a,x,b,y\n",
+    )
+    .unwrap();
+    let out = computwin()
+        .current_dir(tmp.path())
+        .args(["init", "lab", "--from-cutsheet", "links.csv"])
+        .output()
+        .unwrap();
+    let diagnostic = String::from_utf8_lossy(&out.stderr);
+    assert!(
+        !out.status.success()
+            && ["connector_a", "connector_b", "strands", "medium"]
+                .iter()
+                .all(|s| diagnostic.contains(s)),
+        "{diagnostic}"
+    );
+}
+
+#[test]
+fn sheet_import_rejects_invalid_measurements_and_conflicting_media() {
+    let tmp = tempfile::tempdir().unwrap();
+    let header = "cable_id,from_device,from_port,to_device,to_port,medium,connector_a,connector_b,strands,length_m";
+    for (medium, length, reason) in [
+        ("copper", "0", "positive and finite"),
+        ("copper", "3m", "cannot parse length"),
+        ("fiber", "1", "RJ45 requires copper"),
+    ] {
+        let row = format!("A,node,p,sw,p1,{medium},RJ45,RJ45,8,{length}");
+        fs::write(tmp.path().join("links.csv"), format!("{header}\n{row}\n")).unwrap();
+        let out = computwin()
+            .current_dir(tmp.path())
+            .args(["import", "sheet", "links.csv"])
+            .output()
+            .unwrap();
+        let diagnostic = String::from_utf8_lossy(&out.stderr);
+        assert!(
+            !out.status.success() && diagnostic.contains(reason),
+            "{diagnostic}"
+        );
+        assert!(!tmp.path().join("network/design.v").exists());
+    }
+}

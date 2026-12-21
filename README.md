@@ -11,20 +11,24 @@ connections and the limits of what’s known.
 [Explore the examples](https://computwin.org/#examples) ·
 [Read the CLI guide](docs/site/cli/docs/index.md)
 
-## Follow one byte
+## Import this computer
 
-**Apple Silicon Mac?** [Install the CLI preview and trace the included board](https://computwin.org/#get-started)
-with `brew install computwin/tap/computwin`. The preview includes
-[nine runnable examples and agent prompts](https://computwin.org/computwin/learning/runnable-examples/).
-Try a rack failure in a temporary directory with Python 3.9 or later.
+On an Apple silicon Mac running macOS 14 or later, use Homebrew.
 
 ```sh
-ct="$(brew --prefix computwin)"
-python3 "$ct/share/computwin/examples/quickstart/run.py" outage
+brew install computwin/tap/computwin
+computwin import local
 ```
 
-The [example runner](examples/quickstart/) prints the checked graph path
-and the model ID. It proposes placements without contacting a scheduler.
+The CLI saves the observations and checked model in `my-computer/`.
+Ask your agent to read `my-computer/design/host.json` and check whether
+two workers could write to the same cache line.
+
+[Import a machine, Kubernetes node pool or cable sheet](docs/site/cli/docs/learning/hardware.md)
+· [Build from source](docs/site/cli/docs/learning/setup.md#build-the-current-cli)
+· [Explore the examples](https://computwin.org/examples/)
+
+## Follow one byte
 
 Two identical boards plug into a carrier. Which host channel reaches the
 second board, and which pin carries its reply?

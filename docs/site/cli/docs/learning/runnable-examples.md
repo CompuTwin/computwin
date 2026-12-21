@@ -14,7 +14,7 @@ query them and print the paths. They do not contact a scheduler or a live device
   At the checkout root use `python3 examples/quickstart/run.py outage`.
   Replace `outage` with any case and its options below. Give your agent that
   command and the path to your CLI.
-- **Already have a matching CLI?** [Download the examples ZIP](https://github.com/CompuTwin/computwin/releases/download/v0.2.0-preview.2/computwin-examples-0.2.0-preview.2.zip).
+- **Already have a matching CLI?** [Download the examples ZIP](https://github.com/CompuTwin/computwin/releases/download/v0.2.0-preview.3/computwin-examples-0.2.0-preview.3.zip).
   Unzip it, enter `computwin-examples` and put `computwin` on your PATH
   or set `COMPUTWIN_BIN` to the executable. Use the same commands as a source
   checkout. The ZIP contains the designs, libraries and Python code.
@@ -22,7 +22,7 @@ query them and print the paths. They do not contact a scheduler or a live device
 Add `--json` after the case for the evidence and model IDs. The helper
 keeps each graph for [follow-up queries](coding-agent.md#share-a-model-across-agents).
 Remove the temporary directory once you are done. A failed check stops the
-example. [Read the example code](https://github.com/CompuTwin/computwin/tree/v0.2.0-preview.2/examples/quickstart).
+example. [Read the example code](https://github.com/CompuTwin/computwin/tree/v0.2.0-preview.3/examples/quickstart).
 
 ## Circuit board
 

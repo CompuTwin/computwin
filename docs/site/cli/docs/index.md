@@ -5,6 +5,13 @@ a chip you designed in Verilog, a workstation or a data center. Engineers and
 coding agents can query the same saved model to see which parts are present,
 how they connect and what remains unknown.
 
+## [Import your hardware](learning/hardware.md)
+
+Start with [your computer](learning/hardware.md#this-computer), a
+[Kubernetes node pool](learning/hardware.md#kubernetes) or a
+[cable sheet](learning/hardware.md#cable-sheet). Give your agent the
+observations and ask it to check one assumption in your project.
+
 ## [Run an example](learning/runnable-examples.md)
 
 [Install the CLI with Homebrew](learning/setup.md#install-the-apple-silicon-preview)
