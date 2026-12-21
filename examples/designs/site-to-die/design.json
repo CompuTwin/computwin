@@ -1,0 +1,27 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "rtl/st_core.v"
+  ],
+  "include_dirs": [],
+  "library_dirs": [],
+  "defines": {},
+  "specifications": [
+    "connectors.json",
+    "site-and-network.json",
+    "package.json",
+    "power.json",
+    "recovery.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "vendor_pin_tables": [
+    {"specification": "site-to-die.package.v1", "path": "vendor/st-package-pins.csv"}
+  ],
+  "parameters": {},
+  "parameter_domains": {},
+  "objectives": []
+}

@@ -1,0 +1,28 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/illustrative.json",
+    "../../../specifications/illustrative/rack-device-choices.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {},
+  "parameter_domains": {
+    "TOR_PROFILE": [
+      0,
+      1
+    ]
+  },
+  "objectives": [
+    "RT_PREFERRED_DEVICE"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/memdev/observations/v1/get-observations.response.schema.json",
+  "title": "memdev_get_observations result",
+  "oneOf": [{"$ref": "#/$defs/Success"}, {"$ref": "#/$defs/Error"}],
+  "$defs": {
+    "Limits": {
+      "type": "object",
+      "properties": {
+        "default_page_size": {"type": "integer", "minimum": 1, "maximum": 64},
+        "max_page_size": {"type": "integer", "minimum": 1, "maximum": 64},
+        "max_payload_bytes": {"type": "integer", "minimum": 1, "maximum": 1048576},
+        "max_record_bytes": {"type": "integer", "minimum": 1, "maximum": 262144},
+        "cursor_ttl_ms": {"type": "integer", "minimum": 1, "maximum": 900000}
+      },
+      "required": ["default_page_size", "max_page_size", "max_payload_bytes", "max_record_bytes", "cursor_ttl_ms"],
+      "additionalProperties": true
+    },
+    "Capabilities": {
+      "type": "object",
+      "properties": {
+        "record_kinds": {"const": ["c_layout", "c_field_bytes"]},
+        "collection": {"oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "state": {"const": "available"},
+              "adapter": {
+                "type": "object",
+                "properties": {"name": {"$ref": "common.schema.json#/$defs/Identifier"}, "version": {"$ref": "common.schema.json#/$defs/Identifier"}},
+                "required": ["name", "version"],
+                "additionalProperties": false
+              },
+              "trigger": {"const": "explicit_user_action"}
+            },
+            "required": ["state", "adapter", "trigger"],
+            "additionalProperties": true
+          },
+          {
+            "type": "object",
+            "properties": {"state": {"const": "unavailable"}, "reason": {"$ref": "common.schema.json#/$defs/Identifier"}},
+            "required": ["state", "reason"],
+            "additionalProperties": true
+          }
+        ]},
+        "binding_interpretation": {"const": "producer_assertions_only"}
+      },
+      "required": ["record_kinds", "collection", "binding_interpretation"],
+      "additionalProperties": true
+    },
+    "Current": {
+      "type": "object",
+      "properties": {
+        "source_uri": {"$ref": "common.schema.json#/$defs/FileUri"},
+        "source_sha256": {"$ref": "common.schema.json#/$defs/Sha256"},
+        "build_fingerprint": {"oneOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/Sha256"}]},
+        "machine_fingerprint": {"oneOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/Sha256"}]}
+      },
+      "required": ["source_uri", "source_sha256", "build_fingerprint", "machine_fingerprint"],
+      "additionalProperties": true
+    },
+    "Query": {
+      "type": "object",
+      "properties": {
+        "source_uri": {"$ref": "common.schema.json#/$defs/FileUri"},
+        "run_id": {"oneOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/Identifier"}]},
+        "include_historical": {"type": "boolean"},
+        "page_size": {"type": "integer", "minimum": 1, "maximum": 64}
+      },
+      "required": ["source_uri", "run_id", "include_historical", "page_size"],
+      "additionalProperties": true
+    },
+    "Context": {
+      "type": "object",
+      "properties": {
+        "workspace_uri": {"$ref": "common.schema.json#/$defs/FileUri"},
+        "generation": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/SafeCount"},
+        "selection_id": {"$ref": "common.schema.json#/$defs/Identifier"},
+        "created_at": {"$ref": "common.schema.json#/$defs/Timestamp"},
+        "expires_at": {"$ref": "common.schema.json#/$defs/Timestamp"},
+        "current": {"$ref": "#/$defs/Current"},
+        "query": {"$ref": "#/$defs/Query"}
+      },
+      "required": ["workspace_uri", "generation", "selection_id", "created_at", "expires_at", "current", "query"],
+      "additionalProperties": true
+    },
+    "Binding": {
+      "oneOf": [
+        {"type": "object", "properties": {"state": {"const": "unbound"}}, "required": ["state"], "additionalProperties": false},
+        {"type": "object", "properties": {"state": {"const": "declared"}, "binding_id": {"$ref": "common.schema.json#/$defs/Identifier"}}, "required": ["state", "binding_id"], "additionalProperties": false},
+        {"type": "object", "properties": {"state": {"const": "unverified"}, "binding_id": {"$ref": "common.schema.json#/$defs/Identifier"}, "assertion": {"$ref": "common.schema.json#/$defs/RuntimeBinding"}}, "required": ["state", "assertion"], "additionalProperties": false}
+      ]
+    },
+    "View": {
+      "type": "object",
+      "properties": {
+        "record": {"$ref": "envelope.schema.json"},
+        "json_sha256": {"$ref": "common.schema.json#/$defs/Sha256"},
+        "json_bytes": {"type": "integer", "minimum": 1, "maximum": 262144},
+        "freshness": {"enum": ["current", "historical"]},
+        "stale_reasons": {"type": "array", "items": {"enum": ["source_changed", "build_changed", "build_unknown", "machine_changed"]}, "maxItems": 3, "uniqueItems": true},
+        "binding": {"$ref": "#/$defs/Binding"}
+      },
+      "required": ["record", "json_sha256", "json_bytes", "freshness", "stale_reasons", "binding"],
+      "additionalProperties": true
+    },
+    "Page": {
+      "type": "object",
+      "properties": {
+        "offset": {"type": "integer", "minimum": 0, "maximum": 9999},
+        "returned_count": {"type": "integer", "minimum": 0, "maximum": 64},
+        "total_count": {"type": "integer", "minimum": 0, "maximum": 10000},
+        "next_cursor": {"oneOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/Identifier"}]}
+      },
+      "required": ["offset", "returned_count", "total_count", "next_cursor"],
+      "additionalProperties": true
+    },
+    "Success": {
+      "type": "object",
+      "properties": {
+        "contract_version": {"const": 1}, "status": {"const": "ok"},
+        "state": {"enum": ["available", "empty"]},
+        "empty_reason": {"enum": [null, "no_observations", "no_current_observations"]},
+        "context": {"$ref": "#/$defs/Context"},
+        "capabilities": {"$ref": "#/$defs/Capabilities"},
+        "run_id": {"oneOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/Identifier"}]},
+        "layout": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/View"}]},
+        "items": {"type": "array", "items": {"$ref": "#/$defs/View"}, "maxItems": 64},
+        "page": {"$ref": "#/$defs/Page"}, "limits": {"$ref": "#/$defs/Limits"}
+      },
+      "required": ["contract_version", "status", "state", "empty_reason", "context", "capabilities", "run_id", "layout", "items", "page", "limits"],
+      "not": {"required": ["error"]},
+      "additionalProperties": true
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "contract_version": {"const": 1}, "status": {"const": "error"},
+        "limits": {"$ref": "#/$defs/Limits"},
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {"enum": ["INVALID_ARGUMENT", "WORKSPACE_NOT_FOUND", "WORKSPACE_UNTRUSTED", "SOURCE_NOT_FOUND", "SOURCE_CHANGED", "BUILD_CHANGED", "MACHINE_CHANGED", "OBSERVATIONS_CHANGED", "RUN_NOT_FOUND", "INVALID_CURSOR", "SELECTION_EXPIRED", "RESULT_TOO_LARGE", "RESOURCE_LIMIT", "CANCELLED", "TIMEOUT", "CONTRACT_UNSUPPORTED"]},
+            "message": {"$ref": "common.schema.json#/$defs/Identifier"},
+            "retryable": {"type": "boolean"},
+            "source_uri": {"$ref": "common.schema.json#/$defs/FileUri"},
+            "run_id": {"$ref": "common.schema.json#/$defs/Identifier"},
+            "suggestion": {"$ref": "common.schema.json#/$defs/Identifier"}
+          },
+          "required": ["code", "message", "retryable"],
+          "additionalProperties": true,
+          "if": {"properties": {"code": {"const": "RESULT_TOO_LARGE"}}},
+          "then": {"required": ["suggestion"]}
+        }
+      },
+      "required": ["contract_version", "status", "error", "limits"],
+      "not": {"anyOf": [{"required": ["context"]}, {"required": ["items"]}, {"required": ["layout"]}, {"required": ["page"]}, {"required": ["run_id"]}, {"required": ["state"]}, {"required": ["empty_reason"]}, {"required": ["capabilities"]}]},
+      "additionalProperties": true
+    }
+  }
+}

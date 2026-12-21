@@ -1,0 +1,3 @@
+cable_id,a_device,a_port,b_device,b_port,connector_a,connector_b,strands,length_m,status
+MIN-001,leaf-01,ports/leaf-01/p1,gpu-01,ports/gpu-01/nic0,LcDuplex,LcDuplex,2,3.0,active
+MIN-002,leaf-01,ports/leaf-01/p2,gpu-02,ports/gpu-02/nic0,LcDuplex,LcDuplex,2,3.0,active

@@ -1,0 +1,52 @@
+{
+  "format": "computwin.yosys-source.v1",
+  "version": "0.70",
+  "commit": "28ba3cb926fe376fa05ebfc1b921747d011d4557",
+  "source_date_epoch": 1791880533,
+  "components": [
+    "read_verilog",
+    "hierarchy",
+    "write_json",
+    "chparam",
+    "setattr",
+    "flatten"
+  ],
+  "archives": [
+    {
+      "path": "yosys",
+      "url": "https://codeload.github.com/YosysHQ/yosys/tar.gz/28ba3cb926fe376fa05ebfc1b921747d011d4557",
+      "commit": "28ba3cb926fe376fa05ebfc1b921747d011d4557",
+      "sha256": "6a134c366622795f98c9b3e0588dde625f96ae5b80304813f73f2c261e317602"
+    },
+    {
+      "path": "libs/boost_regex",
+      "url": "https://codeload.github.com/MikePopoloski/regex/tar.gz/2b3ac0834f31086c6e3c0e0ceb8516e427d5c39d",
+      "commit": "2b3ac0834f31086c6e3c0e0ceb8516e427d5c39d",
+      "sha256": "5674d9802e115d3ed12c9a1301716f7f0debabf46478449f1112e2a21e6eeecf"
+    },
+    {
+      "path": "libs/cxxopts",
+      "url": "https://codeload.github.com/jarro2783/cxxopts/tar.gz/4bf61f08697b110d9e3991864650a405b3dd515d",
+      "commit": "4bf61f08697b110d9e3991864650a405b3dd515d",
+      "sha256": "6a198fdd59e95fe8d4e4ba2a5583e72e610e725192e9ccc2a06a23dfc8243a13"
+    },
+    {
+      "path": "libs/fmt",
+      "url": "https://codeload.github.com/fmtlib/fmt/tar.gz/a00f82c6b66dcae15503ba19c1598b2733057dea",
+      "commit": "a00f82c6b66dcae15503ba19c1598b2733057dea",
+      "sha256": "360099778b1bf7088769d07b51b59474450dfae3cd63c333d2e3f3903d666a52"
+    },
+    {
+      "path": "libs/symfpu",
+      "url": "https://codeload.github.com/YosysHQ/symfpu/tar.gz/5d5e50867437fe5cabd6ab5aad3b3808ec86701f",
+      "commit": "5d5e50867437fe5cabd6ab5aad3b3808ec86701f",
+      "sha256": "8dbddea1d26cf04d0f320c57929829847835249985ae6992b08a78b088472f6e"
+    },
+    {
+      "path": "libs/tomlplusplus",
+      "url": "https://codeload.github.com/marzer/tomlplusplus/tar.gz/a43ad3787293f4a46b1d70c0924b5a25d10e79fc",
+      "commit": "a43ad3787293f4a46b1d70c0924b5a25d10e79fc",
+      "sha256": "46995ddc5baff656a2d527d4329a382c14412f963fa0edf418319280e8435c40"
+    }
+  ]
+}

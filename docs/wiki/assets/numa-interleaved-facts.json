@@ -1,0 +1,95 @@
+{
+  "format": "computwin-numa-facts-v1",
+  "source_uri": "build/numa-interleaved.graph/model.sqlite",
+  "runtime_observed": false,
+  "domains": [
+    {
+      "id": "domain_a",
+      "socket": "socket_a",
+      "owner": "host",
+      "cpus": [
+        "hardware/cpu_a"
+      ],
+      "memory": [
+        "hardware/memory_a"
+      ]
+    },
+    {
+      "id": "domain_b",
+      "socket": "socket_b",
+      "owner": "host",
+      "cpus": [
+        "hardware/cpu_b"
+      ],
+      "memory": [
+        "hardware/memory_b"
+      ]
+    },
+    {
+      "id": "domain_c",
+      "socket": "socket_a",
+      "owner": "host",
+      "cpus": [
+        "hardware/cpu_c"
+      ],
+      "memory": [
+        "hardware/memory_c"
+      ]
+    },
+    {
+      "id": "domain_d",
+      "socket": "socket_b",
+      "owner": "host",
+      "cpus": [
+        "hardware/cpu_d"
+      ],
+      "memory": [
+        "hardware/memory_d"
+      ]
+    },
+    {
+      "id": "domain_e",
+      "socket": "socket_a",
+      "owner": "host",
+      "cpus": [
+        "hardware/cpu_e"
+      ],
+      "memory": [
+        "hardware/memory_e"
+      ]
+    },
+    {
+      "id": "domain_f",
+      "socket": "socket_b",
+      "owner": "host",
+      "cpus": [
+        "hardware/cpu_f"
+      ],
+      "memory": [
+        "hardware/memory_f"
+      ]
+    },
+    {
+      "id": "domain_g",
+      "socket": "socket_a",
+      "owner": "host",
+      "cpus": [
+        "hardware/cpu_g"
+      ],
+      "memory": [
+        "hardware/memory_g"
+      ]
+    },
+    {
+      "id": "domain_h",
+      "socket": "socket_b",
+      "owner": "host",
+      "cpus": [
+        "hardware/cpu_h"
+      ],
+      "memory": [
+        "hardware/memory_h"
+      ]
+    }
+  ]
+}

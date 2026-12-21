@@ -1,0 +1,17 @@
+{
+  "contract_version": 1,
+  "tools": [
+    {
+      "name": "memdev_get_code_context",
+      "description": "Read current source intent and exact architecture bindings for an explicit file and profile.",
+      "input_schema": "code-context.request.schema.json",
+      "output_schema": "code-context.response.schema.json",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

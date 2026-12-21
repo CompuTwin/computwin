@@ -1,0 +1,6 @@
+key,manufacturer,part_number,description,unit_price,currency,tags
+LC-DUPLEX-3M,CommScope,760235074,LC duplex OM4 3m patch cable,55.99,USD,patch;lc;om4;3m
+MPO12-15M,Proline,PRO-MPOMPO-15M5OM4,MPO12 OM4 trunk cable 15m,247.99,USD,patch;mpo12;om4;15m
+SPINE-32x100G,Acme,SP-32X100,Spine switch 32x100G,"12,500.00",USD,switch;spine;100g
+LEAF-48x25G,Acme,LF-48X25,Leaf switch 48x25G,8500.00,USD,switch;leaf;25g
+EIA-19IN-42U-RACK,Generic,RACK-42U,EIA 19in 42U rack,,USD,rack;eia;42u

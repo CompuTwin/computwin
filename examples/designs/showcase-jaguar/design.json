@@ -1,0 +1,31 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/showcase-jaguar.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {
+    "D0": 26,
+    "D1": 24,
+    "D2": 30,
+    "ENDPOINTS": 18688,
+    "RACKS_PER_ROW": 20
+  },
+  "resource_budgets": {
+    "elaboration_seconds": 600,
+    "constraint_seconds": 300,
+    "constraint_commands": 2000000,
+    "constraint_memory_bytes": 4294967296,
+    "resolution_seconds": 3600
+  }
+}

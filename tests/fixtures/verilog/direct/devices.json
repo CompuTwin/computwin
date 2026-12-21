@@ -1,0 +1,134 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "example.server.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Illustrative server",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "logical_index": 0,
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "example.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Illustrative cable",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      },
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      }
+    }
+  ]
+}

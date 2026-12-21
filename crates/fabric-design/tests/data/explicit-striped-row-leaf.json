@@ -1,0 +1,1610 @@
+{
+  "id": "striped-row.leaf.v1",
+  "revision": "1",
+  "kind": "switch",
+  "source": {
+    "title": "Configured striped-row 800G fixture (RT-ARCH-814 decision 35); no vendor identity or pinout claimed; optical loss figures are configured intent, unsourced; latency figures (5 ns per meter, 7 microseconds per switch, 0 inside passive parts) are configured intent, unsourced",
+    "reference": "docs/tickets/814-build-the-full-2gw-model.md",
+    "revision": "1"
+  },
+  "switch_tier": "leaf",
+  "interfaces": {
+    "down": {
+      "direction": "inout",
+      "granularity": "lane",
+      "binding": {
+        "kind": "fixed",
+        "terminals": [
+          "d0_0",
+          "d0_1",
+          "d0_2",
+          "d0_3",
+          "d1_0",
+          "d1_1",
+          "d1_2",
+          "d1_3",
+          "d2_0",
+          "d2_1",
+          "d2_2",
+          "d2_3",
+          "d3_0",
+          "d3_1",
+          "d3_2",
+          "d3_3",
+          "d4_0",
+          "d4_1",
+          "d4_2",
+          "d4_3",
+          "d5_0",
+          "d5_1",
+          "d5_2",
+          "d5_3",
+          "d6_0",
+          "d6_1",
+          "d6_2",
+          "d6_3",
+          "d7_0",
+          "d7_1",
+          "d7_2",
+          "d7_3",
+          "d8_0",
+          "d8_1",
+          "d8_2",
+          "d8_3",
+          "d9_0",
+          "d9_1",
+          "d9_2",
+          "d9_3"
+        ]
+      },
+      "required": false
+    },
+    "up": {
+      "direction": "inout",
+      "granularity": "lane",
+      "binding": {
+        "kind": "fixed",
+        "terminals": [
+          "u0_0",
+          "u0_1",
+          "u0_2",
+          "u0_3",
+          "u1_0",
+          "u1_1",
+          "u1_2",
+          "u1_3",
+          "u2_0",
+          "u2_1",
+          "u2_2",
+          "u2_3",
+          "u3_0",
+          "u3_1",
+          "u3_2",
+          "u3_3",
+          "u4_0",
+          "u4_1",
+          "u4_2",
+          "u4_3",
+          "u5_0",
+          "u5_1",
+          "u5_2",
+          "u5_3",
+          "u6_0",
+          "u6_1",
+          "u6_2",
+          "u6_3",
+          "u7_0",
+          "u7_1",
+          "u7_2",
+          "u7_3",
+          "u8_0",
+          "u8_1",
+          "u8_2",
+          "u8_3",
+          "u9_0",
+          "u9_1",
+          "u9_2",
+          "u9_3"
+        ]
+      },
+      "required": false
+    }
+  },
+  "terminals": [
+    {
+      "id": "d0_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d0",
+      "logical_index": 0,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d0_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d0",
+      "logical_index": 1,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d0_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d0",
+      "logical_index": 2,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d0_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d0",
+      "logical_index": 3,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d1_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d1",
+      "logical_index": 4,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d1_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d1",
+      "logical_index": 5,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d1_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d1",
+      "logical_index": 6,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d1_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d1",
+      "logical_index": 7,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d2_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d2",
+      "logical_index": 8,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d2_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d2",
+      "logical_index": 9,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d2_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d2",
+      "logical_index": 10,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d2_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d2",
+      "logical_index": 11,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d3_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d3",
+      "logical_index": 12,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d3_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d3",
+      "logical_index": 13,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d3_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d3",
+      "logical_index": 14,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d3_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d3",
+      "logical_index": 15,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d4_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d4",
+      "logical_index": 16,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d4_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d4",
+      "logical_index": 17,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d4_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d4",
+      "logical_index": 18,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d4_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d4",
+      "logical_index": 19,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d5_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d5",
+      "logical_index": 20,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d5_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d5",
+      "logical_index": 21,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d5_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d5",
+      "logical_index": 22,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d5_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d5",
+      "logical_index": 23,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d6_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d6",
+      "logical_index": 24,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d6_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d6",
+      "logical_index": 25,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d6_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d6",
+      "logical_index": 26,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d6_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d6",
+      "logical_index": 27,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d7_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d7",
+      "logical_index": 28,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d7_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d7",
+      "logical_index": 29,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d7_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d7",
+      "logical_index": 30,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d7_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d7",
+      "logical_index": 31,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d8_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d8",
+      "logical_index": 32,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d8_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d8",
+      "logical_index": 33,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d8_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d8",
+      "logical_index": 34,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d8_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d8",
+      "logical_index": 35,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d9_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d9",
+      "logical_index": 36,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d9_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d9",
+      "logical_index": 37,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d9_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d9",
+      "logical_index": 38,
+      "topology_direction": "down"
+    },
+    {
+      "id": "d9_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "d9",
+      "logical_index": 39,
+      "topology_direction": "down"
+    },
+    {
+      "id": "u0_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u0",
+      "logical_index": 40,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u0_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u0",
+      "logical_index": 41,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u0_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u0",
+      "logical_index": 42,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u0_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u0",
+      "logical_index": 43,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u1_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u1",
+      "logical_index": 44,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u1_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u1",
+      "logical_index": 45,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u1_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u1",
+      "logical_index": 46,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u1_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u1",
+      "logical_index": 47,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u2_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u2",
+      "logical_index": 48,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u2_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u2",
+      "logical_index": 49,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u2_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u2",
+      "logical_index": 50,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u2_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u2",
+      "logical_index": 51,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u3_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u3",
+      "logical_index": 52,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u3_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u3",
+      "logical_index": 53,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u3_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u3",
+      "logical_index": 54,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u3_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u3",
+      "logical_index": 55,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u4_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u4",
+      "logical_index": 56,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u4_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u4",
+      "logical_index": 57,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u4_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u4",
+      "logical_index": 58,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u4_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u4",
+      "logical_index": 59,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u5_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u5",
+      "logical_index": 60,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u5_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u5",
+      "logical_index": 61,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u5_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u5",
+      "logical_index": 62,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u5_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u5",
+      "logical_index": 63,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u6_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u6",
+      "logical_index": 64,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u6_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u6",
+      "logical_index": 65,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u6_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u6",
+      "logical_index": 66,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u6_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u6",
+      "logical_index": 67,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u7_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u7",
+      "logical_index": 68,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u7_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u7",
+      "logical_index": 69,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u7_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u7",
+      "logical_index": 70,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u7_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u7",
+      "logical_index": 71,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u8_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u8",
+      "logical_index": 72,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u8_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u8",
+      "logical_index": 73,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u8_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u8",
+      "logical_index": 74,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u8_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u8",
+      "logical_index": 75,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u9_0",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u9",
+      "logical_index": 76,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u9_1",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u9",
+      "logical_index": 77,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u9_2",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u9",
+      "logical_index": 78,
+      "topology_direction": "fabric"
+    },
+    {
+      "id": "u9_3",
+      "modes": [
+        "eth100"
+      ],
+      "connector": "Mpo12",
+      "lane_group": "u9",
+      "logical_index": 79,
+      "topology_direction": "fabric"
+    }
+  ],
+  "lane_groups": [
+    {
+      "id": "d0",
+      "terminals": [
+        "d0_0",
+        "d0_1",
+        "d0_2",
+        "d0_3"
+      ]
+    },
+    {
+      "id": "d1",
+      "terminals": [
+        "d1_0",
+        "d1_1",
+        "d1_2",
+        "d1_3"
+      ]
+    },
+    {
+      "id": "d2",
+      "terminals": [
+        "d2_0",
+        "d2_1",
+        "d2_2",
+        "d2_3"
+      ]
+    },
+    {
+      "id": "d3",
+      "terminals": [
+        "d3_0",
+        "d3_1",
+        "d3_2",
+        "d3_3"
+      ]
+    },
+    {
+      "id": "d4",
+      "terminals": [
+        "d4_0",
+        "d4_1",
+        "d4_2",
+        "d4_3"
+      ]
+    },
+    {
+      "id": "d5",
+      "terminals": [
+        "d5_0",
+        "d5_1",
+        "d5_2",
+        "d5_3"
+      ]
+    },
+    {
+      "id": "d6",
+      "terminals": [
+        "d6_0",
+        "d6_1",
+        "d6_2",
+        "d6_3"
+      ]
+    },
+    {
+      "id": "d7",
+      "terminals": [
+        "d7_0",
+        "d7_1",
+        "d7_2",
+        "d7_3"
+      ]
+    },
+    {
+      "id": "d8",
+      "terminals": [
+        "d8_0",
+        "d8_1",
+        "d8_2",
+        "d8_3"
+      ]
+    },
+    {
+      "id": "d9",
+      "terminals": [
+        "d9_0",
+        "d9_1",
+        "d9_2",
+        "d9_3"
+      ]
+    },
+    {
+      "id": "u0",
+      "terminals": [
+        "u0_0",
+        "u0_1",
+        "u0_2",
+        "u0_3"
+      ]
+    },
+    {
+      "id": "u1",
+      "terminals": [
+        "u1_0",
+        "u1_1",
+        "u1_2",
+        "u1_3"
+      ]
+    },
+    {
+      "id": "u2",
+      "terminals": [
+        "u2_0",
+        "u2_1",
+        "u2_2",
+        "u2_3"
+      ]
+    },
+    {
+      "id": "u3",
+      "terminals": [
+        "u3_0",
+        "u3_1",
+        "u3_2",
+        "u3_3"
+      ]
+    },
+    {
+      "id": "u4",
+      "terminals": [
+        "u4_0",
+        "u4_1",
+        "u4_2",
+        "u4_3"
+      ]
+    },
+    {
+      "id": "u5",
+      "terminals": [
+        "u5_0",
+        "u5_1",
+        "u5_2",
+        "u5_3"
+      ]
+    },
+    {
+      "id": "u6",
+      "terminals": [
+        "u6_0",
+        "u6_1",
+        "u6_2",
+        "u6_3"
+      ]
+    },
+    {
+      "id": "u7",
+      "terminals": [
+        "u7_0",
+        "u7_1",
+        "u7_2",
+        "u7_3"
+      ]
+    },
+    {
+      "id": "u8",
+      "terminals": [
+        "u8_0",
+        "u8_1",
+        "u8_2",
+        "u8_3"
+      ]
+    },
+    {
+      "id": "u9",
+      "terminals": [
+        "u9_0",
+        "u9_1",
+        "u9_2",
+        "u9_3"
+      ]
+    }
+  ],
+  "port_capacity_partitions": [
+    {
+      "id": "cage0",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slices": [
+        {
+          "terminal": "d0_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d0_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d0_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d0_3",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d1_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d1_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d1_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d1_3",
+          "capacity_bps": 100000000000
+        }
+      ],
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+    },
+    {
+      "id": "cage1",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slices": [
+        {
+          "terminal": "d2_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d2_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d2_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d2_3",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d3_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d3_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d3_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d3_3",
+          "capacity_bps": 100000000000
+        }
+      ],
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+    },
+    {
+      "id": "cage2",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slices": [
+        {
+          "terminal": "d4_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d4_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d4_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d4_3",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d5_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d5_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d5_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d5_3",
+          "capacity_bps": 100000000000
+        }
+      ],
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+    },
+    {
+      "id": "cage3",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slices": [
+        {
+          "terminal": "d6_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d6_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d6_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d6_3",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d7_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d7_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d7_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d7_3",
+          "capacity_bps": 100000000000
+        }
+      ],
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+    },
+    {
+      "id": "cage4",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slices": [
+        {
+          "terminal": "d8_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d8_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d8_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d8_3",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d9_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d9_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d9_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "d9_3",
+          "capacity_bps": 100000000000
+        }
+      ],
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+    },
+    {
+      "id": "cage5",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slices": [
+        {
+          "terminal": "u0_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u0_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u0_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u0_3",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u1_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u1_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u1_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u1_3",
+          "capacity_bps": 100000000000
+        }
+      ],
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+    },
+    {
+      "id": "cage6",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slices": [
+        {
+          "terminal": "u2_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u2_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u2_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u2_3",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u3_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u3_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u3_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u3_3",
+          "capacity_bps": 100000000000
+        }
+      ],
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+    },
+    {
+      "id": "cage7",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slices": [
+        {
+          "terminal": "u4_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u4_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u4_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u4_3",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u5_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u5_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u5_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u5_3",
+          "capacity_bps": 100000000000
+        }
+      ],
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+    },
+    {
+      "id": "cage8",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slices": [
+        {
+          "terminal": "u6_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u6_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u6_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u6_3",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u7_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u7_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u7_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u7_3",
+          "capacity_bps": 100000000000
+        }
+      ],
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+    },
+    {
+      "id": "cage9",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slices": [
+        {
+          "terminal": "u8_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u8_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u8_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u8_3",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u9_0",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u9_1",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u9_2",
+          "capacity_bps": 100000000000
+        },
+        {
+          "terminal": "u9_3",
+          "capacity_bps": 100000000000
+        }
+      ],
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+    }
+  ],
+  "transceivers": [
+    {
+      "id": "xcvr0",
+      "partition": "cage0",
+      "port_index": 0,
+      "port_label": "1",
+      "catalog_ref": "striped_row_800g_2xmpo12"
+    },
+    {
+      "id": "xcvr1",
+      "partition": "cage1",
+      "port_index": 1,
+      "port_label": "2",
+      "catalog_ref": "striped_row_800g_2xmpo12"
+    },
+    {
+      "id": "xcvr2",
+      "partition": "cage2",
+      "port_index": 2,
+      "port_label": "3",
+      "catalog_ref": "striped_row_800g_2xmpo12"
+    },
+    {
+      "id": "xcvr3",
+      "partition": "cage3",
+      "port_index": 3,
+      "port_label": "4",
+      "catalog_ref": "striped_row_800g_2xmpo12"
+    },
+    {
+      "id": "xcvr4",
+      "partition": "cage4",
+      "port_index": 4,
+      "port_label": "5",
+      "catalog_ref": "striped_row_800g_2xmpo12"
+    },
+    {
+      "id": "xcvr5",
+      "partition": "cage5",
+      "port_index": 5,
+      "port_label": "6",
+      "catalog_ref": "striped_row_800g_2xmpo12"
+    },
+    {
+      "id": "xcvr6",
+      "partition": "cage6",
+      "port_index": 6,
+      "port_label": "7",
+      "catalog_ref": "striped_row_800g_2xmpo12"
+    },
+    {
+      "id": "xcvr7",
+      "partition": "cage7",
+      "port_index": 7,
+      "port_label": "8",
+      "catalog_ref": "striped_row_800g_2xmpo12"
+    },
+    {
+      "id": "xcvr8",
+      "partition": "cage8",
+      "port_index": 8,
+      "port_label": "9",
+      "catalog_ref": "striped_row_800g_2xmpo12"
+    },
+    {
+      "id": "xcvr9",
+      "partition": "cage9",
+      "port_index": 9,
+      "port_label": "10",
+      "catalog_ref": "striped_row_800g_2xmpo12"
+    }
+  ],
+  "modes": [
+    {
+      "id": "eth100",
+      "protocol": "ethernet",
+      "rate_bps": {
+        "literal": 100000000000
+      },
+      "lanes": {
+        "literal": 1
+      },
+      "max_channel_insertion_loss": {
+        "value": {
+          "literal": 3000
+        },
+        "unit": "millidecibels"
+      },
+      "reach": {
+        "value": {
+          "literal": 500000
+        },
+        "unit": "millimeters"
+      },
+      "forwarding_latency": {
+        "value": {
+          "literal": 7000000
+        },
+        "unit": "picoseconds"
+      },
+      "fiber_type": "single_mode"
+    }
+  ],
+  "facts": {
+    "rack_units": {
+      "value": {
+        "literal": 2
+      },
+      "unit": "rack_units"
+    }
+  }
+}

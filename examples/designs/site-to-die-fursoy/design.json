@@ -1,0 +1,33 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "package.v",
+    "rtl/fs_chip.v",
+    "rtl/fs_dram.v"
+  ],
+  "include_dirs": [],
+  "library_dirs": [],
+  "defines": {},
+  "specifications": [
+    "../site-to-die/connectors.json",
+    "../site-to-die/site-and-network.json",
+    "fursoy-package.json",
+    "../site-to-die/power.json",
+    "fursoy-power.json",
+    "../site-to-die/recovery.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "vendor_pin_tables": [
+    {
+      "specification": "site-to-die-fursoy.package.v1",
+      "path": "vendor/fs-package-pins.csv"
+    }
+  ],
+  "parameters": {},
+  "parameter_domains": {},
+  "objectives": []
+}

@@ -1,0 +1,4 @@
+module design #(parameter POWER_LIMIT_KW=360, CONFIGURED_RACK_POWER_KW=30);
+ localparam RACKS=POWER_LIMIT_KW/CONFIGURED_RACK_POWER_KW;
+ rt_a100_scaling_datacenter #(.RACKS(RACKS),.RACKS_PER_ROW(6),.LEAF_RACKS(2),.TRUNK_MM(18000)) DC();
+endmodule

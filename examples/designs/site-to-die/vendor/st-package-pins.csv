@@ -1,0 +1,11 @@
+# Illustrative fixture for the site-to-die reference design; not a vendor pin table and no ball or function in it is a vendor fact.
+ball,function
+A1,clk
+A2,rst_n
+B1,rx
+B2,tx
+C1,tck
+C2,tms
+C3,tdi
+C4,tdo
+D1,vdd

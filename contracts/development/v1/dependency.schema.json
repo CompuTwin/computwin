@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/dependency.schema.json",
+  "title": "Captured file and directory membership records",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "file"
+        },
+        "uri": {
+          "$ref": "common.schema.json#/$defs/FileUri"
+        },
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "bytes": {
+          "$ref": "common.schema.json#/$defs/Unsigned64"
+        },
+        "roles": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "entry",
+              "catalog",
+              "helper"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "kind",
+        "uri",
+        "sha256",
+        "bytes",
+        "roles"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "directory"
+        },
+        "uri": {
+          "$ref": "common.schema.json#/$defs/FileUri"
+        },
+        "membership_sha256": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "entry_count": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        }
+      },
+      "required": [
+        "kind",
+        "uri",
+        "membership_sha256",
+        "entry_count"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "directory_entry"
+        },
+        "directory_uri": {
+          "$ref": "common.schema.json#/$defs/FileUri"
+        },
+        "membership_sha256": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "name": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "entry_kind": {
+          "enum": [
+            "file",
+            "directory",
+            "symlink",
+            "other"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "directory_uri",
+        "membership_sha256",
+        "name",
+        "entry_kind"
+      ],
+      "additionalProperties": true
+    }
+  ]
+}

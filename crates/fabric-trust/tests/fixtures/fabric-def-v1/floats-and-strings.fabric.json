@@ -1,0 +1,67 @@
+{
+  "format": "computwin.fabric-def.v1",
+  "device_geometry": {
+    "B": {
+      "width_m": 0.1,
+      "height_m": 0.1,
+      "depth_m": 0.1,
+      "connector_z_offset_m": 0.1,
+      "port_span_m": 0.1,
+      "port_count": 1,
+      "port_rows": 1,
+      "port_columns": 1,
+      "port_row_pitch_m": 0.1,
+      "port_top_m": 0.1,
+      "catalog_layout": "q\" b\\ bs\b ff\f nl\n cr\r tab\t c1\u0001 c31\u001f del é ｡ 🚀"
+    },
+    "a": {
+      "width_m": 1e-7,
+      "height_m": 1e-7,
+      "depth_m": 1e-7,
+      "connector_z_offset_m": 1e-7,
+      "port_span_m": 1e-7,
+      "port_count": 1,
+      "port_rows": 1,
+      "port_columns": 1,
+      "port_row_pitch_m": 1e-7,
+      "port_top_m": 1e-7,
+      "catalog_layout": "q\" b\\ bs\b ff\f nl\n cr\r tab\t c1\u0001 c31\u001f del é ｡ 🚀"
+    },
+    "｡": {
+      "width_m": 1e+16,
+      "height_m": 1.7976931348623157e+308,
+      "depth_m": 5e-324,
+      "connector_z_offset_m": 2.2250738585072014e-308,
+      "port_span_m": -0.0,
+      "port_count": 1,
+      "port_rows": 1,
+      "port_columns": 1,
+      "port_row_pitch_m": 0.00001,
+      "port_top_m": 1e-7,
+      "catalog_layout": "q\" b\\ bs\b ff\f nl\n cr\r tab\t c1\u0001 c31\u001f del é ｡ 🚀"
+    },
+    "🚀": {
+      "width_m": 0.1,
+      "height_m": 0.0,
+      "depth_m": 1.0,
+      "connector_z_offset_m": 0.5,
+      "port_span_m": 2.0,
+      "port_count": 1,
+      "port_rows": 1,
+      "port_columns": 1,
+      "port_row_pitch_m": 0.25,
+      "port_top_m": 3.0,
+      "catalog_layout": "q\" b\\ bs\b ff\f nl\n cr\r tab\t c1\u0001 c31\u001f del é ｡ 🚀"
+    }
+  },
+  "name": "q\" b\\ bs\b ff\f nl\n cr\r tab\t c1\u0001 c31\u001f del é ｡ 🚀",
+  "groups": [],
+  "switches": [],
+  "computes": [],
+  "connections": [],
+  "bundles": [],
+  "connectors": [],
+  "racks": [],
+  "panels": [],
+  "transceivers": []
+}

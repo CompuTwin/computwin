@@ -1,0 +1,1079 @@
+{
+  "count": 16,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 101,
+      "url": "http://netbox.test/api/dcim/cables/101/",
+      "display": "CAB-001",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-001",
+      "length": 8.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1001,
+          "object": {
+            "id": 1001,
+            "url": "http://netbox.test/api/dcim/interfaces/1001/",
+            "display": "p8",
+            "device": {
+              "id": 9,
+              "url": "http://netbox.test/api/dcim/devices/9/",
+              "display": "leaf_a",
+              "name": "leaf_a",
+              "description": ""
+            },
+            "name": "p8",
+            "description": "",
+            "cable": {
+              "id": 101
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1002,
+          "object": {
+            "id": 1002,
+            "url": "http://netbox.test/api/dcim/interfaces/1002/",
+            "display": "p0",
+            "device": {
+              "id": 11,
+              "url": "http://netbox.test/api/dcim/devices/11/",
+              "display": "spine",
+              "name": "spine",
+              "description": ""
+            },
+            "name": "p0",
+            "description": "",
+            "cable": {
+              "id": 101
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 102,
+      "url": "http://netbox.test/api/dcim/cables/102/",
+      "display": "CAB-002",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-002",
+      "length": 8.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1003,
+          "object": {
+            "id": 1003,
+            "url": "http://netbox.test/api/dcim/interfaces/1003/",
+            "display": "p9",
+            "device": {
+              "id": 9,
+              "url": "http://netbox.test/api/dcim/devices/9/",
+              "display": "leaf_a",
+              "name": "leaf_a",
+              "description": ""
+            },
+            "name": "p9",
+            "description": "",
+            "cable": {
+              "id": 102
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1004,
+          "object": {
+            "id": 1004,
+            "url": "http://netbox.test/api/dcim/interfaces/1004/",
+            "display": "p1",
+            "device": {
+              "id": 11,
+              "url": "http://netbox.test/api/dcim/devices/11/",
+              "display": "spine",
+              "name": "spine",
+              "description": ""
+            },
+            "name": "p1",
+            "description": "",
+            "cable": {
+              "id": 102
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 103,
+      "url": "http://netbox.test/api/dcim/cables/103/",
+      "display": "CAB-003",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-003",
+      "length": 8.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1005,
+          "object": {
+            "id": 1005,
+            "url": "http://netbox.test/api/dcim/interfaces/1005/",
+            "display": "p10",
+            "device": {
+              "id": 9,
+              "url": "http://netbox.test/api/dcim/devices/9/",
+              "display": "leaf_a",
+              "name": "leaf_a",
+              "description": ""
+            },
+            "name": "p10",
+            "description": "",
+            "cable": {
+              "id": 103
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1006,
+          "object": {
+            "id": 1006,
+            "url": "http://netbox.test/api/dcim/interfaces/1006/",
+            "display": "p2",
+            "device": {
+              "id": 11,
+              "url": "http://netbox.test/api/dcim/devices/11/",
+              "display": "spine",
+              "name": "spine",
+              "description": ""
+            },
+            "name": "p2",
+            "description": "",
+            "cable": {
+              "id": 103
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 104,
+      "url": "http://netbox.test/api/dcim/cables/104/",
+      "display": "CAB-004",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-004",
+      "length": 8.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1007,
+          "object": {
+            "id": 1007,
+            "url": "http://netbox.test/api/dcim/interfaces/1007/",
+            "display": "p11",
+            "device": {
+              "id": 9,
+              "url": "http://netbox.test/api/dcim/devices/9/",
+              "display": "leaf_a",
+              "name": "leaf_a",
+              "description": ""
+            },
+            "name": "p11",
+            "description": "",
+            "cable": {
+              "id": 104
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1008,
+          "object": {
+            "id": 1008,
+            "url": "http://netbox.test/api/dcim/interfaces/1008/",
+            "display": "p3",
+            "device": {
+              "id": 11,
+              "url": "http://netbox.test/api/dcim/devices/11/",
+              "display": "spine",
+              "name": "spine",
+              "description": ""
+            },
+            "name": "p3",
+            "description": "",
+            "cable": {
+              "id": 104
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 105,
+      "url": "http://netbox.test/api/dcim/cables/105/",
+      "display": "CAB-005",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-005",
+      "length": 8.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1009,
+          "object": {
+            "id": 1009,
+            "url": "http://netbox.test/api/dcim/interfaces/1009/",
+            "display": "p8",
+            "device": {
+              "id": 10,
+              "url": "http://netbox.test/api/dcim/devices/10/",
+              "display": "leaf_b",
+              "name": "leaf_b",
+              "description": ""
+            },
+            "name": "p8",
+            "description": "",
+            "cable": {
+              "id": 105
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1010,
+          "object": {
+            "id": 1010,
+            "url": "http://netbox.test/api/dcim/interfaces/1010/",
+            "display": "p4",
+            "device": {
+              "id": 11,
+              "url": "http://netbox.test/api/dcim/devices/11/",
+              "display": "spine",
+              "name": "spine",
+              "description": ""
+            },
+            "name": "p4",
+            "description": "",
+            "cable": {
+              "id": 105
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 106,
+      "url": "http://netbox.test/api/dcim/cables/106/",
+      "display": "CAB-006",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-006",
+      "length": 8.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1011,
+          "object": {
+            "id": 1011,
+            "url": "http://netbox.test/api/dcim/interfaces/1011/",
+            "display": "p9",
+            "device": {
+              "id": 10,
+              "url": "http://netbox.test/api/dcim/devices/10/",
+              "display": "leaf_b",
+              "name": "leaf_b",
+              "description": ""
+            },
+            "name": "p9",
+            "description": "",
+            "cable": {
+              "id": 106
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1012,
+          "object": {
+            "id": 1012,
+            "url": "http://netbox.test/api/dcim/interfaces/1012/",
+            "display": "p5",
+            "device": {
+              "id": 11,
+              "url": "http://netbox.test/api/dcim/devices/11/",
+              "display": "spine",
+              "name": "spine",
+              "description": ""
+            },
+            "name": "p5",
+            "description": "",
+            "cable": {
+              "id": 106
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 107,
+      "url": "http://netbox.test/api/dcim/cables/107/",
+      "display": "CAB-007",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-007",
+      "length": 8.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1013,
+          "object": {
+            "id": 1013,
+            "url": "http://netbox.test/api/dcim/interfaces/1013/",
+            "display": "p10",
+            "device": {
+              "id": 10,
+              "url": "http://netbox.test/api/dcim/devices/10/",
+              "display": "leaf_b",
+              "name": "leaf_b",
+              "description": ""
+            },
+            "name": "p10",
+            "description": "",
+            "cable": {
+              "id": 107
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1014,
+          "object": {
+            "id": 1014,
+            "url": "http://netbox.test/api/dcim/interfaces/1014/",
+            "display": "p6",
+            "device": {
+              "id": 11,
+              "url": "http://netbox.test/api/dcim/devices/11/",
+              "display": "spine",
+              "name": "spine",
+              "description": ""
+            },
+            "name": "p6",
+            "description": "",
+            "cable": {
+              "id": 107
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 108,
+      "url": "http://netbox.test/api/dcim/cables/108/",
+      "display": "CAB-008",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-008",
+      "length": 8.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1015,
+          "object": {
+            "id": 1015,
+            "url": "http://netbox.test/api/dcim/interfaces/1015/",
+            "display": "p11",
+            "device": {
+              "id": 10,
+              "url": "http://netbox.test/api/dcim/devices/10/",
+              "display": "leaf_b",
+              "name": "leaf_b",
+              "description": ""
+            },
+            "name": "p11",
+            "description": "",
+            "cable": {
+              "id": 108
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1016,
+          "object": {
+            "id": 1016,
+            "url": "http://netbox.test/api/dcim/interfaces/1016/",
+            "display": "p7",
+            "device": {
+              "id": 11,
+              "url": "http://netbox.test/api/dcim/devices/11/",
+              "display": "spine",
+              "name": "spine",
+              "description": ""
+            },
+            "name": "p7",
+            "description": "",
+            "cable": {
+              "id": 108
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 109,
+      "url": "http://netbox.test/api/dcim/cables/109/",
+      "display": "CAB-009",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-009",
+      "length": 2.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1017,
+          "object": {
+            "id": 1017,
+            "url": "http://netbox.test/api/dcim/interfaces/1017/",
+            "display": "nic0",
+            "device": {
+              "id": 1,
+              "url": "http://netbox.test/api/dcim/devices/1/",
+              "display": "hosts[0]/server",
+              "name": "hosts[0]/server",
+              "description": ""
+            },
+            "name": "nic0",
+            "description": "",
+            "cable": {
+              "id": 109
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1018,
+          "object": {
+            "id": 1018,
+            "url": "http://netbox.test/api/dcim/interfaces/1018/",
+            "display": "p0",
+            "device": {
+              "id": 9,
+              "url": "http://netbox.test/api/dcim/devices/9/",
+              "display": "leaf_a",
+              "name": "leaf_a",
+              "description": ""
+            },
+            "name": "p0",
+            "description": "",
+            "cable": {
+              "id": 109
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 110,
+      "url": "http://netbox.test/api/dcim/cables/110/",
+      "display": "CAB-010",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-010",
+      "length": 2.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1019,
+          "object": {
+            "id": 1019,
+            "url": "http://netbox.test/api/dcim/interfaces/1019/",
+            "display": "nic0",
+            "device": {
+              "id": 2,
+              "url": "http://netbox.test/api/dcim/devices/2/",
+              "display": "hosts[1]/server",
+              "name": "hosts[1]/server",
+              "description": ""
+            },
+            "name": "nic0",
+            "description": "",
+            "cable": {
+              "id": 110
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1020,
+          "object": {
+            "id": 1020,
+            "url": "http://netbox.test/api/dcim/interfaces/1020/",
+            "display": "p1",
+            "device": {
+              "id": 9,
+              "url": "http://netbox.test/api/dcim/devices/9/",
+              "display": "leaf_a",
+              "name": "leaf_a",
+              "description": ""
+            },
+            "name": "p1",
+            "description": "",
+            "cable": {
+              "id": 110
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 111,
+      "url": "http://netbox.test/api/dcim/cables/111/",
+      "display": "CAB-011",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-011",
+      "length": 2.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1021,
+          "object": {
+            "id": 1021,
+            "url": "http://netbox.test/api/dcim/interfaces/1021/",
+            "display": "nic0",
+            "device": {
+              "id": 3,
+              "url": "http://netbox.test/api/dcim/devices/3/",
+              "display": "hosts[2]/server",
+              "name": "hosts[2]/server",
+              "description": ""
+            },
+            "name": "nic0",
+            "description": "",
+            "cable": {
+              "id": 111
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1022,
+          "object": {
+            "id": 1022,
+            "url": "http://netbox.test/api/dcim/interfaces/1022/",
+            "display": "p2",
+            "device": {
+              "id": 9,
+              "url": "http://netbox.test/api/dcim/devices/9/",
+              "display": "leaf_a",
+              "name": "leaf_a",
+              "description": ""
+            },
+            "name": "p2",
+            "description": "",
+            "cable": {
+              "id": 111
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 112,
+      "url": "http://netbox.test/api/dcim/cables/112/",
+      "display": "CAB-012",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-012",
+      "length": 2.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1023,
+          "object": {
+            "id": 1023,
+            "url": "http://netbox.test/api/dcim/interfaces/1023/",
+            "display": "nic0",
+            "device": {
+              "id": 4,
+              "url": "http://netbox.test/api/dcim/devices/4/",
+              "display": "hosts[3]/server",
+              "name": "hosts[3]/server",
+              "description": ""
+            },
+            "name": "nic0",
+            "description": "",
+            "cable": {
+              "id": 112
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1024,
+          "object": {
+            "id": 1024,
+            "url": "http://netbox.test/api/dcim/interfaces/1024/",
+            "display": "p3",
+            "device": {
+              "id": 9,
+              "url": "http://netbox.test/api/dcim/devices/9/",
+              "display": "leaf_a",
+              "name": "leaf_a",
+              "description": ""
+            },
+            "name": "p3",
+            "description": "",
+            "cable": {
+              "id": 112
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 113,
+      "url": "http://netbox.test/api/dcim/cables/113/",
+      "display": "CAB-013",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-013",
+      "length": 2.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1025,
+          "object": {
+            "id": 1025,
+            "url": "http://netbox.test/api/dcim/interfaces/1025/",
+            "display": "nic0",
+            "device": {
+              "id": 5,
+              "url": "http://netbox.test/api/dcim/devices/5/",
+              "display": "hosts[4]/server",
+              "name": "hosts[4]/server",
+              "description": ""
+            },
+            "name": "nic0",
+            "description": "",
+            "cable": {
+              "id": 113
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1026,
+          "object": {
+            "id": 1026,
+            "url": "http://netbox.test/api/dcim/interfaces/1026/",
+            "display": "p0",
+            "device": {
+              "id": 10,
+              "url": "http://netbox.test/api/dcim/devices/10/",
+              "display": "leaf_b",
+              "name": "leaf_b",
+              "description": ""
+            },
+            "name": "p0",
+            "description": "",
+            "cable": {
+              "id": 113
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 114,
+      "url": "http://netbox.test/api/dcim/cables/114/",
+      "display": "CAB-014",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-014",
+      "length": 2.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1027,
+          "object": {
+            "id": 1027,
+            "url": "http://netbox.test/api/dcim/interfaces/1027/",
+            "display": "nic0",
+            "device": {
+              "id": 6,
+              "url": "http://netbox.test/api/dcim/devices/6/",
+              "display": "hosts[5]/server",
+              "name": "hosts[5]/server",
+              "description": ""
+            },
+            "name": "nic0",
+            "description": "",
+            "cable": {
+              "id": 114
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1028,
+          "object": {
+            "id": 1028,
+            "url": "http://netbox.test/api/dcim/interfaces/1028/",
+            "display": "p1",
+            "device": {
+              "id": 10,
+              "url": "http://netbox.test/api/dcim/devices/10/",
+              "display": "leaf_b",
+              "name": "leaf_b",
+              "description": ""
+            },
+            "name": "p1",
+            "description": "",
+            "cable": {
+              "id": 114
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 115,
+      "url": "http://netbox.test/api/dcim/cables/115/",
+      "display": "CAB-015",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-015",
+      "length": 2.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1029,
+          "object": {
+            "id": 1029,
+            "url": "http://netbox.test/api/dcim/interfaces/1029/",
+            "display": "nic0",
+            "device": {
+              "id": 7,
+              "url": "http://netbox.test/api/dcim/devices/7/",
+              "display": "hosts[6]/server",
+              "name": "hosts[6]/server",
+              "description": ""
+            },
+            "name": "nic0",
+            "description": "",
+            "cable": {
+              "id": 115
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1030,
+          "object": {
+            "id": 1030,
+            "url": "http://netbox.test/api/dcim/interfaces/1030/",
+            "display": "p2",
+            "device": {
+              "id": 10,
+              "url": "http://netbox.test/api/dcim/devices/10/",
+              "display": "leaf_b",
+              "name": "leaf_b",
+              "description": ""
+            },
+            "name": "p2",
+            "description": "",
+            "cable": {
+              "id": 115
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    },
+    {
+      "id": 116,
+      "url": "http://netbox.test/api/dcim/cables/116/",
+      "display": "CAB-016",
+      "type": {
+        "value": "mmf-om4",
+        "label": "MMF OM4"
+      },
+      "status": {
+        "value": "connected",
+        "label": "Connected"
+      },
+      "label": "CAB-016",
+      "length": 2.0,
+      "length_unit": {
+        "value": "m",
+        "label": "Meters"
+      },
+      "a_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1031,
+          "object": {
+            "id": 1031,
+            "url": "http://netbox.test/api/dcim/interfaces/1031/",
+            "display": "nic0",
+            "device": {
+              "id": 8,
+              "url": "http://netbox.test/api/dcim/devices/8/",
+              "display": "hosts[7]/server",
+              "name": "hosts[7]/server",
+              "description": ""
+            },
+            "name": "nic0",
+            "description": "",
+            "cable": {
+              "id": 116
+            },
+            "_occupied": true
+          }
+        }
+      ],
+      "b_terminations": [
+        {
+          "object_type": "dcim.interface",
+          "object_id": 1032,
+          "object": {
+            "id": 1032,
+            "url": "http://netbox.test/api/dcim/interfaces/1032/",
+            "display": "p3",
+            "device": {
+              "id": 10,
+              "url": "http://netbox.test/api/dcim/devices/10/",
+              "display": "leaf_b",
+              "name": "leaf_b",
+              "description": ""
+            },
+            "name": "p3",
+            "description": "",
+            "cable": {
+              "id": 116
+            },
+            "_occupied": true
+          }
+        }
+      ]
+    }
+  ]
+}

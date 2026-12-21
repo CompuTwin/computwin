@@ -1,0 +1,2697 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "pathways": [],
+    "wiring_domains": [
+      {
+        "leg": "compute-to-leaf",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_*/RACK_*/*.compute",
+        "dst": "DC/HALL/ROW_*/LEAF_RACK_*/*.switch",
+        "src_port_range": [
+          0,
+          15
+        ],
+        "dst_port_range": [
+          0,
+          63
+        ],
+        "src_mate_key_fn": "stdlib:clos/compute_to_leaf_planar_row",
+        "dst_mate_key_fn": "stdlib:clos/leaf_downlink_planar_row",
+        "planes": 2,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1
+        ],
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "leaf-to-spine",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_*/LEAF_RACK_*/*.switch",
+        "dst": "DC/HALL/PLANE_*/SPINE_ROW/SPINE_RACK_*/*.switch",
+        "src_port_range": [
+          64,
+          95
+        ],
+        "dst_port_range": [
+          0,
+          63
+        ],
+        "src_mate_key_fn": "stdlib:clos/planar_src",
+        "dst_mate_key_fn": "stdlib:clos/planar_dst",
+        "planes": 2,
+        "nics_per_plane": null,
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none",
+        "uplink_allocation": "contiguous"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-0-leaf-1",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_0/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "src_port_range": [
+          16,
+          16
+        ],
+        "dst_port_range": [
+          0,
+          3
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-0-leaf-2",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_0/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "src_port_range": [
+          17,
+          17
+        ],
+        "dst_port_range": [
+          0,
+          3
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-1-leaf-1",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_1/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "src_port_range": [
+          16,
+          16
+        ],
+        "dst_port_range": [
+          5,
+          8
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-1-leaf-2",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_1/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "src_port_range": [
+          17,
+          17
+        ],
+        "dst_port_range": [
+          5,
+          8
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-2-leaf-1",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_2/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "src_port_range": [
+          16,
+          16
+        ],
+        "dst_port_range": [
+          10,
+          13
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-2-leaf-2",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_2/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "src_port_range": [
+          17,
+          17
+        ],
+        "dst_port_range": [
+          10,
+          13
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-3-leaf-1",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_3/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "src_port_range": [
+          16,
+          16
+        ],
+        "dst_port_range": [
+          15,
+          18
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-3-leaf-2",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_3/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "src_port_range": [
+          17,
+          17
+        ],
+        "dst_port_range": [
+          15,
+          18
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-4-leaf-1",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_4/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "src_port_range": [
+          16,
+          16
+        ],
+        "dst_port_range": [
+          20,
+          23
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-4-leaf-2",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_4/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "src_port_range": [
+          17,
+          17
+        ],
+        "dst_port_range": [
+          20,
+          23
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-5-leaf-1",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_5/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "src_port_range": [
+          16,
+          16
+        ],
+        "dst_port_range": [
+          25,
+          28
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-5-leaf-2",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_5/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "src_port_range": [
+          17,
+          17
+        ],
+        "dst_port_range": [
+          25,
+          28
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-6-leaf-1",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_6/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "src_port_range": [
+          16,
+          16
+        ],
+        "dst_port_range": [
+          30,
+          33
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-6-leaf-2",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_6/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "src_port_range": [
+          17,
+          17
+        ],
+        "dst_port_range": [
+          30,
+          33
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-7-leaf-1",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_7/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "src_port_range": [
+          16,
+          16
+        ],
+        "dst_port_range": [
+          35,
+          38
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-compute-to-leaf-rack-7-leaf-2",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_7/*.compute",
+        "dst": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "src_port_range": [
+          17,
+          17
+        ],
+        "dst_port_range": [
+          35,
+          38
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::server_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0
+        ],
+        "connector_type": "Mpo8",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-0",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          4,
+          4
+        ],
+        "dst_port_range": [
+          0,
+          0
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-1",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          9,
+          9
+        ],
+        "dst_port_range": [
+          1,
+          1
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-2",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          14,
+          14
+        ],
+        "dst_port_range": [
+          2,
+          2
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-3",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          19,
+          19
+        ],
+        "dst_port_range": [
+          3,
+          3
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-4",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          24,
+          24
+        ],
+        "dst_port_range": [
+          4,
+          4
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-5",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          29,
+          29
+        ],
+        "dst_port_range": [
+          5,
+          5
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-6",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          34,
+          34
+        ],
+        "dst_port_range": [
+          6,
+          6
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-7",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          39,
+          39
+        ],
+        "dst_port_range": [
+          7,
+          7
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-8",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          44,
+          44
+        ],
+        "dst_port_range": [
+          8,
+          8
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-9",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          49,
+          49
+        ],
+        "dst_port_range": [
+          9,
+          9
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-10",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          54,
+          54
+        ],
+        "dst_port_range": [
+          10,
+          10
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-11",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          59,
+          59
+        ],
+        "dst_port_range": [
+          11,
+          11
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-12",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          64,
+          64
+        ],
+        "dst_port_range": [
+          12,
+          12
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-13",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          69,
+          69
+        ],
+        "dst_port_range": [
+          13,
+          13
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-14",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          74,
+          74
+        ],
+        "dst_port_range": [
+          14,
+          14
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-15",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          79,
+          79
+        ],
+        "dst_port_range": [
+          15,
+          15
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-16",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          84,
+          84
+        ],
+        "dst_port_range": [
+          16,
+          16
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-17",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          89,
+          89
+        ],
+        "dst_port_range": [
+          17,
+          17
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-18",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          94,
+          94
+        ],
+        "dst_port_range": [
+          18,
+          18
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-19",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          99,
+          99
+        ],
+        "dst_port_range": [
+          19,
+          19
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-20",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          104,
+          104
+        ],
+        "dst_port_range": [
+          20,
+          20
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-21",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          109,
+          109
+        ],
+        "dst_port_range": [
+          21,
+          21
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-22",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          114,
+          114
+        ],
+        "dst_port_range": [
+          22,
+          22
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-23",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          119,
+          119
+        ],
+        "dst_port_range": [
+          23,
+          23
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-24",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          124,
+          124
+        ],
+        "dst_port_range": [
+          24,
+          24
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-25",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          129,
+          129
+        ],
+        "dst_port_range": [
+          25,
+          25
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-26",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          134,
+          134
+        ],
+        "dst_port_range": [
+          26,
+          26
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-27",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          139,
+          139
+        ],
+        "dst_port_range": [
+          27,
+          27
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-28",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          144,
+          144
+        ],
+        "dst_port_range": [
+          28,
+          28
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-29",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          149,
+          149
+        ],
+        "dst_port_range": [
+          29,
+          29
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-30",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          154,
+          154
+        ],
+        "dst_port_range": [
+          30,
+          30
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-1-to-spine-slot-31",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-01/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          159,
+          159
+        ],
+        "dst_port_range": [
+          31,
+          31
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-0",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          4,
+          4
+        ],
+        "dst_port_range": [
+          32,
+          32
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-1",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          9,
+          9
+        ],
+        "dst_port_range": [
+          33,
+          33
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-2",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          14,
+          14
+        ],
+        "dst_port_range": [
+          34,
+          34
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-3",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          19,
+          19
+        ],
+        "dst_port_range": [
+          35,
+          35
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-4",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          24,
+          24
+        ],
+        "dst_port_range": [
+          36,
+          36
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-5",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          29,
+          29
+        ],
+        "dst_port_range": [
+          37,
+          37
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-6",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          34,
+          34
+        ],
+        "dst_port_range": [
+          38,
+          38
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-7",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          39,
+          39
+        ],
+        "dst_port_range": [
+          39,
+          39
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-8",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          44,
+          44
+        ],
+        "dst_port_range": [
+          40,
+          40
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-9",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          49,
+          49
+        ],
+        "dst_port_range": [
+          41,
+          41
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-10",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          54,
+          54
+        ],
+        "dst_port_range": [
+          42,
+          42
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-11",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          59,
+          59
+        ],
+        "dst_port_range": [
+          43,
+          43
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-12",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          64,
+          64
+        ],
+        "dst_port_range": [
+          44,
+          44
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-13",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          69,
+          69
+        ],
+        "dst_port_range": [
+          45,
+          45
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-14",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          74,
+          74
+        ],
+        "dst_port_range": [
+          46,
+          46
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-15",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          79,
+          79
+        ],
+        "dst_port_range": [
+          47,
+          47
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-16",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          84,
+          84
+        ],
+        "dst_port_range": [
+          48,
+          48
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-17",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          89,
+          89
+        ],
+        "dst_port_range": [
+          49,
+          49
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-18",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          94,
+          94
+        ],
+        "dst_port_range": [
+          50,
+          50
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-19",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          99,
+          99
+        ],
+        "dst_port_range": [
+          51,
+          51
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-20",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          104,
+          104
+        ],
+        "dst_port_range": [
+          52,
+          52
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-21",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          109,
+          109
+        ],
+        "dst_port_range": [
+          53,
+          53
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-22",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          114,
+          114
+        ],
+        "dst_port_range": [
+          54,
+          54
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-23",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          119,
+          119
+        ],
+        "dst_port_range": [
+          55,
+          55
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-24",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          124,
+          124
+        ],
+        "dst_port_range": [
+          56,
+          56
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-25",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          129,
+          129
+        ],
+        "dst_port_range": [
+          57,
+          57
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-26",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          134,
+          134
+        ],
+        "dst_port_range": [
+          58,
+          58
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-27",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          139,
+          139
+        ],
+        "dst_port_range": [
+          59,
+          59
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-28",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          144,
+          144
+        ],
+        "dst_port_range": [
+          60,
+          60
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-29",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          149,
+          149
+        ],
+        "dst_port_range": [
+          61,
+          61
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-30",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          154,
+          154
+        ],
+        "dst_port_range": [
+          62,
+          62
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "frontend-leaf-2-to-spine-slot-31",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/fe-leaf-02/*.switch",
+        "dst": "DC/HALL/FE_SPINE_ROW/fe-spine-01/*.switch",
+        "src_port_range": [
+          159,
+          159
+        ],
+        "dst_port_range": [
+          63,
+          63
+        ],
+        "src_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_src",
+        "dst_mate_key_fn": "examples/reference/ocp/frontend_mate_keys.star::uplink_dst",
+        "planes": 1,
+        "nics_per_plane": null,
+        "connector_type": "Mpo16",
+        "connector_type_source": "authored",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 30.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      }
+    ],
+    "compute_reachability_domains": [
+      {
+        "nic_indices": [
+          0,
+          2,
+          4,
+          6,
+          8,
+          10,
+          12,
+          14
+        ]
+      },
+      {
+        "nic_indices": [
+          1,
+          3,
+          5,
+          7,
+          9,
+          11,
+          13,
+          15
+        ]
+      },
+      {
+        "nic_indices": [
+          16,
+          17
+        ]
+      }
+    ]
+  },
+  "nodes": {
+    "node_4d91b7fad3b7": {},
+    "node_87cc0503fbc7": {},
+    "node_ff547d0ede43": {},
+    "node_d1041feca9a9": {},
+    "node_f791a6ef77cc": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_2114f14a8474": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_3c4198b381bd": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.0,
+        0.0,
+        2.4
+      ]
+    },
+    "node_720cbe118b7f": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_b00baecf4c99": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        4.8,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_d7d5952d83e3": {
+      "position": [
+        9.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_4347700370cf": {
+      "position": [
+        10.2,
+        0.0,
+        0.0
+      ]
+    },
+    "node_7f6dab4b5bf0": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_5781d63053b6": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_e74789dd08ea": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_8f0814e5916e": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_841293702144": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_6fe14fd50387": {},
+    "node_45baa6d3841f": {
+      "position": [
+        11.4,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

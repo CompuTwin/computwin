@@ -1,0 +1,16 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.meta_f16.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {},
+      "source": {
+        "title": "Configured original structure Plane identity; logical ordinal was not authored",
+        "reference": "examples/inspired/meta_f16.structure.yaml",
+        "revision": "sha256:b10263ddd3227b8794c7e6d3318e65813863a78b249ffd0746337275786e24b8"
+      }
+    }
+  ]
+}

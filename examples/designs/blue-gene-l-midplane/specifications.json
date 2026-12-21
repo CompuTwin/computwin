@@ -1,0 +1,78 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "bgl.node.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "IBM Blue Gene/L, compute node and midplane organization",
+        "reference": "https://dominoweb.draco.res.ibm.com/reports/rc24146.pdf",
+        "revision": "IBM RC24146, 2007-01-02 (retrieved 2026-12-13)"
+      },
+      "stand_ins": [
+        {
+          "fact": "/modes/0/protocol",
+          "actual": "Processor injection point",
+          "reason": "Abstract reachability only. The original interconnect is not a catalogued cable system."
+        },
+        {
+          "fact": "/terminals/0/connector",
+          "actual": "No external connector at processor injection",
+          "reason": "Abstract reachability only. The original interconnect is not a catalogued cable system."
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["local"]},
+          "required": false
+        }
+      },
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "terminals": [
+        {"id": "local", "connector": "LcDuplex", "modes": ["optical"], "logical_index": 0}
+      ]
+    },
+    {
+      "id": "bgl.powerpc440.v1",
+      "revision": "1",
+      "kind": "cpu_package",
+      "source": {
+        "title": "IBM Blue Gene/L, compute node and midplane organization",
+        "reference": "https://dominoweb.draco.res.ibm.com/reports/rc24146.pdf",
+        "revision": "IBM RC24146, 2007-01-02 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "core_count": {
+          "value": {"literal": 2},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "bgl.dram.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "IBM Blue Gene/L, compute node and midplane organization",
+        "reference": "https://dominoweb.draco.res.ibm.com/reports/rc24146.pdf",
+        "revision": "IBM RC24146, 2007-01-02 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 536870912},
+          "unit": "bytes"
+        }
+      }
+    }
+  ]
+}

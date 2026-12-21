@@ -1,0 +1,12 @@
+{
+  "format": "computwin.configured-binary-shuffle-input.v1",
+  "id": "configured.binary-shuffle-part.v1",
+  "revision": "1",
+  "part_number": "CONFIGURED-MPO8-CYCLE",
+  "mapping": [
+    1,
+    2,
+    0,
+    3
+  ]
+}

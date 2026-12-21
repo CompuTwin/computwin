@@ -1,0 +1,233 @@
+{
+  "format": "computwin.site-to-die-fursoy-cases/v1",
+  "design": "design.json",
+  "cases": [
+    {
+      "id": "F1",
+      "test": "f1_reference_builds_and_traces_die_to_die_across_racks",
+      "summary": "builds and validates; trace from the CPU die in rack A to the CPU die in rack B crosses die, package, board, cable and switch hops",
+      "edits": [],
+      "commands": [
+        [
+          "validate",
+          "{design}"
+        ],
+        [
+          "build",
+          "{design}",
+          "-o",
+          "{graph}"
+        ],
+        [
+          "trace",
+          "{graph}",
+          "--verbose",
+          "--from",
+          "SITE/hall/row/racks[0]/rack/nodes[0]/node/board/pkg/die/uart_tx",
+          "--to",
+          "SITE/hall/row/racks[1]/rack/nodes[0]/node/board/pkg/die/ext_irq"
+        ]
+      ],
+      "expect": {
+        "step": 2,
+        "exit": 0,
+        "contains": [
+          "Path trace",
+          "Logical hops: 31 (3 cable segments, 28 internal hops)",
+          "racks[0]/rack/nodes[0]/node/board/pkg/die/uart_tx -> racks[0]/rack/nodes[0]/node/board/pkg/B2",
+          "racks[0]/rack/nodes[0]/node/board/tx_to_cap/a -> racks[0]/rack/nodes[0]/node/board/tx_to_cap/b",
+          "racks[0]/rack/nodes[0]/node/board/cage/host_tx",
+          "cable=SITE/hall/row/racks[0]/rack/nodes[0]/nic_to_tor medium=fiber strand=0 length=1.5 m",
+          "racks[0]/rack/tor/p0 -> racks[0]/rack/tor#crossbar",
+          "cable=SITE/hall/row/rack_to_rack medium=fiber strand=0 length=6 m",
+          "racks[1]/rack/tor#crossbar -> racks[1]/rack/tor/p0",
+          "racks[1]/rack/nodes[0]/node/board/pkg/B1 -> racks[1]/rack/nodes[0]/node/board/pkg/die/ext_irq"
+        ]
+      },
+      "checks": [
+        {
+          "step": 0,
+          "contains": [
+            "recovery: 24 JTAG/USB endpoints",
+            "power: 9 power terminals",
+            "P3:PowerLoadSourced",
+            "P2:PowerLinkCompatibility",
+            "Pin table: site-to-die-fursoy.package.v1: 10 pins compared"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F2",
+      "test": "f2_power_reaches_both_dies",
+      "summary": "the board PMIC feeds the CPU die's core rail and the DRAM die's rail: losing it cuts off both dies, and the power domain lists both supply pins",
+      "edits": [],
+      "commands": [
+        [
+          "validate",
+          "{design}"
+        ],
+        [
+          "build",
+          "{design}",
+          "-o",
+          "{graph}"
+        ],
+        [
+          "simulate",
+          "{graph}",
+          "--fail-vertex",
+          "SITE/hall/row/racks[0]/rack/nodes[0]/node/board/pmic"
+        ]
+      ],
+      "expect": {
+        "step": 2,
+        "exit": 0,
+        "contains": [
+          "Devices that lost every member they depended on: 2 device(s)",
+          "SITE/hall/row/racks[0]/rack/nodes[0]/node/board/pkg/die: vdd",
+          "SITE/hall/row/racks[0]/rack/nodes[0]/node/board/pkg/dram: vdd"
+        ]
+      },
+      "checks": [
+        {
+          "step": 0,
+          "contains": [
+            "power: 9 power terminals"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "F3",
+      "test": "f3_recovery_reaches_the_cpu_die_jtag",
+      "summary": "the recovery domain reaches the CPU die's JTAG pins; a removed JTAG trace fails the domain naming the die pin",
+      "edits": [
+        {
+          "file": "design.v",
+          "find": "    st_trace_jtag tdi_trace(.a(tdi), .b(ball_tdi));\n",
+          "replace": ""
+        }
+      ],
+      "commands": [
+        [
+          "validate",
+          "{design}"
+        ]
+      ],
+      "expect": {
+        "step": 0,
+        "exit": 1,
+        "contains": [
+          "hop domain domain:recovery",
+          "SITE/hall/mgmt/usb0 -> SITE/hall/row/racks[0]/rack/nodes[0]/node/board/pkg/die/tdi are unreachable"
+        ]
+      }
+    },
+    {
+      "id": "F4",
+      "test": "f4_chip_port_without_a_ball_fails_naming_the_port",
+      "summary": "a chip-top port with no specification interface and so no ball fails naming the port (A9 form)",
+      "edits": [
+        {
+          "file": "rtl/fs_chip.v",
+          "find": "    input  wire         tdi,\n",
+          "replace": "    input  wire         tdi,\n    input  wire         spare,\n"
+        }
+      ],
+      "design": "die-rtl/design.json",
+      "commands": [
+        [
+          "validate",
+          "{design}"
+        ]
+      ],
+      "expect": {
+        "step": 0,
+        "exit": 1,
+        "contains": [
+          "HDL port `spare` has no specification interface",
+          "site-to-die-fursoy.chip.v1"
+        ]
+      }
+    },
+    {
+      "id": "F5",
+      "test": "f5_chip_port_direction_disagreement_fails_naming_the_port",
+      "summary": "a chip-top output declared as an input in the specification fails naming the port and the word direction (A10 form)",
+      "edits": [
+        {
+          "file": "fursoy-package.json",
+          "find": "\"dram_req_valid\": {\"direction\": \"output\"",
+          "replace": "\"dram_req_valid\": {\"direction\": \"input\""
+        }
+      ],
+      "design": "die-rtl/design.json",
+      "commands": [
+        [
+          "validate",
+          "{design}"
+        ]
+      ],
+      "expect": {
+        "step": 0,
+        "exit": 1,
+        "contains": [
+          "dram_req_valid",
+          "direction"
+        ]
+      }
+    },
+    {
+      "id": "F6",
+      "test": "f6_broken_die_to_die_bit_is_reported_against_the_package",
+      "summary": "removing the link of write-data bit 511 leaves both dies' pins unconnected; the failure names the pin under the package (pkg/die/dram_req_wdata511)",
+      "edits": [
+        {
+          "file": "package.v",
+          "find": "for (i = 0; i < 512; i = i + 1) begin : req_wdata",
+          "replace": "for (i = 0; i < 511; i = i + 1) begin : req_wdata"
+        }
+      ],
+      "design": "die-rtl/design.json",
+      "commands": [
+        [
+          "validate",
+          "{design}"
+        ]
+      ],
+      "expect": {
+        "step": 0,
+        "exit": 1,
+        "contains": [
+          "required physical endpoint pkg/die/dram_req_wdata511 is unconnected"
+        ]
+      }
+    },
+    {
+      "id": "F7",
+      "test": "f7_broken_die_to_die_bit_in_the_full_design_names_the_board_package",
+      "summary": "the same fault inside the full design is reported at the package of the node that has it, with the rack and board in the path",
+      "edits": [
+        {
+          "file": "package.v",
+          "find": "for (i = 0; i < 512; i = i + 1) begin : rd_rsp_data",
+          "replace": "for (i = 0; i < 511; i = i + 1) begin : rd_rsp_data"
+        }
+      ],
+      "commands": [
+        [
+          "validate",
+          "{design}"
+        ]
+      ],
+      "expect": {
+        "step": 0,
+        "exit": 1,
+        "contains": [
+          "required physical endpoint SITE/hall/row/racks[0]/rack/nodes[0]/node/board/pkg/die/dram_rd_rsp_data511 is unconnected"
+        ]
+      }
+    }
+  ]
+}

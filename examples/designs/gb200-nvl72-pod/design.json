@@ -1,0 +1,19 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/gb200-nvl72-pod.json",
+    "../../../specifications/nvidia/nvl72.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {}
+}

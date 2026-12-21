@@ -1,0 +1,19 @@
+# Development template. Replace every REPLACE_WITH value before enabling.
+# See README.md for launch arguments, host discovery and evidence requirements.
+[mcp_servers.racktwin_dev]
+command = "/REPLACE_WITH_COMPUTWIN_MCP_BINARY"
+args = ["REPLACE_WITH_R07_ARGUMENTS_INCLUDING_ALLOWED_ROOTS"]
+cwd = "/REPLACE_WITH_PROJECT_OR_FIXTURE_ROOT"
+enabled = false
+startup_timeout_sec = 30
+tool_timeout_sec = 90
+enabled_tools = [
+  "computwin_capabilities",
+  "computwin_resolve_machine",
+  "computwin_list_components",
+  "computwin_list_dependencies",
+  "computwin_inspect_component",
+  "computwin_query_connections",
+  "computwin_validate_machine",
+  "computwin_release_machine",
+]

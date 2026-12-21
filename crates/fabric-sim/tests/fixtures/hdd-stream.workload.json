@@ -1,0 +1,63 @@
+{
+  "id": "hdd-A-to-B",
+  "payload_bytes": 1500000000,
+  "stages": [
+    {
+      "id": "source-read-to-memory",
+      "from": {
+        "kind": "internal",
+        "owner_path": "DC/A/machine/host",
+        "endpoint": {
+          "component": "hdd",
+          "port": "media"
+        }
+      },
+      "to": {
+        "kind": "internal",
+        "owner_path": "DC/A/machine/host",
+        "endpoint": {
+          "component": "dram",
+          "port": "bank"
+        }
+      }
+    },
+    {
+      "id": "memory-to-memory-over-fabric",
+      "from": {
+        "kind": "internal",
+        "owner_path": "DC/A/machine/host",
+        "endpoint": {
+          "component": "dram",
+          "port": "bank"
+        }
+      },
+      "to": {
+        "kind": "internal",
+        "owner_path": "DC/B/machine/host",
+        "endpoint": {
+          "component": "dram",
+          "port": "bank"
+        }
+      }
+    },
+    {
+      "id": "destination-memory-to-disk",
+      "from": {
+        "kind": "internal",
+        "owner_path": "DC/B/machine/host",
+        "endpoint": {
+          "component": "dram",
+          "port": "bank"
+        }
+      },
+      "to": {
+        "kind": "internal",
+        "owner_path": "DC/B/machine/host",
+        "endpoint": {
+          "component": "hdd",
+          "port": "media"
+        }
+      }
+    }
+  ]
+}

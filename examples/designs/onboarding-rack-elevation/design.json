@@ -1,0 +1,21 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices"
+  ],
+  "specifications": [
+    "../../../specifications/configured/onboarding.json",
+    "../../../specifications/configured/onboarding-panels.json",
+    "../../../specifications/configured/onboarding-elevation.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {
+    "ROWS": 2
+  }
+}

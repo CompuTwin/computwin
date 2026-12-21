@@ -1,0 +1,1213 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "lane.800g_1xmpo16.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      }
+    },
+    {
+      "id": "lane.800g_1xmpo16.hall.v1",
+      "revision": "1",
+      "kind": "hall",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      }
+    },
+    {
+      "id": "lane.800g_1xmpo16.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      }
+    },
+    {
+      "id": "lane.800g_1xmpo16.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {"logical_plane_ordinal": {"value": {"parameter": "PLANE_ORDINAL"}, "unit": "ordinal"}},
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      }
+    },
+    {
+      "id": "lane.800g_1xmpo16.computer.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0",
+              "nic1",
+              "nic2",
+              "nic3",
+              "nic4",
+              "nic5",
+              "nic6",
+              "nic7"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 0,
+          "topology_direction": "up",
+          "lane_group": "face0"
+        },
+        {
+          "id": "nic1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 1,
+          "topology_direction": "up",
+          "lane_group": "face0"
+        },
+        {
+          "id": "nic2",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 2,
+          "topology_direction": "up",
+          "lane_group": "face0"
+        },
+        {
+          "id": "nic3",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 3,
+          "topology_direction": "up",
+          "lane_group": "face0"
+        },
+        {
+          "id": "nic4",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 4,
+          "topology_direction": "up",
+          "lane_group": "face0"
+        },
+        {
+          "id": "nic5",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 5,
+          "topology_direction": "up",
+          "lane_group": "face0"
+        },
+        {
+          "id": "nic6",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 6,
+          "topology_direction": "up",
+          "lane_group": "face0"
+        },
+        {
+          "id": "nic7",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 7,
+          "topology_direction": "up",
+          "lane_group": "face0"
+        }
+      ],
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "nic0",
+            "nic1",
+            "nic2",
+            "nic3",
+            "nic4",
+            "nic5",
+            "nic6",
+            "nic7"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "OSFP",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "nic0",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic1",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic2",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic3",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic4",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic5",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic6",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic7",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "osfp_800g_1xmpo16"
+        }
+      ]
+    },
+    {
+      "id": "lane.800g_1xmpo16.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0,
+          "topology_direction": "fabric",
+          "lane_group": "face0"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1,
+          "topology_direction": "fabric",
+          "lane_group": "face1"
+        }
+      ],
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "p0"
+          ]
+        },
+        {
+          "id": "face1",
+          "terminals": [
+            "p1"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "leaf",
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p1",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "switch_100g_lc"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "switch_100g_lc"
+        }
+      ]
+    },
+    {
+      "id": "lane.800g_1xmpo16.spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0,
+          "topology_direction": "fabric",
+          "lane_group": "face0"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1,
+          "topology_direction": "fabric",
+          "lane_group": "face1"
+        }
+      ],
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "p0"
+          ]
+        },
+        {
+          "id": "face1",
+          "terminals": [
+            "p1"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "spine",
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p1",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "switch_100g_lc"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "switch_100g_lc"
+        }
+      ]
+    },
+    {
+      "id": "lane.800g_1xmpo16.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      }
+    },
+    {
+      "id": "lane.800g_1xmpo16.compute_panel.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0_0",
+              "f0_1",
+              "f0_2",
+              "f0_3",
+              "f0_4",
+              "f0_5",
+              "f0_6",
+              "f0_7"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0_0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 0,
+          "lane_group": "f0"
+        },
+        {
+          "id": "f0_1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 1,
+          "lane_group": "f0"
+        },
+        {
+          "id": "f0_2",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 2,
+          "lane_group": "f0"
+        },
+        {
+          "id": "f0_3",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 3,
+          "lane_group": "f0"
+        },
+        {
+          "id": "f0_4",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 4,
+          "lane_group": "f0"
+        },
+        {
+          "id": "f0_5",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 5,
+          "lane_group": "f0"
+        },
+        {
+          "id": "f0_6",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 6,
+          "lane_group": "f0"
+        },
+        {
+          "id": "f0_7",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "logical_index": 7,
+          "lane_group": "f0"
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 8
+        },
+        {
+          "id": "b1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 9
+        },
+        {
+          "id": "b2",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 10
+        },
+        {
+          "id": "b3",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 11
+        },
+        {
+          "id": "b4",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 12
+        },
+        {
+          "id": "b5",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 13
+        },
+        {
+          "id": "b6",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 14
+        },
+        {
+          "id": "b7",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 15
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0_0",
+          "f0_1",
+          "f0_2",
+          "f0_3",
+          "f0_4",
+          "f0_5",
+          "f0_6",
+          "f0_7"
+        ],
+        "back": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "row_layout": {
+          "positions_per_row": 24,
+          "row_height_u": 1
+        },
+        "signal_model": "transparent"
+      },
+      "lane_groups": [
+        {
+          "id": "f0",
+          "terminals": [
+            "f0_0",
+            "f0_1",
+            "f0_2",
+            "f0_3",
+            "f0_4",
+            "f0_5",
+            "f0_6",
+            "f0_7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lane.800g_1xmpo16.patch.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a6",
+              "a7"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "a"
+        },
+        {
+          "id": "a1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "a"
+        },
+        {
+          "id": "a2",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "a"
+        },
+        {
+          "id": "a3",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "a"
+        },
+        {
+          "id": "a4",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "a"
+        },
+        {
+          "id": "a5",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "a"
+        },
+        {
+          "id": "a6",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "a"
+        },
+        {
+          "id": "a7",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "a"
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "b"
+        },
+        {
+          "id": "b1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "b"
+        },
+        {
+          "id": "b2",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "b"
+        },
+        {
+          "id": "b3",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "b"
+        },
+        {
+          "id": "b4",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "b"
+        },
+        {
+          "id": "b5",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "b"
+        },
+        {
+          "id": "b6",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "b"
+        },
+        {
+          "id": "b7",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo16",
+          "lane_group": "b"
+        }
+      ],
+      "lane_groups": [
+        {
+          "id": "a",
+          "terminals": [
+            "a0",
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "a5",
+            "a6",
+            "a7"
+          ]
+        },
+        {
+          "id": "b",
+          "terminals": [
+            "b0",
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6",
+            "b7"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 16},
+        "medium": "fiber",
+        "positions": {
+          "literal": 16
+        }
+      }
+    },
+    {
+      "id": "lane.800g_1xmpo16.leaf_panel.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0"
+        ],
+        "back": [
+          "b0"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "row_layout": {
+          "positions_per_row": 24,
+          "row_height_u": 1
+        },
+        "signal_model": "transparent"
+      }
+    },
+    {
+      "id": "lane.800g_1xmpo16.compute_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lane.800g_1xmpo16.leaf_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "lane.800g_1xmpo16.spine_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured 800g 1xmpo16 lane original; no vendor or inferred silicon facts",
+        "reference": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+        "revision": "sha256:812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ]
+    }
+  ]
+}

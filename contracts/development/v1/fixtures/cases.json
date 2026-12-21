@@ -1,0 +1,5201 @@
+[
+  {
+    "id": "count-zero",
+    "schema": "common.schema.json#/$defs/SafeCount",
+    "valid": true,
+    "reason": "Exactly representable nonnegative JSON integer.",
+    "value": 0
+  },
+  {
+    "id": "count-maximum",
+    "schema": "common.schema.json#/$defs/SafeCount",
+    "valid": true,
+    "reason": "Exactly representable nonnegative JSON integer.",
+    "value": 9007199254740991
+  },
+  {
+    "id": "count-unsafe",
+    "schema": "common.schema.json#/$defs/SafeCount",
+    "valid": false,
+    "reason": "Counts must be safe nonnegative integers, not booleans.",
+    "value": 9007199254740992
+  },
+  {
+    "id": "count-negative",
+    "schema": "common.schema.json#/$defs/SafeCount",
+    "valid": false,
+    "reason": "Counts must be safe nonnegative integers, not booleans.",
+    "value": -1
+  },
+  {
+    "id": "count-fraction",
+    "schema": "common.schema.json#/$defs/SafeCount",
+    "valid": false,
+    "reason": "Counts must be safe nonnegative integers, not booleans.",
+    "value": 1.5
+  },
+  {
+    "id": "count-boolean",
+    "schema": "common.schema.json#/$defs/SafeCount",
+    "valid": false,
+    "reason": "Counts must be safe nonnegative integers, not booleans.",
+    "value": true
+  },
+  {
+    "id": "u64-zero",
+    "schema": "common.schema.json#/$defs/Unsigned64",
+    "valid": true,
+    "reason": "Unsigned hardware values retain exact decimal text.",
+    "value": "0"
+  },
+  {
+    "id": "u64-wide",
+    "schema": "common.schema.json#/$defs/Unsigned64",
+    "valid": true,
+    "reason": "Unsigned hardware values retain exact decimal text.",
+    "value": "9007199254740993"
+  },
+  {
+    "id": "u64-maximum",
+    "schema": "common.schema.json#/$defs/Unsigned64",
+    "valid": true,
+    "reason": "Unsigned hardware values retain exact decimal text.",
+    "value": "18446744073709551615"
+  },
+  {
+    "id": "u64-overflow",
+    "schema": "common.schema.json#/$defs/Unsigned64",
+    "valid": false,
+    "reason": "Require canonical decimal text within the u64 range.",
+    "value": "18446744073709551616"
+  },
+  {
+    "id": "u64-number",
+    "schema": "common.schema.json#/$defs/Unsigned64",
+    "valid": false,
+    "reason": "Require canonical decimal text within the u64 range.",
+    "value": 18446744073709551615
+  },
+  {
+    "id": "u64-leading-zero",
+    "schema": "common.schema.json#/$defs/Unsigned64",
+    "valid": false,
+    "reason": "Require canonical decimal text within the u64 range.",
+    "value": "01"
+  },
+  {
+    "id": "u64-negative",
+    "schema": "common.schema.json#/$defs/Unsigned64",
+    "valid": false,
+    "reason": "Require canonical decimal text within the u64 range.",
+    "value": "-1"
+  },
+  {
+    "id": "u64-fraction",
+    "schema": "common.schema.json#/$defs/Unsigned64",
+    "valid": false,
+    "reason": "Require canonical decimal text within the u64 range.",
+    "value": "1.0"
+  },
+  {
+    "id": "u64-trailing-newline",
+    "schema": "common.schema.json#/$defs/Unsigned64",
+    "valid": false,
+    "reason": "Require canonical decimal text within the u64 range.",
+    "value": "1\n"
+  },
+  {
+    "id": "digest-valid",
+    "schema": "common.schema.json#/$defs/Sha256",
+    "valid": true,
+    "reason": "Explicit algorithm prefix and lowercase digest.",
+    "value": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+  },
+  {
+    "id": "digest-placeholder",
+    "schema": "common.schema.json#/$defs/Sha256",
+    "valid": false,
+    "reason": "Reject noncanonical or placeholder fingerprints.",
+    "value": "sha256:<digest>"
+  },
+  {
+    "id": "digest-uppercase",
+    "schema": "common.schema.json#/$defs/Sha256",
+    "valid": false,
+    "reason": "Reject noncanonical or placeholder fingerprints.",
+    "value": "SHA256:E36627AC51B5B035AF78F93767AD73806AB514939791D7105F13DECF8E3559C5"
+  },
+  {
+    "id": "digest-trailing-newline",
+    "schema": "common.schema.json#/$defs/Sha256",
+    "valid": false,
+    "reason": "Reject noncanonical or placeholder fingerprints.",
+    "value": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5\n"
+  },
+  {
+    "id": "snapshot-valid",
+    "schema": "common.schema.json#/$defs/SnapshotRef",
+    "valid": true,
+    "reason": "Opaque handles and a separate content fingerprint.",
+    "value": {
+      "session_id": "synthetic-session",
+      "snapshot_id": "synthetic-snapshot",
+      "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+    }
+  },
+  {
+    "id": "snapshot-extra-input",
+    "schema": "common.schema.json#/$defs/SnapshotRef",
+    "valid": false,
+    "reason": "Input handles do not accept extra identity fields.",
+    "value": {
+      "session_id": "synthetic-session",
+      "snapshot_id": "synthetic-snapshot",
+      "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+      "path": "guessed.owner"
+    }
+  },
+  {
+    "id": "snapshot-missing-session",
+    "schema": "common.schema.json#/$defs/SnapshotRef",
+    "valid": false,
+    "reason": "Snapshot handles require their owning session.",
+    "value": {
+      "snapshot_id": "synthetic-snapshot",
+      "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+    }
+  },
+  {
+    "id": "entity-device",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "Exact tagged identity; actual membership is checked by the native service.",
+    "value": {
+      "kind": "device",
+      "path": "Lab.A.machine.host"
+    }
+  },
+  {
+    "id": "entity-nic-port",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "Exact tagged identity; actual membership is checked by the native service.",
+    "value": {
+      "kind": "fabric_port",
+      "device_path": "Lab.A.machine.host",
+      "bank": "ports",
+      "path": "Lab.A.machine.host.nic0"
+    }
+  },
+  {
+    "id": "entity-nvlink-port",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "Exact tagged identity; actual membership is checked by the native service.",
+    "value": {
+      "kind": "fabric_port",
+      "device_path": "Lab.A.machine.host",
+      "bank": "nvlink_ports",
+      "path": "Lab.A.machine.host.nvl0"
+    }
+  },
+  {
+    "id": "entity-component-a",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "Exact tagged identity; actual membership is checked by the native service.",
+    "value": {
+      "kind": "internal_component",
+      "owner_path": "Lab.A.machine.host",
+      "component_id": "memory"
+    }
+  },
+  {
+    "id": "entity-component-b",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "Exact tagged identity; actual membership is checked by the native service.",
+    "value": {
+      "kind": "internal_component",
+      "owner_path": "Lab.B.machine.host",
+      "component_id": "memory"
+    }
+  },
+  {
+    "id": "entity-internal-port",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "Exact tagged identity; actual membership is checked by the native service.",
+    "value": {
+      "kind": "internal_port",
+      "owner_path": "Lab.A.machine.host",
+      "component_id": "memory",
+      "port": "dram"
+    }
+  },
+  {
+    "id": "entity-cable",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "Exact tagged identity; actual membership is checked by the native service.",
+    "value": {
+      "kind": "cable",
+      "id": "synthetic-cable"
+    }
+  },
+  {
+    "id": "entity-resource-internal",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "Exact tagged identity; actual membership is checked by the native service.",
+    "value": {
+      "kind": "service_resource",
+      "scope": {
+        "kind": "internal",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "id": "memory_service"
+    }
+  },
+  {
+    "id": "entity-resource-fabric",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "Exact tagged identity; actual membership is checked by the native service.",
+    "value": {
+      "kind": "service_resource",
+      "scope": {
+        "kind": "fabric"
+      },
+      "id": "shared_fabric"
+    }
+  },
+  {
+    "id": "entity-unknown-kind",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "Reject malformed identity rather than guessing ownership or kind.",
+    "value": {
+      "kind": "numa_node",
+      "id": "0"
+    }
+  },
+  {
+    "id": "entity-unscoped-component",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "Reject malformed identity rather than guessing ownership or kind.",
+    "value": {
+      "kind": "internal_component",
+      "component_id": "memory"
+    }
+  },
+  {
+    "id": "entity-wrong-bank",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "Reject malformed identity rather than guessing ownership or kind.",
+    "value": {
+      "kind": "fabric_port",
+      "device_path": "Lab.A.machine.host",
+      "bank": "nics",
+      "path": "Lab.A.machine.host.nic0"
+    }
+  },
+  {
+    "id": "entity-mixed-identity",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "Reject malformed identity rather than guessing ownership or kind.",
+    "value": {
+      "kind": "device",
+      "path": "Lab.A.machine.host",
+      "component_id": "memory"
+    }
+  },
+  {
+    "id": "entity-unscoped-resource",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "Reject malformed identity rather than guessing ownership or kind.",
+    "value": {
+      "kind": "service_resource",
+      "scope": {
+        "kind": "internal"
+      },
+      "id": "memory_service"
+    }
+  },
+  {
+    "id": "entity-empty-path",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "Reject malformed identity rather than guessing ownership or kind.",
+    "value": {
+      "kind": "device",
+      "path": ""
+    }
+  },
+  {
+    "id": "entity-whitespace-owner",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "Reject malformed identity rather than guessing ownership or kind.",
+    "value": {
+      "kind": "internal_component",
+      "owner_path": "  ",
+      "component_id": "memory"
+    }
+  },
+  {
+    "id": "resolve-request",
+    "schema": "resolve.request.schema.json",
+    "valid": true,
+    "reason": "Canonical local file URI and supported contract version.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "file:///project/machine.structure.yaml"
+    }
+  },
+  {
+    "id": "resolve-request-hash",
+    "schema": "resolve.request.schema.json",
+    "valid": true,
+    "reason": "Caller may guard the entry revision.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "file:///project/machine.structure.yaml",
+      "expected_source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+    }
+  },
+  {
+    "id": "resolve-request-encoded-uri",
+    "schema": "resolve.request.schema.json",
+    "valid": true,
+    "reason": "Local file URIs encode reserved path characters.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "file://localhost/project/a%20b%23c.structure.yaml"
+    }
+  },
+  {
+    "id": "request-invalid-version",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Only supported, strict, local-file requests may reach domain processing.",
+    "value": {
+      "contract_version": 2,
+      "source_uri": "file:///project/machine.structure.yaml"
+    }
+  },
+  {
+    "id": "request-invalid-extra-key",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Only supported, strict, local-file requests may reach domain processing.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "file:///project/machine.structure.yaml",
+      "allow_remote": true
+    }
+  },
+  {
+    "id": "request-invalid-bad-digest",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Only supported, strict, local-file requests may reach domain processing.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "file:///project/machine.structure.yaml",
+      "expected_source_sha256": "abc"
+    }
+  },
+  {
+    "id": "request-invalid-relative-uri",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Only supported, strict, local-file requests may reach domain processing.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "machine.structure.yaml"
+    }
+  },
+  {
+    "id": "request-invalid-remote-uri",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Only supported, strict, local-file requests may reach domain processing.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "https://example.test/machine.yaml"
+    }
+  },
+  {
+    "id": "request-invalid-file-authority",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Only supported, strict, local-file requests may reach domain processing.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "file://remote-host/share/machine.yaml"
+    }
+  },
+  {
+    "id": "request-invalid-uri-space",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Only supported, strict, local-file requests may reach domain processing.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "file:///project/a b.yaml"
+    }
+  },
+  {
+    "id": "request-invalid-uri-fragment",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Only supported, strict, local-file requests may reach domain processing.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "file:///project/machine.yaml#part"
+    }
+  },
+  {
+    "id": "request-invalid-uri-percent",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Only supported, strict, local-file requests may reach domain processing.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "file:///project/%ZZ.yaml"
+    }
+  },
+  {
+    "id": "request-invalid-uri-newline",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Only supported, strict, local-file requests may reach domain processing.",
+    "value": {
+      "contract_version": 1,
+      "source_uri": "file:///project/machine.yaml\n"
+    }
+  },
+  {
+    "id": "request-duplicate-json-key",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Duplicate JSON members must fail before schema validation.",
+    "json": "{\"contract_version\":1,\"source_uri\":\"file:///a.yaml\",\"source_uri\":\"file:///b.yaml\"}"
+  },
+  {
+    "id": "request-nonfinite-json",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Non-finite values are not JSON.",
+    "json": "{\"contract_version\":NaN,\"source_uri\":\"file:///a.yaml\"}"
+  },
+  {
+    "id": "resolve-success",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "Synthetic protocol message; it is not evidence of a live resolution.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      },
+      "future_value": "OVERFLOW_SENTINEL"
+    }
+  },
+  {
+    "id": "resolve-success-intent",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "Each canonical source kind has its own supported version.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      }
+    }
+  },
+  {
+    "id": "resolve-success-materialized",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "Each canonical source kind has its own supported version.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      }
+    }
+  },
+  {
+    "id": "resolve-no-internals",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "Zero indexed component records do not assert that the real machine lacks memory.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "not_modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 0
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      }
+    }
+  },
+  {
+    "id": "resolve-additive-output",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "Clients may ignore additive output fields within the major version.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "future_field": true
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      },
+      "future_field": {
+        "ignored": true
+      }
+    }
+  },
+  {
+    "id": "resolve-error",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "Failed decode retains diagnostics and known source provenance without a snapshot.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "DECODE_FAILED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-invalid_argument",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "INVALID_ARGUMENT",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-root_denied",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "ROOT_DENIED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-source_not_found",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "SOURCE_NOT_FOUND",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-decode_failed",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "DECODE_FAILED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-dependency_untracked",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "DEPENDENCY_UNTRACKED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-input_changed",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "INPUT_CHANGED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-capability_unsupported",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "CAPABILITY_UNSUPPORTED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ],
+        "capability": "native_intent"
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-entity_not_found",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "ENTITY_NOT_FOUND",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-binding_invalid",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "BINDING_INVALID",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-stale_snapshot",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "STALE_SNAPSHOT",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ],
+        "changed_sources": [
+          {
+            "uri": "file:///project/machine.structure.yaml",
+            "change": "modified"
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-snapshot_expired",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "SNAPSHOT_EXPIRED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-invalid_cursor",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "INVALID_CURSOR",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-result_too_large",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "RESULT_TOO_LARGE",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ],
+        "suggestion": "Select a smaller machine or a narrower entity query."
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-resource_limit",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "RESOURCE_LIMIT",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-cancelled",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "CANCELLED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-timeout",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "TIMEOUT",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-resolution_failed",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "RESOLUTION_FAILED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "domain-error-contract_unsupported",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "The shared domain-error code is a recognized failure, not a success verdict.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "CONTRACT_UNSUPPORTED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "response-invalid-unknown-coverage",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Resolve cannot fabricate authority, coverage, source versions or safe scalar values.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "unknown",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      }
+    }
+  },
+  {
+    "id": "response-invalid-invented-runtime",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Resolve cannot fabricate authority, coverage, source versions or safe scalar values.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "measured"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      }
+    }
+  },
+  {
+    "id": "response-invalid-checked-authority",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Resolve cannot fabricate authority, coverage, source versions or safe scalar values.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "checked"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      }
+    }
+  },
+  {
+    "id": "response-invalid-false-validation",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Resolve cannot fabricate authority, coverage, source versions or safe scalar values.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "passed"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      }
+    }
+  },
+  {
+    "id": "response-invalid-unsafe-summary",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Resolve cannot fabricate authority, coverage, source versions or safe scalar values.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 9007199254740992,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      }
+    }
+  },
+  {
+    "id": "response-invalid-source-version",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Resolve cannot fabricate authority, coverage, source versions or safe scalar values.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "999"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      }
+    }
+  },
+  {
+    "id": "response-invalid-snapshot-digest",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Resolve cannot fabricate authority, coverage, source versions or safe scalar values.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:<digest>"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      }
+    }
+  },
+  {
+    "id": "response-invalid-contract-version",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Resolve cannot fabricate authority, coverage, source versions or safe scalar values.",
+    "value": {
+      "contract_version": 2,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      }
+    }
+  },
+  {
+    "id": "response-mixed-success-error",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Success and error are exclusive result branches.",
+    "value": {
+      "contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "source": {
+        "uri": "file:///project/machine.structure.yaml",
+        "sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5",
+        "kind": "system_model",
+        "version": "1"
+      },
+      "engine": {
+        "version": "synthetic-0.1",
+        "build_id": "synthetic-fixture"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only"
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 3,
+        "internal_components": 6
+      },
+      "dependencies": {
+        "count": 1,
+        "query_tool": "computwin_list_dependencies"
+      },
+      "error": {
+        "code": "DECODE_FAILED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "response-error-with-snapshot",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "A failed resolve never publishes a usable snapshot.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "DECODE_FAILED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      },
+      "snapshot": {
+        "session_id": "synthetic-session",
+        "snapshot_id": "synthetic-snapshot",
+        "fingerprint": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "response-unknown-error",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Unknown domain errors require a contract/capability update.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "SILENT_FALLBACK",
+        "message": "Synthetic invalid structure.",
+        "retryable": false,
+        "diagnostics": [
+          {
+            "code": "codec.invalid_version",
+            "severity": "error",
+            "message": "Unsupported structure version."
+          }
+        ]
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "response-missing-diagnostics",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Diagnostic collection is explicit, including when empty.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "DECODE_FAILED",
+        "message": "Synthetic invalid structure.",
+        "retryable": false
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "request-fraction-rounds-to-one",
+    "schema": "resolve.request.schema.json",
+    "valid": false,
+    "reason": "Float parsing must not round a fractional contract version into integer 1.",
+    "json": "{\"contract_version\":1.0000000000000000001,\"source_uri\":\"file:///project/machine.yaml\"}"
+  },
+  {
+    "id": "count-fraction-underflow",
+    "schema": "common.schema.json#/$defs/SafeCount",
+    "valid": false,
+    "reason": "A tiny nonzero fraction must not underflow to the valid integer zero.",
+    "json": "1e-400"
+  },
+  {
+    "id": "count-integral-exponent",
+    "schema": "common.schema.json#/$defs/SafeCount",
+    "valid": true,
+    "reason": "JSON Schema integers include exactly integral numeric spellings.",
+    "json": "1e2"
+  },
+  {
+    "id": "response-nonfinite-overflow",
+    "schema": "resolve.response.schema.json",
+    "valid": false,
+    "reason": "Even additive output fields cannot carry floating-point overflow.",
+    "json": "{\"contract_version\":1,\"status\":\"ok\",\"snapshot\":{\"session_id\":\"synthetic-session\",\"snapshot_id\":\"synthetic-snapshot\",\"fingerprint\":\"sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5\"},\"source\":{\"uri\":\"file:///project/machine.structure.yaml\",\"sha256\":\"sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5\",\"kind\":\"system_model\",\"version\":\"1\"},\"engine\":{\"version\":\"synthetic-0.1\",\"build_id\":\"synthetic-fixture\"},\"validation\":{\"decode\":\"passed\",\"identities\":\"passed\",\"full_report\":\"not_run\"},\"authority\":{\"policy\":\"diagnostic_review\",\"evidence_level\":\"diagnostic_only\"},\"coverage\":{\"internal_topology\":\"modeled\",\"runtime\":\"not_observed\"},\"summary\":{\"devices\":3,\"internal_components\":6},\"dependencies\":{\"count\":1,\"query_tool\":\"computwin_list_dependencies\"},\"future_value\":1e400}"
+  },
+  {
+    "id": "producer-origin-declaration",
+    "schema": "common.schema.json#/$defs/ProducerSourceOrigin",
+    "valid": true,
+    "reason": "Original producer source location is descriptive and backed by native output evidence.",
+    "value": {
+      "attribution": "producer",
+      "document": {
+        "path": "/unavailable/author/design.v",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "span": {
+        "start_line": 7,
+        "start_column": 1,
+        "end_line": 7,
+        "end_column": 20
+      },
+      "evidence_index": 0
+    }
+  },
+  {
+    "id": "producer-origin-unknown-span",
+    "schema": "common.schema.json#/$defs/ProducerSourceOrigin",
+    "valid": true,
+    "reason": "Unknown source span remains absent.",
+    "value": {
+      "attribution": "producer",
+      "document": {
+        "path": "/unavailable/author/design.v",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "evidence_index": 0
+    }
+  },
+  {
+    "id": "producer-origin-not-checked",
+    "schema": "common.schema.json#/$defs/ProducerSourceOrigin",
+    "valid": false,
+    "reason": "Producer attribution cannot claim independently checked source authority.",
+    "value": {
+      "attribution": "checked",
+      "document": {
+        "path": "/unavailable/author/design.v",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "span": {
+        "start_line": 7,
+        "start_column": 1,
+        "end_line": 7,
+        "end_column": 20
+      },
+      "evidence_index": 0
+    }
+  },
+  {
+    "id": "producer-origin-no-zero-line",
+    "schema": "common.schema.json#/$defs/ProducerSourceOrigin",
+    "valid": false,
+    "reason": "Known source positions are one based.",
+    "value": {
+      "attribution": "producer",
+      "document": {
+        "path": "/unavailable/author/design.v",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "span": {
+        "start_line": 0,
+        "start_column": 1,
+        "end_line": 7,
+        "end_column": 20
+      },
+      "evidence_index": 0
+    }
+  },
+  {
+    "id": "producer-origin-invalid-hash",
+    "schema": "common.schema.json#/$defs/ProducerSourceOrigin",
+    "valid": false,
+    "reason": "Original document identity requires a lowercase SHA256 digest.",
+    "value": {
+      "attribution": "producer",
+      "document": {
+        "path": "/unavailable/author/design.v",
+        "sha256": "not-a-hash"
+      },
+      "span": {
+        "start_line": 7,
+        "start_column": 1,
+        "end_line": 7,
+        "end_column": 20
+      },
+      "evidence_index": 0
+    }
+  },
+  {
+    "id": "producer-origin-no-null-span",
+    "schema": "common.schema.json#/$defs/ProducerSourceOrigin",
+    "valid": false,
+    "reason": "Unknown span is omitted rather than presented as a location.",
+    "value": {
+      "attribution": "producer",
+      "document": {
+        "path": "/unavailable/author/design.v",
+        "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "span": null,
+      "evidence_index": 0
+    }
+  },
+  {
+    "id": "passive-rack-equipment-node-kind",
+    "schema": "common.schema.json#/$defs/NodeKind",
+    "valid": true,
+    "reason": "Passive physical equipment retains a distinct node role without becoming an electronic component.",
+    "value": "rack_equipment"
+  },
+  {
+    "id": "passive-purpose-is-not-node-kind",
+    "schema": "common.schema.json#/$defs/NodeKind",
+    "valid": false,
+    "failure_stage": "schema",
+    "reason": "Cooling and power are typed equipment purposes, not new generic node kinds.",
+    "value": "cooling"
+  },
+  {
+    "id": "rack-equipment-identity",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "Passive physical inventory has exact identity without network semantics.",
+    "value": {
+      "kind": "rack_equipment",
+      "path": "rack/cooling"
+    }
+  },
+  {
+    "id": "rack-equipment-no-network-bank",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "Passive equipment cannot acquire a port bank.",
+    "value": {
+      "kind": "rack_equipment",
+      "path": "rack/cooling",
+      "bank": "ports"
+    }
+  },
+  {
+    "id": "rack-equipment-empty-path",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "Passive equipment identity requires a real path.",
+    "value": {
+      "kind": "rack_equipment",
+      "path": ""
+    }
+  },
+  {
+    "id": "rack-identity",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "A rack has exact identity by its rack ID.",
+    "value": {
+      "kind": "rack",
+      "path": "west/alpha"
+    }
+  },
+  {
+    "id": "entity-ref-rack-extra-key",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "A rack request identity has only kind and path.",
+    "value": {
+      "kind": "rack",
+      "path": "west/alpha",
+      "row": "A"
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "passive-role-cooling",
+    "schema": "common.schema.json#/$defs/RackEquipmentRole",
+    "valid": true,
+    "reason": "Explicit passive purpose is typed.",
+    "value": "cooling"
+  },
+  {
+    "id": "passive-role-compute-rejected",
+    "schema": "common.schema.json#/$defs/RackEquipmentRole",
+    "valid": false,
+    "reason": "Passive equipment does not assert an active device role.",
+    "value": "compute"
+  },
+  {
+    "id": "passive-ancestry-canonical-kind",
+    "schema": "common.schema.json#/$defs/HierarchyAncestryProperty",
+    "valid": true,
+    "reason": "A real passive node retains its exact typed ancestry.",
+    "value": {
+      "state": "known",
+      "value": [
+        {
+          "path": "rack/cooler",
+          "parent_path": "rack",
+          "kind": "rack_equipment"
+        },
+        {
+          "path": "rack",
+          "parent_path": null,
+          "kind": "rack"
+        }
+      ],
+      "evidence_index": 0
+    }
+  },
+  {
+    "id": "passive-ancestry-invented-kind",
+    "schema": "common.schema.json#/$defs/HierarchyAncestryProperty",
+    "valid": false,
+    "reason": "Ancestry does not admit invented component kinds.",
+    "value": {
+      "state": "known",
+      "value": [
+        {
+          "path": "rack/cooler",
+          "parent_path": "rack",
+          "kind": "rack_power_server"
+        },
+        {
+          "path": "rack",
+          "parent_path": null,
+          "kind": "rack"
+        }
+      ],
+      "evidence_index": 0
+    }
+  },
+  {
+    "id": "passive-authored-part-detail",
+    "schema": "entity.schema.json#/$defs/EntityDetail",
+    "valid": true,
+    "reason": "Explicit structured part facts retain nullable unknowns and the authored model.",
+    "value": {
+      "entity": {
+        "kind": "rack_equipment",
+        "path": "rack/supply"
+      },
+      "label": "rack/supply",
+      "evidence": [
+        {
+          "category": "modeled",
+          "source_refs": [
+            {
+              "uri": "file:///machine/system-model.json",
+              "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "selector": {
+                "collection": "fabric.graph_hierarchy",
+                "index": 0
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "part": {
+          "state": "known",
+          "value": {
+            "manufacturer": "",
+            "part_number": "CONFIGURED-SHELF",
+            "sku": null,
+            "vendor": null,
+            "model": "Configured power shelf",
+            "description": null,
+            "uom": "each",
+            "qty": 1,
+            "tags": [],
+            "unit_price": null,
+            "currency": null
+          },
+          "evidence_index": 0
+        }
+      },
+      "related_counts": {
+        "relations": 0
+      }
+    }
+  },
+  {
+    "id": "passive-part-wrong-quantity",
+    "schema": "entity.schema.json#/$defs/EntityDetail",
+    "valid": false,
+    "reason": "Part facts must match the explicit closed typed shape.",
+    "value": {
+      "entity": {
+        "kind": "rack_equipment",
+        "path": "rack/supply"
+      },
+      "label": "rack/supply",
+      "evidence": [
+        {
+          "category": "modeled",
+          "source_refs": [
+            {
+              "uri": "file:///machine/system-model.json",
+              "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "selector": {
+                "collection": "fabric.graph_hierarchy",
+                "index": 0
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "part": {
+          "state": "known",
+          "value": {
+            "manufacturer": "",
+            "part_number": "CONFIGURED-SHELF",
+            "sku": null,
+            "vendor": null,
+            "model": "Configured power shelf",
+            "description": null,
+            "uom": "each",
+            "qty": "1",
+            "tags": [],
+            "unit_price": null,
+            "currency": null
+          },
+          "evidence_index": 0
+        }
+      },
+      "related_counts": {
+        "relations": 0
+      }
+    }
+  },
+  {
+    "id": "passive-part-negative-quantity",
+    "schema": "entity.schema.json#/$defs/EntityDetail",
+    "valid": false,
+    "reason": "Part facts must match the explicit closed typed shape.",
+    "value": {
+      "entity": {
+        "kind": "rack_equipment",
+        "path": "rack/supply"
+      },
+      "label": "rack/supply",
+      "evidence": [
+        {
+          "category": "modeled",
+          "source_refs": [
+            {
+              "uri": "file:///machine/system-model.json",
+              "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "selector": {
+                "collection": "fabric.graph_hierarchy",
+                "index": 0
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "part": {
+          "state": "known",
+          "value": {
+            "manufacturer": "",
+            "part_number": "CONFIGURED-SHELF",
+            "sku": null,
+            "vendor": null,
+            "model": "Configured power shelf",
+            "description": null,
+            "uom": "each",
+            "qty": -1,
+            "tags": [],
+            "unit_price": null,
+            "currency": null
+          },
+          "evidence_index": 0
+        }
+      },
+      "related_counts": {
+        "relations": 0
+      }
+    }
+  },
+  {
+    "id": "passive-part-unknown-field",
+    "schema": "entity.schema.json#/$defs/EntityDetail",
+    "valid": false,
+    "reason": "Part facts must match the explicit closed typed shape.",
+    "value": {
+      "entity": {
+        "kind": "rack_equipment",
+        "path": "rack/supply"
+      },
+      "label": "rack/supply",
+      "evidence": [
+        {
+          "category": "modeled",
+          "source_refs": [
+            {
+              "uri": "file:///machine/system-model.json",
+              "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+              "selector": {
+                "collection": "fabric.graph_hierarchy",
+                "index": 0
+              }
+            }
+          ]
+        }
+      ],
+      "properties": {
+        "part": {
+          "state": "known",
+          "value": {
+            "manufacturer": "",
+            "part_number": "CONFIGURED-SHELF",
+            "sku": null,
+            "vendor": null,
+            "model": "Configured power shelf",
+            "description": null,
+            "uom": "each",
+            "qty": 1,
+            "tags": [],
+            "unit_price": null,
+            "currency": null,
+            "capacity_bps": "forged"
+          },
+          "evidence_index": 0
+        }
+      },
+      "related_counts": {
+        "relations": 0
+      }
+    }
+  },
+  {
+    "id": "development-other-version-rejected",
+    "schema": "capabilities.request.schema.json",
+    "valid": false,
+    "failure_stage": "schema",
+    "reason": "Only contract_version 1 is accepted; any other value is rejected.",
+    "value": {
+      "contract_version": 2
+    }
+  },
+  {
+    "id": "retired-source-intent",
+    "schema": "common.schema.json#/$defs/Source",
+    "valid": false,
+    "failure_stage": "schema",
+    "reason": "Retired authoring formats are not persisted native models.",
+    "value": {
+      "uri": "file:///project/model.json",
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "intent",
+      "version": "1"
+    }
+  },
+  {
+    "id": "retired-source-structure",
+    "schema": "common.schema.json#/$defs/Source",
+    "valid": false,
+    "failure_stage": "schema",
+    "reason": "Retired authoring formats are not persisted native models.",
+    "value": {
+      "uri": "file:///project/model.json",
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "structure",
+      "version": "1"
+    }
+  },
+  {
+    "id": "retired-source-materialized",
+    "schema": "common.schema.json#/$defs/Source",
+    "valid": false,
+    "failure_stage": "schema",
+    "reason": "Retired authoring formats are not persisted native models.",
+    "value": {
+      "uri": "file:///project/model.json",
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "kind": "materialized",
+      "version": "1"
+    }
+  },
+  {
+    "id": "native-materialization-evidence",
+    "schema": "common.schema.json#/$defs/Evidence",
+    "valid": true,
+    "reason": "Native materialization evidence is ordinary derived evidence naming its method.",
+    "value": {
+      "category": "derived",
+      "method": "computwin.native-materialization.v1",
+      "source_refs": [
+        {
+          "uri": "file:///capture/model.json",
+          "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "selector": {
+            "collection": "materialized.nodes",
+            "index": 0
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "domain-error-internal",
+    "schema": "resolve.response.schema.json",
+    "valid": true,
+    "reason": "INTERNAL reports server output that violated this contract: a CompuTwin defect, not an input failure, and not retryable.",
+    "value": {
+      "contract_version": 1,
+      "status": "error",
+      "error": {
+        "code": "INTERNAL",
+        "message": "native projection violates the query contract: medium is outside CableMedium",
+        "retryable": false,
+        "diagnostics": []
+      },
+      "request": {
+        "source_uri": "file:///project/machine.structure.yaml",
+        "source_sha256": "sha256:e36627ac51b5b035af78f93767ad73806ab514939791d7105f13decf8e3559c5"
+      }
+    }
+  },
+  {
+    "id": "cable-assembly-mated-without-lanes",
+    "schema": "relation.schema.json",
+    "valid": false,
+    "reason": "A mated assembly terminal names its lane ports.",
+    "value": {
+      "kind": "cable_assembly",
+      "id": "Lab.A.harness",
+      "terminals": [
+        {
+          "id": "a",
+          "role": "common",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.leaf",
+            "bank": "ports",
+            "path": "Lab.A.leaf.l0"
+          },
+          "bind_port_path": "Lab.A.leaf.l0"
+        },
+        {
+          "id": "b0",
+          "role": "branch",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.host0",
+            "bank": "ports",
+            "path": "Lab.A.host0.nic0"
+          },
+          "bind_port_path": "Lab.A.host0.nic0",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.host0",
+              "bank": "ports",
+              "path": "Lab.A.host0.nic0"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.host0.nic0"
+          ]
+        },
+        {
+          "id": "b1",
+          "role": "branch",
+          "state": "unmated"
+        }
+      ],
+      "member_cable_ids": [],
+      "direction": "association",
+      "medium": "fiber",
+      "resources": [],
+      "evidence": {
+        "category": "modeled",
+        "source_refs": [
+          {
+            "uri": "file:///project/machine.structure.yaml",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "selector": {
+              "collection": "internal_topology.instances",
+              "index": 0
+            }
+          }
+        ]
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "cable-assembly-relation",
+    "schema": "relation.schema.json",
+    "valid": true,
+    "reason": "A cable assembly relation with mated, unmated and spliced terminals; each branch names the lane of the common end it carries.",
+    "value": {
+      "kind": "cable_assembly",
+      "id": "Lab.A.harness",
+      "terminals": [
+        {
+          "id": "a",
+          "role": "common",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.leaf",
+            "bank": "ports",
+            "path": "Lab.A.leaf.l0"
+          },
+          "bind_port_path": "Lab.A.leaf.l0",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l0"
+            },
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l1"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.leaf.l0",
+            "Lab.A.leaf.l1"
+          ]
+        },
+        {
+          "id": "b0",
+          "role": "branch",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.host0",
+            "bank": "ports",
+            "path": "Lab.A.host0.nic0"
+          },
+          "bind_port_path": "Lab.A.host0.nic0",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.host0",
+              "bank": "ports",
+              "path": "Lab.A.host0.nic0"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.host0.nic0"
+          ],
+          "common_lane": {
+            "index": 0,
+            "lane_port_path": "Lab.A.leaf.l0"
+          }
+        },
+        {
+          "id": "b1",
+          "role": "branch",
+          "state": "unmated",
+          "common_lane": {
+            "index": 1,
+            "lane_port_path": "Lab.A.leaf.l1"
+          }
+        },
+        {
+          "id": "s",
+          "role": "splice",
+          "state": "spliced",
+          "segment_cable_id": "Lab.A.segment"
+        }
+      ],
+      "member_cable_ids": [],
+      "direction": "association",
+      "medium": "fiber",
+      "resources": [],
+      "evidence": {
+        "category": "modeled",
+        "source_refs": [
+          {
+            "uri": "file:///project/machine.structure.yaml",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "selector": {
+              "collection": "internal_topology.instances",
+              "index": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cable-assembly-common-lane-path-mismatch",
+    "schema": "relation.schema.json",
+    "valid": false,
+    "reason": "A branch's common lane path is the common terminal's lane port path at that index.",
+    "value": {
+      "kind": "cable_assembly",
+      "id": "Lab.A.harness",
+      "terminals": [
+        {
+          "id": "a",
+          "role": "common",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.leaf",
+            "bank": "ports",
+            "path": "Lab.A.leaf.l0"
+          },
+          "bind_port_path": "Lab.A.leaf.l0",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l0"
+            },
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l1"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.leaf.l0",
+            "Lab.A.leaf.l1"
+          ]
+        },
+        {
+          "id": "b0",
+          "role": "branch",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.host0",
+            "bank": "ports",
+            "path": "Lab.A.host0.nic0"
+          },
+          "bind_port_path": "Lab.A.host0.nic0",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.host0",
+              "bank": "ports",
+              "path": "Lab.A.host0.nic0"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.host0.nic0"
+          ],
+          "common_lane": {
+            "index": 0,
+            "lane_port_path": "Lab.A.leaf.l0"
+          }
+        },
+        {
+          "id": "b1",
+          "role": "branch",
+          "state": "unmated",
+          "common_lane": {
+            "index": 1,
+            "lane_port_path": "Lab.A.leaf.l0"
+          }
+        },
+        {
+          "id": "s",
+          "role": "splice",
+          "state": "spliced",
+          "segment_cable_id": "Lab.A.segment"
+        }
+      ],
+      "member_cable_ids": [],
+      "direction": "association",
+      "medium": "fiber",
+      "resources": [],
+      "evidence": {
+        "category": "modeled",
+        "source_refs": [
+          {
+            "uri": "file:///project/machine.structure.yaml",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "selector": {
+              "collection": "internal_topology.instances",
+              "index": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cable-assembly-unresolved-panel-face",
+    "schema": "relation.schema.json",
+    "valid": true,
+    "reason": "A mated terminal whose bind port is a panel face, not a port entity: the port is null and the authored path remains.",
+    "value": {
+      "kind": "cable_assembly",
+      "id": "Lab.A.harness",
+      "terminals": [
+        {
+          "id": "a",
+          "role": "common",
+          "state": "mated",
+          "bind_port": null,
+          "bind_port_path": "Lab.A.panel.front",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l0"
+            },
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l1"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.leaf.l0",
+            "Lab.A.leaf.l1"
+          ]
+        },
+        {
+          "id": "b0",
+          "role": "branch",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.host0",
+            "bank": "ports",
+            "path": "Lab.A.host0.nic0"
+          },
+          "bind_port_path": "Lab.A.host0.nic0",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.host0",
+              "bank": "ports",
+              "path": "Lab.A.host0.nic0"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.host0.nic0"
+          ]
+        },
+        {
+          "id": "b1",
+          "role": "branch",
+          "state": "unmated"
+        },
+        {
+          "id": "s",
+          "role": "splice",
+          "state": "spliced",
+          "segment_cable_id": "Lab.A.segment"
+        }
+      ],
+      "member_cable_ids": [],
+      "direction": "association",
+      "medium": "fiber",
+      "resources": [],
+      "evidence": {
+        "category": "modeled",
+        "source_refs": [
+          {
+            "uri": "file:///project/machine.structure.yaml",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "selector": {
+              "collection": "internal_topology.instances",
+              "index": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cable-assembly-mated-without-authored-path",
+    "schema": "relation.schema.json",
+    "valid": false,
+    "reason": "A mated assembly terminal keeps its authored bind port path, even when the port resolves.",
+    "value": {
+      "kind": "cable_assembly",
+      "id": "Lab.A.harness",
+      "terminals": [
+        {
+          "id": "a",
+          "role": "common",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.leaf",
+            "bank": "ports",
+            "path": "Lab.A.leaf.l0"
+          },
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l0"
+            },
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l1"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.leaf.l0",
+            "Lab.A.leaf.l1"
+          ]
+        },
+        {
+          "id": "b0",
+          "role": "branch",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.host0",
+            "bank": "ports",
+            "path": "Lab.A.host0.nic0"
+          },
+          "bind_port_path": "Lab.A.host0.nic0",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.host0",
+              "bank": "ports",
+              "path": "Lab.A.host0.nic0"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.host0.nic0"
+          ]
+        },
+        {
+          "id": "b1",
+          "role": "branch",
+          "state": "unmated"
+        },
+        {
+          "id": "s",
+          "role": "splice",
+          "state": "spliced",
+          "segment_cable_id": "Lab.A.segment"
+        }
+      ],
+      "member_cable_ids": [],
+      "direction": "association",
+      "medium": "fiber",
+      "resources": [],
+      "evidence": {
+        "category": "modeled",
+        "source_refs": [
+          {
+            "uri": "file:///project/machine.structure.yaml",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "selector": {
+              "collection": "internal_topology.instances",
+              "index": 0
+            }
+          }
+        ]
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "cable-assembly-lane-paths-length-mismatch",
+    "schema": "relation.schema.json",
+    "valid": false,
+    "reason": "A mated terminal names one authored lane path per lane port.",
+    "value": {
+      "kind": "cable_assembly",
+      "id": "Lab.A.harness",
+      "terminals": [
+        {
+          "id": "a",
+          "role": "common",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.leaf",
+            "bank": "ports",
+            "path": "Lab.A.leaf.l0"
+          },
+          "bind_port_path": "Lab.A.leaf.l0",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l0"
+            },
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l1"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.leaf.l0"
+          ]
+        },
+        {
+          "id": "b0",
+          "role": "branch",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.host0",
+            "bank": "ports",
+            "path": "Lab.A.host0.nic0"
+          },
+          "bind_port_path": "Lab.A.host0.nic0",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.host0",
+              "bank": "ports",
+              "path": "Lab.A.host0.nic0"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.host0.nic0"
+          ]
+        },
+        {
+          "id": "b1",
+          "role": "branch",
+          "state": "unmated"
+        },
+        {
+          "id": "s",
+          "role": "splice",
+          "state": "spliced",
+          "segment_cable_id": "Lab.A.segment"
+        }
+      ],
+      "member_cable_ids": [],
+      "direction": "association",
+      "medium": "fiber",
+      "resources": [],
+      "evidence": {
+        "category": "modeled",
+        "source_refs": [
+          {
+            "uri": "file:///project/machine.structure.yaml",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "selector": {
+              "collection": "internal_topology.instances",
+              "index": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "cable-assembly-resolved-port-path-mismatch",
+    "schema": "relation.schema.json",
+    "valid": false,
+    "reason": "A resolved bind or lane port is the port at its authored path.",
+    "value": {
+      "kind": "cable_assembly",
+      "id": "Lab.A.harness",
+      "terminals": [
+        {
+          "id": "a",
+          "role": "common",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.leaf",
+            "bank": "ports",
+            "path": "Lab.A.leaf.l0"
+          },
+          "bind_port_path": "Lab.A.leaf.l0",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l0"
+            },
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.leaf",
+              "bank": "ports",
+              "path": "Lab.A.leaf.l1"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.leaf.l0",
+            "Lab.A.leaf.l1"
+          ]
+        },
+        {
+          "id": "b0",
+          "role": "branch",
+          "state": "mated",
+          "bind_port": {
+            "kind": "fabric_port",
+            "device_path": "Lab.A.host0",
+            "bank": "ports",
+            "path": "Lab.A.host0.nic0"
+          },
+          "bind_port_path": "Lab.A.host0.nic1",
+          "lane_ports": [
+            {
+              "kind": "fabric_port",
+              "device_path": "Lab.A.host0",
+              "bank": "ports",
+              "path": "Lab.A.host0.nic0"
+            }
+          ],
+          "lane_port_paths": [
+            "Lab.A.host0.nic0"
+          ]
+        },
+        {
+          "id": "b1",
+          "role": "branch",
+          "state": "unmated"
+        },
+        {
+          "id": "s",
+          "role": "splice",
+          "state": "spliced",
+          "segment_cable_id": "Lab.A.segment"
+        }
+      ],
+      "member_cable_ids": [],
+      "direction": "association",
+      "medium": "fiber",
+      "resources": [],
+      "evidence": {
+        "category": "modeled",
+        "source_refs": [
+          {
+            "uri": "file:///project/machine.structure.yaml",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "selector": {
+              "collection": "internal_topology.instances",
+              "index": 0
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "property-stand-in",
+    "schema": "common.schema.json#/$defs/NodeKindProperty",
+    "valid": true,
+    "reason": "A stand-in value is reported as stand_in with the authored stand-in, never as known.",
+    "value": {
+      "state": "stand_in",
+      "value": "switch",
+      "evidence_index": 0,
+      "stand_in": {
+        "selector": "",
+        "fact": "",
+        "actual": "fixture spine chassis",
+        "reason": "CompuTwin has no part for this chassis"
+      }
+    }
+  },
+  {
+    "id": "length-property-stand-in",
+    "schema": "common.schema.json#/$defs/LengthProperty",
+    "valid": true,
+    "reason": "A stand-in length keeps the unit its known form requires.",
+    "value": {
+      "state": "stand_in",
+      "value": 3.0,
+      "evidence_index": 0,
+      "unit": "m",
+      "stand_in": {
+        "selector": "",
+        "fact": "",
+        "actual": "fixture spine chassis",
+        "reason": "CompuTwin has no part for this chassis"
+      }
+    }
+  },
+  {
+    "id": "length-property-stand-in-without-unit",
+    "schema": "common.schema.json#/$defs/LengthProperty",
+    "valid": false,
+    "reason": "A stand-in length needs the metre unit, as a known length does.",
+    "value": {
+      "state": "stand_in",
+      "value": 3.0,
+      "evidence_index": 0,
+      "stand_in": {
+        "selector": "",
+        "fact": "",
+        "actual": "fixture spine chassis",
+        "reason": "CompuTwin has no part for this chassis"
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "property-stand-in-missing-actual",
+    "schema": "common.schema.json#/$defs/Property",
+    "valid": false,
+    "reason": "A stand-in names the real part it substitutes for.",
+    "value": {
+      "state": "stand_in",
+      "value": "switch",
+      "evidence_index": 0,
+      "stand_in": {
+        "selector": "",
+        "fact": "",
+        "reason": "CompuTwin has no part for this chassis"
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "property-known-with-stand-in",
+    "schema": "common.schema.json#/$defs/Property",
+    "valid": false,
+    "reason": "A known value cannot carry a stand-in.",
+    "value": {
+      "state": "known",
+      "value": 2,
+      "evidence_index": 0,
+      "stand_in": {
+        "selector": "",
+        "fact": "",
+        "actual": "fixture spine chassis",
+        "reason": "CompuTwin has no part for this chassis"
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-description-stand-in-and-unknown-groups",
+    "schema": "target-description.schema.json",
+    "valid": true,
+    "reason": "A description with a stand-in specification group, an unmodeled internal group, stand-ins and omissions.",
+    "value": {
+      "format": "computwin.target-description.v1",
+      "version": 1,
+      "query_contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "target-1",
+        "snapshot_id": "snapshot-1",
+        "fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10"
+      },
+      "source": {
+        "kind": "system_model",
+        "version": "1",
+        "uri": "file:///project/system-model.json",
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "engine": {
+        "version": "0.1.0",
+        "build_id": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 1,
+        "internal_components": 8
+      },
+      "dependencies": {
+        "count": 2,
+        "query_tool": "computwin_list_dependencies"
+      },
+      "hardware_groups": [
+        {
+          "entity_kind": "device",
+          "count": 1,
+          "example": {
+            "entity": {
+              "kind": "device",
+              "path": "spine"
+            },
+            "label": "spine",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "node_kind": "switch",
+            "configured_gpu_count": null,
+            "capacity_bytes": null
+          },
+          "specification": {
+            "state": "stand_in",
+            "id": "illustrative.spine16.v1",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "definition": {
+              "id": "illustrative.spine16.v1",
+              "kind": "switch"
+            }
+          }
+        },
+        {
+          "entity_kind": "internal_component",
+          "count": 8,
+          "example": {
+            "entity": {
+              "kind": "internal_component",
+              "owner_path": "host",
+              "component_id": "hardware/cpu_a"
+            },
+            "label": "hardware/cpu_a",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "component_kind": "cpu",
+            "core_count": null,
+            "capacity_bytes": null,
+            "pcie": null,
+            "logical_forwarding": null,
+            "port_count": 0,
+            "port_modes": {}
+          },
+          "specification": {
+            "state": "unknown",
+            "id": null,
+            "reason": "not_modeled"
+          }
+        }
+      ],
+      "runtime": {
+        "state": "unknown",
+        "reason": "no verified runtime contract supplied"
+      },
+      "stand_ins": {
+        "entries": 1,
+        "instance_facts": 1,
+        "components": 1,
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "selector": "",
+                "facts": [
+                  {
+                    "fact": "",
+                    "display": "(whole component)",
+                    "authored": "{12 fields}"
+                  }
+                ],
+                "actual": "fixture spine chassis",
+                "reason": "CompuTwin has no part for this chassis"
+              }
+            ]
+          }
+        ]
+      },
+      "omissions": {
+        "parts": 2,
+        "components": 1,
+        "totals": [
+          {
+            "part": "fan tray",
+            "quantity": 2
+          }
+        ],
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "part": "fan tray",
+                "quantity": 2,
+                "total": 2,
+                "reason": "fans are not modeled"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "target-description-without-runtime",
+    "schema": "target-description.schema.json",
+    "valid": false,
+    "reason": "Runtime state is always stated, even when unknown.",
+    "value": {
+      "format": "computwin.target-description.v1",
+      "version": 1,
+      "query_contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "target-1",
+        "snapshot_id": "snapshot-1",
+        "fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10"
+      },
+      "source": {
+        "kind": "system_model",
+        "version": "1",
+        "uri": "file:///project/system-model.json",
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "engine": {
+        "version": "0.1.0",
+        "build_id": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 1,
+        "internal_components": 8
+      },
+      "dependencies": {
+        "count": 2,
+        "query_tool": "computwin_list_dependencies"
+      },
+      "hardware_groups": [
+        {
+          "entity_kind": "device",
+          "count": 1,
+          "example": {
+            "entity": {
+              "kind": "device",
+              "path": "spine"
+            },
+            "label": "spine",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "node_kind": "switch",
+            "configured_gpu_count": null,
+            "capacity_bytes": null
+          },
+          "specification": {
+            "state": "stand_in",
+            "id": "illustrative.spine16.v1",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "definition": {
+              "id": "illustrative.spine16.v1",
+              "kind": "switch"
+            }
+          }
+        },
+        {
+          "entity_kind": "internal_component",
+          "count": 8,
+          "example": {
+            "entity": {
+              "kind": "internal_component",
+              "owner_path": "host",
+              "component_id": "hardware/cpu_a"
+            },
+            "label": "hardware/cpu_a",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "component_kind": "cpu",
+            "core_count": null,
+            "capacity_bytes": null,
+            "pcie": null,
+            "logical_forwarding": null,
+            "port_count": 0,
+            "port_modes": {}
+          },
+          "specification": {
+            "state": "unknown",
+            "id": null,
+            "reason": "not_modeled"
+          }
+        }
+      ],
+      "stand_ins": {
+        "entries": 1,
+        "instance_facts": 1,
+        "components": 1,
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "selector": "",
+                "facts": [
+                  {
+                    "fact": "",
+                    "display": "(whole component)",
+                    "authored": "{12 fields}"
+                  }
+                ],
+                "actual": "fixture spine chassis",
+                "reason": "CompuTwin has no part for this chassis"
+              }
+            ]
+          }
+        ]
+      },
+      "omissions": {
+        "parts": 2,
+        "components": 1,
+        "totals": [
+          {
+            "part": "fan tray",
+            "quantity": 2
+          }
+        ],
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "part": "fan tray",
+                "quantity": 2,
+                "total": 2,
+                "reason": "fans are not modeled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-description-other-version",
+    "schema": "target-description.schema.json",
+    "valid": false,
+    "reason": "Only version 1 of the description is accepted.",
+    "value": {
+      "format": "computwin.target-description.v1",
+      "version": 2,
+      "query_contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "target-1",
+        "snapshot_id": "snapshot-1",
+        "fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10"
+      },
+      "source": {
+        "kind": "system_model",
+        "version": "1",
+        "uri": "file:///project/system-model.json",
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "engine": {
+        "version": "0.1.0",
+        "build_id": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 1,
+        "internal_components": 8
+      },
+      "dependencies": {
+        "count": 2,
+        "query_tool": "computwin_list_dependencies"
+      },
+      "hardware_groups": [
+        {
+          "entity_kind": "device",
+          "count": 1,
+          "example": {
+            "entity": {
+              "kind": "device",
+              "path": "spine"
+            },
+            "label": "spine",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "node_kind": "switch",
+            "configured_gpu_count": null,
+            "capacity_bytes": null
+          },
+          "specification": {
+            "state": "stand_in",
+            "id": "illustrative.spine16.v1",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "definition": {
+              "id": "illustrative.spine16.v1",
+              "kind": "switch"
+            }
+          }
+        },
+        {
+          "entity_kind": "internal_component",
+          "count": 8,
+          "example": {
+            "entity": {
+              "kind": "internal_component",
+              "owner_path": "host",
+              "component_id": "hardware/cpu_a"
+            },
+            "label": "hardware/cpu_a",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "component_kind": "cpu",
+            "core_count": null,
+            "capacity_bytes": null,
+            "pcie": null,
+            "logical_forwarding": null,
+            "port_count": 0,
+            "port_modes": {}
+          },
+          "specification": {
+            "state": "unknown",
+            "id": null,
+            "reason": "not_modeled"
+          }
+        }
+      ],
+      "runtime": {
+        "state": "unknown",
+        "reason": "no verified runtime contract supplied"
+      },
+      "stand_ins": {
+        "entries": 1,
+        "instance_facts": 1,
+        "components": 1,
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "selector": "",
+                "facts": [
+                  {
+                    "fact": "",
+                    "display": "(whole component)",
+                    "authored": "{12 fields}"
+                  }
+                ],
+                "actual": "fixture spine chassis",
+                "reason": "CompuTwin has no part for this chassis"
+              }
+            ]
+          }
+        ]
+      },
+      "omissions": {
+        "parts": 2,
+        "components": 1,
+        "totals": [
+          {
+            "part": "fan tray",
+            "quantity": 2
+          }
+        ],
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "part": "fan tray",
+                "quantity": 2,
+                "total": 2,
+                "reason": "fans are not modeled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-description-known-group-without-definition",
+    "schema": "target-description.schema.json",
+    "valid": false,
+    "reason": "A known or stand-in specification carries its definition and digest.",
+    "value": {
+      "format": "computwin.target-description.v1",
+      "version": 1,
+      "query_contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "target-1",
+        "snapshot_id": "snapshot-1",
+        "fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10"
+      },
+      "source": {
+        "kind": "system_model",
+        "version": "1",
+        "uri": "file:///project/system-model.json",
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "engine": {
+        "version": "0.1.0",
+        "build_id": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 1,
+        "internal_components": 8
+      },
+      "dependencies": {
+        "count": 2,
+        "query_tool": "computwin_list_dependencies"
+      },
+      "hardware_groups": [
+        {
+          "entity_kind": "device",
+          "count": 1,
+          "example": {
+            "entity": {
+              "kind": "device",
+              "path": "spine"
+            },
+            "label": "spine",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "node_kind": "switch",
+            "configured_gpu_count": null,
+            "capacity_bytes": null
+          },
+          "specification": {
+            "state": "stand_in",
+            "id": "illustrative.spine16.v1",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+          }
+        },
+        {
+          "entity_kind": "internal_component",
+          "count": 8,
+          "example": {
+            "entity": {
+              "kind": "internal_component",
+              "owner_path": "host",
+              "component_id": "hardware/cpu_a"
+            },
+            "label": "hardware/cpu_a",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "component_kind": "cpu",
+            "core_count": null,
+            "capacity_bytes": null,
+            "pcie": null,
+            "logical_forwarding": null,
+            "port_count": 0,
+            "port_modes": {}
+          },
+          "specification": {
+            "state": "unknown",
+            "id": null,
+            "reason": "not_modeled"
+          }
+        }
+      ],
+      "runtime": {
+        "state": "unknown",
+        "reason": "no verified runtime contract supplied"
+      },
+      "stand_ins": {
+        "entries": 1,
+        "instance_facts": 1,
+        "components": 1,
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "selector": "",
+                "facts": [
+                  {
+                    "fact": "",
+                    "display": "(whole component)",
+                    "authored": "{12 fields}"
+                  }
+                ],
+                "actual": "fixture spine chassis",
+                "reason": "CompuTwin has no part for this chassis"
+              }
+            ]
+          }
+        ]
+      },
+      "omissions": {
+        "parts": 2,
+        "components": 1,
+        "totals": [
+          {
+            "part": "fan tray",
+            "quantity": 2
+          }
+        ],
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "part": "fan tray",
+                "quantity": 2,
+                "total": 2,
+                "reason": "fans are not modeled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-description-unlisted-field",
+    "schema": "target-description.schema.json",
+    "valid": false,
+    "reason": "The description is closed; an unlisted field is rejected.",
+    "value": {
+      "format": "computwin.target-description.v1",
+      "version": 1,
+      "query_contract_version": 1,
+      "status": "ok",
+      "snapshot": {
+        "session_id": "target-1",
+        "snapshot_id": "snapshot-1",
+        "fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10"
+      },
+      "source": {
+        "kind": "system_model",
+        "version": "1",
+        "uri": "file:///project/system-model.json",
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "engine": {
+        "version": "0.1.0",
+        "build_id": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "validation": {
+        "decode": "passed",
+        "identities": "passed",
+        "full_report": "not_run"
+      },
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "coverage": {
+        "internal_topology": "modeled",
+        "runtime": "not_observed"
+      },
+      "summary": {
+        "devices": 1,
+        "internal_components": 8
+      },
+      "dependencies": {
+        "count": 2,
+        "query_tool": "computwin_list_dependencies"
+      },
+      "hardware_groups": [
+        {
+          "entity_kind": "device",
+          "count": 1,
+          "example": {
+            "entity": {
+              "kind": "device",
+              "path": "spine"
+            },
+            "label": "spine",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "node_kind": "switch",
+            "configured_gpu_count": null,
+            "capacity_bytes": null
+          },
+          "specification": {
+            "state": "stand_in",
+            "id": "illustrative.spine16.v1",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "definition": {
+              "id": "illustrative.spine16.v1",
+              "kind": "switch"
+            }
+          }
+        },
+        {
+          "entity_kind": "internal_component",
+          "count": 8,
+          "example": {
+            "entity": {
+              "kind": "internal_component",
+              "owner_path": "host",
+              "component_id": "hardware/cpu_a"
+            },
+            "label": "hardware/cpu_a",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "component_kind": "cpu",
+            "core_count": null,
+            "capacity_bytes": null,
+            "pcie": null,
+            "logical_forwarding": null,
+            "port_count": 0,
+            "port_modes": {}
+          },
+          "specification": {
+            "state": "unknown",
+            "id": null,
+            "reason": "not_modeled"
+          }
+        }
+      ],
+      "runtime": {
+        "state": "unknown",
+        "reason": "no verified runtime contract supplied"
+      },
+      "stand_ins": {
+        "entries": 1,
+        "instance_facts": 1,
+        "components": 1,
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "selector": "",
+                "facts": [
+                  {
+                    "fact": "",
+                    "display": "(whole component)",
+                    "authored": "{12 fields}"
+                  }
+                ],
+                "actual": "fixture spine chassis",
+                "reason": "CompuTwin has no part for this chassis"
+              }
+            ]
+          }
+        ]
+      },
+      "omissions": {
+        "parts": 2,
+        "components": 1,
+        "totals": [
+          {
+            "part": "fan tray",
+            "quantity": 2
+          }
+        ],
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "part": "fan tray",
+                "quantity": 2,
+                "total": 2,
+                "reason": "fans are not modeled"
+              }
+            ]
+          }
+        ]
+      },
+      "contract_version": true
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-brief-stand-in-and-evidence",
+    "schema": "target-brief.schema.json",
+    "valid": true,
+    "reason": "A brief with a stand-in group and the evidence receipt from --evidence-output.",
+    "value": {
+      "format": "computwin.target-programming-brief.v1",
+      "version": 1,
+      "snapshot": {
+        "session_id": "target-1",
+        "snapshot_id": "snapshot-1",
+        "fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10"
+      },
+      "source": {
+        "kind": "system_model",
+        "version": "1",
+        "uri": "file:///project/system-model.json",
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "hardware_groups": [
+        {
+          "entity_kind": "device",
+          "count": 1,
+          "example": {
+            "entity": {
+              "kind": "device",
+              "path": "spine"
+            },
+            "label": "spine",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "node_kind": "switch",
+            "configured_gpu_count": null,
+            "capacity_bytes": null
+          },
+          "specification": {
+            "state": "stand_in",
+            "id": "illustrative.spine16.v1",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "definition": {
+              "id": "illustrative.spine16.v1",
+              "kind": "switch"
+            }
+          }
+        },
+        {
+          "entity_kind": "internal_component",
+          "count": 8,
+          "example": {
+            "entity": {
+              "kind": "internal_component",
+              "owner_path": "host",
+              "component_id": "hardware/cpu_a"
+            },
+            "label": "hardware/cpu_a",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "component_kind": "cpu",
+            "core_count": null,
+            "capacity_bytes": null,
+            "pcie": null,
+            "logical_forwarding": null,
+            "port_count": 0,
+            "port_modes": {}
+          },
+          "specification": {
+            "state": "unknown",
+            "id": null,
+            "reason": "not_modeled"
+          }
+        }
+      ],
+      "runtime": {
+        "state": "unknown",
+        "reason": "no verified runtime contract supplied"
+      },
+      "stand_ins": {
+        "entries": 1,
+        "instance_facts": 1,
+        "components": 1,
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "selector": "",
+                "facts": [
+                  {
+                    "fact": "",
+                    "display": "(whole component)",
+                    "authored": "{12 fields}"
+                  }
+                ],
+                "actual": "fixture spine chassis",
+                "reason": "CompuTwin has no part for this chassis"
+              }
+            ]
+          }
+        ]
+      },
+      "omissions": {
+        "parts": 2,
+        "components": 1,
+        "totals": [
+          {
+            "part": "fan tray",
+            "quantity": 2
+          }
+        ],
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "part": "fan tray",
+                "quantity": 2,
+                "total": 2,
+                "reason": "fans are not modeled"
+              }
+            ]
+          }
+        ]
+      },
+      "evidence": {
+        "format": "computwin.target-evidence.v1",
+        "version": 1,
+        "complete": true,
+        "path": "/project/evidence.json",
+        "original_uri": "file:///private/tmp/materialized-source.json",
+        "snapshot_fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10",
+        "bytes": 32742,
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      }
+    }
+  },
+  {
+    "id": "target-brief-other-version",
+    "schema": "target-brief.schema.json",
+    "valid": false,
+    "reason": "Only version 1 of the brief is accepted.",
+    "value": {
+      "format": "computwin.target-programming-brief.v1",
+      "version": 2,
+      "snapshot": {
+        "session_id": "target-1",
+        "snapshot_id": "snapshot-1",
+        "fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10"
+      },
+      "source": {
+        "kind": "system_model",
+        "version": "1",
+        "uri": "file:///project/system-model.json",
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "hardware_groups": [
+        {
+          "entity_kind": "device",
+          "count": 1,
+          "example": {
+            "entity": {
+              "kind": "device",
+              "path": "spine"
+            },
+            "label": "spine",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "node_kind": "switch",
+            "configured_gpu_count": null,
+            "capacity_bytes": null
+          },
+          "specification": {
+            "state": "stand_in",
+            "id": "illustrative.spine16.v1",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "definition": {
+              "id": "illustrative.spine16.v1",
+              "kind": "switch"
+            }
+          }
+        },
+        {
+          "entity_kind": "internal_component",
+          "count": 8,
+          "example": {
+            "entity": {
+              "kind": "internal_component",
+              "owner_path": "host",
+              "component_id": "hardware/cpu_a"
+            },
+            "label": "hardware/cpu_a",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "component_kind": "cpu",
+            "core_count": null,
+            "capacity_bytes": null,
+            "pcie": null,
+            "logical_forwarding": null,
+            "port_count": 0,
+            "port_modes": {}
+          },
+          "specification": {
+            "state": "unknown",
+            "id": null,
+            "reason": "not_modeled"
+          }
+        }
+      ],
+      "runtime": {
+        "state": "unknown",
+        "reason": "no verified runtime contract supplied"
+      },
+      "stand_ins": {
+        "entries": 1,
+        "instance_facts": 1,
+        "components": 1,
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "selector": "",
+                "facts": [
+                  {
+                    "fact": "",
+                    "display": "(whole component)",
+                    "authored": "{12 fields}"
+                  }
+                ],
+                "actual": "fixture spine chassis",
+                "reason": "CompuTwin has no part for this chassis"
+              }
+            ]
+          }
+        ]
+      },
+      "omissions": {
+        "parts": 2,
+        "components": 1,
+        "totals": [
+          {
+            "part": "fan tray",
+            "quantity": 2
+          }
+        ],
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "part": "fan tray",
+                "quantity": 2,
+                "total": 2,
+                "reason": "fans are not modeled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-brief-unknown-specification-state",
+    "schema": "target-brief.schema.json",
+    "valid": false,
+    "reason": "Specification state is known, stand_in or unknown.",
+    "value": {
+      "format": "computwin.target-programming-brief.v1",
+      "version": 1,
+      "snapshot": {
+        "session_id": "target-1",
+        "snapshot_id": "snapshot-1",
+        "fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10"
+      },
+      "source": {
+        "kind": "system_model",
+        "version": "1",
+        "uri": "file:///project/system-model.json",
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "hardware_groups": [
+        {
+          "entity_kind": "device",
+          "count": 1,
+          "example": {
+            "entity": {
+              "kind": "device",
+              "path": "spine"
+            },
+            "label": "spine",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "node_kind": "switch",
+            "configured_gpu_count": null,
+            "capacity_bytes": null
+          },
+          "specification": {
+            "state": "substitute",
+            "id": "illustrative.spine16.v1",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "definition": {
+              "id": "illustrative.spine16.v1",
+              "kind": "switch"
+            }
+          }
+        },
+        {
+          "entity_kind": "internal_component",
+          "count": 8,
+          "example": {
+            "entity": {
+              "kind": "internal_component",
+              "owner_path": "host",
+              "component_id": "hardware/cpu_a"
+            },
+            "label": "hardware/cpu_a",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "component_kind": "cpu",
+            "core_count": null,
+            "capacity_bytes": null,
+            "pcie": null,
+            "logical_forwarding": null,
+            "port_count": 0,
+            "port_modes": {}
+          },
+          "specification": {
+            "state": "unknown",
+            "id": null,
+            "reason": "not_modeled"
+          }
+        }
+      ],
+      "runtime": {
+        "state": "unknown",
+        "reason": "no verified runtime contract supplied"
+      },
+      "stand_ins": {
+        "entries": 1,
+        "instance_facts": 1,
+        "components": 1,
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "selector": "",
+                "facts": [
+                  {
+                    "fact": "",
+                    "display": "(whole component)",
+                    "authored": "{12 fields}"
+                  }
+                ],
+                "actual": "fixture spine chassis",
+                "reason": "CompuTwin has no part for this chassis"
+              }
+            ]
+          }
+        ]
+      },
+      "omissions": {
+        "parts": 2,
+        "components": 1,
+        "totals": [
+          {
+            "part": "fan tray",
+            "quantity": 2
+          }
+        ],
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "part": "fan tray",
+                "quantity": 2,
+                "total": 2,
+                "reason": "fans are not modeled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-brief-device-group-with-component-facts",
+    "schema": "target-brief.schema.json",
+    "valid": false,
+    "reason": "Group facts follow the group's entity kind.",
+    "value": {
+      "format": "computwin.target-programming-brief.v1",
+      "version": 1,
+      "snapshot": {
+        "session_id": "target-1",
+        "snapshot_id": "snapshot-1",
+        "fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10"
+      },
+      "source": {
+        "kind": "system_model",
+        "version": "1",
+        "uri": "file:///project/system-model.json",
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "hardware_groups": [
+        {
+          "entity_kind": "device",
+          "count": 1,
+          "example": {
+            "entity": {
+              "kind": "device",
+              "path": "spine"
+            },
+            "label": "spine",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "component_kind": "cpu",
+            "core_count": null,
+            "capacity_bytes": null,
+            "pcie": null,
+            "logical_forwarding": null,
+            "port_count": 0,
+            "port_modes": {}
+          },
+          "specification": {
+            "state": "stand_in",
+            "id": "illustrative.spine16.v1",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "definition": {
+              "id": "illustrative.spine16.v1",
+              "kind": "switch"
+            }
+          }
+        },
+        {
+          "entity_kind": "internal_component",
+          "count": 8,
+          "example": {
+            "entity": {
+              "kind": "internal_component",
+              "owner_path": "host",
+              "component_id": "hardware/cpu_a"
+            },
+            "label": "hardware/cpu_a",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "component_kind": "cpu",
+            "core_count": null,
+            "capacity_bytes": null,
+            "pcie": null,
+            "logical_forwarding": null,
+            "port_count": 0,
+            "port_modes": {}
+          },
+          "specification": {
+            "state": "unknown",
+            "id": null,
+            "reason": "not_modeled"
+          }
+        }
+      ],
+      "runtime": {
+        "state": "unknown",
+        "reason": "no verified runtime contract supplied"
+      },
+      "stand_ins": {
+        "entries": 1,
+        "instance_facts": 1,
+        "components": 1,
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "selector": "",
+                "facts": [
+                  {
+                    "fact": "",
+                    "display": "(whole component)",
+                    "authored": "{12 fields}"
+                  }
+                ],
+                "actual": "fixture spine chassis",
+                "reason": "CompuTwin has no part for this chassis"
+              }
+            ]
+          }
+        ]
+      },
+      "omissions": {
+        "parts": 2,
+        "components": 1,
+        "totals": [
+          {
+            "part": "fan tray",
+            "quantity": 2
+          }
+        ],
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "part": "fan tray",
+                "quantity": 2,
+                "total": 2,
+                "reason": "fans are not modeled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-brief-empty-group",
+    "schema": "target-brief.schema.json",
+    "valid": false,
+    "reason": "A group counts at least one entity.",
+    "value": {
+      "format": "computwin.target-programming-brief.v1",
+      "version": 1,
+      "snapshot": {
+        "session_id": "target-1",
+        "snapshot_id": "snapshot-1",
+        "fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10"
+      },
+      "source": {
+        "kind": "system_model",
+        "version": "1",
+        "uri": "file:///project/system-model.json",
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "hardware_groups": [
+        {
+          "entity_kind": "device",
+          "count": 0,
+          "example": {
+            "entity": {
+              "kind": "device",
+              "path": "spine"
+            },
+            "label": "spine",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "node_kind": "switch",
+            "configured_gpu_count": null,
+            "capacity_bytes": null
+          },
+          "specification": {
+            "state": "stand_in",
+            "id": "illustrative.spine16.v1",
+            "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+            "definition": {
+              "id": "illustrative.spine16.v1",
+              "kind": "switch"
+            }
+          }
+        },
+        {
+          "entity_kind": "internal_component",
+          "count": 8,
+          "example": {
+            "entity": {
+              "kind": "internal_component",
+              "owner_path": "host",
+              "component_id": "hardware/cpu_a"
+            },
+            "label": "hardware/cpu_a",
+            "source_refs": [
+              {
+                "uri": "file:///project/materialized-source.json",
+                "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6",
+                "selector": {
+                  "collection": "materialized.devices",
+                  "index": 0
+                }
+              }
+            ]
+          },
+          "facts": {
+            "component_kind": "cpu",
+            "core_count": null,
+            "capacity_bytes": null,
+            "pcie": null,
+            "logical_forwarding": null,
+            "port_count": 0,
+            "port_modes": {}
+          },
+          "specification": {
+            "state": "unknown",
+            "id": null,
+            "reason": "not_modeled"
+          }
+        }
+      ],
+      "runtime": {
+        "state": "unknown",
+        "reason": "no verified runtime contract supplied"
+      },
+      "stand_ins": {
+        "entries": 1,
+        "instance_facts": 1,
+        "components": 1,
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "selector": "",
+                "facts": [
+                  {
+                    "fact": "",
+                    "display": "(whole component)",
+                    "authored": "{12 fields}"
+                  }
+                ],
+                "actual": "fixture spine chassis",
+                "reason": "CompuTwin has no part for this chassis"
+              }
+            ]
+          }
+        ]
+      },
+      "omissions": {
+        "parts": 2,
+        "components": 1,
+        "totals": [
+          {
+            "part": "fan tray",
+            "quantity": 2
+          }
+        ],
+        "specifications": [
+          {
+            "specification_id": "illustrative.spine16.v1",
+            "instances": 1,
+            "example_instance": "spine",
+            "entries": [
+              {
+                "part": "fan tray",
+                "quantity": 2,
+                "total": 2,
+                "reason": "fans are not modeled"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-export-receipt-with-evidence",
+    "schema": "target-export-receipt.schema.json",
+    "valid": true,
+    "reason": "The export receipt names the published evidence copy.",
+    "value": {
+      "format": "computwin.target-export-jsonl.v1",
+      "version": 1,
+      "query_contract_version": 1,
+      "complete": true,
+      "path": "/project/export.jsonl",
+      "snapshot_fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10",
+      "kinds": [
+        "device",
+        "relation"
+      ],
+      "bytes": 87265,
+      "records": 27,
+      "sha256": "9c6331f652c07e233eaafa1cfaa16e4a013958d4f207f3072e03ed4b6b42d647",
+      "evidence": {
+        "path": "/project/export.jsonl.evidence.json",
+        "uri": "file:///project/export.jsonl.evidence.json",
+        "bytes": 32742,
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      }
+    }
+  },
+  {
+    "id": "target-export-receipt-without-evidence",
+    "schema": "target-export-receipt.schema.json",
+    "valid": false,
+    "reason": "The export receipt always publishes the evidence its source references name.",
+    "value": {
+      "format": "computwin.target-export-jsonl.v1",
+      "version": 1,
+      "query_contract_version": 1,
+      "complete": true,
+      "path": "/project/export.jsonl",
+      "snapshot_fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10",
+      "kinds": [
+        "device",
+        "relation"
+      ],
+      "bytes": 87265,
+      "records": 27,
+      "sha256": "9c6331f652c07e233eaafa1cfaa16e4a013958d4f207f3072e03ed4b6b42d647"
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-export-receipt-other-version",
+    "schema": "target-export-receipt.schema.json",
+    "valid": false,
+    "reason": "Only version 1 of the export receipt is accepted.",
+    "value": {
+      "format": "computwin.target-export-jsonl.v1",
+      "version": 2,
+      "query_contract_version": 1,
+      "complete": true,
+      "path": "/project/export.jsonl",
+      "snapshot_fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10",
+      "kinds": [
+        "device",
+        "relation"
+      ],
+      "bytes": 87265,
+      "records": 27,
+      "sha256": "9c6331f652c07e233eaafa1cfaa16e4a013958d4f207f3072e03ed4b6b42d647",
+      "evidence": {
+        "path": "/project/export.jsonl.evidence.json",
+        "uri": "file:///project/export.jsonl.evidence.json",
+        "bytes": 32742,
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-export-receipt-unknown-kind",
+    "schema": "target-export-receipt.schema.json",
+    "valid": false,
+    "reason": "Only exportable entity kinds and relations are named.",
+    "value": {
+      "format": "computwin.target-export-jsonl.v1",
+      "version": 1,
+      "query_contract_version": 1,
+      "complete": true,
+      "path": "/project/export.jsonl",
+      "snapshot_fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10",
+      "kinds": [
+        "switch"
+      ],
+      "bytes": 87265,
+      "records": 27,
+      "sha256": "9c6331f652c07e233eaafa1cfaa16e4a013958d4f207f3072e03ed4b6b42d647",
+      "evidence": {
+        "path": "/project/export.jsonl.evidence.json",
+        "uri": "file:///project/export.jsonl.evidence.json",
+        "bytes": 32742,
+        "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      }
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-evidence-receipt",
+    "schema": "target-evidence-receipt.schema.json",
+    "valid": true,
+    "reason": "The evidence receipt with the original and copied evidence identity.",
+    "value": {
+      "format": "computwin.target-evidence.v1",
+      "version": 1,
+      "complete": true,
+      "path": "/project/evidence.json",
+      "original_uri": "file:///private/tmp/materialized-source.json",
+      "snapshot_fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10",
+      "bytes": 32742,
+      "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+    }
+  },
+  {
+    "id": "target-evidence-receipt-bare-digest",
+    "schema": "target-evidence-receipt.schema.json",
+    "valid": false,
+    "reason": "The evidence digest carries its sha256: prefix.",
+    "value": {
+      "format": "computwin.target-evidence.v1",
+      "version": 1,
+      "complete": true,
+      "path": "/project/evidence.json",
+      "original_uri": "file:///private/tmp/materialized-source.json",
+      "snapshot_fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10",
+      "bytes": 32742,
+      "sha256": "1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "target-evidence-receipt-incomplete",
+    "schema": "target-evidence-receipt.schema.json",
+    "valid": false,
+    "reason": "Only complete evidence copies are reported.",
+    "value": {
+      "format": "computwin.target-evidence.v1",
+      "version": 1,
+      "complete": false,
+      "path": "/project/evidence.json",
+      "original_uri": "file:///private/tmp/materialized-source.json",
+      "snapshot_fingerprint": "sha256:7c1aff52a30326492ee6bd32679eae36bf21f6bfc854da307b9cd857ef445a10",
+      "bytes": 32742,
+      "sha256": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "xiao-w3-location-free-materialized-reference",
+    "schema": "common.schema.json#/$defs/SourceReference",
+    "valid": true,
+    "reason": "A reference to the snapshot's materialized evidence may name it by digest alone, with no file location.",
+    "value": {
+      "evidence": "materialized",
+      "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "selector": {
+        "collection": "materialized.devices",
+        "index": 0
+      }
+    }
+  },
+  {
+    "id": "xiao-w3-reference-with-uri-and-evidence",
+    "schema": "common.schema.json#/$defs/SourceReference",
+    "valid": false,
+    "reason": "A reference names a file or the materialized evidence, never both.",
+    "value": {
+      "uri": "file:///capture/model.json",
+      "evidence": "materialized",
+      "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "selector": {
+        "collection": "materialized.devices",
+        "index": 0
+      }
+    }
+  },
+  {
+    "id": "xiao-w3-reference-without-location",
+    "schema": "common.schema.json#/$defs/SourceReference",
+    "valid": false,
+    "reason": "A reference without a file names the materialized evidence explicitly.",
+    "value": {
+      "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "selector": {
+        "collection": "materialized.devices",
+        "index": 0
+      }
+    }
+  },
+  {
+    "id": "xiao-w3-reference-unknown-evidence",
+    "schema": "common.schema.json#/$defs/SourceReference",
+    "valid": false,
+    "reason": "Only the materialized evidence can be referenced without a file.",
+    "value": {
+      "evidence": "scratch",
+      "sha256": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "selector": {
+        "collection": "materialized.devices",
+        "index": 0
+      }
+    }
+  },
+  {
+    "id": "caller-context-full",
+    "schema": "common.schema.json#/$defs/CallerContext",
+    "valid": true,
+    "reason": "A complete caller context document.",
+    "value": {
+      "format": "computwin.caller-context.v1",
+      "isa": "rv32i",
+      "os": "bare metal",
+      "toolchain": "clang 17, ilp32",
+      "memory_interface": "memory-mapped, 32-bit",
+      "communication": "message passing"
+    }
+  },
+  {
+    "id": "caller-context-format-only",
+    "schema": "common.schema.json#/$defs/CallerContext",
+    "valid": true,
+    "reason": "Every claim is optional; the format is required.",
+    "value": {
+      "format": "computwin.caller-context.v1"
+    }
+  },
+  {
+    "id": "caller-context-unknown-field",
+    "schema": "common.schema.json#/$defs/CallerContext",
+    "valid": false,
+    "reason": "Unknown fields are rejected.",
+    "value": {
+      "format": "computwin.caller-context.v1",
+      "cores": 4
+    }
+  },
+  {
+    "id": "caller-context-other-version",
+    "schema": "common.schema.json#/$defs/CallerContext",
+    "valid": false,
+    "reason": "Only computwin.caller-context.v1 is read.",
+    "value": {
+      "format": "computwin.caller-context.v2"
+    }
+  },
+  {
+    "id": "caller-context-empty-claim",
+    "schema": "common.schema.json#/$defs/CallerContext",
+    "valid": false,
+    "reason": "A claim is nonempty text.",
+    "value": {
+      "format": "computwin.caller-context.v1",
+      "isa": ""
+    }
+  },
+  {
+    "id": "caller-context-report-contradiction",
+    "schema": "common.schema.json#/$defs/CallerContextReport",
+    "valid": true,
+    "reason": "A report that names a contradiction; the model fact stands.",
+    "value": {
+      "supplied_by": "caller",
+      "verified": false,
+      "format": "computwin.caller-context.v1",
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "document": {
+        "format": "computwin.caller-context.v1",
+        "isa": "rv32i",
+        "toolchain": "clang 17, ilp32",
+        "memory_interface": "memory-mapped, 32-bit",
+        "communication": "message passing"
+      },
+      "contradictions": [
+        {
+          "field": "isa",
+          "caller_value": "x86_64",
+          "model_value": "rv32i",
+          "model_fact": "runtime.execution.isa",
+          "resolution": "model_fact_stands"
+        }
+      ]
+    }
+  },
+  {
+    "id": "caller-context-report-os-contradiction",
+    "schema": "common.schema.json#/$defs/CallerContextReport",
+    "valid": true,
+    "reason": "A report that names an os contradiction; the model fact stands.",
+    "value": {
+      "supplied_by": "caller",
+      "verified": false,
+      "format": "computwin.caller-context.v1",
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "document": {
+        "format": "computwin.caller-context.v1",
+        "os": "Linux"
+      },
+      "contradictions": [
+        {
+          "field": "os",
+          "caller_value": "Linux",
+          "model_value": "none (bare metal)",
+          "model_fact": "runtime.execution.os",
+          "resolution": "model_fact_stands"
+        }
+      ]
+    }
+  },
+  {
+    "id": "caller-context-report-verified",
+    "schema": "common.schema.json#/$defs/CallerContextReport",
+    "valid": false,
+    "reason": "Caller claims are never marked verified.",
+    "value": {
+      "supplied_by": "caller",
+      "verified": true,
+      "format": "computwin.caller-context.v1",
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "document": {
+        "format": "computwin.caller-context.v1",
+        "isa": "rv32i",
+        "toolchain": "clang 17, ilp32",
+        "memory_interface": "memory-mapped, 32-bit",
+        "communication": "message passing"
+      },
+      "contradictions": [
+        {
+          "field": "isa",
+          "caller_value": "x86_64",
+          "model_value": "rv32i",
+          "model_fact": "runtime.execution.isa",
+          "resolution": "model_fact_stands"
+        }
+      ]
+    }
+  },
+  {
+    "id": "caller-context-report-caller-stands",
+    "schema": "common.schema.json#/$defs/CallerContextReport",
+    "valid": false,
+    "reason": "The model fact stands over a caller claim.",
+    "value": {
+      "supplied_by": "caller",
+      "verified": false,
+      "format": "computwin.caller-context.v1",
+      "sha256": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+      "document": {
+        "format": "computwin.caller-context.v1",
+        "isa": "rv32i",
+        "toolchain": "clang 17, ilp32",
+        "memory_interface": "memory-mapped, 32-bit",
+        "communication": "message passing"
+      },
+      "contradictions": [
+        {
+          "field": "isa",
+          "caller_value": "x86_64",
+          "model_value": "rv32i",
+          "model_fact": "runtime.execution.isa",
+          "resolution": "caller_value_stands"
+        }
+      ]
+    }
+  },
+  {
+    "id": "reachability-domain-identity",
+    "schema": "entity-ref.schema.json",
+    "valid": true,
+    "reason": "A declared reachability domain is identified by its exact name.",
+    "value": {
+      "kind": "reachability_domain",
+      "name": "domain:net_GND"
+    }
+  },
+  {
+    "id": "reachability-domain-empty-name",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "A domain name cannot be empty.",
+    "value": {
+      "kind": "reachability_domain",
+      "name": ""
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "reachability-domain-extra-key",
+    "schema": "entity-ref.schema.json",
+    "valid": false,
+    "reason": "A domain identity has no path.",
+    "value": {
+      "kind": "reachability_domain",
+      "name": "domain:net_GND",
+      "path": "x"
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "list-include-properties-valid",
+    "schema": "list-components.request.schema.json",
+    "valid": true,
+    "reason": "include_properties with a named property filter asks for each item's properties in the page.",
+    "value": {
+      "contract_version": 1,
+      "snapshot": {
+        "session_id": "fixture-session",
+        "snapshot_id": "fixture-snapshot",
+        "fingerprint": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "kinds": [
+        "internal_component"
+      ],
+      "include_properties": true,
+      "properties": [
+        "specification_id",
+        "placement_x_mm"
+      ]
+    }
+  },
+  {
+    "id": "list-properties-empty",
+    "schema": "list-components.request.schema.json",
+    "valid": false,
+    "reason": "A property filter names at least one property.",
+    "value": {
+      "contract_version": 1,
+      "snapshot": {
+        "session_id": "fixture-session",
+        "snapshot_id": "fixture-snapshot",
+        "fingerprint": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "kinds": [
+        "internal_component"
+      ],
+      "include_properties": true,
+      "properties": []
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "list-properties-duplicate",
+    "schema": "list-components.request.schema.json",
+    "valid": false,
+    "reason": "A property filter names each property once.",
+    "value": {
+      "contract_version": 1,
+      "snapshot": {
+        "session_id": "fixture-session",
+        "snapshot_id": "fixture-snapshot",
+        "fingerprint": "sha256:1e5102010105230d82a6388f16f51e1c34bc1121a7c8dcd28ca68eb0349e2af6"
+      },
+      "kinds": [
+        "internal_component"
+      ],
+      "include_properties": true,
+      "properties": [
+        "footprint",
+        "footprint"
+      ]
+    },
+    "failure_stage": "schema"
+  },
+  {
+    "id": "terminal-modes-serial-protocols",
+    "schema": "common.schema.json#/$defs/TerminalModesProperty",
+    "valid": true,
+    "reason": "A serial terminal's modes name open protocol identifiers (RT-ARCH-744), not a closed enum.",
+    "value": {
+      "state": "known",
+      "value": [
+        {
+          "name": "uart",
+          "protocol": "uart"
+        },
+        {
+          "name": "i2c_fast",
+          "protocol": "i2c"
+        }
+      ],
+      "evidence_index": 0
+    }
+  },
+  {
+    "id": "terminal-modes-datacenter-protocol",
+    "schema": "common.schema.json#/$defs/TerminalModesProperty",
+    "valid": true,
+    "reason": "The same property carries the datacenter protocols as ordinary identifiers.",
+    "value": {
+      "state": "known",
+      "value": [
+        {
+          "name": "pcie_gen5_x16",
+          "protocol": "pcie"
+        }
+      ],
+      "evidence_index": 0
+    }
+  },
+  {
+    "id": "terminal-modes-unknown",
+    "schema": "common.schema.json#/$defs/TerminalModesProperty",
+    "valid": true,
+    "reason": "A terminal that states no mode is unknown, not an empty list.",
+    "value": {
+      "state": "unknown",
+      "reason": "not_modeled"
+    }
+  },
+  {
+    "id": "terminal-modes-missing-protocol",
+    "schema": "common.schema.json#/$defs/TerminalModesProperty",
+    "valid": false,
+    "reason": "A mode states its protocol.",
+    "value": {
+      "state": "known",
+      "value": [
+        {
+          "name": "uart"
+        }
+      ],
+      "evidence_index": 0
+    }
+  },
+  {
+    "id": "terminal-modes-empty",
+    "schema": "common.schema.json#/$defs/TerminalModesProperty",
+    "valid": false,
+    "reason": "An empty mode list is stated as unknown.",
+    "value": {
+      "state": "known",
+      "value": [],
+      "evidence_index": 0
+    }
+  }
+]

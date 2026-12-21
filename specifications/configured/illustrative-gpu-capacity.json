@@ -1,0 +1,495 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "illustrative.gpu-capacity.gpu.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Explicit illustrative GPU configuration, not vendor hardware",
+        "reference": "examples/designs/rack-to-chip-illustrative-gpu/design.v",
+        "revision": "1"
+      },
+      "interfaces": {
+        "pcie": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "pcie"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "pcie",
+          "modes": [
+            "pcie4x16"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "pcie4x16",
+          "protocol": "pcie",
+          "generation": 4,
+          "lanes": {
+            "literal": 16
+          }
+        }
+      ],
+      "facts": {
+        "capacity": {
+          "value": {
+            "parameter": "CAPACITY_BYTES"
+          },
+          "unit": "bytes"
+        },
+        "cuda_ordinal": {
+          "value": {
+            "parameter": "ORDINAL"
+          },
+          "unit": "ordinal"
+        }
+      }
+    },
+    {
+      "id": "illustrative.gpu-capacity.computer.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Explicit illustrative GPU configuration, not vendor hardware",
+        "reference": "examples/designs/rack-to-chip-illustrative-gpu/design.v",
+        "revision": "1"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0",
+              "nic1"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "hardware",
+              "sockets[0]",
+              "socket",
+              "nic"
+            ],
+            "interface": "uplink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nic1",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 1,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "hardware",
+              "sockets[1]",
+              "socket",
+              "nic"
+            ],
+            "interface": "uplink",
+            "bit": 0
+          }
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        },
+        "gpu_count": {
+          "value": {
+            "parameter": "GPU_COUNT"
+          },
+          "unit": "count"
+        }
+      },
+      "numa": {
+        "sockets": [
+          {
+            "id": "socket0",
+            "path": [
+              "hardware",
+              "sockets[0]",
+              "socket"
+            ]
+          },
+          {
+            "id": "socket1",
+            "path": [
+              "hardware",
+              "sockets[1]",
+              "socket"
+            ]
+          }
+        ],
+        "domains": [
+          {
+            "id": "domain0",
+            "socket_id": "socket0",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[0]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[1]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[2]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[3]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[4]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[5]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[6]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[7]",
+                  "core"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "dimms[0]",
+                  "dimm"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "dimms[1]",
+                  "dimm"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "dimms[2]",
+                  "dimm"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "dimms[3]",
+                  "dimm"
+                ]
+              }
+            ],
+            "devices": [
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "nic"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "nvme"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[0]",
+                  "socket",
+                  "with_gpu",
+                  "gpu"
+                ],
+                "when": {
+                  "parameter": "GPU_COUNT",
+                  "equals": 2
+                }
+              }
+            ]
+          },
+          {
+            "id": "domain1",
+            "socket_id": "socket1",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[0]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[1]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[2]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[3]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[4]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[5]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[6]",
+                  "core"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "cpu",
+                  "die",
+                  "cores[7]",
+                  "core"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "dimms[0]",
+                  "dimm"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "dimms[1]",
+                  "dimm"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "dimms[2]",
+                  "dimm"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "dimms[3]",
+                  "dimm"
+                ]
+              }
+            ],
+            "devices": [
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "nic"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "nvme"
+                ]
+              },
+              {
+                "path": [
+                  "hardware",
+                  "sockets[1]",
+                  "socket",
+                  "with_gpu",
+                  "gpu"
+                ],
+                "when": {
+                  "parameter": "GPU_COUNT",
+                  "equals": 2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "inventory_complete": true
+    }
+  ]
+}

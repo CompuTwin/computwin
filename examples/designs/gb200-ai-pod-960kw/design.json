@@ -1,0 +1,27 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "include_dirs": [
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/gb200-ai-pod-960kw.json",
+    "../../../specifications/nvidia/nvl72.json",
+    "../../../specifications/configured/gb200-ai-pod-960kw-plane-intent.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {},
+  "resource_budgets": {
+    "constraint_seconds": 300,
+    "resolution_seconds": 1400
+  }
+}

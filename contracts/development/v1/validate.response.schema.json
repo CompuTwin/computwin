@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/validate.response.schema.json",
+  "title": "validate structured result",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "status": {
+          "const": "ok"
+        },
+        "snapshot": {
+          "$ref": "common.schema.json#/$defs/SnapshotRefOutput"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/Source"
+        },
+        "authority": {
+          "$ref": "common.schema.json#/$defs/Authority"
+        },
+        "coverage": {
+          "$ref": "common.schema.json#/$defs/Coverage"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "check_name": {
+                "$ref": "common.schema.json#/$defs/Identifier"
+              },
+              "severity": {
+                "enum": [
+                  "error",
+                  "warning",
+                  "info"
+                ]
+              },
+              "stage": {
+                "enum": [
+                  "structure",
+                  "graph",
+                  "proof"
+                ]
+              },
+              "passed": {
+                "type": "boolean"
+              },
+              "message": {
+                "$ref": "common.schema.json#/$defs/Identifier"
+              },
+              "occurrences": {
+                "$ref": "common.schema.json#/$defs/SafeCount",
+                "minimum": 1
+              },
+              "source_refs": {
+                "type": "array",
+                "items": {
+                  "$ref": "common.schema.json#/$defs/SourceReference"
+                },
+                "minItems": 0,
+                "uniqueItems": false
+              },
+              "sequence": {
+                "$ref": "common.schema.json#/$defs/SafeCount"
+              },
+              "producer_origins": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "entity": {
+                      "$ref": "entity.schema.json#/$defs/EntityRefOutput"
+                    },
+                    "origin": {
+                      "$ref": "common.schema.json#/$defs/ProducerSourceOrigin"
+                    },
+                    "evidence": {
+                      "type": "array",
+                      "description": "Every Evidence of this origin record, stated once; the origin names its entry by evidence_index.",
+                      "items": {
+                        "$ref": "common.schema.json#/$defs/Evidence"
+                      },
+                      "minItems": 1,
+                      "uniqueItems": false
+                    }
+                  },
+                  "required": [
+                    "entity",
+                    "origin",
+                    "evidence"
+                  ],
+                  "additionalProperties": true
+                },
+                "description": "Original declaration attribution for exact native finding identities; does not assert original source freshness or checked refinement."
+              }
+            },
+            "required": [
+              "check_name",
+              "severity",
+              "stage",
+              "passed",
+              "message",
+              "occurrences",
+              "source_refs",
+              "sequence"
+            ],
+            "additionalProperties": true
+          },
+          "minItems": 0,
+          "uniqueItems": false
+        },
+        "returned_count": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "next_cursor": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_count": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "verdict": {
+          "enum": [
+            "valid",
+            "invalid",
+            "unsupported"
+          ]
+        },
+        "reason": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "totals": {
+          "type": "object",
+          "properties": {
+            "total": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "passed": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "failed_errors": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "failed_warnings": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "failed_informational": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            }
+          },
+          "required": [
+            "total",
+            "passed",
+            "failed_errors",
+            "failed_warnings",
+            "failed_informational"
+          ],
+          "additionalProperties": true
+        },
+        "error": false
+      },
+      "required": [
+        "contract_version",
+        "status",
+        "snapshot",
+        "source",
+        "authority",
+        "coverage",
+        "items",
+        "returned_count",
+        "next_cursor",
+        "verdict",
+        "totals"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "$ref": "common.schema.json#/$defs/ErrorResult"
+    }
+  ]
+}

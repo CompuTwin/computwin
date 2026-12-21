@@ -1,0 +1,96 @@
+{
+  "format": "computwin.panel-balance-fixtures/v1",
+  "semantics": "panel-balance/v1",
+  "description": "Neutral bounded facts projected independently into Rust FabricDef inputs (crates/fabric-verify/tests/panel_balance_closed_loop.rs) and TLA+ constants (formal/tla/check_panel_balance_semantics.py). Ends: 'dev' is an equipment-bound connector, 'remote' is a face on another balanced panel, [side, position] is a face of the panel under test.",
+  "active_pairs": {
+    "LcDuplex": 1,
+    "Mpo8": 4,
+    "Mpo16": 8
+  },
+  "fixtures": [
+    {
+      "name": "uniform_balanced_route",
+      "panel": {"front": [2, "Mpo8"], "back": [2, "Mpo8"], "wiring": "straight"},
+      "cables": [["dev", ["front", 1]], [["back", 1], "remote"]],
+      "expect": {"E4": true, "R4": true}
+    },
+    {
+      "name": "capacity_only_mismatch",
+      "panel": {"front": [1, "Mpo8"], "back": [2, "Mpo8"], "wiring": {"breakout": 2}},
+      "cables": [["dev", ["front", 0]], [["back", 0], "remote"]],
+      "expect": {"E4": false, "R4": true}
+    },
+    {
+      "name": "allocation_only_mismatch",
+      "panel": {"front": [2, "Mpo8"], "back": [2, "Mpo8"], "wiring": "straight"},
+      "cables": [["dev", ["front", 0]], [["back", 1], "remote"]],
+      "expect": {"E4": true, "R4": false}
+    },
+    {
+      "name": "heterogeneous_width_breakout_routed",
+      "panel": {"front": [1, "Mpo16"], "back": [2, "Mpo8"], "wiring": {"breakout": 2}},
+      "cables": [["dev", ["front", 0]], [["back", 1], "remote"]],
+      "expect": {"E4": true, "R4": true}
+    },
+    {
+      "name": "heterogeneous_width_back_patch_without_front",
+      "panel": {"front": [1, "Mpo16"], "back": [2, "Mpo8"], "wiring": {"breakout": 2}},
+      "cables": [["dev", ["back", 1]]],
+      "expect": {"E4": true, "R4": false}
+    },
+    {
+      "name": "reverse_wiring_partner",
+      "panel": {"front": [3, "LcDuplex"], "back": [3, "LcDuplex"], "wiring": "reverse"},
+      "cables": [["dev", ["front", 0]], [["back", 2], "remote"]],
+      "expect": {"E4": true, "R4": true}
+    },
+    {
+      "name": "reverse_wiring_same_index_is_not_the_partner",
+      "panel": {"front": [3, "LcDuplex"], "back": [3, "LcDuplex"], "wiring": "reverse"},
+      "cables": [["dev", ["front", 0]], [["back", 0], "remote"]],
+      "expect": {"E4": true, "R4": false}
+    },
+    {
+      "name": "sparse_unused_capacity_and_dark_trunk",
+      "panel": {"front": [4, "Mpo16"], "back": [8, "Mpo8"], "wiring": {"breakout": 2}},
+      "cables": [["dev", ["front", 3]], [["back", 7], "remote"], [["back", 0], "remote"]],
+      "expect": {"E4": true, "R4": true}
+    },
+    {
+      "name": "unknown_profile",
+      "panel": {"front": [1, "UnknownFace"], "back": [1, "UnknownFace"], "wiring": "straight"},
+      "cables": [["dev", ["front", 0]], [["back", 0], "remote"]],
+      "expect": {"E4": false, "R4": true}
+    },
+    {
+      "name": "incomplete_route",
+      "panel": {"front": [2, "Mpo8"], "back": [2, "Mpo8"], "wiring": "straight"},
+      "cables": [["dev", ["front", 0]], ["dev", ["front", 1]], [["back", 0], "remote"]],
+      "expect": {"E4": true, "R4": false}
+    },
+    {
+      "name": "duplicate_panel",
+      "panel": {"front": [1, "Mpo8"], "back": [1, "Mpo8"], "wiring": "straight", "duplicate": true},
+      "cables": [],
+      "expect": {"E4": false, "R4": false}
+    },
+    {
+      "name": "ambiguous_route",
+      "panel": {"front": [2, "Mpo8"], "back": [2, "Mpo8"], "wiring": "straight"},
+      "cables": [["dev", ["front", 0], "dev"], [["back", 0], "remote"]],
+      "expect": {"E4": true, "R4": false}
+    },
+    {
+      "name": "unsupported_missing_wiring",
+      "panel": {"front": [1, "Mpo8"], "back": [1, "Mpo8"], "wiring": null},
+      "cables": [["dev", ["front", 0]], [["back", 0], "remote"]],
+      "expect": {"E4": true, "R4": false}
+    },
+    {
+      "name": "orphan_face_without_panel",
+      "panel": {"front": [1, "Mpo8"], "back": [1, "Mpo8"], "wiring": "straight", "absent": true},
+      "cables": [["dev", ["front", 0]]],
+      "expect": {"E4": false, "R4": false}
+    }
+  ]
+}

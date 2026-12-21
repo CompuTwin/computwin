@@ -1,0 +1,1365 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "kind": "structure",
+    "version": "2",
+    "name": "gb200-single-hall-leaf-32plane",
+    "transceiver_endpoint_unit": "lane",
+    "parts_library": null,
+    "panel_templates": {
+      "compute_panel": {
+        "description": "Compute rack patch panel",
+        "positions": 144,
+        "connector_type": "Mpo8",
+        "height_u": 18,
+        "positions_per_row": 32,
+        "row_height_u": 1,
+        "panel_type": "auto-generated 18U",
+        "part_ref": null,
+        "modules": [],
+        "wiring": {
+          "type": "breakout",
+          "ratio": "1:4"
+        },
+        "front_connector": "Mpo8",
+        "back_connector": "LcDuplex",
+        "back_positions": 576
+      },
+      "switch_panel": {
+        "description": "Leaf switch rack patch panel",
+        "positions": 90,
+        "connector_type": "Mpo8",
+        "height_u": 12,
+        "positions_per_row": 32,
+        "row_height_u": 1,
+        "panel_type": "auto-generated 12U",
+        "part_ref": null,
+        "modules": [],
+        "wiring": {
+          "type": "breakout",
+          "ratio": "1:4"
+        },
+        "front_connector": "Mpo8",
+        "back_connector": "LcDuplex",
+        "back_positions": 360
+      }
+    },
+    "templates": {},
+    "tray_templates": {},
+    "hierarchy": [],
+    "connections": [],
+    "transceivers": {
+      "osfp_2xmpo8": {
+        "form_factor": "OSFP-XD",
+        "capacity_gbps": 800,
+        "breakout": [
+          {
+            "connector": "Mpo8"
+          },
+          {
+            "connector": "Mpo8"
+          }
+        ]
+      }
+    },
+    "components": {
+      "endpoint_breakout_panel": {
+        "type": "panel",
+        "height_u": 18,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "gb200_tray": {
+        "type": "compute",
+        "height_u": 1,
+        "gpus": 4,
+        "nics": {
+          "count": 4,
+          "type": "mellanox_x8"
+        },
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "leaf_switch": {
+        "type": "switch",
+        "height_u": 1,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "mellanox_x8": {
+        "type": "nic",
+        "height_u": null,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": "osfp_2xmpo8",
+        "connector_type": null
+      },
+      "nvswitch_tray": {
+        "type": "nvswitch",
+        "height_u": 1,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "patch_panel": {
+        "type": "panel",
+        "height_u": null,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "spine_switch": {
+        "type": "switch",
+        "height_u": 1,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      }
+    },
+    "rack_elevations": {
+      "leaf_rack": {
+        "rack_units": 48,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 12,
+            "c": "patch_panel",
+            "n": 1
+          },
+          {
+            "u": 13,
+            "h": 1,
+            "c": "leaf_switch",
+            "n": 2
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      },
+      "nvl72_gpu_rack": {
+        "rack_units": 48,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "c": "gb200_tray",
+            "n": 18
+          },
+          {
+            "u": 19,
+            "c": "nvswitch_tray",
+            "n": 9
+          },
+          {
+            "u": 28,
+            "c": "endpoint_breakout_panel",
+            "n": 1
+          }
+        ],
+        "nvlink": {
+          "pattern": "full_bipartite",
+          "lanes_per_pair": 2,
+          "cable_length_m": 0.3
+        },
+        "power_kw": null
+      },
+      "spine_rack": {
+        "rack_units": 48,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 1,
+            "c": "spine_switch",
+            "n": 4
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      }
+    }
+  },
+  "nodes": {
+    "node_dc321f2753f2": {
+      "panel_template": null,
+      "tier": null,
+      "ports": null,
+      "transceiver": "osfp_2xmpo8",
+      "nics": 32,
+      "nvlink_ports": 72,
+      "part_ref": null,
+      "elevation_component": "gb200_tray",
+      "slot_u": 1,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_6369e3b8b483": {
+      "panel_template": null,
+      "tier": null,
+      "ports": 144,
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "nvswitch_tray",
+      "slot_u": 19,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_3d925f345ff2": {
+      "panel_template": "compute_panel",
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "endpoint_breakout_panel",
+      "slot_u": 28,
+      "slot_h": 18,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_d3f08ab46c45": {
+      "panel_template": "switch_panel",
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "patch_panel",
+      "slot_u": 1,
+      "slot_h": 12,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_767f7d284c81": {
+      "panel_template": null,
+      "tier": "leaf",
+      "ports": 512,
+      "transceiver": "osfp_2xmpo8",
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "leaf_switch",
+      "slot_u": 13,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_a132aab8042c": {
+      "panel_template": null,
+      "tier": "spine",
+      "ports": 512,
+      "transceiver": "osfp_2xmpo8",
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "spine_switch",
+      "slot_u": 1,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_0f4b32687a2e": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_eb6178342e68": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_73c016677b44": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_720cbe118b7f": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_0987f1e54995": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_ef2a390285c0": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_2fa76b7f2042": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_e74789dd08ea": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_bde6fff5936e": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_c550127f8d9c": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_8b2ef674f51c": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_41386c7cccdd": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_f51884a4bb0f": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_691cb98280c4": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_fe2f5eb54df1": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_c8e8b2947b7a": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_e920747ffee6": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_b46b40ce9ccb": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_4e70b2df9d20": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_f8269a201d6e": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_14e445dc6ba3": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_e1be83a314a9": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_4b367925ef8e": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_9b8efec90de2": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_a6efa5201b59": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_ba6dc9330e8a": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_7ddd1ac628ba": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_41ca26a6584c": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_14a1cf8fa1fd": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_b314cb5733fb": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_3f071991b4d9": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_813d387ac678": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_f169d25e697d": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_59739d3d73f4": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_9c6856ff6c84": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_8b0b64457bac": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_1863566289ad": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_6c6167fc4551": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_e38db3d16cb3": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_4b498b5927c2": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_c2ca462a6d31": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_86ceaa80b1d6": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_c44ae2103874": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_70b9046db621": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_4a46018747f2": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_b03f65e0c1e0": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_decb75c19000": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_67e31efc727b": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_741e7dd5f052": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_d6c524b5dc4c": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_49fd9906bf77": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_48ce6020a778": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_9cce13f01caa": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_2876be8a2d4e": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_4d6bd8f1829f": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_00ad34426df3": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_a80f2d43754f": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_2cbc7b294fab": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_63df0ed8974e": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_fd48f6a3b447": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_6150c9e6f8ff": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_2332fcd48643": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_53d3303b97bc": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_9865622ec01c": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_40d5ca07f9ee": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_fb22684f7b3b": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_651e4098877b": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_dc6fea9e520c": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_e3c3ec343477": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_6b62cafa9d0f": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    }
+  },
+  "templates": {
+    "templates/compute_rack": {
+      "description": "Compute rack (elevation-driven)",
+      "rack_type": "standard",
+      "rack_units": 48,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "nvl72_gpu_rack",
+      "authored_elevation_ref": "nvl72_gpu_rack",
+      "_children_present": true
+    },
+    "templates/leaf_rack": {
+      "description": "Leaf switch rack",
+      "rack_type": "standard",
+      "rack_units": 48,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "leaf_rack",
+      "_children_present": true
+    },
+    "templates/spine_rack": {
+      "description": "Spine switch rack",
+      "rack_type": "standard",
+      "rack_units": 48,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "spine_rack",
+      "_children_present": true
+    }
+  },
+  "connections": {}
+}

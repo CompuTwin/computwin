@@ -1,0 +1,442 @@
+{
+ "format": "computwin.specifications.v1",
+ "components": [
+  {
+   "id": "fixture.harness_leaf.v1",
+   "revision": "1",
+   "kind": "switch",
+   "switch_tier": "leaf",
+   "source": {
+    "title": "Illustrative harness fixture",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "f0": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "l0",
+       "l1",
+       "l2",
+       "l3"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "l0",
+     "logical_index": 0,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l1",
+     "logical_index": 1,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l2",
+     "logical_index": 2,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l3",
+     "logical_index": 3,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "face0"
+    }
+   ],
+   "lane_groups": [
+    {
+     "id": "face0",
+     "terminals": [
+      "l0",
+      "l1",
+      "l2",
+      "l3"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "port_capacity_partitions": [
+    {
+     "id": "cage0",
+     "form_factor": "QSFP-DD",
+     "capacity_bps": 400000000000,
+     "slices": [
+      {
+       "terminal": "l0",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l1",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l2",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l3",
+       "capacity_bps": 100000000000
+      }
+     ],
+     "lane_mapping_unknown": "fixture electrical lane map is not modeled"
+    }
+   ],
+   "transceivers": [
+    {
+     "id": "xcvr0",
+     "partition": "cage0",
+     "port_index": 0,
+     "catalog_ref": "fixture_400g_4x100g"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "fixture.server100.v1",
+   "revision": "1",
+   "kind": "computer",
+   "source": {
+    "title": "Illustrative harness fixture",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "uplink": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "nic0"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "nic0",
+     "logical_index": 0,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "LcDuplex"
+    }
+   ],
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "fixture.mpo8_lc4.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Illustrative harness fixture",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "part_number": "FIXTURE-HARNESS-1",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a0",
+       "a1",
+       "a2",
+       "a3"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0",
+       "b1",
+       "b2",
+       "b3"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "a"
+    },
+    {
+     "id": "a1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "a"
+    },
+    {
+     "id": "a2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "a"
+    },
+    {
+     "id": "a3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "a"
+    },
+    {
+     "id": "b0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "b1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "b2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "b3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "LcDuplex"
+    }
+   ],
+   "lane_groups": [
+    {
+     "id": "a",
+     "terminals": [
+      "a0",
+      "a1",
+      "a2",
+      "a3"
+     ]
+    }
+   ],
+   "breakouts": [
+    {
+     "id": "leg0",
+     "upstream": "a0",
+     "downstream": [
+      "b0"
+     ]
+    },
+    {
+     "id": "leg1",
+     "upstream": "a1",
+     "downstream": [
+      "b1"
+     ]
+    },
+    {
+     "id": "leg2",
+     "upstream": "a2",
+     "downstream": [
+      "b2"
+     ]
+    },
+    {
+     "id": "leg3",
+     "upstream": "a3",
+     "downstream": [
+      "b3"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 8},
+    "medium": "fiber",
+    "positions": {
+     "literal": 8
+    },
+    "assembly": {
+     "strands": [
+      {
+       "a": {
+        "terminal": "a",
+        "position": 0
+       },
+       "b": {
+        "terminal": "b0",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 4
+       },
+       "b": {
+        "terminal": "b0",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 1
+       },
+       "b": {
+        "terminal": "b1",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 5
+       },
+       "b": {
+        "terminal": "b1",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 2
+       },
+       "b": {
+        "terminal": "b2",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 6
+       },
+       "b": {
+        "terminal": "b2",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 3
+       },
+       "b": {
+        "terminal": "b3",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 7
+       },
+       "b": {
+        "terminal": "b3",
+        "position": 1
+       }
+      }
+     ]
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 3000
+     },
+     "unit": "millimeters"
+    }
+   }
+  }
+ ]
+}

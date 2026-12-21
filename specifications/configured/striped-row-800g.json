@@ -1,0 +1,1630 @@
+{
+ "format": "computwin.specifications.v1",
+ "connectors": [
+  {
+   "id": "Mpo12",
+   "kind": "optical",
+   "positions": 12,
+   "active_pairs": [
+    {
+     "tx_position": 0,
+     "rx_position": 8
+    },
+    {
+     "tx_position": 1,
+     "rx_position": 9
+    },
+    {
+     "tx_position": 2,
+     "rx_position": 10
+    },
+    {
+     "tx_position": 3,
+     "rx_position": 11
+    }
+   ],
+   "mated_pair_loss": {
+    "millidecibels": 350,
+    "source": {
+     "title": "Configured intent: optical loss figures of the striped-row fixture; unsourced",
+     "reference": "docs/tickets/817-optical-loss-budget.md",
+     "revision": "1"
+    }
+   }
+  }
+ ],
+ "components": [
+  {
+   "id": "striped-row.computer.v1",
+   "revision": "1",
+   "kind": "computer",
+   "source": {
+    "title": "Configured striped-row 800G fixture (RT-ARCH-814 decision 35); no vendor identity or pinout claimed; optical loss figures are configured intent, unsourced; latency figures (5 ns per meter, 7 microseconds per switch, 0 inside passive parts) are configured intent, unsourced",
+    "reference": "docs/tickets/814-build-the-full-2gw-model.md",
+    "revision": "1"
+   },
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "template",
+      "template": "n"
+     },
+     "required": false
+    }
+   },
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     },
+     "max_channel_insertion_loss": {
+      "value": {
+       "literal": 3000
+      },
+      "unit": "millidecibels"
+     },
+     "reach": {
+      "value": {
+       "literal": 500000
+      },
+      "unit": "millimeters"
+     },
+     "fiber_type": "single_mode"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 2
+     },
+     "unit": "rack_units"
+    }
+   },
+   "terminal_templates": [
+    {
+     "id": "n",
+     "ports": {
+      "parameter": "NICS"
+     },
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up",
+     "faces": {
+      "per_port": 2,
+      "lanes": 4
+     },
+     "cage": {
+      "id": "cage",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slice_capacity_bps": 100000000000,
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping",
+      "transceiver": {
+       "id": "xcvr",
+       "catalog_ref": "striped_row_800g_2xmpo12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "striped-row.leaf.v1",
+   "revision": "1",
+   "kind": "switch",
+   "source": {
+    "title": "Configured striped-row 800G fixture (RT-ARCH-814 decision 35); no vendor identity or pinout claimed; optical loss figures are configured intent, unsourced; latency figures (5 ns per meter, 7 microseconds per switch, 0 inside passive parts) are configured intent, unsourced",
+    "reference": "docs/tickets/814-build-the-full-2gw-model.md",
+    "revision": "1"
+   },
+   "switch_tier": "leaf",
+   "interfaces": {
+    "down": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "template",
+      "template": "d"
+     },
+     "required": false
+    },
+    "up": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "template",
+      "template": "u"
+     },
+     "required": false
+    }
+   },
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     },
+     "max_channel_insertion_loss": {
+      "value": {
+       "literal": 3000
+      },
+      "unit": "millidecibels"
+     },
+     "reach": {
+      "value": {
+       "literal": 500000
+      },
+      "unit": "millimeters"
+     },
+     "forwarding_latency": {
+      "value": {
+       "literal": 7000000
+      },
+      "unit": "picoseconds"
+     },
+     "fiber_type": "single_mode"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 2
+     },
+     "unit": "rack_units"
+    }
+   },
+   "terminal_templates": [
+    {
+     "id": "d",
+     "ports": {
+      "parameter": "DOWN_FACES"
+     },
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "down",
+     "faces": {
+      "per_port": 1,
+      "lanes": 4
+     },
+     "cage": {
+      "id": "cage",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slice_capacity_bps": 100000000000,
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping",
+      "faces_per_cage": 2,
+      "transceiver": {
+       "id": "xcvr",
+       "catalog_ref": "striped_row_800g_2xmpo12"
+      }
+     }
+    },
+    {
+     "id": "u",
+     "ports": {
+      "parameter": "UP_FACES"
+     },
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "fabric",
+     "faces": {
+      "per_port": 1,
+      "lanes": 4
+     },
+     "cage": {
+      "id": "cage",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slice_capacity_bps": 100000000000,
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping",
+      "faces_per_cage": 2,
+      "transceiver": {
+       "id": "xcvr",
+       "catalog_ref": "striped_row_800g_2xmpo12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "striped-row.spine.v1",
+   "revision": "1",
+   "kind": "switch",
+   "source": {
+    "title": "Configured striped-row 800G fixture (RT-ARCH-814 decision 35); no vendor identity or pinout claimed; optical loss figures are configured intent, unsourced; latency figures (5 ns per meter, 7 microseconds per switch, 0 inside passive parts) are configured intent, unsourced",
+    "reference": "docs/tickets/814-build-the-full-2gw-model.md",
+    "revision": "1"
+   },
+   "switch_tier": "spine",
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "template",
+      "template": "s"
+     },
+     "required": false
+    }
+   },
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     },
+     "max_channel_insertion_loss": {
+      "value": {
+       "literal": 3000
+      },
+      "unit": "millidecibels"
+     },
+     "reach": {
+      "value": {
+       "literal": 500000
+      },
+      "unit": "millimeters"
+     },
+     "forwarding_latency": {
+      "value": {
+       "literal": 7000000
+      },
+      "unit": "picoseconds"
+     },
+     "fiber_type": "single_mode"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   },
+   "terminal_templates": [
+    {
+     "id": "s",
+     "ports": {
+      "parameter": "PORTS"
+     },
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "fabric",
+     "faces": {
+      "per_port": 2,
+      "lanes": 4
+     },
+     "cage": {
+      "id": "cage",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "slice_capacity_bps": 100000000000,
+      "lane_mapping_unknown": "Configured source does not supply electrical lane mapping",
+      "transceiver": {
+       "id": "xcvr",
+       "catalog_ref": "striped_row_800g_2xmpo12"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "striped-row.lane-cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Configured striped-row 800G fixture (RT-ARCH-814 decision 35); no vendor identity or pinout claimed; optical loss figures are configured intent, unsourced; latency figures (5 ns per meter, 7 microseconds per switch, 0 inside passive parts) are configured intent, unsourced",
+    "reference": "docs/tickets/814-build-the-full-2gw-model.md",
+    "revision": "1"
+   },
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a0_0",
+       "a0_1",
+       "a0_2",
+       "a0_3"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0_0",
+       "b0_1",
+       "b0_2",
+       "b0_3"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a0_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "a0"
+    },
+    {
+     "id": "a0_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "a0"
+    },
+    {
+     "id": "a0_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "a0"
+    },
+    {
+     "id": "a0_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "a0"
+    },
+    {
+     "id": "b0_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    }
+   ],
+   "lane_groups": [
+    {
+     "id": "a0",
+     "terminals": [
+      "a0_0",
+      "a0_1",
+      "a0_2",
+      "a0_3"
+     ]
+    },
+    {
+     "id": "b0",
+     "terminals": [
+      "b0_0",
+      "b0_1",
+      "b0_2",
+      "b0_3"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "facts": {
+    "length": {
+     "value": {
+      "parameter": "LENGTH_MM"
+     },
+     "unit": "millimeters"
+    }
+   },
+   "cable": {
+    "fiber_strands": {
+     "literal": 8
+    },
+    "medium": "fiber",
+    "positions": {
+     "literal": 12
+    },
+    "attenuation": {
+     "value": {
+      "literal": 400
+     },
+     "unit": "millidecibels_per_kilometer"
+    },
+    "propagation_delay": {
+     "value": {
+      "literal": 5000
+     },
+     "unit": "picoseconds_per_meter"
+    },
+    "fiber": {
+     "type": "single_mode",
+     "grade": "os2"
+    },
+    "polarity": "type_a"
+   }
+  },
+  {
+   "id": "striped-row.shuffle.v1",
+   "revision": "1",
+   "kind": "panel",
+   "source": {
+    "title": "Configured striped-row 800G fixture (RT-ARCH-814 decision 35); no vendor identity or pinout claimed; optical loss figures are configured intent, unsourced; latency figures (5 ns per meter, 7 microseconds per switch, 0 inside passive parts) are configured intent, unsourced",
+    "reference": "docs/tickets/814-build-the-full-2gw-model.md",
+    "revision": "1"
+   },
+   "part_number": "CONFIGURED-STRIPED-ROW-SHUFFLE-4X4",
+   "interfaces": {
+    "front": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "f0_0",
+       "f0_1",
+       "f0_2",
+       "f0_3",
+       "f1_0",
+       "f1_1",
+       "f1_2",
+       "f1_3",
+       "f2_0",
+       "f2_1",
+       "f2_2",
+       "f2_3",
+       "f3_0",
+       "f3_1",
+       "f3_2",
+       "f3_3"
+      ]
+     },
+     "required": false
+    },
+    "back": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0_0",
+       "b0_1",
+       "b0_2",
+       "b0_3",
+       "b1_0",
+       "b1_1",
+       "b1_2",
+       "b1_3",
+       "b2_0",
+       "b2_1",
+       "b2_2",
+       "b2_3",
+       "b3_0",
+       "b3_1",
+       "b3_2",
+       "b3_3"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "f0_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f0_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f0_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f0_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f1_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "f1_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "f1_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "f1_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "f2_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f2"
+    },
+    {
+     "id": "f2_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f2"
+    },
+    {
+     "id": "f2_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f2"
+    },
+    {
+     "id": "f2_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f2"
+    },
+    {
+     "id": "f3_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f3"
+    },
+    {
+     "id": "f3_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f3"
+    },
+    {
+     "id": "f3_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f3"
+    },
+    {
+     "id": "f3_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f3"
+    },
+    {
+     "id": "b0_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b1_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    },
+    {
+     "id": "b1_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    },
+    {
+     "id": "b1_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    },
+    {
+     "id": "b1_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    },
+    {
+     "id": "b2_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b2"
+    },
+    {
+     "id": "b2_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b2"
+    },
+    {
+     "id": "b2_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b2"
+    },
+    {
+     "id": "b2_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b2"
+    },
+    {
+     "id": "b3_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b3"
+    },
+    {
+     "id": "b3_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b3"
+    },
+    {
+     "id": "b3_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b3"
+    },
+    {
+     "id": "b3_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b3"
+    }
+   ],
+   "lane_groups": [
+    {
+     "id": "f0",
+     "terminals": [
+      "f0_0",
+      "f0_1",
+      "f0_2",
+      "f0_3"
+     ]
+    },
+    {
+     "id": "f1",
+     "terminals": [
+      "f1_0",
+      "f1_1",
+      "f1_2",
+      "f1_3"
+     ]
+    },
+    {
+     "id": "f2",
+     "terminals": [
+      "f2_0",
+      "f2_1",
+      "f2_2",
+      "f2_3"
+     ]
+    },
+    {
+     "id": "f3",
+     "terminals": [
+      "f3_0",
+      "f3_1",
+      "f3_2",
+      "f3_3"
+     ]
+    },
+    {
+     "id": "b0",
+     "terminals": [
+      "b0_0",
+      "b0_1",
+      "b0_2",
+      "b0_3"
+     ]
+    },
+    {
+     "id": "b1",
+     "terminals": [
+      "b1_0",
+      "b1_1",
+      "b1_2",
+      "b1_3"
+     ]
+    },
+    {
+     "id": "b2",
+     "terminals": [
+      "b2_0",
+      "b2_1",
+      "b2_2",
+      "b2_3"
+     ]
+    },
+    {
+     "id": "b3",
+     "terminals": [
+      "b3_0",
+      "b3_1",
+      "b3_2",
+      "b3_3"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "panel": {
+    "front": [
+     "f0_0",
+     "f0_1",
+     "f0_2",
+     "f0_3",
+     "f1_0",
+     "f1_1",
+     "f1_2",
+     "f1_3",
+     "f2_0",
+     "f2_1",
+     "f2_2",
+     "f2_3",
+     "f3_0",
+     "f3_1",
+     "f3_2",
+     "f3_3"
+    ],
+    "back": [
+     "b0_0",
+     "b0_1",
+     "b0_2",
+     "b0_3",
+     "b1_0",
+     "b1_1",
+     "b1_2",
+     "b1_3",
+     "b2_0",
+     "b2_1",
+     "b2_2",
+     "b2_3",
+     "b3_0",
+     "b3_1",
+     "b3_2",
+     "b3_3"
+    ],
+    "wiring": {
+     "type": "shuffle",
+     "mapping": [
+      0,
+      4,
+      8,
+      12,
+      5,
+      9,
+      13,
+      1,
+      10,
+      14,
+      2,
+      6,
+      15,
+      3,
+      7,
+      11
+     ]
+    },
+    "strand_continuity": "identity",
+    "signal_model": "transparent",
+    "mated_pairs": 2,
+    "internal_loss": {
+     "value": {
+      "literal": 0
+     },
+     "unit": "millidecibels"
+    },
+    "internal_latency": {
+     "value": {
+      "literal": 0
+     },
+     "unit": "picoseconds"
+    },
+    "fiber": {
+     "type": "single_mode",
+     "grade": "os2"
+    },
+    "face_adapter": {
+     "front": "key_up_key_down",
+     "back": "key_up_key_down"
+    },
+    "fiber_map": "crossed"
+   }
+  },
+  {
+   "id": "striped-row.shuffle-2x2.v1",
+   "revision": "1",
+   "kind": "panel",
+   "source": {
+    "title": "Configured striped-row 800G fixture (RT-ARCH-814 decision 35); no vendor identity or pinout claimed; optical loss figures are configured intent, unsourced; latency figures (5 ns per meter, 7 microseconds per switch, 0 inside passive parts) are configured intent, unsourced",
+    "reference": "docs/tickets/814-build-the-full-2gw-model.md",
+    "revision": "1"
+   },
+   "part_number": "CONFIGURED-STRIPED-ROW-SHUFFLE-2X2",
+   "interfaces": {
+    "front": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "f0_0",
+       "f0_1",
+       "f0_2",
+       "f0_3",
+       "f1_0",
+       "f1_1",
+       "f1_2",
+       "f1_3"
+      ]
+     },
+     "required": false
+    },
+    "back": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0_0",
+       "b0_1",
+       "b0_2",
+       "b0_3",
+       "b1_0",
+       "b1_1",
+       "b1_2",
+       "b1_3"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "f0_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f0_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f0_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f0_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f1_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "f1_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "f1_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "f1_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "b0_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b1_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    },
+    {
+     "id": "b1_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    },
+    {
+     "id": "b1_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    },
+    {
+     "id": "b1_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    }
+   ],
+   "lane_groups": [
+    {
+     "id": "f0",
+     "terminals": [
+      "f0_0",
+      "f0_1",
+      "f0_2",
+      "f0_3"
+     ]
+    },
+    {
+     "id": "f1",
+     "terminals": [
+      "f1_0",
+      "f1_1",
+      "f1_2",
+      "f1_3"
+     ]
+    },
+    {
+     "id": "b0",
+     "terminals": [
+      "b0_0",
+      "b0_1",
+      "b0_2",
+      "b0_3"
+     ]
+    },
+    {
+     "id": "b1",
+     "terminals": [
+      "b1_0",
+      "b1_1",
+      "b1_2",
+      "b1_3"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "panel": {
+    "front": [
+     "f0_0",
+     "f0_1",
+     "f0_2",
+     "f0_3",
+     "f1_0",
+     "f1_1",
+     "f1_2",
+     "f1_3"
+    ],
+    "back": [
+     "b0_0",
+     "b0_1",
+     "b0_2",
+     "b0_3",
+     "b1_0",
+     "b1_1",
+     "b1_2",
+     "b1_3"
+    ],
+    "wiring": {
+     "type": "shuffle",
+     "mapping": [
+      0,
+      4,
+      1,
+      5,
+      6,
+      2,
+      7,
+      3
+     ]
+    },
+    "strand_continuity": "identity",
+    "signal_model": "transparent",
+    "mated_pairs": 2,
+    "internal_loss": {
+     "value": {
+      "literal": 0
+     },
+     "unit": "millidecibels"
+    },
+    "internal_latency": {
+     "value": {
+      "literal": 0
+     },
+     "unit": "picoseconds"
+    },
+    "fiber": {
+     "type": "single_mode",
+     "grade": "os2"
+    },
+    "face_adapter": {
+     "front": "key_up_key_down",
+     "back": "key_up_key_down"
+    },
+    "fiber_map": "crossed"
+   }
+  },
+  {
+   "id": "striped-row.frame.v1",
+   "revision": "1",
+   "kind": "panel",
+   "source": {
+    "title": "Configured striped-row 800G fixture (RT-ARCH-814 decision 35); no vendor identity or pinout claimed; optical loss figures are configured intent, unsourced; latency figures (5 ns per meter, 7 microseconds per switch, 0 inside passive parts) are configured intent, unsourced",
+    "reference": "docs/tickets/814-build-the-full-2gw-model.md",
+    "revision": "1"
+   },
+   "part_number": "CONFIGURED-STRIPED-ROW-FRAME-2",
+   "interfaces": {
+    "front": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "f0_0",
+       "f0_1",
+       "f0_2",
+       "f0_3",
+       "f1_0",
+       "f1_1",
+       "f1_2",
+       "f1_3"
+      ]
+     },
+     "required": false
+    },
+    "back": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0_0",
+       "b0_1",
+       "b0_2",
+       "b0_3",
+       "b1_0",
+       "b1_1",
+       "b1_2",
+       "b1_3"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "f0_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f0_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f0_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f0_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f0"
+    },
+    {
+     "id": "f1_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "f1_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "f1_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "f1_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "f1"
+    },
+    {
+     "id": "b0_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b0_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b1_0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    },
+    {
+     "id": "b1_1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    },
+    {
+     "id": "b1_2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    },
+    {
+     "id": "b1_3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo12",
+     "lane_group": "b1"
+    }
+   ],
+   "lane_groups": [
+    {
+     "id": "f0",
+     "terminals": [
+      "f0_0",
+      "f0_1",
+      "f0_2",
+      "f0_3"
+     ]
+    },
+    {
+     "id": "f1",
+     "terminals": [
+      "f1_0",
+      "f1_1",
+      "f1_2",
+      "f1_3"
+     ]
+    },
+    {
+     "id": "b0",
+     "terminals": [
+      "b0_0",
+      "b0_1",
+      "b0_2",
+      "b0_3"
+     ]
+    },
+    {
+     "id": "b1",
+     "terminals": [
+      "b1_0",
+      "b1_1",
+      "b1_2",
+      "b1_3"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "panel": {
+    "front": [
+     "f0_0",
+     "f0_1",
+     "f0_2",
+     "f0_3",
+     "f1_0",
+     "f1_1",
+     "f1_2",
+     "f1_3"
+    ],
+    "back": [
+     "b0_0",
+     "b0_1",
+     "b0_2",
+     "b0_3",
+     "b1_0",
+     "b1_1",
+     "b1_2",
+     "b1_3"
+    ],
+    "wiring": "straight_through",
+    "strand_continuity": "identity",
+    "signal_model": "transparent",
+    "mated_pairs": 1,
+    "internal_loss": {
+     "value": {
+      "literal": 0
+     },
+     "unit": "millidecibels"
+    },
+    "internal_latency": {
+     "value": {
+      "literal": 0
+     },
+     "unit": "picoseconds"
+    },
+    "fiber": "none",
+    "face_adapter": "key_up_key_down"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "striped-row.rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Configured striped-row 800G fixture (RT-ARCH-814 decision 35); no vendor identity or pinout claimed; optical loss figures are configured intent, unsourced; latency figures (5 ns per meter, 7 microseconds per switch, 0 inside passive parts) are configured intent, unsourced",
+    "reference": "docs/tickets/814-build-the-full-2gw-model.md",
+    "revision": "1"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 48
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "striped-row.tray-2u9.v1",
+   "revision": "1",
+   "kind": "tray",
+   "source": {
+    "title": "Configured patch panel tray: 2U with 9 shuffle-module positions, the 36-connector panel of the owner's striped row (configured intent, 2026-11-17); a manufactured configuration, no vendor identity claimed",
+    "reference": "docs/tickets/814-build-the-full-2gw-model.md decision 35",
+    "revision": "1"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 2
+     },
+     "unit": "rack_units"
+    },
+    "module_positions": {
+     "value": {
+      "literal": 9
+     },
+     "unit": "count"
+    }
+   }
+  },
+  {
+   "id": "striped-row.tray-1u8.v1",
+   "revision": "1",
+   "kind": "tray",
+   "source": {
+    "title": "Configured shuffle tray: 1U with 8 module positions for the two-face row-end shuffle part (configured intent, 2026-11-17); a manufactured configuration, no vendor identity claimed",
+    "reference": "docs/tickets/814-build-the-full-2gw-model.md decision 36",
+    "revision": "1"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    },
+    "module_positions": {
+     "value": {
+      "literal": 8
+     },
+     "unit": "count"
+    }
+   }
+  }
+ ]
+}

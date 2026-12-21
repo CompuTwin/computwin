@@ -1,0 +1,527 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/relation.schema.json",
+  "title": "Explicit incident machine relations",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "internal_link"
+        },
+        "owner_path": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "from": {
+          "$ref": "entity.schema.json#/$defs/InternalEndpoint"
+        },
+        "to": {
+          "$ref": "entity.schema.json#/$defs/InternalEndpoint"
+        },
+        "direction": {
+          "enum": [
+            "directed",
+            "bidirectional"
+          ]
+        },
+        "medium": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "entity.schema.json#/$defs/InternalResourceRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "kind",
+        "owner_path",
+        "id",
+        "from",
+        "to",
+        "direction",
+        "medium",
+        "resources",
+        "evidence"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "fabric_binding"
+        },
+        "owner_path": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "internal": {
+          "$ref": "entity.schema.json#/$defs/InternalPortRef"
+        },
+        "fabric_port": {
+          "$ref": "entity.schema.json#/$defs/FabricEndRef"
+        },
+        "direction": {
+          "const": "association"
+        },
+        "resources": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "kind",
+        "owner_path",
+        "internal",
+        "fabric_port",
+        "direction",
+        "resources",
+        "evidence"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "fabric_link"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "from": {
+          "$ref": "entity.schema.json#/$defs/FabricEndRef"
+        },
+        "to": {
+          "$ref": "entity.schema.json#/$defs/FabricEndRef"
+        },
+        "direction": {
+          "const": "bidirectional"
+        },
+        "medium": {
+          "$ref": "common.schema.json#/$defs/CableMedium"
+        },
+        "segment_cable_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Identifier"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "entity.schema.json#/$defs/FabricResourceRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "from",
+        "to",
+        "direction",
+        "medium",
+        "segment_cable_ids",
+        "resources",
+        "evidence"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "fabric_transit"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "from": {
+          "$ref": "entity.schema.json#/$defs/FabricPortRef"
+        },
+        "to": {
+          "$ref": "entity.schema.json#/$defs/FabricPortRef"
+        },
+        "direction": {
+          "enum": [
+            "directed",
+            "bidirectional"
+          ]
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "entity.schema.json#/$defs/FabricResourceRef"
+          },
+          "minItems": 0,
+          "uniqueItems": true
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "from",
+        "to",
+        "direction",
+        "resources",
+        "evidence"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "physical_cable"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "connector_a": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "port": {
+              "oneOf": [
+                {
+                  "$ref": "entity.schema.json#/$defs/FabricEndRef"
+                },
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "entity.schema.json#/$defs/PanelPortRef"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "port"
+          ],
+          "additionalProperties": true
+        },
+        "connector_b": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "port": {
+              "oneOf": [
+                {
+                  "$ref": "entity.schema.json#/$defs/FabricEndRef"
+                },
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "entity.schema.json#/$defs/PanelPortRef"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "port"
+          ],
+          "additionalProperties": true
+        },
+        "direction": {
+          "const": "association"
+        },
+        "medium": {
+          "$ref": "common.schema.json#/$defs/CableMedium"
+        },
+        "resources": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "connector_a",
+        "connector_b",
+        "direction",
+        "medium",
+        "resources",
+        "evidence"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "logical_internal_link"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "owner_path": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "from": {
+          "$ref": "entity.schema.json#/$defs/FabricPortRef"
+        },
+        "to": {
+          "$ref": "entity.schema.json#/$defs/FabricPortRef"
+        },
+        "direction": {
+          "const": "bidirectional"
+        },
+        "mode": {
+          "type": "object",
+          "properties": {
+            "protocol": {
+              "const": "nvlink"
+            },
+            "generation": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 255
+            },
+            "lanes": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "rate_bps": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            }
+          },
+          "required": [
+            "protocol"
+          ],
+          "additionalProperties": false
+        },
+        "physical_realization": {
+          "const": "unknown"
+        },
+        "resources": {
+          "type": "array",
+          "items": {
+            "$ref": "entity.schema.json#/$defs/FabricResourceRef"
+          },
+          "maxItems": 0
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/Evidence"
+        },
+        "cable_id": false,
+        "length_cm": false,
+        "segment_cable_ids": false
+      },
+      "required": [
+        "kind",
+        "id",
+        "owner_path",
+        "from",
+        "to",
+        "direction",
+        "mode",
+        "physical_realization",
+        "resources",
+        "evidence"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "type": "object",
+      "description": "One passive multi-ended cable assembly: every terminal with its role and termination state, plus its member segment cables. A mated terminal keeps its authored bind and lane port paths, and names the port entity for each path, or null when the path is not exactly one port entity (for example a panel face). An association; lane-to-lane pairing is not inferred. A branch or merge input also names the lane of the common end it carries (common_lane), read from the assembly's strand map and the connector's active pairs; it is absent when no active pair reaches that terminal.",
+      "properties": {
+        "kind": {
+          "const": "cable_assembly"
+        },
+        "id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "terminals": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "common.schema.json#/$defs/Identifier"
+                  },
+                  "role": {
+                    "$ref": "common.schema.json#/$defs/AssemblyTerminalRole"
+                  },
+                  "state": {
+                    "const": "mated"
+                  },
+                  "bind_port": {
+                    "oneOf": [
+                      {
+                        "$ref": "entity.schema.json#/$defs/FabricEndRef"
+                      },
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "entity.schema.json#/$defs/PanelPortRef"
+                      }
+                    ]
+                  },
+                  "bind_port_path": {
+                    "$ref": "common.schema.json#/$defs/Identifier"
+                  },
+                  "lane_ports": {
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "$ref": "entity.schema.json#/$defs/FabricEndRef"
+                        },
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "entity.schema.json#/$defs/PanelPortRef"
+                        }
+                      ]
+                    },
+                    "minItems": 1
+                  },
+                  "lane_port_paths": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "common.schema.json#/$defs/Identifier"
+                    },
+                    "minItems": 1
+                  },
+                  "common_lane": {
+                    "$ref": "common.schema.json#/$defs/AssemblyCommonLane"
+                  }
+                },
+                "required": [
+                  "id",
+                  "role",
+                  "state",
+                  "bind_port",
+                  "bind_port_path",
+                  "lane_ports",
+                  "lane_port_paths"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "common.schema.json#/$defs/Identifier"
+                  },
+                  "role": {
+                    "$ref": "common.schema.json#/$defs/AssemblyTerminalRole"
+                  },
+                  "state": {
+                    "const": "spliced"
+                  },
+                  "segment_cable_id": {
+                    "$ref": "common.schema.json#/$defs/Identifier"
+                  },
+                  "common_lane": {
+                    "$ref": "common.schema.json#/$defs/AssemblyCommonLane"
+                  }
+                },
+                "required": [
+                  "id",
+                  "role",
+                  "state",
+                  "segment_cable_id"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "$ref": "common.schema.json#/$defs/Identifier"
+                  },
+                  "role": {
+                    "$ref": "common.schema.json#/$defs/AssemblyTerminalRole"
+                  },
+                  "state": {
+                    "enum": [
+                      "unmated",
+                      "unterminated",
+                      "grouped"
+                    ]
+                  },
+                  "common_lane": {
+                    "$ref": "common.schema.json#/$defs/AssemblyCommonLane"
+                  }
+                },
+                "required": [
+                  "id",
+                  "role",
+                  "state"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "minItems": 1
+        },
+        "member_cable_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/Identifier"
+          }
+        },
+        "direction": {
+          "const": "association"
+        },
+        "medium": {
+          "$ref": "common.schema.json#/$defs/CableMedium"
+        },
+        "resources": {
+          "type": "array",
+          "maxItems": 0
+        },
+        "evidence": {
+          "$ref": "common.schema.json#/$defs/Evidence"
+        }
+      },
+      "required": [
+        "kind",
+        "id",
+        "terminals",
+        "member_cable_ids",
+        "direction",
+        "medium",
+        "resources",
+        "evidence"
+      ],
+      "additionalProperties": true
+    }
+  ]
+}

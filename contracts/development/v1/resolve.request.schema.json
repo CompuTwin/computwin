@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/resolve.request.schema.json",
+  "title": "computwin_resolve_machine request",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "source_uri": {
+      "$ref": "common.schema.json#/$defs/FileUri"
+    },
+    "expected_source_sha256": {
+      "$ref": "common.schema.json#/$defs/Sha256"
+    }
+  },
+  "required": [
+    "contract_version",
+    "source_uri"
+  ],
+  "additionalProperties": false
+}

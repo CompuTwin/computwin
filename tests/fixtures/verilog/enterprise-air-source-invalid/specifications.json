@@ -1,0 +1,4682 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.air.dc.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      }
+    },
+    {
+      "id": "configured.air.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      }
+    },
+    {
+      "id": "configured.air.computer.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0,
+          "topology_direction": "up"
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0"
+            ]
+          },
+          "required": false
+        }
+      }
+    },
+    {
+      "id": "configured.air.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "LEAF-48x25G-8x100G",
+      "switch_tier": "leaf",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 2
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 3
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 4
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 5
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 6
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 7
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 8
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 9
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 10
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 11
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 12
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 13
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 14
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 15
+        },
+        {
+          "id": "p16",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 16
+        },
+        {
+          "id": "p17",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 17
+        },
+        {
+          "id": "p18",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 18
+        },
+        {
+          "id": "p19",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 19
+        },
+        {
+          "id": "p20",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 20
+        },
+        {
+          "id": "p21",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 21
+        },
+        {
+          "id": "p22",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 22
+        },
+        {
+          "id": "p23",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 23
+        },
+        {
+          "id": "p24",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 24
+        },
+        {
+          "id": "p25",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 25
+        },
+        {
+          "id": "p26",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 26
+        },
+        {
+          "id": "p27",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 27
+        },
+        {
+          "id": "p28",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 28
+        },
+        {
+          "id": "p29",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 29
+        },
+        {
+          "id": "p30",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 30
+        },
+        {
+          "id": "p31",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 31
+        },
+        {
+          "id": "p32",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 32
+        },
+        {
+          "id": "p33",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 33
+        },
+        {
+          "id": "p34",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 34
+        },
+        {
+          "id": "p35",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 35
+        },
+        {
+          "id": "p36",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 36
+        },
+        {
+          "id": "p37",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 37
+        },
+        {
+          "id": "p38",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 38
+        },
+        {
+          "id": "p39",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 39
+        },
+        {
+          "id": "p40",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 40
+        },
+        {
+          "id": "p41",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 41
+        },
+        {
+          "id": "p42",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 42
+        },
+        {
+          "id": "p43",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 43
+        },
+        {
+          "id": "p44",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 44
+        },
+        {
+          "id": "p45",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 45
+        },
+        {
+          "id": "p46",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 46
+        },
+        {
+          "id": "p47",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 47
+        },
+        {
+          "id": "p48",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 48
+        },
+        {
+          "id": "p49",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 49
+        },
+        {
+          "id": "p50",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 50
+        },
+        {
+          "id": "p51",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 51
+        },
+        {
+          "id": "p52",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 52
+        },
+        {
+          "id": "p53",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 53
+        },
+        {
+          "id": "p54",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 54
+        },
+        {
+          "id": "p55",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 55
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23",
+              "p24",
+              "p25",
+              "p26",
+              "p27",
+              "p28",
+              "p29",
+              "p30",
+              "p31",
+              "p32",
+              "p33",
+              "p34",
+              "p35",
+              "p36",
+              "p37",
+              "p38",
+              "p39",
+              "p40",
+              "p41",
+              "p42",
+              "p43",
+              "p44",
+              "p45",
+              "p46",
+              "p47",
+              "p48",
+              "p49",
+              "p50",
+              "p51",
+              "p52",
+              "p53",
+              "p54",
+              "p55"
+            ]
+          },
+          "required": false
+        }
+      }
+    },
+    {
+      "id": "configured.air.spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "SPINE-64x100G",
+      "switch_tier": "spine",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 0
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 1
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 2
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 3
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 4
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 5
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 6
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 7
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 8
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 9
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 10
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 11
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 12
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 13
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 14
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 15
+        },
+        {
+          "id": "p16",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 16
+        },
+        {
+          "id": "p17",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 17
+        },
+        {
+          "id": "p18",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 18
+        },
+        {
+          "id": "p19",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 19
+        },
+        {
+          "id": "p20",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 20
+        },
+        {
+          "id": "p21",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 21
+        },
+        {
+          "id": "p22",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 22
+        },
+        {
+          "id": "p23",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 23
+        },
+        {
+          "id": "p24",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 24
+        },
+        {
+          "id": "p25",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 25
+        },
+        {
+          "id": "p26",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 26
+        },
+        {
+          "id": "p27",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 27
+        },
+        {
+          "id": "p28",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 28
+        },
+        {
+          "id": "p29",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 29
+        },
+        {
+          "id": "p30",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 30
+        },
+        {
+          "id": "p31",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 31
+        },
+        {
+          "id": "p32",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 32
+        },
+        {
+          "id": "p33",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 33
+        },
+        {
+          "id": "p34",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 34
+        },
+        {
+          "id": "p35",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 35
+        },
+        {
+          "id": "p36",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 36
+        },
+        {
+          "id": "p37",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 37
+        },
+        {
+          "id": "p38",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 38
+        },
+        {
+          "id": "p39",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 39
+        },
+        {
+          "id": "p40",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 40
+        },
+        {
+          "id": "p41",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 41
+        },
+        {
+          "id": "p42",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 42
+        },
+        {
+          "id": "p43",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 43
+        },
+        {
+          "id": "p44",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 44
+        },
+        {
+          "id": "p45",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 45
+        },
+        {
+          "id": "p46",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 46
+        },
+        {
+          "id": "p47",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 47
+        },
+        {
+          "id": "p48",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 48
+        },
+        {
+          "id": "p49",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 49
+        },
+        {
+          "id": "p50",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 50
+        },
+        {
+          "id": "p51",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 51
+        },
+        {
+          "id": "p52",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 52
+        },
+        {
+          "id": "p53",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 53
+        },
+        {
+          "id": "p54",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 54
+        },
+        {
+          "id": "p55",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 55
+        },
+        {
+          "id": "p56",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 56
+        },
+        {
+          "id": "p57",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 57
+        },
+        {
+          "id": "p58",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 58
+        },
+        {
+          "id": "p59",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 59
+        },
+        {
+          "id": "p60",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 60
+        },
+        {
+          "id": "p61",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 61
+        },
+        {
+          "id": "p62",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 62
+        },
+        {
+          "id": "p63",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 63
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23",
+              "p24",
+              "p25",
+              "p26",
+              "p27",
+              "p28",
+              "p29",
+              "p30",
+              "p31",
+              "p32",
+              "p33",
+              "p34",
+              "p35",
+              "p36",
+              "p37",
+              "p38",
+              "p39",
+              "p40",
+              "p41",
+              "p42",
+              "p43",
+              "p44",
+              "p45",
+              "p46",
+              "p47",
+              "p48",
+              "p49",
+              "p50",
+              "p51",
+              "p52",
+              "p53",
+              "p54",
+              "p55",
+              "p56",
+              "p57",
+              "p58",
+              "p59",
+              "p60",
+              "p61",
+              "p62",
+              "p63"
+            ]
+          },
+          "required": false
+        }
+      }
+    },
+    {
+      "id": "configured.air.panel_compute.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "MPO-1U-CHASSIS",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "front0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "front1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        },
+        {
+          "id": "front2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 2
+        },
+        {
+          "id": "front3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 3
+        },
+        {
+          "id": "back0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 4
+        },
+        {
+          "id": "back1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 5
+        },
+        {
+          "id": "back2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 6
+        },
+        {
+          "id": "back3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 7
+        }
+      ],
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "front0",
+              "front1",
+              "front2",
+              "front3"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "back0",
+              "back1",
+              "back2",
+              "back3"
+            ]
+          },
+          "required": false
+        }
+      },
+      "panel": {
+        "front": [
+          "front0",
+          "front1",
+          "front2",
+          "front3"
+        ],
+        "back": [
+          "back0",
+          "back1",
+          "back2",
+          "back3"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "modules": [
+          {
+            "part_number": "LC-DUPLEX-ADAPTER",
+            "quantity": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "configured.air.panel_leaf.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "MPO-1U-CHASSIS",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "front0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "front1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        },
+        {
+          "id": "front2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 2
+        },
+        {
+          "id": "front3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 3
+        },
+        {
+          "id": "front4",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 4
+        },
+        {
+          "id": "front5",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 5
+        },
+        {
+          "id": "front6",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 6
+        },
+        {
+          "id": "front7",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 7
+        },
+        {
+          "id": "front8",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 8
+        },
+        {
+          "id": "front9",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 9
+        },
+        {
+          "id": "front10",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 10
+        },
+        {
+          "id": "front11",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 11
+        },
+        {
+          "id": "front12",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 12
+        },
+        {
+          "id": "front13",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 13
+        },
+        {
+          "id": "front14",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 14
+        },
+        {
+          "id": "front15",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 15
+        },
+        {
+          "id": "front16",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 16
+        },
+        {
+          "id": "front17",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 17
+        },
+        {
+          "id": "front18",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 18
+        },
+        {
+          "id": "front19",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 19
+        },
+        {
+          "id": "front20",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 20
+        },
+        {
+          "id": "front21",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 21
+        },
+        {
+          "id": "front22",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 22
+        },
+        {
+          "id": "front23",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 23
+        },
+        {
+          "id": "front24",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 24
+        },
+        {
+          "id": "front25",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 25
+        },
+        {
+          "id": "front26",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 26
+        },
+        {
+          "id": "front27",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 27
+        },
+        {
+          "id": "front28",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 28
+        },
+        {
+          "id": "front29",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 29
+        },
+        {
+          "id": "front30",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 30
+        },
+        {
+          "id": "front31",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 31
+        },
+        {
+          "id": "front32",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 32
+        },
+        {
+          "id": "front33",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 33
+        },
+        {
+          "id": "front34",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 34
+        },
+        {
+          "id": "front35",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 35
+        },
+        {
+          "id": "front36",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 36
+        },
+        {
+          "id": "front37",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 37
+        },
+        {
+          "id": "front38",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 38
+        },
+        {
+          "id": "front39",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 39
+        },
+        {
+          "id": "front40",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 40
+        },
+        {
+          "id": "front41",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 41
+        },
+        {
+          "id": "front42",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 42
+        },
+        {
+          "id": "front43",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 43
+        },
+        {
+          "id": "front44",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 44
+        },
+        {
+          "id": "front45",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 45
+        },
+        {
+          "id": "front46",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 46
+        },
+        {
+          "id": "front47",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 47
+        },
+        {
+          "id": "front48",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 48
+        },
+        {
+          "id": "front49",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 49
+        },
+        {
+          "id": "front50",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 50
+        },
+        {
+          "id": "front51",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 51
+        },
+        {
+          "id": "front52",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 52
+        },
+        {
+          "id": "front53",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 53
+        },
+        {
+          "id": "front54",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 54
+        },
+        {
+          "id": "front55",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 55
+        },
+        {
+          "id": "back0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 56
+        },
+        {
+          "id": "back1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 57
+        },
+        {
+          "id": "back2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 58
+        },
+        {
+          "id": "back3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 59
+        },
+        {
+          "id": "back4",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 60
+        },
+        {
+          "id": "back5",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 61
+        },
+        {
+          "id": "back6",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 62
+        },
+        {
+          "id": "back7",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 63
+        },
+        {
+          "id": "back8",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 64
+        },
+        {
+          "id": "back9",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 65
+        },
+        {
+          "id": "back10",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 66
+        },
+        {
+          "id": "back11",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 67
+        },
+        {
+          "id": "back12",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 68
+        },
+        {
+          "id": "back13",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 69
+        },
+        {
+          "id": "back14",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 70
+        },
+        {
+          "id": "back15",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 71
+        },
+        {
+          "id": "back16",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 72
+        },
+        {
+          "id": "back17",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 73
+        },
+        {
+          "id": "back18",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 74
+        },
+        {
+          "id": "back19",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 75
+        },
+        {
+          "id": "back20",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 76
+        },
+        {
+          "id": "back21",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 77
+        },
+        {
+          "id": "back22",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 78
+        },
+        {
+          "id": "back23",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 79
+        },
+        {
+          "id": "back24",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 80
+        },
+        {
+          "id": "back25",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 81
+        },
+        {
+          "id": "back26",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 82
+        },
+        {
+          "id": "back27",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 83
+        },
+        {
+          "id": "back28",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 84
+        },
+        {
+          "id": "back29",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 85
+        },
+        {
+          "id": "back30",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 86
+        },
+        {
+          "id": "back31",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 87
+        },
+        {
+          "id": "back32",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 88
+        },
+        {
+          "id": "back33",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 89
+        },
+        {
+          "id": "back34",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 90
+        },
+        {
+          "id": "back35",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 91
+        },
+        {
+          "id": "back36",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 92
+        },
+        {
+          "id": "back37",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 93
+        },
+        {
+          "id": "back38",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 94
+        },
+        {
+          "id": "back39",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 95
+        },
+        {
+          "id": "back40",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 96
+        },
+        {
+          "id": "back41",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 97
+        },
+        {
+          "id": "back42",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 98
+        },
+        {
+          "id": "back43",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 99
+        },
+        {
+          "id": "back44",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 100
+        },
+        {
+          "id": "back45",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 101
+        },
+        {
+          "id": "back46",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 102
+        },
+        {
+          "id": "back47",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 103
+        },
+        {
+          "id": "back48",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 104
+        },
+        {
+          "id": "back49",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 105
+        },
+        {
+          "id": "back50",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 106
+        },
+        {
+          "id": "back51",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 107
+        },
+        {
+          "id": "back52",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 108
+        },
+        {
+          "id": "back53",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 109
+        },
+        {
+          "id": "back54",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 110
+        },
+        {
+          "id": "back55",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 111
+        }
+      ],
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "front0",
+              "front1",
+              "front2",
+              "front3",
+              "front4",
+              "front5",
+              "front6",
+              "front7",
+              "front8",
+              "front9",
+              "front10",
+              "front11",
+              "front12",
+              "front13",
+              "front14",
+              "front15",
+              "front16",
+              "front17",
+              "front18",
+              "front19",
+              "front20",
+              "front21",
+              "front22",
+              "front23",
+              "front24",
+              "front25",
+              "front26",
+              "front27",
+              "front28",
+              "front29",
+              "front30",
+              "front31",
+              "front32",
+              "front33",
+              "front34",
+              "front35",
+              "front36",
+              "front37",
+              "front38",
+              "front39",
+              "front40",
+              "front41",
+              "front42",
+              "front43",
+              "front44",
+              "front45",
+              "front46",
+              "front47",
+              "front48",
+              "front49",
+              "front50",
+              "front51",
+              "front52",
+              "front53",
+              "front54",
+              "front55"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "back0",
+              "back1",
+              "back2",
+              "back3",
+              "back4",
+              "back5",
+              "back6",
+              "back7",
+              "back8",
+              "back9",
+              "back10",
+              "back11",
+              "back12",
+              "back13",
+              "back14",
+              "back15",
+              "back16",
+              "back17",
+              "back18",
+              "back19",
+              "back20",
+              "back21",
+              "back22",
+              "back23",
+              "back24",
+              "back25",
+              "back26",
+              "back27",
+              "back28",
+              "back29",
+              "back30",
+              "back31",
+              "back32",
+              "back33",
+              "back34",
+              "back35",
+              "back36",
+              "back37",
+              "back38",
+              "back39",
+              "back40",
+              "back41",
+              "back42",
+              "back43",
+              "back44",
+              "back45",
+              "back46",
+              "back47",
+              "back48",
+              "back49",
+              "back50",
+              "back51",
+              "back52",
+              "back53",
+              "back54",
+              "back55"
+            ]
+          },
+          "required": false
+        }
+      },
+      "panel": {
+        "front": [
+          "front0",
+          "front1",
+          "front2",
+          "front3",
+          "front4",
+          "front5",
+          "front6",
+          "front7",
+          "front8",
+          "front9",
+          "front10",
+          "front11",
+          "front12",
+          "front13",
+          "front14",
+          "front15",
+          "front16",
+          "front17",
+          "front18",
+          "front19",
+          "front20",
+          "front21",
+          "front22",
+          "front23",
+          "front24",
+          "front25",
+          "front26",
+          "front27",
+          "front28",
+          "front29",
+          "front30",
+          "front31",
+          "front32",
+          "front33",
+          "front34",
+          "front35",
+          "front36",
+          "front37",
+          "front38",
+          "front39",
+          "front40",
+          "front41",
+          "front42",
+          "front43",
+          "front44",
+          "front45",
+          "front46",
+          "front47",
+          "front48",
+          "front49",
+          "front50",
+          "front51",
+          "front52",
+          "front53",
+          "front54",
+          "front55"
+        ],
+        "back": [
+          "back0",
+          "back1",
+          "back2",
+          "back3",
+          "back4",
+          "back5",
+          "back6",
+          "back7",
+          "back8",
+          "back9",
+          "back10",
+          "back11",
+          "back12",
+          "back13",
+          "back14",
+          "back15",
+          "back16",
+          "back17",
+          "back18",
+          "back19",
+          "back20",
+          "back21",
+          "back22",
+          "back23",
+          "back24",
+          "back25",
+          "back26",
+          "back27",
+          "back28",
+          "back29",
+          "back30",
+          "back31",
+          "back32",
+          "back33",
+          "back34",
+          "back35",
+          "back36",
+          "back37",
+          "back38",
+          "back39",
+          "back40",
+          "back41",
+          "back42",
+          "back43",
+          "back44",
+          "back45",
+          "back46",
+          "back47",
+          "back48",
+          "back49",
+          "back50",
+          "back51",
+          "back52",
+          "back53",
+          "back54",
+          "back55"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "modules": [
+          {
+            "part_number": "LC-DUPLEX-ADAPTER",
+            "quantity": 56
+          }
+        ]
+      }
+    },
+    {
+      "id": "configured.air.panel_spine.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "MPO-1U-CHASSIS",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "front0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 0
+        },
+        {
+          "id": "front1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 1
+        },
+        {
+          "id": "front2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 2
+        },
+        {
+          "id": "front3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 3
+        },
+        {
+          "id": "front4",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 4
+        },
+        {
+          "id": "front5",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 5
+        },
+        {
+          "id": "front6",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 6
+        },
+        {
+          "id": "front7",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 7
+        },
+        {
+          "id": "front8",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 8
+        },
+        {
+          "id": "front9",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 9
+        },
+        {
+          "id": "front10",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 10
+        },
+        {
+          "id": "front11",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 11
+        },
+        {
+          "id": "front12",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 12
+        },
+        {
+          "id": "front13",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 13
+        },
+        {
+          "id": "front14",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 14
+        },
+        {
+          "id": "front15",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 15
+        },
+        {
+          "id": "front16",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 16
+        },
+        {
+          "id": "front17",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 17
+        },
+        {
+          "id": "front18",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 18
+        },
+        {
+          "id": "front19",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 19
+        },
+        {
+          "id": "front20",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 20
+        },
+        {
+          "id": "front21",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 21
+        },
+        {
+          "id": "front22",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 22
+        },
+        {
+          "id": "front23",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 23
+        },
+        {
+          "id": "front24",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 24
+        },
+        {
+          "id": "front25",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 25
+        },
+        {
+          "id": "front26",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 26
+        },
+        {
+          "id": "front27",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 27
+        },
+        {
+          "id": "front28",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 28
+        },
+        {
+          "id": "front29",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 29
+        },
+        {
+          "id": "front30",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 30
+        },
+        {
+          "id": "front31",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 31
+        },
+        {
+          "id": "front32",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 32
+        },
+        {
+          "id": "front33",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 33
+        },
+        {
+          "id": "front34",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 34
+        },
+        {
+          "id": "front35",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 35
+        },
+        {
+          "id": "front36",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 36
+        },
+        {
+          "id": "front37",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 37
+        },
+        {
+          "id": "front38",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 38
+        },
+        {
+          "id": "front39",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 39
+        },
+        {
+          "id": "front40",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 40
+        },
+        {
+          "id": "front41",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 41
+        },
+        {
+          "id": "front42",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 42
+        },
+        {
+          "id": "front43",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 43
+        },
+        {
+          "id": "front44",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 44
+        },
+        {
+          "id": "front45",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 45
+        },
+        {
+          "id": "front46",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 46
+        },
+        {
+          "id": "front47",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 47
+        },
+        {
+          "id": "front48",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 48
+        },
+        {
+          "id": "front49",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 49
+        },
+        {
+          "id": "front50",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 50
+        },
+        {
+          "id": "front51",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 51
+        },
+        {
+          "id": "front52",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 52
+        },
+        {
+          "id": "front53",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 53
+        },
+        {
+          "id": "front54",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 54
+        },
+        {
+          "id": "front55",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 55
+        },
+        {
+          "id": "front56",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 56
+        },
+        {
+          "id": "front57",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 57
+        },
+        {
+          "id": "front58",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 58
+        },
+        {
+          "id": "front59",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 59
+        },
+        {
+          "id": "front60",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 60
+        },
+        {
+          "id": "front61",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 61
+        },
+        {
+          "id": "front62",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 62
+        },
+        {
+          "id": "front63",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 63
+        },
+        {
+          "id": "back0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 64
+        },
+        {
+          "id": "back1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 65
+        },
+        {
+          "id": "back2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 66
+        },
+        {
+          "id": "back3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 67
+        },
+        {
+          "id": "back4",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 68
+        },
+        {
+          "id": "back5",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 69
+        },
+        {
+          "id": "back6",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 70
+        },
+        {
+          "id": "back7",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 71
+        },
+        {
+          "id": "back8",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 72
+        },
+        {
+          "id": "back9",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 73
+        },
+        {
+          "id": "back10",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 74
+        },
+        {
+          "id": "back11",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 75
+        },
+        {
+          "id": "back12",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 76
+        },
+        {
+          "id": "back13",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 77
+        },
+        {
+          "id": "back14",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 78
+        },
+        {
+          "id": "back15",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 79
+        },
+        {
+          "id": "back16",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 80
+        },
+        {
+          "id": "back17",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 81
+        },
+        {
+          "id": "back18",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 82
+        },
+        {
+          "id": "back19",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 83
+        },
+        {
+          "id": "back20",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 84
+        },
+        {
+          "id": "back21",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 85
+        },
+        {
+          "id": "back22",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 86
+        },
+        {
+          "id": "back23",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 87
+        },
+        {
+          "id": "back24",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 88
+        },
+        {
+          "id": "back25",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 89
+        },
+        {
+          "id": "back26",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 90
+        },
+        {
+          "id": "back27",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 91
+        },
+        {
+          "id": "back28",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 92
+        },
+        {
+          "id": "back29",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 93
+        },
+        {
+          "id": "back30",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 94
+        },
+        {
+          "id": "back31",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 95
+        },
+        {
+          "id": "back32",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 96
+        },
+        {
+          "id": "back33",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 97
+        },
+        {
+          "id": "back34",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 98
+        },
+        {
+          "id": "back35",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 99
+        },
+        {
+          "id": "back36",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 100
+        },
+        {
+          "id": "back37",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 101
+        },
+        {
+          "id": "back38",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 102
+        },
+        {
+          "id": "back39",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 103
+        },
+        {
+          "id": "back40",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 104
+        },
+        {
+          "id": "back41",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 105
+        },
+        {
+          "id": "back42",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 106
+        },
+        {
+          "id": "back43",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 107
+        },
+        {
+          "id": "back44",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 108
+        },
+        {
+          "id": "back45",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 109
+        },
+        {
+          "id": "back46",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 110
+        },
+        {
+          "id": "back47",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 111
+        },
+        {
+          "id": "back48",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 112
+        },
+        {
+          "id": "back49",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 113
+        },
+        {
+          "id": "back50",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 114
+        },
+        {
+          "id": "back51",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 115
+        },
+        {
+          "id": "back52",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 116
+        },
+        {
+          "id": "back53",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 117
+        },
+        {
+          "id": "back54",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 118
+        },
+        {
+          "id": "back55",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 119
+        },
+        {
+          "id": "back56",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 120
+        },
+        {
+          "id": "back57",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 121
+        },
+        {
+          "id": "back58",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 122
+        },
+        {
+          "id": "back59",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 123
+        },
+        {
+          "id": "back60",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 124
+        },
+        {
+          "id": "back61",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 125
+        },
+        {
+          "id": "back62",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 126
+        },
+        {
+          "id": "back63",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 127
+        }
+      ],
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "front0",
+              "front1",
+              "front2",
+              "front3",
+              "front4",
+              "front5",
+              "front6",
+              "front7",
+              "front8",
+              "front9",
+              "front10",
+              "front11",
+              "front12",
+              "front13",
+              "front14",
+              "front15",
+              "front16",
+              "front17",
+              "front18",
+              "front19",
+              "front20",
+              "front21",
+              "front22",
+              "front23",
+              "front24",
+              "front25",
+              "front26",
+              "front27",
+              "front28",
+              "front29",
+              "front30",
+              "front31",
+              "front32",
+              "front33",
+              "front34",
+              "front35",
+              "front36",
+              "front37",
+              "front38",
+              "front39",
+              "front40",
+              "front41",
+              "front42",
+              "front43",
+              "front44",
+              "front45",
+              "front46",
+              "front47",
+              "front48",
+              "front49",
+              "front50",
+              "front51",
+              "front52",
+              "front53",
+              "front54",
+              "front55",
+              "front56",
+              "front57",
+              "front58",
+              "front59",
+              "front60",
+              "front61",
+              "front62",
+              "front63"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "back0",
+              "back1",
+              "back2",
+              "back3",
+              "back4",
+              "back5",
+              "back6",
+              "back7",
+              "back8",
+              "back9",
+              "back10",
+              "back11",
+              "back12",
+              "back13",
+              "back14",
+              "back15",
+              "back16",
+              "back17",
+              "back18",
+              "back19",
+              "back20",
+              "back21",
+              "back22",
+              "back23",
+              "back24",
+              "back25",
+              "back26",
+              "back27",
+              "back28",
+              "back29",
+              "back30",
+              "back31",
+              "back32",
+              "back33",
+              "back34",
+              "back35",
+              "back36",
+              "back37",
+              "back38",
+              "back39",
+              "back40",
+              "back41",
+              "back42",
+              "back43",
+              "back44",
+              "back45",
+              "back46",
+              "back47",
+              "back48",
+              "back49",
+              "back50",
+              "back51",
+              "back52",
+              "back53",
+              "back54",
+              "back55",
+              "back56",
+              "back57",
+              "back58",
+              "back59",
+              "back60",
+              "back61",
+              "back62",
+              "back63"
+            ]
+          },
+          "required": false
+        }
+      },
+      "panel": {
+        "front": [
+          "front0",
+          "front1",
+          "front2",
+          "front3",
+          "front4",
+          "front5",
+          "front6",
+          "front7",
+          "front8",
+          "front9",
+          "front10",
+          "front11",
+          "front12",
+          "front13",
+          "front14",
+          "front15",
+          "front16",
+          "front17",
+          "front18",
+          "front19",
+          "front20",
+          "front21",
+          "front22",
+          "front23",
+          "front24",
+          "front25",
+          "front26",
+          "front27",
+          "front28",
+          "front29",
+          "front30",
+          "front31",
+          "front32",
+          "front33",
+          "front34",
+          "front35",
+          "front36",
+          "front37",
+          "front38",
+          "front39",
+          "front40",
+          "front41",
+          "front42",
+          "front43",
+          "front44",
+          "front45",
+          "front46",
+          "front47",
+          "front48",
+          "front49",
+          "front50",
+          "front51",
+          "front52",
+          "front53",
+          "front54",
+          "front55",
+          "front56",
+          "front57",
+          "front58",
+          "front59",
+          "front60",
+          "front61",
+          "front62",
+          "front63"
+        ],
+        "back": [
+          "back0",
+          "back1",
+          "back2",
+          "back3",
+          "back4",
+          "back5",
+          "back6",
+          "back7",
+          "back8",
+          "back9",
+          "back10",
+          "back11",
+          "back12",
+          "back13",
+          "back14",
+          "back15",
+          "back16",
+          "back17",
+          "back18",
+          "back19",
+          "back20",
+          "back21",
+          "back22",
+          "back23",
+          "back24",
+          "back25",
+          "back26",
+          "back27",
+          "back28",
+          "back29",
+          "back30",
+          "back31",
+          "back32",
+          "back33",
+          "back34",
+          "back35",
+          "back36",
+          "back37",
+          "back38",
+          "back39",
+          "back40",
+          "back41",
+          "back42",
+          "back43",
+          "back44",
+          "back45",
+          "back46",
+          "back47",
+          "back48",
+          "back49",
+          "back50",
+          "back51",
+          "back52",
+          "back53",
+          "back54",
+          "back55",
+          "back56",
+          "back57",
+          "back58",
+          "back59",
+          "back60",
+          "back61",
+          "back62",
+          "back63"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "modules": [
+          {
+            "part_number": "MPO12-ADAPTER",
+            "quantity": 64
+          }
+        ]
+      }
+    },
+    {
+      "id": "configured.air.panel_trunk12.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "MPO-CHASSIS",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "front0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 0
+        },
+        {
+          "id": "front1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 1
+        },
+        {
+          "id": "front2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 2
+        },
+        {
+          "id": "front3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 3
+        },
+        {
+          "id": "front4",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 4
+        },
+        {
+          "id": "front5",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 5
+        },
+        {
+          "id": "front6",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 6
+        },
+        {
+          "id": "front7",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 7
+        },
+        {
+          "id": "front8",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 8
+        },
+        {
+          "id": "front9",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 9
+        },
+        {
+          "id": "front10",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 10
+        },
+        {
+          "id": "front11",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 11
+        },
+        {
+          "id": "back0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 12
+        },
+        {
+          "id": "back1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 13
+        },
+        {
+          "id": "back2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 14
+        },
+        {
+          "id": "back3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 15
+        },
+        {
+          "id": "back4",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 16
+        },
+        {
+          "id": "back5",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 17
+        },
+        {
+          "id": "back6",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 18
+        },
+        {
+          "id": "back7",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 19
+        },
+        {
+          "id": "back8",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 20
+        },
+        {
+          "id": "back9",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 21
+        },
+        {
+          "id": "back10",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 22
+        },
+        {
+          "id": "back11",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 23
+        }
+      ],
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "front0",
+              "front1",
+              "front2",
+              "front3",
+              "front4",
+              "front5",
+              "front6",
+              "front7",
+              "front8",
+              "front9",
+              "front10",
+              "front11"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "back0",
+              "back1",
+              "back2",
+              "back3",
+              "back4",
+              "back5",
+              "back6",
+              "back7",
+              "back8",
+              "back9",
+              "back10",
+              "back11"
+            ]
+          },
+          "required": false
+        }
+      },
+      "panel": {
+        "front": [
+          "front0",
+          "front1",
+          "front2",
+          "front3",
+          "front4",
+          "front5",
+          "front6",
+          "front7",
+          "front8",
+          "front9",
+          "front10",
+          "front11"
+        ],
+        "back": [
+          "back0",
+          "back1",
+          "back2",
+          "back3",
+          "back4",
+          "back5",
+          "back6",
+          "back7",
+          "back8",
+          "back9",
+          "back10",
+          "back11"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "modules": [
+          {
+            "part_number": "MPO24-ADAPTER",
+            "quantity": 12
+          }
+        ]
+      }
+    },
+    {
+      "id": "configured.air.panel_trunk6.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "MPO-CHASSIS",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "front0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 0
+        },
+        {
+          "id": "front1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 1
+        },
+        {
+          "id": "front2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 2
+        },
+        {
+          "id": "front3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 3
+        },
+        {
+          "id": "front4",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 4
+        },
+        {
+          "id": "front5",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 5
+        },
+        {
+          "id": "back0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 6
+        },
+        {
+          "id": "back1",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 7
+        },
+        {
+          "id": "back2",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 8
+        },
+        {
+          "id": "back3",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 9
+        },
+        {
+          "id": "back4",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 10
+        },
+        {
+          "id": "back5",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo24",
+          "logical_index": 11
+        }
+      ],
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "front0",
+              "front1",
+              "front2",
+              "front3",
+              "front4",
+              "front5"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "back0",
+              "back1",
+              "back2",
+              "back3",
+              "back4",
+              "back5"
+            ]
+          },
+          "required": false
+        }
+      },
+      "panel": {
+        "front": [
+          "front0",
+          "front1",
+          "front2",
+          "front3",
+          "front4",
+          "front5"
+        ],
+        "back": [
+          "back0",
+          "back1",
+          "back2",
+          "back3",
+          "back4",
+          "back5"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "modules": [
+          {
+            "part_number": "MPO24-ADAPTER",
+            "quantity": 6
+          }
+        ]
+      }
+    },
+    {
+      "id": "configured.air.lc.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "part_number": "LC-DUPLEX-3.5M",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "a0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        }
+      ],
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "required": false
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      },
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 3500
+          },
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "configured.air.mpo.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "part_number": "MPO12-15M",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "a0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 0
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "configured"
+          ],
+          "connector": "Mpo12",
+          "logical_index": 1
+        }
+      ],
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "required": false
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 12},
+        "medium": "fiber",
+        "positions": {
+          "literal": 12
+        }
+      },
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 15000
+          },
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "configured.air.rack_compute.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "EIA-19IN-42U-RACK",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ]
+    },
+    {
+      "id": "configured.air.rack_leaf.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "EIA-19IN-42U-RACK",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ]
+    },
+    {
+      "id": "configured.air.rack_spine.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "EIA-19IN-42U-RACK",
+      "modes": [
+        {
+          "id": "configured",
+          "protocol": "ethernet"
+        }
+      ]
+    },
+    {
+      "id": "configured.air.rack_mmr.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "PANEL-FRAME"
+    },
+    {
+      "id": "configured.air.rack_hda.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "PANEL-FRAME"
+    },
+    {
+      "id": "configured.air.rack_eda.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Original configured air-cooled structure; inconsistent LC/MPO12 panel inventory intentionally retained",
+        "reference": "examples/enterprise/enterprise_240kw_20racks_air.structure.yaml",
+        "revision": "sha256:97c8f7043b990db2f25d1f23a1973f50bbac9f28b2786463685b775dd9d54e7f"
+      },
+      "inventory_complete": true,
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "part_number": "PANEL-FRAME"
+    }
+  ]
+}

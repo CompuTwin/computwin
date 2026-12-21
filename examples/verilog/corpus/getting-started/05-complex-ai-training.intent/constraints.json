@@ -1,0 +1,487 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "pathways": [],
+    "wiring_domains": [
+      {
+        "leg": "compute-to-leaf/floor_0/hall_0/row_0",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL_0/ROW_0/RACK_*/*.compute",
+        "dst": "DC/HALL_0/ROW_0/LEAF_PLANE_*/LEAF_RACK_*/*.switch",
+        "src_port_range": null,
+        "dst_port_range": [
+          0,
+          31
+        ],
+        "src_mate_key_fn": "stdlib:clos/compute_to_leaf_planar_row",
+        "dst_mate_key_fn": "stdlib:clos/leaf_downlink_planar_row_rackdiverse",
+        "planes": 4,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": [
+          "pp1",
+          "pp1"
+        ],
+        "patch_length_m": 2.0,
+        "trunk_length_m": 18.0,
+        "cable_length_m": null,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "full"
+      },
+      {
+        "leg": "compute-to-leaf/floor_0/hall_0/row_1",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL_0/ROW_1/RACK_*/*.compute",
+        "dst": "DC/HALL_0/ROW_1/LEAF_PLANE_*/LEAF_RACK_*/*.switch",
+        "src_port_range": null,
+        "dst_port_range": [
+          0,
+          31
+        ],
+        "src_mate_key_fn": "stdlib:clos/compute_to_leaf_planar_row",
+        "dst_mate_key_fn": "stdlib:clos/leaf_downlink_planar_row_rackdiverse",
+        "planes": 4,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": [
+          "pp1",
+          "pp1"
+        ],
+        "patch_length_m": 2.0,
+        "trunk_length_m": 18.0,
+        "cable_length_m": null,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "full"
+      },
+      {
+        "leg": "compute-to-leaf/floor_0/hall_1/row_0",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL_1/ROW_0/RACK_*/*.compute",
+        "dst": "DC/HALL_1/ROW_0/LEAF_PLANE_*/LEAF_RACK_*/*.switch",
+        "src_port_range": null,
+        "dst_port_range": [
+          0,
+          31
+        ],
+        "src_mate_key_fn": "stdlib:clos/compute_to_leaf_planar_row",
+        "dst_mate_key_fn": "stdlib:clos/leaf_downlink_planar_row_rackdiverse",
+        "planes": 4,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": [
+          "pp1",
+          "pp1"
+        ],
+        "patch_length_m": 2.0,
+        "trunk_length_m": 18.0,
+        "cable_length_m": null,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "full"
+      },
+      {
+        "leg": "compute-to-leaf/floor_0/hall_1/row_1",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL_1/ROW_1/RACK_*/*.compute",
+        "dst": "DC/HALL_1/ROW_1/LEAF_PLANE_*/LEAF_RACK_*/*.switch",
+        "src_port_range": null,
+        "dst_port_range": [
+          0,
+          31
+        ],
+        "src_mate_key_fn": "stdlib:clos/compute_to_leaf_planar_row",
+        "dst_mate_key_fn": "stdlib:clos/leaf_downlink_planar_row_rackdiverse",
+        "planes": 4,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": [
+          "pp1",
+          "pp1"
+        ],
+        "patch_length_m": 2.0,
+        "trunk_length_m": 18.0,
+        "cable_length_m": null,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "full"
+      },
+      {
+        "leg": "leaf-to-spine",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL_*/ROW_*/LEAF_PLANE_*/LEAF_RACK_*/*.switch",
+        "dst": "DC/HALL_*/PLANE_*/SPINE_ROW/SPINE_RACK_*/*.switch",
+        "src_port_range": [
+          32,
+          47
+        ],
+        "dst_port_range": [
+          0,
+          31
+        ],
+        "src_mate_key_fn": "stdlib:clos/planar_src",
+        "dst_mate_key_fn": "stdlib:clos/planar_dst",
+        "planes": 4,
+        "nics_per_plane": null,
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 75.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "full"
+      },
+      {
+        "leg": "spine-to-core",
+        "topology_leg": "spine_to_core",
+        "topology_scope": "global",
+        "plane_assignment_scope": "global",
+        "src": "DC/HALL_*/PLANE_*/SPINE_ROW/SPINE_RACK_*/*.switch",
+        "dst": "DC/HALL_*/PLANE_*/CORE_ROW/CORE_RACK_*/*.switch",
+        "src_port_range": [
+          32,
+          63
+        ],
+        "dst_port_range": [
+          0,
+          63
+        ],
+        "src_mate_key_fn": "stdlib:clos/round_robin_src",
+        "dst_mate_key_fn": "stdlib:clos/round_robin_dst",
+        "planes": 4,
+        "nics_per_plane": null,
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 75.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "full"
+      }
+    ],
+    "compute_reachability_domains": [
+      {
+        "nic_indices": [
+          0
+        ]
+      },
+      {
+        "nic_indices": [
+          1
+        ]
+      },
+      {
+        "nic_indices": [
+          2
+        ]
+      },
+      {
+        "nic_indices": [
+          3
+        ]
+      }
+    ]
+  },
+  "nodes": {
+    "node_10bb2b5254cb": {},
+    "node_82421f2ae70d": {},
+    "node_15ac3980abd8": {},
+    "node_81a414f3da8a": {},
+    "node_e45401d08bfe": {},
+    "node_5e9b524a4121": {},
+    "node_16382265709c": {},
+    "node_b98be49bb17c": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_3a34e0a83747": {
+      "grid": [
+        2,
+        1
+      ],
+      "layout": "grid",
+      "position": null,
+      "row_spacing": [
+        0.0,
+        0.0,
+        2.4
+      ],
+      "spacing": [
+        70.0,
+        0.0,
+        0.0
+      ]
+    },
+    "node_54340c0cd361": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.0,
+        0.0,
+        2.4
+      ]
+    },
+    "node_d988c7ff20c4": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.65,
+        0.0,
+        0.0
+      ]
+    },
+    "node_d59f5340ad7f": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        1.3,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_e65a959fecdf": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.65,
+        0.0,
+        0.0
+      ]
+    },
+    "node_807aa9ae2f62": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        1.9500000000000002,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_5bf961e712cf": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        2.6,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_ff632cb9f9ef": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        3.25,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_793d0019921d": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_ebd51d9511c4": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_9c0f31a07d26": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.65,
+        0.0,
+        0.0
+      ]
+    },
+    "node_6d160c71aec8": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        14.399999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_b912083ff8c8": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.65,
+        0.0,
+        0.0
+      ]
+    },
+    "node_8e7ef7a3487b": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_015bc183f74d": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_4c95ee80202d": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        16.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_243e4ea5c8e1": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_79da0b4ccafa": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_407f9d56ad17": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        19.2
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_edda21cc339c": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_0ee53275d3dc": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_47ae8b9c07ca": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        21.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    }
+  }
+}

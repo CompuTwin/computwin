@@ -1,0 +1,18 @@
+{
+  "admission": "Normal build and source-free reopen hash-check declared bytes without executing the generator",
+  "format": "computwin.offline-generation-lock.v1",
+  "generator": {
+    "path": "scripts/generate_binary_shuffle_part.py",
+    "sha256": "c8e857f71e59aba6368ee0c19b4b7373f464976d0639980b861e926bd07ff7d7"
+  },
+  "inputs": {
+    "examples/designs/binary-cable-shuffle/mapping.json": "733d547bda478df22981f63645cb1f1e50dfcadc80b6daafc4287c05cf8c36d5",
+    "examples/designs/binary-cable-shuffle/mapping.py": "87df60511cdada6eaa6e543099c76db184307fb240e534343e1ba5eab7bb6e1c"
+  },
+  "mapping_source": "code",
+  "outputs": {
+    "libraries/devices/binary_shuffle_part.v": "b17fe08d790e1fcbf4a8fb51f8109aaddf207661cca4bc5b90ff92d22dc7bd64",
+    "specifications/configured/binary-shuffle-part.json": "4f222200878672a053f2ae461dc9028c1f321c432b9d478122a9f3e51a6f053f"
+  },
+  "runtime_contract": "Python >=3.10; standard library; canonical UTF-8 JSON; no OS-specific facts"
+}

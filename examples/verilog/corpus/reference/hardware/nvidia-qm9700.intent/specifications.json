@@ -1,0 +1,280 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "kind": "structure",
+    "version": "2",
+    "name": "reference-hardware-nvidia-qm9700",
+    "transceiver_endpoint_unit": "connector",
+    "parts_library": null,
+    "panel_templates": {},
+    "templates": {},
+    "tray_templates": {},
+    "hierarchy": [],
+    "connections": [],
+    "transceivers": {
+      "configured_800g_dual_400g_geometry_unknown": {
+        "form_factor": "OSFP",
+        "capacity_gbps": 800,
+        "breakout": [
+          {
+            "connector": "Mpo12"
+          },
+          {
+            "connector": "Mpo12"
+          }
+        ]
+      }
+    },
+    "components": {
+      "compute_tray": {
+        "type": "compute",
+        "height_u": 1,
+        "gpus": null,
+        "nics": 2,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "leaf_switch": {
+        "type": "switch",
+        "height_u": 1,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "spine_switch": {
+        "type": "switch",
+        "height_u": 1,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      }
+    },
+    "rack_elevations": {
+      "compute_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 1,
+            "c": "compute_tray",
+            "n": 1
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      },
+      "leaf_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 1,
+            "c": "leaf_switch",
+            "n": 1
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      },
+      "spine_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 1,
+            "c": "spine_switch",
+            "n": 1
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      }
+    }
+  },
+  "nodes": {
+    "node_918affe9a1e3": {
+      "panel_template": null,
+      "tier": null,
+      "ports": null,
+      "transceiver": "configured_800g_dual_400g_geometry_unknown",
+      "nics": 2,
+      "part_ref": null,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_b17bf7ea7d94": {
+      "panel_template": null,
+      "tier": "leaf",
+      "populated_ports": 4,
+      "ports": 64,
+      "transceiver": "configured_800g_dual_400g_geometry_unknown",
+      "nics": null,
+      "part_ref": "920-9B210-00FN-0M0",
+      "elevation_component": "leaf_switch",
+      "slot_u": 1,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_0c201148c90f": {
+      "panel_template": null,
+      "tier": "spine",
+      "populated_ports": 2,
+      "ports": 64,
+      "transceiver": "configured_800g_dual_400g_geometry_unknown",
+      "nics": null,
+      "part_ref": "920-9B210-00FN-0M0",
+      "elevation_component": "spine_switch",
+      "slot_u": 1,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_407acd4c692b": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_d8236c3c515a": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_b77f17361985": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_720cbe118b7f": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_5fb557e0ef15": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_2fa76b7f2042": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_e74789dd08ea": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    }
+  },
+  "templates": {
+    "templates/compute_rack": {
+      "description": "Compute rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "_children_present": true
+    },
+    "templates/leaf_rack": {
+      "description": "Leaf switch rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "leaf_rack",
+      "_children_present": true
+    },
+    "templates/spine_rack": {
+      "description": "Spine switch rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "spine_rack",
+      "_children_present": true
+    }
+  },
+  "connections": {}
+}

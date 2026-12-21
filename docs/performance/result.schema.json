@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "computwin.scale-result/v1",
+  "title": "RackTwin scale result (RT-ARCH-051)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "subject", "status", "machine", "toolchain", "source", "inputs",
+               "executable", "samples", "started_at", "finished_at"],
+  "properties": {
+    "schema": {"const": "computwin.scale-result/v1"},
+    "subject": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["profile_id", "profile_version", "profile_sha256"],
+          "properties": {
+            "profile_id": {"type": "string", "minLength": 1},
+            "profile_version": {"type": "integer", "minimum": 1},
+            "profile_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["harness"],
+          "properties": {"harness": {"enum": ["bench-2gw", "benchmark_scale"]}}
+        }
+      ]
+    },
+    "status": {"enum": ["complete", "failed", "timeout", "killed"]},
+    "failure": {"type": "string"},
+    "machine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hostname", "cpu_model", "logical_cpus", "cpu_quota", "memory_limit_bytes",
+                   "os", "arch"],
+      "properties": {
+        "hostname": {"type": "string", "minLength": 1},
+        "cpu_model": {"type": "string", "minLength": 1},
+        "logical_cpus": {"type": "integer", "minimum": 1},
+        "cpu_quota": {"type": ["string", "null"]},
+        "memory_limit_bytes": {"type": "integer", "minimum": 1},
+        "os": {"type": "string", "minLength": 1},
+        "arch": {"type": "string", "minLength": 1}
+      }
+    },
+    "toolchain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rustc", "cargo", "python"],
+      "properties": {
+        "rustc": {"type": "string", "pattern": "^rustc "},
+        "cargo": {"type": "string", "pattern": "^cargo "},
+        "python": {"type": "string", "minLength": 1}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["commit", "worktree_diff_sha256", "source_sha256"],
+      "properties": {
+        "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "worktree_diff_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "executable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["label", "warmup", "exit_code", "signal", "wall_seconds", "peak_rss_kib",
+                     "phases", "output_sha256"],
+        "properties": {
+          "label": {"type": "string", "minLength": 1},
+          "warmup": {"type": "boolean"},
+          "exit_code": {"type": ["integer", "null"]},
+          "signal": {"type": ["integer", "null"]},
+          "wall_seconds": {"type": "number", "minimum": 0},
+          "peak_rss_kib": {"type": ["integer", "null"], "minimum": 0},
+          "phases": {"type": "object"},
+          "output_sha256": {"type": ["string", "null"]},
+          "http_status": {"type": "integer"},
+          "bytes": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "started_at": {"type": "string", "minLength": 1},
+    "finished_at": {"type": "string", "minLength": 1}
+  }
+}

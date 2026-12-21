@@ -1,0 +1,6 @@
+set_property RT_ROW [get_cells site/row] [get_cells site/row/rack]
+set_property RT_POSITION_MM {1000 2000 1000} [get_cells site/row/rack]
+set_property RT_CONNECTOR_POSITION_MM {1000 2069 1600} [get_pins site/client/uplink]
+set_property RT_ALLOWED_RACK_U {3 1} [get_cells site/row/rack/sw]
+set_property RT_PREFERRED_RACK_U {1 3} [get_cells site/row/rack/sw]
+set_property RT_PREFERRED_PORT {p0 p1} [get_pins site/row/rack/sw/p]

@@ -1,0 +1,14 @@
+{
+  "numa": {
+    "source_sha256": "sha256:c5df685203a9bc9cb82e2e30380d3e4389030857d58f9caaa2fc3eec01effd9a",
+    "snapshot_fingerprint": "sha256:1d4eaba9438c55d30f22cae0cb3a8fa4d54cc903a12af71c644583d306a1c99a",
+    "projection": "Known configured NUMA membership; no workload plan, affinity or performance observation",
+    "source_file": "numa.yaml"
+  },
+  "numa-interleaved": {
+    "source_sha256": "sha256:62eb26d34e95f75394bc785d6db446a60694b84a46725f221de6912155ac01d4",
+    "snapshot_fingerprint": "sha256:fe203841f76f839c1ff3d80045a5ddf90594c4353f36931cfc4b93884245feb9",
+    "projection": "Known configured NUMA membership; no workload plan, affinity or performance observation",
+    "source_file": "numa-interleaved.yaml"
+  }
+}

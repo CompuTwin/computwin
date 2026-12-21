@@ -1,0 +1,450 @@
+{
+  "components": [
+    {
+      "facts": {
+        "rack_units": {
+          "unit": "rack_units",
+          "value": {
+            "literal": 1
+          }
+        }
+      },
+      "id": "fixture.host2.v1",
+      "interfaces": {
+        "f0": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "l0",
+              "l1"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": false
+        }
+      },
+      "kind": "switch",
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "l0",
+            "l1"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth50",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 50000000000
+          }
+        }
+      ],
+      "port_capacity_partitions": [
+        {
+          "capacity_bps": 100000000000,
+          "form_factor": "Hdr2",
+          "id": "cage0",
+          "lane_mapping_unknown": "fixture electrical lane map is not modeled",
+          "slices": [
+            {
+              "capacity_bps": 50000000000,
+              "terminal": "l0"
+            },
+            {
+              "capacity_bps": 50000000000,
+              "terminal": "l1"
+            }
+          ]
+        }
+      ],
+      "revision": "1",
+      "source": {
+        "reference": "fixture",
+        "revision": "1",
+        "title": "Illustrative authored copper fixture"
+      },
+      "switch_tier": "leaf",
+      "terminals": [
+        {
+          "connector": "Hdr2",
+          "id": "l0",
+          "lane_group": "face0",
+          "logical_index": 0,
+          "modes": [
+            "eth50"
+          ]
+        },
+        {
+          "connector": "Hdr2",
+          "id": "l1",
+          "lane_group": "face0",
+          "logical_index": 1,
+          "modes": [
+            "eth50"
+          ]
+        }
+      ]
+    },
+    {
+      "facts": {
+        "rack_units": {
+          "unit": "rack_units",
+          "value": {
+            "literal": 1
+          }
+        }
+      },
+      "id": "fixture.host1.v1",
+      "interfaces": {
+        "f0": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "l0"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": false
+        }
+      },
+      "kind": "switch",
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "l0"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth50",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 50000000000
+          }
+        }
+      ],
+      "port_capacity_partitions": [
+        {
+          "capacity_bps": 50000000000,
+          "form_factor": "Hdr1",
+          "id": "cage0",
+          "lane_mapping_unknown": "fixture electrical lane map is not modeled",
+          "slices": [
+            {
+              "capacity_bps": 50000000000,
+              "terminal": "l0"
+            }
+          ]
+        }
+      ],
+      "revision": "1",
+      "source": {
+        "reference": "fixture",
+        "revision": "1",
+        "title": "Illustrative authored copper fixture"
+      },
+      "switch_tier": "leaf",
+      "terminals": [
+        {
+          "connector": "Hdr1",
+          "id": "l0",
+          "lane_group": "face0",
+          "logical_index": 0,
+          "modes": [
+            "eth50"
+          ]
+        }
+      ]
+    },
+    {
+      "breakouts": [
+        {
+          "downstream": [
+            "b0"
+          ],
+          "id": "leg0",
+          "upstream": "a0"
+        },
+        {
+          "downstream": [
+            "c0"
+          ],
+          "id": "leg1",
+          "upstream": "a1"
+        }
+      ],
+      "cable": {
+        "assembly": {
+          "strands": [
+            {
+              "a": {
+                "position": 0,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 1,
+                "terminal": "b"
+              }
+            },
+            {
+              "a": {
+                "position": 2,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 0,
+                "terminal": "b"
+              }
+            },
+            {
+              "a": {
+                "position": 1,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 1,
+                "terminal": "c"
+              }
+            },
+            {
+              "a": {
+                "position": 3,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 0,
+                "terminal": "c"
+              }
+            },
+            {
+              "a": {
+                "position": 4,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 2,
+                "terminal": "b"
+              }
+            },
+            {
+              "a": {
+                "position": 5,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 2,
+                "terminal": "c"
+              }
+            }
+          ]
+        },
+        "medium": "copper",
+        "positions": {
+          "literal": 6
+        }
+      },
+      "facts": {
+        "length": {
+          "unit": "millimeters",
+          "value": {
+            "literal": 2000
+          }
+        }
+      },
+      "id": "fixture.cable_2_1x2.v1",
+      "interfaces": {
+        "a": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0",
+              "a1"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": true
+        },
+        "b": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": true
+        },
+        "c": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "c0"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": true
+        }
+      },
+      "kind": "cable",
+      "lane_groups": [
+        {
+          "id": "a",
+          "terminals": [
+            "a0",
+            "a1"
+          ]
+        },
+        {
+          "id": "b",
+          "terminals": [
+            "b0"
+          ]
+        },
+        {
+          "id": "c",
+          "terminals": [
+            "c0"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth50",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 50000000000
+          }
+        }
+      ],
+      "part_number": "FIXTURE-AUTHORED-DAC",
+      "revision": "1",
+      "source": {
+        "reference": "fixture",
+        "revision": "1",
+        "title": "Illustrative authored copper fixture"
+      },
+      "terminals": [
+        {
+          "connector": "Hdr2",
+          "id": "a0",
+          "lane_group": "a",
+          "modes": [
+            "eth50"
+          ]
+        },
+        {
+          "connector": "Hdr2",
+          "id": "a1",
+          "lane_group": "a",
+          "modes": [
+            "eth50"
+          ]
+        },
+        {
+          "connector": "Hdr1",
+          "id": "b0",
+          "lane_group": "b",
+          "modes": [
+            "eth50"
+          ]
+        },
+        {
+          "connector": "Hdr1",
+          "id": "c0",
+          "lane_group": "c",
+          "modes": [
+            "eth50"
+          ]
+        }
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "active_pairs": [
+        {
+          "rx_position": 2,
+          "tx_position": 0
+        },
+        {
+          "rx_position": 3,
+          "tx_position": 1
+        }
+      ],
+      "contacts": [
+        {
+          "function": "tx0",
+          "position": 0
+        },
+        {
+          "function": "tx1",
+          "position": 1
+        },
+        {
+          "function": "rx0",
+          "position": 2
+        },
+        {
+          "function": "rx1",
+          "position": 3
+        },
+        {
+          "function": "ground",
+          "position": 4
+        },
+        {
+          "function": "ground",
+          "position": 5
+        }
+      ],
+      "id": "Hdr2",
+      "kind": "electrical",
+      "positions": 6
+    },
+    {
+      "active_pairs": [
+        {
+          "rx_position": 1,
+          "tx_position": 0
+        }
+      ],
+      "contacts": [
+        {
+          "function": "tx0",
+          "position": 0
+        },
+        {
+          "function": "rx0",
+          "position": 1
+        },
+        {
+          "function": "ground",
+          "position": 2
+        }
+      ],
+      "id": "Hdr1",
+      "kind": "electrical",
+      "positions": 3
+    }
+  ],
+  "format": "computwin.specifications.v1"
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/capabilities.request.schema.json",
+  "title": "capabilities request",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "type": "integer",
+      "const": 1
+    }
+  },
+  "required": [
+    "contract_version"
+  ],
+  "additionalProperties": false
+}

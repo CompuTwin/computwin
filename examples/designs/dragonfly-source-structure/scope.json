@@ -1,0 +1,15 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.dragonfly.group.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Configured original Dragonfly structure: four explicitly physical group Rows",
+        "reference": "examples/topologies/dragonfly.structure.yaml",
+        "revision": "sha256:f6481987301ade3c34150a7ef1aa517f3baa5c254e5a6127d2d741ac1fafce44"
+      }
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/memdev/observations/v1/get-observations.request.schema.json",
+  "title": "memdev_get_observations input",
+  "type": "object",
+  "properties": {
+    "contract_version": {"const": 1},
+    "source_uri": {"$ref": "common.schema.json#/$defs/FileUri"},
+    "expected_source_sha256": {"$ref": "common.schema.json#/$defs/Sha256"},
+    "run_id": {"$ref": "common.schema.json#/$defs/Identifier"},
+    "include_historical": {"type": "boolean"},
+    "page_size": {"type": "integer", "minimum": 1, "maximum": 64},
+    "cursor": {"$ref": "common.schema.json#/$defs/Identifier"}
+  },
+  "required": ["contract_version", "source_uri"],
+  "additionalProperties": false
+}

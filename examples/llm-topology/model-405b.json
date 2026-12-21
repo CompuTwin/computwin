@@ -1,0 +1,19 @@
+{
+  "name": "Illustrative 405B-class GQA decoder; no downloaded checkpoint",
+  "layers": 126,
+  "hidden": 16384,
+  "ffn": 53248,
+  "heads": 128,
+  "kv_heads": 8,
+  "vocab": 128256,
+  "context_tokens": 8192,
+  "concurrent_sequences": 8,
+  "weight_bytes": 2,
+  "gradient_bytes": 2,
+  "optimizer_bytes": 8,
+  "master_weight_bytes": 4,
+  "cache_bytes": 2,
+  "training_activation_bytes": 24000000000,
+  "inference_activation_bytes": 2000000000,
+  "workspace_bytes": 4000000000
+}

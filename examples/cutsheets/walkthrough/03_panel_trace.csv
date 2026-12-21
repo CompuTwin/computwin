@@ -1,0 +1,6 @@
+cable_id,a_device,a_port,a_type,b_device,b_port,b_type,connector_a,connector_b,strands,length_m,cable_type,bundle,status
+PANEL-001,leaf-01,ports/leaf-01/p1,interface,gpu-01,ports/gpu-01/nic0,interface,LcDuplex,LcDuplex,2,3.0,patch,,active
+PANEL-002,leaf-01,ports/leaf-01/p2,interface,gpu-02,ports/gpu-02/nic0,interface,LcDuplex,LcDuplex,2,3.0,patch,,active
+PANEL-003,leaf-01,ports/leaf-01/p48,interface,pp-leaf-a,panels/pp-leaf-a/pos01,front_port,LcDuplex,LcDuplex,2,1.0,patch,,active
+PANEL-004,pp-leaf-a,panels/pp-leaf-a/pos01,rear_port,pp-spine-a,panels/pp-spine-a/pos01,rear_port,LcDuplex,LcDuplex,2,20.0,trunk,runway-a,active
+PANEL-005,pp-spine-a,panels/pp-spine-a/pos01,front_port,spine-01,ports/spine-01/p1,interface,LcDuplex,LcDuplex,2,1.0,patch,,active

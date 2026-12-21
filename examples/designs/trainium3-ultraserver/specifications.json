@@ -1,0 +1,134 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "trn3.chip.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "AWS Neuron, Trainium3 Architecture, NeuronCore-v4",
+        "reference": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.34.0/about-neuron/arch/neuron-hardware/trainium3.html",
+        "revision": "2.34.0 (retrieved 2026-12-13)"
+      },
+      "stand_ins": [
+        {
+          "fact": "/modes/0/protocol",
+          "actual": "NeuronLink-v4 injection",
+          "reason": "Reachability proxy. AWS specifies aggregate bidirectional bandwidth. Connector and physical mapping are unknown."
+        },
+        {
+          "fact": "/terminals/0/connector",
+          "actual": "Internal to device",
+          "reason": "Reachability proxy. AWS specifies aggregate bidirectional bandwidth. Connector and physical mapping are unknown."
+        }
+      ],
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["local"]},
+          "required": false
+        }
+      },
+      "terminals": [
+        {"id": "local", "connector": "LcDuplex", "modes": ["optical"], "logical_index": 0}
+      ]
+    },
+    {
+      "id": "trn3.switch.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "AWS Neuron, EC2 Trn3 Architecture, Gen1 and Gen2 connectivity",
+        "reference": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.34.0/about-neuron/arch/neuron-hardware/trn3-arch.html",
+        "revision": "2.34.0 (retrieved 2026-12-13)"
+      },
+      "stand_ins": [
+        {
+          "fact": "",
+          "actual": "NeuronSwitch-v1",
+          "reason": "Reachability proxy. AWS specifies aggregate bidirectional bandwidth. Connector and physical mapping are unknown."
+        }
+      ],
+      "switch_tier": "compute",
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "p"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "p",
+          "ports": {"parameter": "RADIX"},
+          "modes": ["optical"],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ]
+    },
+    {
+      "id": "trn3.rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "AWS Neuron, EC2 Trn3 Architecture, Gen1 and Gen2 connectivity",
+        "reference": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.34.0/about-neuron/arch/neuron-hardware/trn3-arch.html",
+        "revision": "2.34.0 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "trn3.hbm.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "AWS Neuron, Trainium3 Architecture, NeuronCore-v4",
+        "reference": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.34.0/about-neuron/arch/neuron-hardware/trainium3.html",
+        "revision": "2.34.0 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 154618822656},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "trn3.neuroncore.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "AWS Neuron, Trainium3 Architecture, NeuronCore-v4",
+        "reference": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.34.0/about-neuron/arch/neuron-hardware/trainium3.html",
+        "revision": "2.34.0 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "trn3.cc.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "AWS Neuron, Trainium3 Architecture, NeuronCore-v4",
+        "reference": "https://awsdocs-neuron.readthedocs-hosted.com/en/v2.34.0/about-neuron/arch/neuron-hardware/trainium3.html",
+        "revision": "2.34.0 (retrieved 2026-12-13)"
+      }
+    }
+  ]
+}

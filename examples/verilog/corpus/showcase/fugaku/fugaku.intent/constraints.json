@@ -1,0 +1,74 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "pathways": [],
+    "wiring_domains": []
+  },
+  "nodes": {
+    "node_9d5e6421fda5": {},
+    "node_1549959cf56c": {},
+    "node_a94145ba0cbe": {},
+    "node_347806a87e64": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_444272e9f94c": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_a6a8a28a082e": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.0,
+        0.0,
+        2.4
+      ]
+    },
+    "node_720cbe118b7f": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_10bf83ad0352": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_cdc48a94cbcc": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        3.5999999999999996,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    }
+  }
+}

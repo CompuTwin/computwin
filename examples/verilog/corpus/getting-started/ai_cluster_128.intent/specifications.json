@@ -1,0 +1,576 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "kind": "structure",
+    "version": "2",
+    "name": "ai-cluster-128",
+    "transceiver_endpoint_unit": "connector",
+    "parts_library": null,
+    "panel_templates": {
+      "compute_panel": {
+        "description": "Compute rack patch panel",
+        "positions": 32,
+        "connector_type": "Mpo8",
+        "height_u": 2,
+        "positions_per_row": 24,
+        "row_height_u": 1,
+        "panel_type": "auto-generated 2U",
+        "part_ref": null,
+        "modules": [],
+        "wiring": "straight_through",
+        "front_connector": null,
+        "back_connector": null,
+        "back_positions": null
+      },
+      "switch_panel": {
+        "description": "Leaf switch rack patch panel",
+        "positions": 16,
+        "connector_type": "Mpo8",
+        "height_u": 1,
+        "positions_per_row": 24,
+        "row_height_u": 1,
+        "panel_type": "auto-generated 1U",
+        "part_ref": null,
+        "modules": [],
+        "wiring": "straight_through",
+        "front_connector": null,
+        "back_connector": null,
+        "back_positions": null
+      }
+    },
+    "templates": {},
+    "tray_templates": {},
+    "hierarchy": [],
+    "connections": [],
+    "transceivers": {
+      "osfp_400g_mpo8": {
+        "form_factor": "OSFP",
+        "capacity_gbps": 400,
+        "breakout": [
+          {
+            "connector": "Mpo8"
+          }
+        ]
+      }
+    },
+    "components": {
+      "endpoint_patch_panel": {
+        "type": "panel",
+        "height_u": 2,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "gpu_node": {
+        "type": "compute",
+        "height_u": 1,
+        "gpus": 8,
+        "nics": {
+          "count": 4,
+          "type": "nic_osfp_400g_mpo8"
+        },
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "leaf_switch": {
+        "type": "switch",
+        "height_u": 1,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "nic_osfp_400g_mpo8": {
+        "type": "nic",
+        "height_u": null,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": "osfp_400g_mpo8",
+        "connector_type": null
+      },
+      "nvswitch_tray": {
+        "type": "nvswitch",
+        "height_u": 1,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "patch_panel": {
+        "type": "panel",
+        "height_u": null,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "spine_switch": {
+        "type": "switch",
+        "height_u": 1,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      }
+    },
+    "rack_elevations": {
+      "gpu_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "c": "gpu_node",
+            "n": 8
+          },
+          {
+            "u": 9,
+            "c": "nvswitch_tray",
+            "n": 1
+          },
+          {
+            "u": 41,
+            "c": "endpoint_patch_panel",
+            "n": 1
+          }
+        ],
+        "nvlink": {
+          "pattern": "full_bipartite",
+          "lanes_per_pair": 1,
+          "cable_length_m": 1.0
+        },
+        "power_kw": null
+      },
+      "leaf_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 1,
+            "c": "patch_panel",
+            "n": 1
+          },
+          {
+            "u": 2,
+            "h": 1,
+            "c": "leaf_switch",
+            "n": 1
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      },
+      "spine_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 1,
+            "c": "spine_switch",
+            "n": 1
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      }
+    }
+  },
+  "nodes": {
+    "node_10bb2b5254cb": {
+      "panel_template": null,
+      "tier": null,
+      "ports": null,
+      "transceiver": "osfp_400g_mpo8",
+      "nics": 4,
+      "nvlink_ports": 8,
+      "part_ref": null,
+      "elevation_component": "gpu_node",
+      "slot_u": 1,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_82421f2ae70d": {
+      "panel_template": null,
+      "tier": null,
+      "ports": 64,
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "nvswitch_tray",
+      "slot_u": 9,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_d8619c1d610f": {
+      "panel_template": "compute_panel",
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "endpoint_patch_panel",
+      "slot_u": 41,
+      "slot_h": 2,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_e45401d08bfe": {
+      "panel_template": "switch_panel",
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "patch_panel",
+      "slot_u": 1,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_50ac8d2b9e09": {
+      "panel_template": null,
+      "tier": "leaf",
+      "ports": 32,
+      "transceiver": "osfp_400g_mpo8",
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "leaf_switch",
+      "slot_u": 2,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_e04abe098c99": {
+      "panel_template": null,
+      "tier": "spine",
+      "ports": 32,
+      "transceiver": "osfp_400g_mpo8",
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "spine_switch",
+      "slot_u": 1,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_6519eba05eee": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_f73cc22309a9": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_0d42fb6291b9": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_720cbe118b7f": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_70b987643483": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_1f59ebf716de": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_8b9f11acef71": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_aee9b49b925e": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_e0045813e9a9": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_181d32860b7d": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_1d6adb58bb81": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_e74789dd08ea": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_a4927add5b53": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_eaa8e0d00e52": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_b5dd23a1925d": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_a2d500d124c1": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_d5985ab8a11c": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_7040ec379725": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    }
+  },
+  "templates": {
+    "templates/compute_rack": {
+      "description": "Compute rack (elevation-driven)",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "gpu_rack",
+      "authored_elevation_ref": "gpu_rack",
+      "_children_present": true
+    },
+    "templates/leaf_rack": {
+      "description": "Leaf switch rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "leaf_rack",
+      "_children_present": true
+    },
+    "templates/spine_rack": {
+      "description": "Spine switch rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "spine_rack",
+      "_children_present": true
+    }
+  },
+  "connections": {}
+}

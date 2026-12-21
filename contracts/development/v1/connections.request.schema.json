@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/connections.request.schema.json",
+  "title": "connections request",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "snapshot": {
+      "$ref": "common.schema.json#/$defs/SnapshotRef"
+    },
+    "cursor": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "page_size": {
+      "$ref": "common.schema.json#/$defs/SafeCount",
+      "minimum": 1
+    },
+    "entity": {
+      "$ref": "entity-ref.schema.json"
+    },
+    "direction": {
+      "enum": [
+        "incoming",
+        "outgoing",
+        "both"
+      ]
+    },
+    "include_internal_ports": {
+      "type": "boolean",
+      "description": "For a device entity only: false or absent returns the relations at the device's fabric ports; true also returns the relations at its internal ports and components. Ignored for every other entity kind."
+    },
+    "context": {
+      "$ref": "common.schema.json#/$defs/CallerContext"
+    }
+  },
+  "required": [
+    "contract_version",
+    "snapshot",
+    "entity",
+    "direction"
+  ],
+  "additionalProperties": false
+}

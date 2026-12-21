@@ -1,0 +1,13 @@
+{
+  "default_page_size": 100,
+  "max_page_size": 500,
+  "max_payload_bytes": 262144,
+  "max_input_bytes": 67108864,
+  "max_indexed_records": 1000000,
+  "max_cached_snapshots": 4,
+  "max_cache_bytes": 536870912,
+  "idle_expiry_ms": 900000,
+  "active_workers": 1,
+  "queue_size": 4,
+  "deadline_ms": 60000
+}

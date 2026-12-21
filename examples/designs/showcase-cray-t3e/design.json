@@ -1,0 +1,23 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/showcase-cray-t3e.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {
+    "D0": 8,
+    "D1": 8,
+    "D2": 32,
+    "RACKS_PER_ROW": 8
+  }
+}

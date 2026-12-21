@@ -1,0 +1,316 @@
+{
+  "format": "computwin-wiki-demonstration-v1",
+  "created_utc": "2026-11-24T11:19:44.223437+00:00",
+  "status": "passed",
+  "scope": "Recorded real local target session captures and Python process execution; physical affinity unbound",
+  "shape": [
+    64,
+    8,
+    8
+  ],
+  "source": "examples/designs/{numa,numa-interleaved}",
+  "cases": [
+    {
+      "machine": "numa",
+      "facts": [
+        {
+          "id": "domain_a",
+          "socket": "socket_a",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_a"
+          ],
+          "memory": [
+            "hardware/memory_a"
+          ]
+        },
+        {
+          "id": "domain_b",
+          "socket": "socket_a",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_b"
+          ],
+          "memory": [
+            "hardware/memory_b"
+          ]
+        },
+        {
+          "id": "domain_c",
+          "socket": "socket_a",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_c"
+          ],
+          "memory": [
+            "hardware/memory_c"
+          ]
+        },
+        {
+          "id": "domain_d",
+          "socket": "socket_a",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_d"
+          ],
+          "memory": [
+            "hardware/memory_d"
+          ]
+        },
+        {
+          "id": "domain_e",
+          "socket": "socket_b",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_e"
+          ],
+          "memory": [
+            "hardware/memory_e"
+          ]
+        },
+        {
+          "id": "domain_f",
+          "socket": "socket_b",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_f"
+          ],
+          "memory": [
+            "hardware/memory_f"
+          ]
+        },
+        {
+          "id": "domain_g",
+          "socket": "socket_b",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_g"
+          ],
+          "memory": [
+            "hardware/memory_g"
+          ]
+        },
+        {
+          "id": "domain_h",
+          "socket": "socket_b",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_h"
+          ],
+          "memory": [
+            "hardware/memory_h"
+          ]
+        }
+      ],
+      "result": {
+        "status": "passed",
+        "all_outputs_equal": true,
+        "numerical_cases": [
+          {
+            "case": 0,
+            "sum_eighths": 611392,
+            "weighted_sum_eighths": 10017352224
+          },
+          {
+            "case": 1,
+            "sum_eighths": -9185,
+            "weighted_sum_eighths": 168861371
+          },
+          {
+            "case": 2,
+            "sum_eighths": 120,
+            "weighted_sum_eighths": 1960008
+          }
+        ],
+        "baseline_cross_socket_bytes": 37440,
+        "optimized_cross_socket_bytes": 5184,
+        "partition_to_domain": [
+          "domain_a",
+          "domain_e",
+          "domain_b",
+          "domain_f",
+          "domain_c",
+          "domain_g",
+          "domain_d",
+          "domain_h"
+        ],
+        "assignments_examined": 70,
+        "physical_numa_binding": "not_performed"
+      },
+      "inspected_components": 17,
+      "native_calls": [
+        "computwin_resolve_machine",
+        "computwin_list_components",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_release_machine"
+      ]
+    },
+    {
+      "machine": "numa-interleaved",
+      "facts": [
+        {
+          "id": "domain_a",
+          "socket": "socket_a",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_a"
+          ],
+          "memory": [
+            "hardware/memory_a"
+          ]
+        },
+        {
+          "id": "domain_b",
+          "socket": "socket_b",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_b"
+          ],
+          "memory": [
+            "hardware/memory_b"
+          ]
+        },
+        {
+          "id": "domain_c",
+          "socket": "socket_a",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_c"
+          ],
+          "memory": [
+            "hardware/memory_c"
+          ]
+        },
+        {
+          "id": "domain_d",
+          "socket": "socket_b",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_d"
+          ],
+          "memory": [
+            "hardware/memory_d"
+          ]
+        },
+        {
+          "id": "domain_e",
+          "socket": "socket_a",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_e"
+          ],
+          "memory": [
+            "hardware/memory_e"
+          ]
+        },
+        {
+          "id": "domain_f",
+          "socket": "socket_b",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_f"
+          ],
+          "memory": [
+            "hardware/memory_f"
+          ]
+        },
+        {
+          "id": "domain_g",
+          "socket": "socket_a",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_g"
+          ],
+          "memory": [
+            "hardware/memory_g"
+          ]
+        },
+        {
+          "id": "domain_h",
+          "socket": "socket_b",
+          "owner": "host",
+          "cpus": [
+            "hardware/cpu_h"
+          ],
+          "memory": [
+            "hardware/memory_h"
+          ]
+        }
+      ],
+      "result": {
+        "status": "passed",
+        "all_outputs_equal": true,
+        "numerical_cases": [
+          {
+            "case": 0,
+            "sum_eighths": 611392,
+            "weighted_sum_eighths": 10017352224
+          },
+          {
+            "case": 1,
+            "sum_eighths": -9185,
+            "weighted_sum_eighths": 168861371
+          },
+          {
+            "case": 2,
+            "sum_eighths": 120,
+            "weighted_sum_eighths": 1960008
+          }
+        ],
+        "baseline_cross_socket_bytes": 5184,
+        "optimized_cross_socket_bytes": 5184,
+        "partition_to_domain": [
+          "domain_a",
+          "domain_b",
+          "domain_c",
+          "domain_d",
+          "domain_e",
+          "domain_f",
+          "domain_g",
+          "domain_h"
+        ],
+        "assignments_examined": 70,
+        "physical_numa_binding": "not_performed"
+      },
+      "inspected_components": 17,
+      "native_calls": [
+        "computwin_resolve_machine",
+        "computwin_list_components",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_inspect_component",
+        "computwin_release_machine"
+      ]
+    }
+  ]
+}

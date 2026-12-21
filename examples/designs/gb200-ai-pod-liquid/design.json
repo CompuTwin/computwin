@@ -1,0 +1,21 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "include_dirs": [
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/gb200-ai-pod-liquid.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {}
+}

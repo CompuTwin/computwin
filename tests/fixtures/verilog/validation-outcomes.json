@@ -1,0 +1,214 @@
+{
+  "format": "computwin.native-fixture-outcomes.v1",
+  "outcomes": {
+    "authored-copper": {
+      "expected": "build"
+    },
+    "binary-cable-shuffle": {
+      "expected": "rejection",
+      "diagnostic": "4 switch devices form 2 disconnected groups under the global contract (no compute NICs)",
+      "failed_checks": [
+        "graph.full_mesh_reachability"
+      ]
+    },
+    "cable-harness": {
+      "expected": "build"
+    },
+    "carrier-face": {
+      "expected": "build"
+    },
+    "checked-separated-nic-domains": {
+      "expected": "build"
+    },
+    "checked-switch-report": {
+      "expected": "build"
+    },
+    "clos-source-incomplete": {
+      "expected": "rejection",
+      "diagnostic": "cable DC/HALL/rows[0]/row/racks[0]/rack/nodes[0]/patches[0]/cable has no compatible physical protocol mode",
+      "failed_checks": []
+    },
+    "composite-switch": {
+      "expected": "build"
+    },
+    "connectivity-identities": {
+      "expected": "build"
+    },
+    "cord-ends": {
+      "expected": "build"
+    },
+    "custom-pairing-hosts-in-one-plane": {
+      "expected": "rejection",
+      "diagnostic": "plane contract independent_planes: pair_below_min: DC/HALL/rows[0]/row/racks[0]/rack/nodes[1]/node <-> DC/HALL/rows[0]/row/racks[0]/rack/nodes[0]/node is connected in 0 of 2 planes, below min_planes 1",
+      "failed_checks": []
+    },
+    "direct": {
+      "expected": "build"
+    },
+    "enterprise-air-source-invalid": {
+      "expected": "rejection",
+      "diagnostic": "Verilog system model failed native validation",
+      "failed_checks": [
+        "MK7:ConnectorMating"
+      ],
+      "failed_check_count": 64
+    },
+    "faceplate-numbering": {
+      "expected": "build"
+    },
+    "fat-tree-source-incomplete": {
+      "expected": "rejection",
+      "diagnostic": "cable DC/HALL/rows[0]/row/attachments[0]/cable has no compatible physical protocol mode",
+      "failed_checks": []
+    },
+    "hyperscale-2gw": {
+      "expected": "build"
+    },
+    "hyperscale-2gw-structure-hall": {
+      "expected": "build"
+    },
+    "intent-negatives/duplicate_tier_names": {
+      "expected": "rejection",
+      "diagnostic": "rt_error_duplicate_tier_identity",
+      "failed_checks": []
+    },
+    "intent-negatives/impossible_oversub": {
+      "expected": "rejection",
+      "diagnostic": "rt_error_oversubscription_must_be_at_least_one",
+      "failed_checks": []
+    },
+    "intent-negatives/insufficient_spine_ports": {
+      "expected": "rejection",
+      "diagnostic": "rt_error_insufficient_spine_port_capacity",
+      "failed_checks": []
+    },
+    "intent-negatives/missing_endpoints": {
+      "expected": "rejection",
+      "diagnostic": "rt_error_endpoint_count_must_be_positive",
+      "failed_checks": []
+    },
+    "lane-trace-direct": {
+      "expected": "build"
+    },
+    "lane-trace-panels": {
+      "expected": "build"
+    },
+    "meta-dsf-source-incomplete": {
+      "expected": "rejection",
+      "diagnostic": "rt_error_meta_dsf_panel_slot_height_mismatch",
+      "failed_checks": []
+    },
+    "multilane-harness": {
+      "expected": "build"
+    },
+    "panel-breakout": {
+      "expected": "build"
+    },
+    "panel-racks": {
+      "expected": "build"
+    },
+    "panels": {
+      "expected": "rejection",
+      "diagnostic": "12 required pair(s) of NICs are unreachable under the global contract; no path between 3 components",
+      "failed_checks": [
+        "graph.full_mesh_reachability",
+        "graph.fabric_only_reachability"
+      ]
+    },
+    "partial-plug": {
+      "expected": "build"
+    },
+    "progression/C00": {
+      "expected": "build"
+    },
+    "progression/C01": {
+      "expected": "build"
+    },
+    "progression/C02": {
+      "expected": "rejection",
+      "diagnostic": "384 required pair(s) of NICs are unreachable under the global contract; no path between 4 components",
+      "failed_checks": [
+        "graph.full_mesh_reachability",
+        "graph.fabric_only_reachability"
+      ]
+    },
+    "progression/C03": {
+      "expected": "rejection",
+      "diagnostic": "384 required pair(s) of NICs are unreachable under the global contract; no path between 4 components",
+      "failed_checks": [
+        "graph.full_mesh_reachability",
+        "graph.fabric_only_reachability"
+      ]
+    },
+    "progression/C04": {
+      "expected": "build"
+    },
+    "progression/C05": {
+      "expected": "rejection",
+      "diagnostic": "model validation (404 instances): the reachability of the lowered graph (`graph.full_mesh_reachability`): the design declares no reachability domain and has computers with NVLink ports",
+      "failed_checks": []
+    },
+    "progression/C06": {
+      "expected": "rejection",
+      "diagnostic": "model validation (412 instances): the reachability of the lowered graph (`graph.full_mesh_reachability`): the design declares no reachability domain and has computers with NVLink ports",
+      "failed_checks": []
+    },
+    "progression/C07": {
+      "expected": "rejection",
+      "diagnostic": "model validation (413 instances): the reachability of the lowered graph (`graph.full_mesh_reachability`): the design declares no reachability domain and has computers with NVLink ports",
+      "failed_checks": []
+    },
+    "ranked-fixed-pathways": {
+      "expected": "build"
+    },
+    "ranked-rack-pool": {
+      "expected": "build"
+    },
+    "ranked-route-stock": {
+      "expected": "build"
+    },
+    "ref-torus-4x4": {
+      "expected": "build"
+    },
+    "serial-bus": {
+      "expected": "build"
+    },
+    "serial-shuffle-panels": {
+      "expected": "build"
+    },
+    "single-panel-route": {
+      "expected": "build"
+    },
+    "spine-lead-panel": {
+      "expected": "build"
+    },
+    "star-ai-pod-liquid-16racks": {
+      "expected": "rejection",
+      "diagnostic": "cable SITE/computers[0]/links[0]/cable/pod/u has no compatible physical protocol mode",
+      "failed_checks": []
+    },
+    "star-edge-modular-90kw": {
+      "expected": "rejection",
+      "diagnostic": "cable SITE/computers[0]/links[0]/cable/edge/u has no compatible physical protocol mode",
+      "failed_checks": []
+    },
+    "star-enterprise-240kw-20racks-air": {
+      "expected": "rejection",
+      "diagnostic": "cable SITE/computers[0]/links[0]/cable/ent/u has no compatible physical protocol mode",
+      "failed_checks": []
+    },
+    "switch-tier-instances": {
+      "expected": "build"
+    },
+    "two-tori": {
+      "expected": "rejection",
+      "diagnostic": "12 switch devices form 2 disconnected groups under the global contract (no compute NICs)",
+      "failed_checks": [
+        "graph.full_mesh_reachability"
+      ]
+    },
+    "warning-disclosures": {
+      "expected": "build"
+    }
+  }
+}

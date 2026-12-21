@@ -1,0 +1,15 @@
+{
+  "format": "computwin.configured-shuffle-input.v1",
+  "panel": {
+    "id": "configured.designer-shuffle-panel.v1",
+    "revision": "1",
+    "part_number": "CONFIGURED-CYCLE3-PANEL",
+    "mapping": [1, 2, 0]
+  },
+  "harness": {
+    "id": "configured.designer-shuffle-harness.v1",
+    "revision": "1",
+    "part_number": "CONFIGURED-MPO8-LC4-CYCLE",
+    "mapping": [1, 2, 0, 3]
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [],
+  "specifications": [
+    "specifications.json"
+  ],
+  "constraints": [
+    "constraints-domains.tcl",
+    "constraints-contract.tcl",
+    "constraints-judge-breakout.tcl"
+  ],
+  "parameters": {
+    "PLANES": 8
+  },
+  "parameter_domains": {},
+  "objectives": []
+}

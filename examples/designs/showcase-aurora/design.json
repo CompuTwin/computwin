@@ -1,0 +1,28 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/showcase-aurora.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {
+    "COMPUTERS": 10624
+  },
+  "resource_budgets": {
+    "elaboration_seconds": 400,
+    "constraint_seconds": 300,
+    "constraint_commands": 40000000,
+    "constraint_memory_bytes": 1610612736,
+    "constraint_output_bytes": 25165824,
+    "resolution_seconds": 7200
+  }
+}

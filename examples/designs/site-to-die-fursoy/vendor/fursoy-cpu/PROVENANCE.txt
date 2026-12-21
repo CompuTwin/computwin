@@ -1,0 +1,81 @@
+Vendored upstream source (unchanged)
+
+Project:     Fursoy Slice-1 RISC-V CPU
+Repository:  https://github.com/FURSOY/fursoy-cpu
+Commit:      e0233f43dd5f44252859173e818066654d649c8f (2026-11-14)
+Retrieved:   2026-11-14, from the GitHub tarball of that commit
+License:     Apache-2.0 (the LICENSE file beside this one; its appendix carries
+             "Copyright 2026 Fursoy CPU Contributors", which is why GitHub shows "Other")
+Copied:      rtl/ and LICENSE only, byte for byte. No docs, results, software, tools or verification.
+
+Nothing in this directory is edited. The tests check every file below against its sha256
+(crates/fabric-cli/tests/verilog_site_to_die_fursoy.rs); a changed, added or missing file fails.
+To take a newer upstream commit, replace the files, update the commit and date above and the
+list below.
+
+The files are SystemVerilog. The CompuTwin frontend reads Verilog only and never parses them:
+the die that contains them is a blackbox (rtl/fs_chip.v in the parent directory).
+
+sha256  path (relative to this directory)
+040098646a312b3290cfe1964f11f0bbf10a72ef4f83c50aaa43166ad3eb290a  LICENSE
+760ac2562629fef3efeefade19d56e923f7bb28bf6b5a203e30c1dadfd3ff083  rtl/common/fursoy_fifo.sv
+b50c309342b8191dd08dd91869e95e4d3031b0dc5f239dfc7113cd19a926553b  rtl/core/fursoy_s0_bpu.sv
+d40af0f5b27a76813fed8e8c6616ffb58495b7e57795fdc2ee180fef29a720d4  rtl/core/fursoy_s0_control.sv
+d343b180ba63c4e18fcd93d0fb52d8e0e6963df8f5454ef09218b646e23571ce  rtl/core/fursoy_s0_core.sv
+f69cf047e6aa38039783729a7ff25aae80ea279bf0d9d7e598a232bbe35a29c1  rtl/core/fursoy_s0_csr.sv
+a3b1cf21a06f4b0730c7a05233c5d063bce2d5f9c1ccef11456e3bb9981e0697  rtl/core/fursoy_s0_fetch.sv
+4bf05f9114c0e35c6c51020f126770127a28178d4eccd9798f8a8f5fa000e6d0  rtl/core/fursoy_s0_int_alu.sv
+e95996f8191fa8a3c7b6996e9104c1db79cf12f10709c0a6553cbd2e578f67fa  rtl/core/fursoy_s0_l1d.sv
+e9445027ae6e07cdd19aed59fa2fc991b16065de86a1546b00eb952ac19aabb6  rtl/core/fursoy_s0_l1i.sv
+dd65866fc5cb2128d54eee8a639053fa05087fdda3f00e86b190102dd796f200  rtl/core/fursoy_s0_lsu_decode.sv
+64572b3bbc5ccbd08b615b99d47e1a02c4feee789064754466f6ae2f8f249bab  rtl/core/fursoy_s0_lsu_port.sv
+878c6d634c34235c56a166f97f1c482bc7d11f317bc77725e4a167b9b4104c08  rtl/core/fursoy_s0_mmu.sv
+c87d597cf5dcf5219b22a2e9c193302ed7b9ee1d035acb7df26a262ef82fbd03  rtl/core/fursoy_s0_pmp.sv
+b1419afbc4e7e2e11fdcc16c6900391bf7fe3daf2ce6e7143c148c8456332580  rtl/core/fursoy_s0_pmp_check.sv
+301a9f99c86811ef6d915e675588f648673b4920e420ecf4b841825dd4a20d38  rtl/core/fursoy_s0_sb.sv
+0cc9951c09a8d12e718e771502ca2720da05727987d8dc1b8cb1cb2d63b66ca0  rtl/core/fursoy_s0_tlb.sv
+f15ca89d79cea9932dd66e8b03f7db7f910385be72337e2c6913396f5784fb15  rtl/core/fursoy_s1_agu.sv
+59ea55431eec46b254c09cfc40283ba6e68ee8d37485b55ca4b5281aad106d0d  rtl/core/fursoy_s1_alu.sv
+d0e1352ea8bc38c926c89503be48b2b14e5290826827cee1228e3ae26bc26363  rtl/core/fursoy_s1_backend.sv
+1d597ad0cad3bb932ee98972aeb831b294a385ade235a4e2748443b511bbb706  rtl/core/fursoy_s1_bpu.sv
+3100a6fd323dfdc466523d4d2527f33b075495819f0954e43ef73238742f9f07  rtl/core/fursoy_s1_branch_unit.sv
+f62e458649c26aaf17c8b74301495e20db406878b66c0301428a5d89dfe49eba  rtl/core/fursoy_s1_core.sv
+ce18d46dcc9ca3cb67304cd81ddb9dcd4ce4ecccb8ce426cdd4a0e610cbde2b2  rtl/core/fursoy_s1_csr.sv
+a7ca571de3d1a79209b19edd071f813dbf2280c60e1879660a4c491d3b25c605  rtl/core/fursoy_s1_decode.sv
+b0e6790c229472f978ffe80e70ea0f0a4bf60847414462233bfb659ce378c139  rtl/core/fursoy_s1_divider.sv
+096e8fec8e25d7fa6b0cc39cc59ad2b4fc6bcd94430d3fa0a0f19c6de3569655  rtl/core/fursoy_s1_fconv.sv
+1f2430902ecae70d14416b4782e99870c76e93b7a45dcdde359466ecdd2d762e  rtl/core/fursoy_s1_fdiv.sv
+cafdb73abb3eae839b257550da4a6d75bab6a4301ff4c55251c2b2ff9dbff850  rtl/core/fursoy_s1_fetch_queue.sv
+c3b6977d8ca0ad55b49e605e35768331468010d281143168555ac619b5121408  rtl/core/fursoy_s1_fma.sv
+d40a4c4a695b0212b3c44d5f121abf5ed20f73cc70eb709fcc982479a9ec05b6  rtl/core/fursoy_s1_fp_iq.sv
+529728165b11eef7e5d767ad92a1a2290b26e3a08e3839ef14046253e6c7a5ef  rtl/core/fursoy_s1_fprf.sv
+35ca89a990f0ee361b1724ab351307477ba1f1663ddb986dd5fc0ac0bb87fd66  rtl/core/fursoy_s1_fprf_status.sv
+162579059de13d532b16d7f529e5a245f02833c69a61b600317e911b3516161d  rtl/core/fursoy_s1_frat.sv
+1b3acfbb1dd6c1185c40fd7a6d7df1fdcc4361f599642fb06515ad1283e7bd6c  rtl/core/fursoy_s1_freelist.sv
+d19e8deb5a1ddcb468b617b8e96ce5abd90deed8c3de8ce5e19b03f5f7e4ee0f  rtl/core/fursoy_s1_frontend.sv
+c3ebd9b6e37207599ae22f782ca38375ec3f443224ff06b9a276f355e0c12b3f  rtl/core/fursoy_s1_hpm.sv
+30e2cf01cc5c3bb4ea2bef40fb59e564588412c52d1ac9e8c3c55e691f0bee7d  rtl/core/fursoy_s1_int_iq.sv
+9bb7a65853877cf0b36a0376d5f51fa249dfbb77cd2e96f5631d3617a08c82d9  rtl/core/fursoy_s1_itlb.sv
+8a8944a31a2e38ae727a682ae2bdcd40354956a5b93c949d77f165ed03da82ef  rtl/core/fursoy_s1_l1d.sv
+1507eef21ba4341ef16811c09595810bded4d74fc372317eb52668d901cf9fd1  rtl/core/fursoy_s1_l1i.sv
+1424b6e43049fd03cca615067aa884cefb34775854f260797519976620a2e17e  rtl/core/fursoy_s1_lsu.sv
+78ee063603fce449c1fb1491f62802a5c6931d74ba0b3942a4b267e3ddc82976  rtl/core/fursoy_s1_lsu_queues.sv
+06a2e38517d58ac058094849dfca4d495455ead70b19957aff86c6796d9a1804  rtl/core/fursoy_s1_mem_iq.sv
+485585277b8863b50cf00b73b9265317d40fddd9f611a5fb7b8d17ffa4ca89b7  rtl/core/fursoy_s1_multiplier.sv
+eccfd362c7b1454518b027d8b6fc5cb2c60e82e67760d4a8e68d074a95ac7905  rtl/core/fursoy_s1_pkg.sv
+b83a8bd6338e8398430dfb89922679a1ff4d6193746638712dcfc04c33cf5d29  rtl/core/fursoy_s1_port1_buffers.sv
+d9e3919343e9f058dd3d60ca4837937a746509b0f83faef78f468ff360457600  rtl/core/fursoy_s1_prf.sv
+a5ee04cc0b8bda6304beeca0a36883cd2f846e94a53c5528b67ab060a9976ea9  rtl/core/fursoy_s1_prf_status.sv
+72cf7ee3f7c5300f71b33dba6152eec9e43239bc76377232d855ee1006f5a821  rtl/core/fursoy_s1_ptw.sv
+9ddbf7a60f582f3a0180157c2694116e618427b3d90fac018218c765b0acac29  rtl/core/fursoy_s1_rat.sv
+c003c059d68faf68403001e0d7c07e6b655340192ee591c11114b3b6f762bff7  rtl/core/fursoy_s1_rob.sv
+7adbc4e669e923628287b499fc67f24414c6510ef26c028be89e0990d25fb526  rtl/core/fursoy_s1_serialization.sv
+13ef02b8f5a0aebc504ddf6ef26989a6b8b839ab3100a383f3dfb37592807bf2  rtl/core/fursoy_s1_substrate.sv
+638da8e5f82a2eb82ee4f7657edcfdeb5166b084bffdb1b6f18a06fd551c278f  rtl/core/fursoy_s1_trt.sv
+545223e9e83c8a49acb46e39fd2c9d2617053eb007bf35adfabfec0252081443  rtl/core/fursoy_s1_vec_iq.sv
+077136fe59e6c221a1b89fd52cb2341f214d76fa708d00ce451687aa5599df26  rtl/core/fursoy_s1_vrf.sv
+8d73be8c58dd891ea54d2d80619ee7206d6057bb0fbe1336354d35ac1bb5730e  rtl/platform/fursoy_s0_clint.sv
+8df8a0fc541740f13a1c9b1e57e015404d84cc9fee079b8024e647496f090d5d  rtl/platform/fursoy_s0_plic.sv
+2d3573034d411711b741f30962a3e54a4cd3eff86abafa5977fdacb9775a18f6  rtl/platform/fursoy_s0_soc.sv
+a9b5e887e25a9c280a928083c3e70c031c49add363d644d6758d078b436c2592  rtl/platform/fursoy_s0_uart.sv
+012dc26c8bba5d440c069f474eb8dd3a18c95c7a682cafda0de6f8d3a21fc8ff  rtl/platform/fursoy_s1_soc.sv

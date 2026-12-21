@@ -1,0 +1,16 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../nvl72-one-rack/components.v",
+    "../../../libraries/devices/nvidia_nvl72.v"
+  ],
+  "specifications": [
+    "../nvl72-one-rack/specifications.json",
+    "../../../specifications/nvidia/nvl72.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ]
+}

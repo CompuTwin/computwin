@@ -1,0 +1,26 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "include_dirs": [
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/gb200-4plane-breakout.json",
+    "../../../specifications/nvidia/nvl72.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {},
+  "resource_budgets": {
+    "constraint_seconds": 300,
+    "resolution_seconds": 1400
+  }
+}

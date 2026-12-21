@@ -1,0 +1,19 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "gb200.aria_800g.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {},
+      "source": {
+        "title": "Configured original structure Plane identity; logical ordinal was not authored",
+        "reference": "examples/reference/nvidia/gb200-nvl72/gb200_nvl72_aria_800g.structure.yaml",
+        "revision": "sha256:8e256c107b0a5d0b0cd570a9957d851c758fbe24fc471f8b797d83eedfba9415"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

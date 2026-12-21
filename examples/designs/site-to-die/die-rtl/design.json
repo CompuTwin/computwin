@@ -1,0 +1,18 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../rtl/st_core.v"
+  ],
+  "include_dirs": [],
+  "library_dirs": [],
+  "defines": {},
+  "specifications": [
+    "../package.json"
+  ],
+  "constraints": [],
+  "parameters": {},
+  "parameter_domains": {},
+  "objectives": []
+}

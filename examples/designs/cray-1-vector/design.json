@@ -1,0 +1,7 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": ["design.v"],
+  "specifications": ["specifications.json"],
+  "parameters": {"BANKS": 16}
+}

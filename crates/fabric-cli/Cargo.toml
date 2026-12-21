@@ -1,0 +1,122 @@
+[package]
+name = "fabric-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Command-line interface for datacenter fabric graph analysis"
+autotests = false
+
+[[test]]
+name = "integration_1"
+path = "tests/integration_1.rs"
+
+[[test]]
+name = "integration_2"
+path = "tests/integration_2.rs"
+
+[[test]]
+name = "integration_3"
+path = "tests/integration_3.rs"
+
+[[test]]
+name = "integration_4"
+path = "tests/integration_4.rs"
+
+[[test]]
+name = "integration_5"
+path = "tests/integration_5.rs"
+
+[[test]]
+name = "desktop_viewer_cli"
+path = "tests/desktop_viewer_cli.rs"
+
+[[test]]
+name = "embedded_toolchain"
+path = "tests/embedded_toolchain.rs"
+
+[[test]]
+name = "verilog_cm2_source"
+path = "tests/verilog_cm2_source.rs"
+
+[[test]]
+name = "hyperscale_2gw_build"
+path = "tests/hyperscale_2gw_build.rs"
+
+[[test]]
+name = "verilog_hyperscale_source"
+path = "tests/verilog_hyperscale_source.rs"
+
+[[test]]
+name = "verilog_hyperscale_structure_source"
+path = "tests/verilog_hyperscale_structure_source.rs"
+
+[[test]]
+name = "verilog_hyperscale_planar_source"
+path = "tests/verilog_hyperscale_planar_source.rs"
+
+[[test]]
+name = "verilog_nvidia_gb200_single_hall_source"
+path = "tests/verilog_nvidia_gb200_single_hall_source.rs"
+
+[[test]]
+name = "verilog_nvidia_gb200_source"
+path = "tests/verilog_nvidia_gb200_source.rs"
+
+[[test]]
+name = "verilog_showcase_grid_source"
+path = "tests/verilog_showcase_grid_source.rs"
+
+[[test]]
+name = "verilog_showcase_grouped_default_source"
+path = "tests/verilog_showcase_grouped_default_source.rs"
+
+[[test]]
+name = "verilog_showcase_grouped_source"
+path = "tests/verilog_showcase_grouped_source.rs"
+
+[[bin]]
+name = "computwin"
+path = "src/main.rs"
+
+[dependencies]
+fabric-dev-context = { path = "../fabric-dev-context", version = "0.1.0" }
+fabric-yosys-sys = { path = "../fabric-yosys-sys", version = "0.1.0" }
+sha2 = "0.10"
+tokio.workspace = true
+reqwest.workspace = true
+fabric-model = { path = "../fabric-model", version = "0.1.0" }
+fabric-route = { path = "../fabric-route", version = "0.1.0" }
+fabric-graph = { path = "../fabric-graph", version = "0.1.0" }
+fabric-engine = { path = "../fabric-engine", version = "0.1.0" }
+fabric-analysis = { path = "../fabric-analysis", version = "0.1.0" }
+fabric-artifacts = { path = "../fabric-artifacts", version = "0.1.0" }
+# Native manufacturing decoding lives at this composition root (RT-ARCH-257).
+fabric-verilog = { path = "../fabric-verilog", version = "0.1.0" }
+fabric-workspace = { path = "../fabric-workspace", version = "0.1.0" }
+fabric-reconcile = { path = "../fabric-reconcile", version = "0.1.0" }
+fabric-trust = { path = "../fabric-trust", version = "0.1.0" }
+fabric-validate = { path = "../fabric-validate", version = "0.1.0" }
+fabric-verify = { path = "../fabric-verify", version = "0.1.0" }
+fabric-viewer = { path = "../fabric-viewer", version = "0.1.0" }
+
+anyhow.workspace = true
+clap.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+csv.workspace = true
+rusqlite.workspace = true
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1", features = ["fs", "process"] }
+fabric-process-guard = { path = "../fabric-process-guard", version = "0.1.0" }
+
+[dev-dependencies]
+arrow.workspace = true
+ring = "0.17"
+rayon.workspace = true
+sha2 = "0.10"

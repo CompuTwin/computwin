@@ -1,0 +1,182 @@
+{
+  "schema": "racktwin.progression-blueprint/v2",
+  "stage": "C00",
+  "source": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+  "source_sha256": "f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0",
+  "origin": "independently_human_counted",
+  "counting_boundary": "materialized_physical_view",
+  "counting_model": {
+    "symbols": {
+      "computes": 4,
+      "nics_per_compute": 1,
+      "planes": 1,
+      "switch_ports": 16,
+      "lc_positions_per_connector": 2
+    },
+    "equations": {
+      "endpoint_links": "4 computes * 1 NIC = 4",
+      "leaf_spine_links": "4 endpoint links / 1.0 oversubscription = 4",
+      "binary_cables": "4 endpoint links + 4 leaf-spine links = 8"
+    }
+  },
+  "expected_inventory": {
+    "racks": {
+      "value": 3,
+      "derivation": "1 compute rack + 1 leaf rack + 1 spine rack"
+    },
+    "panels": {
+      "value": 0,
+      "derivation": "both cable domains are authored with through_panels=false"
+    },
+    "devices": {
+      "value": 6,
+      "derivation": "4 computes + 1 leaf + 1 spine"
+    },
+    "switches": {
+      "value": 2,
+      "derivation": "1 leaf + 1 spine"
+    },
+    "computes": {
+      "value": 4,
+      "derivation": "the source authors 4 endpoints"
+    },
+    "leaf_switches": {
+      "value": 1,
+      "derivation": "1 plane * 1 leaf switch"
+    },
+    "spine_switches": {
+      "value": 1,
+      "derivation": "1 plane * 1 spine switch"
+    },
+    "ports": {
+      "value": 36,
+      "derivation": "4 * 1 compute NIC port + 2 * 16 switch ports"
+    },
+    "nvlink_ports": {
+      "value": 0,
+      "derivation": "C00 has no NVLink subfabric"
+    },
+    "transceivers": {
+      "value": 36,
+      "derivation": "4 endpoint cages + 2 * 16 provisioned switch cages"
+    },
+    "connectors": {
+      "value": 16,
+      "derivation": "2 real cable-end connectors * 8 binary cables"
+    },
+    "connector_positions": {
+      "value": 32,
+      "derivation": "16 LC-duplex connectors * 2 fiber positions"
+    },
+    "cables": {
+      "value": 8,
+      "derivation": "4 direct endpoint cables + 4 direct leaf-spine cables"
+    },
+    "cable_strand_positions": {
+      "value": 16,
+      "derivation": "8 LC-duplex cables * 2 fiber positions"
+    },
+    "mate_keys": {
+      "value": 8,
+      "derivation": "exactly 1 unique binary mate key per physical cable"
+    }
+  },
+  "expected_transceiver_stock": [
+    {
+      "owner_role": "compute",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 4,
+      "derivation": "4 computes * 1 installed SFP cage"
+    },
+    {
+      "owner_role": "leaf",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 16,
+      "derivation": "1 leaf * 16 provisioned SFP cages"
+    },
+    {
+      "owner_role": "spine",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 16,
+      "derivation": "1 spine * 16 provisioned SFP cages"
+    }
+  ],
+  "expected_connector_types": {
+    "LcDuplex": {
+      "value": 16,
+      "derivation": "8 binary LC-duplex assemblies * 2 connector ends"
+    }
+  },
+  "expected_cable_stock": [
+    {
+      "segment_role": "direct_endpoint",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 2.0,
+      "count": 4,
+      "derivation": "4 authored endpoint-to-leaf direct patch assemblies"
+    },
+    {
+      "segment_role": "tier",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 6.0,
+      "count": 4,
+      "derivation": "4 independently counted leaf-to-spine direct assemblies"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C00.construction_stock",
+      "kind": "exact_construction_stock",
+      "assertion": "The role-bound cable stock and all 16 real connector types exactly match the independently authored histogram above."
+    },
+    {
+      "id": "C00.connector_geometry",
+      "kind": "exact_typed_connector_geometry",
+      "assertion": "Every network cable end is LC duplex with two positions and one active Tx/Rx pair."
+    },
+    {
+      "id": "C00.lane_rate",
+      "kind": "exact_rate_derivation",
+      "assertion": "100 Gbps / (1 connector face * 1 active Tx/Rx pair) = 100 Gbps per pair."
+    },
+    {
+      "id": "C00.binary_cable_bijection",
+      "kind": "exact_binary_mate_key_bijection",
+      "assertion": "Each of 8 cable IDs has one unique mate key naming exactly its two distinct real connectors."
+    },
+    {
+      "id": "C00.direct_route",
+      "kind": "exact_route_shape",
+      "assertion": "Each endpoint-to-leaf and leaf-to-spine relation is one direct cable segment and traverses no panel."
+    }
+  ]
+}

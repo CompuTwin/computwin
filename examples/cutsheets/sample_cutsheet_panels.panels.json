@@ -1,0 +1,101 @@
+{
+  "format": "computwin.cutsheet-panels/v1",
+  "panels": [
+    {
+      "device": "pp-rack1",
+      "front": {
+        "positions": 24,
+        "connector": "LcDuplex"
+      },
+      "back": {
+        "positions": 24,
+        "connector": "LcDuplex"
+      },
+      "wiring": "straight_through",
+      "front_bindings": [
+        {
+          "source_port": "panels/pp-rack1/p1",
+          "position": 0
+        },
+        {
+          "source_port": "panels/pp-rack1/p2",
+          "position": 1
+        },
+        {
+          "source_port": "panels/pp-rack1/p3",
+          "position": 2
+        },
+        {
+          "source_port": "panels/pp-rack1/p4",
+          "position": 3
+        }
+      ],
+      "back_bindings": [
+        {
+          "source_port": "panels/pp-rack1/p1",
+          "position": 0
+        },
+        {
+          "source_port": "panels/pp-rack1/p2",
+          "position": 1
+        },
+        {
+          "source_port": "panels/pp-rack1/p3",
+          "position": 2
+        },
+        {
+          "source_port": "panels/pp-rack1/p4",
+          "position": 3
+        }
+      ]
+    },
+    {
+      "device": "pp-rack2",
+      "front": {
+        "positions": 24,
+        "connector": "LcDuplex"
+      },
+      "back": {
+        "positions": 24,
+        "connector": "LcDuplex"
+      },
+      "wiring": "straight_through",
+      "front_bindings": [
+        {
+          "source_port": "panels/pp-rack2/p1",
+          "position": 0
+        },
+        {
+          "source_port": "panels/pp-rack2/p2",
+          "position": 1
+        },
+        {
+          "source_port": "panels/pp-rack2/p3",
+          "position": 2
+        },
+        {
+          "source_port": "panels/pp-rack2/p4",
+          "position": 3
+        }
+      ],
+      "back_bindings": [
+        {
+          "source_port": "panels/pp-rack2/p1",
+          "position": 0
+        },
+        {
+          "source_port": "panels/pp-rack2/p2",
+          "position": 1
+        },
+        {
+          "source_port": "panels/pp-rack2/p3",
+          "position": 2
+        },
+        {
+          "source_port": "panels/pp-rack2/p4",
+          "position": 3
+        }
+      ]
+    }
+  ]
+}

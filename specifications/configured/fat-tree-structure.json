@@ -1,0 +1,700 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.fat_tree_structure.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      }
+    },
+    {
+      "id": "configured.fat_tree_structure.hall.v1",
+      "revision": "1",
+      "kind": "hall",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      }
+    },
+    {
+      "id": "configured.fat_tree_structure.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      }
+    },
+    {
+      "id": "configured.fat_tree_structure.computer.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          },
+          "required": false
+        }
+      },
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0,
+          "topology_direction": "up"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.fat_tree_structure.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3"
+            ]
+          },
+          "required": false
+        }
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 2
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 3
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "leaf"
+    },
+    {
+      "id": "configured.fat_tree_structure.spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3"
+            ]
+          },
+          "required": false
+        }
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 2
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 3
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "spine"
+    },
+    {
+      "id": "configured.fat_tree_structure.core.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3"
+            ]
+          },
+          "required": false
+        }
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 2
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 3
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "core"
+    },
+    {
+      "id": "configured.fat_tree_structure.computer_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      },
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.fat_tree_structure.leaf_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.fat_tree_structure.spine_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.fat_tree_structure.core_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.fat_tree_structure.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 2},
+        "positions": {
+          "literal": 2
+        },
+        "medium": "fiber"
+      }
+    },
+    {
+      "id": "configured.fat_tree_structure.compute_panel.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "front0",
+              "front1"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "back0",
+              "back1"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "front0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "front1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "back0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "back1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "front0",
+          "front1"
+        ],
+        "back": [
+          "back0",
+          "back1"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity"
+      }
+    },
+    {
+      "id": "configured.fat_tree_structure.leaf_panel.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Authored structural k4 fabric configuration",
+        "reference": "examples/topologies/fat_tree.structure.yaml",
+        "revision": "sha256:d7db3db44d63ffb2cfa3ad723709f1c6c1151a838906fa674b070b665800c718"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "front0",
+              "front1",
+              "front2",
+              "front3"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "back0",
+              "back1",
+              "back2",
+              "back3"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "front0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "front1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "front2",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "front3",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "back0",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "back1",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "back2",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "back3",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "front0",
+          "front1",
+          "front2",
+          "front3"
+        ],
+        "back": [
+          "back0",
+          "back1",
+          "back2",
+          "back3"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity"
+      }
+    }
+  ]
+}

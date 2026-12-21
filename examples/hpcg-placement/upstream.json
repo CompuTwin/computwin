@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/hpcg-benchmark/hpcg.git",
+  "commit": "114602d458d1034faa52b71e4c15aba9b3a17698",
+  "kernel": "src/ComputeSPMV_ref.cpp",
+  "geometry": "src/GenerateGeometry.cpp",
+  "stencil": "src/GenerateProblem_ref.cpp",
+  "license": "COPYING",
+  "scope": "Unmodified reference SpMV compiled into a separate placement experiment; not an official HPCG benchmark run"
+}

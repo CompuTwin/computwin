@@ -1,0 +1,846 @@
+{
+ "format": "computwin.specifications.v1",
+ "connectors": [
+  {
+   "id": "Jst3",
+   "kind": "electrical",
+   "positions": 3,
+   "mates_with": [
+    "Jst3"
+   ],
+   "contacts": [
+    {
+     "position": 0,
+     "function": "tx"
+    },
+    {
+     "position": 1,
+     "function": "rx"
+    },
+    {
+     "position": 2,
+     "function": "ground"
+    }
+   ]
+  },
+  {
+   "id": "Jst4",
+   "kind": "electrical",
+   "positions": 4,
+   "mates_with": [
+    "Jst4"
+   ],
+   "contacts": [
+    {
+     "position": 0,
+     "function": "data"
+    },
+    {
+     "position": 1,
+     "function": "clock"
+    },
+    {
+     "position": 2,
+     "function": "supply"
+    },
+    {
+     "position": 3,
+     "function": "ground"
+    }
+   ]
+  }
+ ],
+ "components": [
+  {
+   "id": "fixture.mcu_a.v1",
+   "revision": "1",
+   "kind": "switch",
+   "source": {
+    "title": "Illustrative serial-bus fixture; not a vendor fact",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "switch_tier": "leaf",
+   "interfaces": {
+    "q": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "t_uart",
+       "t_i2c",
+       "t_spi",
+       "t_i2s",
+       "t_sd"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "t_uart",
+     "modes": [
+      "uart"
+     ],
+     "connector": "Jst3",
+     "logical_index": 0
+    },
+    {
+     "id": "t_i2c",
+     "modes": [
+      "i2c"
+     ],
+     "connector": "Jst4",
+     "logical_index": 1
+    },
+    {
+     "id": "t_spi",
+     "modes": [
+      "spi"
+     ],
+     "connector": "Jst4",
+     "logical_index": 2
+    },
+    {
+     "id": "t_i2s",
+     "modes": [
+      "i2s"
+     ],
+     "connector": "Jst4",
+     "logical_index": 3
+    },
+    {
+     "id": "t_sd",
+     "modes": [
+      "sd"
+     ],
+     "connector": "Jst4",
+     "logical_index": 4
+    }
+   ],
+   "modes": [
+    {
+     "id": "uart",
+     "protocol": "uart",
+     "rate_bps": {
+      "literal": 5000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "i2c",
+     "protocol": "i2c",
+     "rate_bps": {
+      "literal": 400000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "spi",
+     "protocol": "spi",
+     "rate_bps": {
+      "literal": 20000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "i2s",
+     "protocol": "i2s",
+     "rate_bps": {
+      "literal": 3072000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "sd",
+     "protocol": "sd",
+     "rate_bps": {
+      "literal": 25000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "fixture.mcu_b_card.v1",
+   "revision": "1",
+   "kind": "component",
+   "source": {
+    "title": "Illustrative serial-bus fixture; not a vendor fact",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "q": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "t_uart",
+       "t_i2c",
+       "t_spi",
+       "t_i2s",
+       "t_sd"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "t_uart",
+     "modes": [
+      "uart"
+     ],
+     "connector": "Jst3"
+    },
+    {
+     "id": "t_i2c",
+     "modes": [
+      "i2c"
+     ],
+     "connector": "Jst4"
+    },
+    {
+     "id": "t_spi",
+     "modes": [
+      "spi"
+     ],
+     "connector": "Jst4"
+    },
+    {
+     "id": "t_i2s",
+     "modes": [
+      "i2s"
+     ],
+     "connector": "Jst4"
+    },
+    {
+     "id": "t_sd",
+     "modes": [
+      "sd"
+     ],
+     "connector": "Jst4"
+    }
+   ],
+   "modes": [
+    {
+     "id": "uart",
+     "protocol": "uart",
+     "rate_bps": {
+      "literal": 5000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "i2c",
+     "protocol": "i2c",
+     "rate_bps": {
+      "literal": 400000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "spi",
+     "protocol": "spi",
+     "rate_bps": {
+      "literal": 20000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "i2s",
+     "protocol": "i2s",
+     "rate_bps": {
+      "literal": 3072000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "sd",
+     "protocol": "sd",
+     "rate_bps": {
+      "literal": 25000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "facts": {}
+  },
+  {
+   "id": "fixture.mcu_b.v1",
+   "revision": "1",
+   "kind": "computer",
+   "source": {
+    "title": "Illustrative serial-bus fixture; not a vendor fact",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "u": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "t_uart",
+       "t_i2c",
+       "t_spi",
+       "t_i2s",
+       "t_sd"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "t_uart",
+     "modes": [
+      "uart"
+     ],
+     "connector": "Jst3",
+     "logical_index": 0,
+     "export": {
+      "instance": [
+       "k"
+      ],
+      "interface": "q",
+      "bit": 0
+     }
+    },
+    {
+     "id": "t_i2c",
+     "modes": [
+      "i2c"
+     ],
+     "connector": "Jst4",
+     "logical_index": 1,
+     "export": {
+      "instance": [
+       "k"
+      ],
+      "interface": "q",
+      "bit": 1
+     }
+    },
+    {
+     "id": "t_spi",
+     "modes": [
+      "spi"
+     ],
+     "connector": "Jst4",
+     "logical_index": 2,
+     "export": {
+      "instance": [
+       "k"
+      ],
+      "interface": "q",
+      "bit": 2
+     }
+    },
+    {
+     "id": "t_i2s",
+     "modes": [
+      "i2s"
+     ],
+     "connector": "Jst4",
+     "logical_index": 3,
+     "export": {
+      "instance": [
+       "k"
+      ],
+      "interface": "q",
+      "bit": 3
+     }
+    },
+    {
+     "id": "t_sd",
+     "modes": [
+      "sd"
+     ],
+     "connector": "Jst4",
+     "logical_index": 4,
+     "export": {
+      "instance": [
+       "k"
+      ],
+      "interface": "q",
+      "bit": 4
+     }
+    }
+   ],
+   "modes": [
+    {
+     "id": "uart",
+     "protocol": "uart",
+     "rate_bps": {
+      "literal": 5000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "i2c",
+     "protocol": "i2c",
+     "rate_bps": {
+      "literal": 400000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "spi",
+     "protocol": "spi",
+     "rate_bps": {
+      "literal": 20000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "i2s",
+     "protocol": "i2s",
+     "rate_bps": {
+      "literal": 3072000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    },
+    {
+     "id": "sd",
+     "protocol": "sd",
+     "rate_bps": {
+      "literal": 25000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "fixture.cord_uart.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Illustrative serial-bus fixture; not a vendor fact",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [
+      "uart"
+     ],
+     "connector": "Jst3"
+    },
+    {
+     "id": "b",
+     "modes": [
+      "uart"
+     ],
+     "connector": "Jst3"
+    }
+   ],
+   "modes": [
+    {
+     "id": "uart",
+     "protocol": "uart",
+     "rate_bps": {
+      "literal": 5000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "cable": {
+    "medium": "copper",
+    "positions": {
+     "literal": 3
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 300
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "fixture.cord_i2c.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Illustrative serial-bus fixture; not a vendor fact",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [
+      "i2c"
+     ],
+     "connector": "Jst4"
+    },
+    {
+     "id": "b",
+     "modes": [
+      "i2c"
+     ],
+     "connector": "Jst4"
+    }
+   ],
+   "modes": [
+    {
+     "id": "i2c",
+     "protocol": "i2c",
+     "rate_bps": {
+      "literal": 400000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "cable": {
+    "medium": "copper",
+    "positions": {
+     "literal": 4
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 300
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "fixture.cord_spi.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Illustrative serial-bus fixture; not a vendor fact",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [
+      "spi"
+     ],
+     "connector": "Jst4"
+    },
+    {
+     "id": "b",
+     "modes": [
+      "spi"
+     ],
+     "connector": "Jst4"
+    }
+   ],
+   "modes": [
+    {
+     "id": "spi",
+     "protocol": "spi",
+     "rate_bps": {
+      "literal": 20000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "cable": {
+    "medium": "copper",
+    "positions": {
+     "literal": 4
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 300
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "fixture.cord_i2s.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Illustrative serial-bus fixture; not a vendor fact",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [
+      "i2s"
+     ],
+     "connector": "Jst4"
+    },
+    {
+     "id": "b",
+     "modes": [
+      "i2s"
+     ],
+     "connector": "Jst4"
+    }
+   ],
+   "modes": [
+    {
+     "id": "i2s",
+     "protocol": "i2s",
+     "rate_bps": {
+      "literal": 3072000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "cable": {
+    "medium": "copper",
+    "positions": {
+     "literal": 4
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 300
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "fixture.cord_sd.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Illustrative serial-bus fixture; not a vendor fact",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [
+      "sd"
+     ],
+     "connector": "Jst4"
+    },
+    {
+     "id": "b",
+     "modes": [
+      "sd"
+     ],
+     "connector": "Jst4"
+    }
+   ],
+   "modes": [
+    {
+     "id": "sd",
+     "protocol": "sd",
+     "rate_bps": {
+      "literal": 25000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "cable": {
+    "medium": "copper",
+    "positions": {
+     "literal": 4
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 300
+     },
+     "unit": "millimeters"
+    }
+   }
+  }
+ ]
+}

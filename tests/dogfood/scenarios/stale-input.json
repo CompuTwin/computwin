@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "id": "stale-input",
+  "steps": [
+    {"id": "resolve-before", "tool": "computwin_resolve_machine", "arguments": {"contract_version": 1, "source_uri": "file:///REPLACE_WITH_MACHINE"}, "bind_snapshot": "before"},
+    {"id": "dependencies-before", "tool": "computwin_list_dependencies", "snapshot": "before", "arguments": {"contract_version": 1}, "page_all": {}, "check_scratch_dependency": true},
+    {"id": "edit", "scratch_edit": "REPLACE_WITH_RELATIVE_FILE.v", "snapshot": "before"},
+    {"id": "stale", "tool": "computwin_list_components", "snapshot": "before", "arguments": {"contract_version": 1}, "expect_error": "STALE_SNAPSHOT"},
+    {"id": "resolve-after", "tool": "computwin_resolve_machine", "arguments": {"contract_version": 1, "source_uri": "file:///REPLACE_WITH_MACHINE"}, "bind_snapshot": "after", "expect_fingerprint_changed_from": "before"},
+    {"id": "dependencies-after", "tool": "computwin_list_dependencies", "snapshot": "after", "arguments": {"contract_version": 1}, "page_all": {}, "check_scratch_dependency": true},
+    {"id": "components-after", "tool": "computwin_list_components", "snapshot": "after", "arguments": {"contract_version": 1}, "page_all": {}},
+    {"id": "release", "tool": "computwin_release_machine", "snapshot": "after", "arguments": {"contract_version": 1}}
+  ]
+}

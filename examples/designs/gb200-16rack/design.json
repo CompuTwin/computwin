@@ -1,0 +1,27 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "include_dirs": [
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/gb200-16rack.json",
+    "../../../specifications/nvidia/nvl72.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {},
+  "resource_budgets": {
+    "elaboration_seconds": 300,
+    "constraint_seconds": 300,
+    "resolution_seconds": 1800
+  }
+}

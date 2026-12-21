@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/list-components.request.schema.json",
+  "title": "list-components request",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "snapshot": {
+      "$ref": "common.schema.json#/$defs/SnapshotRef"
+    },
+    "cursor": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "page_size": {
+      "$ref": "common.schema.json#/$defs/SafeCount",
+      "minimum": 1
+    },
+    "owner_path": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "kinds": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/EntityKind"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "hierarchy_scope": {
+      "$ref": "common.schema.json#/$defs/Identifier",
+      "description": "Exact captured facility or rack hierarchy identity. Selects device descendants through typed parent links, racks whose captured ancestry contains the scope, and panels and rack equipment in those racks; supported only for device, panel, rack_equipment and rack kinds (other kinds fail). Unknown scopes fail. Distinct from exact owner_path."
+    },
+    "context": {
+      "$ref": "common.schema.json#/$defs/CallerContext"
+    },
+    "no_connect": {
+      "type": "boolean",
+      "description": "When true, select only the terminals declared intentionally unconnected (RT_NO_CONNECT): the internal_port entities whose inspect serves no_connect true. Without kinds the selection is internal_port; any other kind fails. false is the same as leaving it out."
+    },
+    "include_properties": {
+      "type": "boolean",
+      "description": "When true, each item also carries `properties` (the same object inspect serves for that entity, every entry equal to inspect's, except that the bulky `specification` text is left out unless `properties` names it; specification_id and specification_sha256 are included) and `evidence` (only the entries those properties name, renumbered so each evidence_index addresses the item's own evidence array; the property resolves to the same record inspect's resolves to). Applies to every kind, one page at a time, within the same byte budget as without. false is the same as leaving it out."
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "$ref": "common.schema.json#/$defs/Identifier"
+      },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Names of the properties to return when include_properties is true; only those keys appear, in each item that serves them. A name that no listed entity serves is not an error: it is simply absent from every item. Naming `specification` returns the full specification JSON text. Without include_properties true it fails."
+    }
+  },
+  "required": [
+    "contract_version",
+    "snapshot"
+  ],
+  "additionalProperties": false
+}

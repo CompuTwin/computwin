@@ -1,0 +1,26 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "gb200.ai_pod_960kw.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "parameter": "PLANE_ORDINAL"
+          },
+          "unit": "ordinal"
+        }
+      },
+      "source": {
+        "title": "Configured GB200 NVL72 reference original; no vendor SKU, panel density, cartridge or deployment claim",
+        "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw.intent.yaml",
+        "revision": "sha256:af6ba44db968d399306d079ed40135816af4bbf10805ee3c8e9f2cece06e997b"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../../../libraries/devices/parallel_machine.v",
+    "../../../libraries/topologies/torus_lattice.v",
+    "../../../libraries/topologies/parallel_torus.v"
+  ],
+  "specifications": ["specifications.json", "../../../specifications/configured/parallel-machines.json"],
+  "constraints": ["constraints.tcl"],
+  "parameters": {"X": 4, "Y": 4, "Z": 4}
+}

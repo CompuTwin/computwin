@@ -1,0 +1,561 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "illustrative.tor32.roomy.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Illustrative 2U ToR choice with the same explicitly authored ports and ASIC",
+        "reference": "examples/designs/rack-to-chip-ranked/README.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23",
+              "p24",
+              "p25",
+              "p26",
+              "p27",
+              "p28",
+              "p29",
+              "p30",
+              "p31"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 0
+          }
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 1,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 1
+          }
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 2,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 2
+          }
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 3,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 3
+          }
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 4,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 4
+          }
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 5,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 5
+          }
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 6,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 6
+          }
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 7,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 7
+          }
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 8,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 8
+          }
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 9,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 9
+          }
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 10,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 10
+          }
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 11,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 11
+          }
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 12,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 12
+          }
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 13,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 13
+          }
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 14,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 14
+          }
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 15,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 15
+          }
+        },
+        {
+          "id": "p16",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 16,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 16
+          }
+        },
+        {
+          "id": "p17",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 17,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 17
+          }
+        },
+        {
+          "id": "p18",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 18,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 18
+          }
+        },
+        {
+          "id": "p19",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 19,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 19
+          }
+        },
+        {
+          "id": "p20",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 20,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 20
+          }
+        },
+        {
+          "id": "p21",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 21,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 21
+          }
+        },
+        {
+          "id": "p22",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 22,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 22
+          }
+        },
+        {
+          "id": "p23",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 23,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 23
+          }
+        },
+        {
+          "id": "p24",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 24,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 24
+          }
+        },
+        {
+          "id": "p25",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 25,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 25
+          }
+        },
+        {
+          "id": "p26",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 26,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 26
+          }
+        },
+        {
+          "id": "p27",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 27,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 27
+          }
+        },
+        {
+          "id": "p28",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 28,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 28
+          }
+        },
+        {
+          "id": "p29",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 29,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 29
+          }
+        },
+        {
+          "id": "p30",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 30,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 30
+          }
+        },
+        {
+          "id": "p31",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 31,
+          "connector": "LcDuplex",
+          "export": {
+            "instance": [
+              "asic"
+            ],
+            "interface": "p",
+            "bit": 31
+          }
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "leaf"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/target-description.schema.json",
+  "title": "computwin.target-description.v1 (target describe and session describe)",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "computwin.target-description.v1"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "query_contract_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "status": {
+      "const": "ok"
+    },
+    "snapshot": {
+      "$ref": "common.schema.json#/$defs/SnapshotRefOutput"
+    },
+    "source": {
+      "$ref": "common.schema.json#/$defs/Source"
+    },
+    "engine": {
+      "$ref": "common.schema.json#/$defs/EngineIdentity"
+    },
+    "validation": {
+      "type": "object",
+      "properties": {
+        "decode": {
+          "const": "passed"
+        },
+        "identities": {
+          "const": "passed"
+        },
+        "full_report": {
+          "const": "not_run"
+        }
+      },
+      "required": [
+        "decode",
+        "identities",
+        "full_report"
+      ],
+      "additionalProperties": false
+    },
+    "authority": {
+      "type": "object",
+      "properties": {
+        "policy": {
+          "const": "diagnostic_review"
+        },
+        "evidence_level": {
+          "const": "diagnostic_only"
+        },
+        "policy_satisfied": {
+          "const": true
+        }
+      },
+      "required": [
+        "policy",
+        "evidence_level",
+        "policy_satisfied"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "$ref": "common.schema.json#/$defs/Coverage"
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "devices": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "internal_components": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        }
+      },
+      "required": [
+        "devices",
+        "internal_components"
+      ],
+      "additionalProperties": false
+    },
+    "dependencies": {
+      "type": "object",
+      "properties": {
+        "count": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "query_tool": {
+          "const": "computwin_list_dependencies"
+        }
+      },
+      "required": [
+        "count",
+        "query_tool"
+      ],
+      "additionalProperties": false
+    },
+    "hardware_groups": {
+      "type": "array",
+      "items": {
+        "$ref": "target-brief.schema.json#/$defs/HardwareGroup"
+      }
+    },
+    "runtime": {
+      "$ref": "target-brief.schema.json#/$defs/Runtime"
+    },
+    "stand_ins": {
+      "$ref": "target-brief.schema.json#/$defs/StandIns"
+    },
+    "omissions": {
+      "$ref": "target-brief.schema.json#/$defs/Omissions"
+    },
+    "isolation_findings": {
+      "$ref": "target-brief.schema.json#/$defs/IsolationFindings"
+    },
+    "power_budgets": {
+      "$ref": "target-brief.schema.json#/$defs/PowerBudgets"
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "query_contract_version",
+    "status",
+    "snapshot",
+    "source",
+    "engine",
+    "validation",
+    "authority",
+    "coverage",
+    "summary",
+    "dependencies",
+    "hardware_groups",
+    "runtime"
+  ],
+  "additionalProperties": false
+}

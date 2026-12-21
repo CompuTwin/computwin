@@ -1,0 +1,26 @@
+[package]
+name = "fabric-viewer-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Pure layout and packed-format functions for the native viewer"
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[dependencies]
+fabric-model.workspace = true
+rayon.workspace = true
+serde = { workspace = true, features = ["derive"] }
+serde_json.workspace = true
+tracing.workspace = true
+arrow.workspace = true
+rustc-hash.workspace = true
+
+[dev-dependencies]
+fabric-engine = { path = "../fabric-engine", version = "0.1.0", default-features = false, features = ["verilog"] }
+tempfile.workspace = true

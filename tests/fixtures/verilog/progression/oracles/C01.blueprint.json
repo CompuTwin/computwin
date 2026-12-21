@@ -1,0 +1,178 @@
+{
+  "schema": "racktwin.progression-blueprint/v2",
+  "stage": "C01",
+  "source": "tests/fixtures/progression/C01-scaled-direct-lc.intent.yaml",
+  "source_sha256": "a5015d6ff6663fbe2aa8728be835bbccb45bea3fdd6ddd1411c56df78d318e80",
+  "origin": "independently_human_counted",
+  "counting_boundary": "materialized_physical_view",
+  "counting_model": {
+    "symbols": {
+      "computes": 8,
+      "computes_per_rack": 4,
+      "nics_per_compute": 1,
+      "planes": 1,
+      "switch_ports": 16,
+      "lc_positions_per_connector": 2
+    },
+    "equations": {
+      "endpoint_links": "8 computes * 1 NIC = 8",
+      "leaf_spine_links": "8 endpoint links / 1.0 oversubscription = 8",
+      "binary_cables": "8 endpoint links + 8 leaf-spine links = 16"
+    }
+  },
+  "expected_inventory": {
+    "racks": {
+      "value": 4,
+      "derivation": "ceil(8 / 4) = 2 compute racks + 1 leaf rack + 1 spine rack"
+    },
+    "panels": {
+      "value": 0,
+      "derivation": "C01 preserves C00's two direct cable domains"
+    },
+    "devices": {
+      "value": 10,
+      "derivation": "8 computes + 1 leaf + 1 spine"
+    },
+    "switches": {
+      "value": 2,
+      "derivation": "1 leaf + 1 spine; switch scale is intentionally fixed"
+    },
+    "computes": {
+      "value": 8,
+      "derivation": "the only C00 inventory scale delta is 4 -> 8 endpoints"
+    },
+    "leaf_switches": {
+      "value": 1,
+      "derivation": "1 plane * 1 leaf switch"
+    },
+    "spine_switches": {
+      "value": 1,
+      "derivation": "1 plane * 1 spine switch"
+    },
+    "ports": {
+      "value": 40,
+      "derivation": "8 * 1 compute NIC port + 2 * 16 switch ports"
+    },
+    "nvlink_ports": {
+      "value": 0,
+      "derivation": "C01 still has no NVLink subfabric"
+    },
+    "transceivers": {
+      "value": 40,
+      "derivation": "8 endpoint cages + 2 * 16 provisioned switch cages"
+    },
+    "connectors": {
+      "value": 32,
+      "derivation": "2 real cable-end connectors * 16 binary cables"
+    },
+    "connector_positions": {
+      "value": 64,
+      "derivation": "32 LC-duplex connectors * 2 fiber positions"
+    },
+    "cables": {
+      "value": 16,
+      "derivation": "8 direct endpoint cables + 8 direct leaf-spine cables"
+    },
+    "cable_strand_positions": {
+      "value": 32,
+      "derivation": "16 LC-duplex cables * 2 fiber positions"
+    },
+    "mate_keys": {
+      "value": 16,
+      "derivation": "exactly 1 unique binary mate key per physical cable"
+    }
+  },
+  "expected_transceiver_stock": [
+    {
+      "owner_role": "compute",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 8,
+      "derivation": "8 computes * 1 installed SFP cage"
+    },
+    {
+      "owner_role": "leaf",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 16,
+      "derivation": "1 leaf * 16 provisioned SFP cages"
+    },
+    {
+      "owner_role": "spine",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 16,
+      "derivation": "1 spine * 16 provisioned SFP cages"
+    }
+  ],
+  "expected_connector_types": {
+    "LcDuplex": {
+      "value": 32,
+      "derivation": "16 binary LC-duplex assemblies * 2 connector ends"
+    }
+  },
+  "expected_cable_stock": [
+    {
+      "segment_role": "direct_endpoint",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 2.0,
+      "count": 8,
+      "derivation": "8 authored endpoint-to-leaf direct patch assemblies"
+    },
+    {
+      "segment_role": "tier",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 6.0,
+      "count": 8,
+      "derivation": "8 independently counted leaf-to-spine direct assemblies"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C01.construction_stock",
+      "kind": "exact_construction_stock",
+      "assertion": "The role-bound cable stock and all 32 real connector types exactly match the independently authored histogram above."
+    },
+    {
+      "id": "C01.scale_only",
+      "kind": "parent_delta",
+      "assertion": "Relative to C00, endpoint count doubles and compute racks increase from one to two; connector types, switch inventory, rate, and route shapes are unchanged."
+    },
+    {
+      "id": "C01.binary_cable_bijection",
+      "kind": "exact_binary_mate_key_bijection",
+      "assertion": "Each of 16 cable IDs has one unique mate key naming exactly its two distinct real connectors."
+    },
+    {
+      "id": "C01.direct_route",
+      "kind": "exact_route_shape",
+      "assertion": "All endpoint and tier links remain one direct LC-duplex cable segment."
+    }
+  ]
+}

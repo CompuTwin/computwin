@@ -1,0 +1,16 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.dragonfly.group.v1",
+      "revision": "1",
+      "kind": "topology_scope",
+      "source": {
+        "title": "Configured original four-group Dragonfly; no vendor identity or chip inventory",
+        "reference": "examples/topologies/dragonfly.intent.yaml",
+        "revision": "sha256:acd14836694baf007e5bd8a2088b8f0d7952e7e4e2e3cdc35def65f4cb6bc3dc"
+      },
+      "topology_scope": "dragonfly_group"
+    }
+  ]
+}

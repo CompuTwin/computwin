@@ -1,0 +1,246 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "kind": "structure",
+    "version": "2",
+    "name": "blue-gene-l",
+    "transceiver_endpoint_unit": "connector",
+    "parts_library": null,
+    "panel_templates": {},
+    "templates": {},
+    "tray_templates": {},
+    "hierarchy": [],
+    "connections": [],
+    "transceivers": {
+      "sfp_11g_lc": {
+        "form_factor": "SFP",
+        "capacity_gbps": 11,
+        "breakout": [
+          {
+            "connector": "LcDuplex"
+          }
+        ]
+      }
+    },
+    "components": {
+      "blade_node": {
+        "type": "compute",
+        "height_u": 1,
+        "gpus": null,
+        "nics": {
+          "count": 1,
+          "type": "nic_sfp_11g_lc"
+        },
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "nic_sfp_11g_lc": {
+        "type": "nic",
+        "height_u": null,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": "sfp_11g_lc",
+        "connector_type": null
+      }
+    },
+    "rack_elevations": {
+      "compute_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "c": "blade_node",
+            "n": 32
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      }
+    }
+  },
+  "nodes": {
+    "node_fe4d61fc16d3": {
+      "panel_template": null,
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "part_ref": null,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_4c5b0aaf8f5b": {
+      "panel_template": null,
+      "tier": null,
+      "ports": null,
+      "transceiver": "sfp_11g_lc",
+      "nics": 1,
+      "part_ref": null,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_00054b4a698d": {
+      "panel_template": null,
+      "tier": "compute",
+      "ports": 8,
+      "transceiver": "sfp_11g_lc",
+      "nics": null,
+      "part_ref": null,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_4982e73200dd": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_7ea13134f4b9": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_77646f164671": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_720cbe118b7f": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_dab1ff1eaaf5": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    }
+  },
+  "templates": {
+    "templates/compute_rack": {
+      "description": "Blade cabinet \u2014 integrated compute/router trays",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "_children_present": true
+    },
+    "tray_templates/torus_blade": {
+      "description": "Integrated compute/router blade",
+      "part_ref": null,
+      "_children_present": true
+    }
+  },
+  "connections": {
+    "connection_0": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 1.0,
+      "part_ref": null,
+      "from_ports": null,
+      "starlark": null,
+      "mate_scope": 5,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": null,
+      "dst_mate_key_fn": null,
+      "family": "torus"
+    },
+    "connection_1": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 2.0,
+      "part_ref": null,
+      "from_ports": [
+        2,
+        7
+      ],
+      "starlark": null,
+      "mate_scope": null,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": "stdlib:torus/torus_fwd_src",
+      "dst_mate_key_fn": "stdlib:torus/torus_fwd_dst",
+      "extras": {
+        "blade_mode": 1,
+        "dim_size_0": 32,
+        "dim_size_1": 32,
+        "dim_size_2": 64,
+        "nodes_per_rack": 32,
+        "nodes_per_tray": 1,
+        "racks_per_row": 32,
+        "torus_ndim": 3,
+        "torus_total_nodes": 65536,
+        "wrap_0": 1,
+        "wrap_1": 1,
+        "wrap_2": 1
+      },
+      "family": "torus"
+    }
+  }
+}

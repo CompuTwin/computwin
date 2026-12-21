@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/memdev/observations/v1/c-layout.schema.json",
+  "title": "C integer struct layout",
+  "type": "object",
+  "properties": {
+    "kind": {"const": "c_layout"},
+    "version": {"const": 1},
+    "layout_id": {"$ref": "common.schema.json#/$defs/Identifier"},
+    "struct_name": {"$ref": "common.schema.json#/$defs/CIdentifier"},
+    "byte_size": {"$ref": "common.schema.json#/$defs/Unsigned64"},
+    "alignment": {"$ref": "common.schema.json#/$defs/Unsigned64"},
+    "char_bit": {"const": 8},
+    "endianness": {"enum": ["little", "big"]},
+    "build_fingerprint": {"$ref": "common.schema.json#/$defs/Sha256"},
+    "field_coverage": {"enum": ["complete", "partial"]},
+    "fields": {"type": "array", "minItems": 1, "maxItems": 1024, "items": {"$ref": "#/$defs/Field"}}
+  },
+  "required": ["kind", "version", "layout_id", "struct_name", "byte_size", "alignment", "char_bit", "endianness", "build_fingerprint", "field_coverage", "fields"],
+  "additionalProperties": false,
+  "$defs": {
+    "Integer": {
+      "type": "object",
+      "properties": {
+        "kind": {"const": "integer"},
+        "signedness": {"enum": ["signed", "unsigned"]},
+        "bit_width": {"enum": [8, 16, 32, 64]}
+      },
+      "required": ["kind", "signedness", "bit_width"],
+      "additionalProperties": false
+    },
+    "Field": {
+      "type": "object",
+      "properties": {
+        "name": {"$ref": "common.schema.json#/$defs/CIdentifier"},
+        "offset": {"$ref": "common.schema.json#/$defs/Unsigned64"},
+        "byte_width": {"$ref": "common.schema.json#/$defs/Unsigned64"},
+        "scalar": {"$ref": "#/$defs/Integer"},
+        "source_ref": {"$ref": "common.schema.json#/$defs/SourceReference"}
+      },
+      "required": ["name", "offset", "byte_width", "scalar"],
+      "additionalProperties": false
+    }
+  }
+}

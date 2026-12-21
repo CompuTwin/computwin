@@ -1,0 +1,20 @@
+{
+  "bundle_version": 1,
+  "contract_version": 1,
+  "stage": "c_records_and_observation_tool",
+  "upstream_bundle_sha256": "sha256:1d7c2ea897d67611559080494f188bc85475ac78d1aede691f291fa5eed9f879",
+  "files": {
+    "README.md": "sha256:856a3e6d395d537db45d66fc2ab77d8fcb703d7b58ccb0c11f5167e7a8cc054d",
+    "c-field-bytes.schema.json": "sha256:cf3a432bd57d129382174327a54b4e235584814da93a427bce1accfd01482b3f",
+    "c-layout.schema.json": "sha256:4d0d23682480e46a709be88f2b9b83cc18328e9e0547b43e0402ca13f662344d",
+    "common.schema.json": "sha256:abb7b5cde57c9c82ab4b0bdde225b20305777c39c725ac3602797d5e2c577bd3",
+    "envelope.schema.json": "sha256:e94601e41b5a6b347d85ef9121c5fb0ad10a6d10e5d555b86a3a17b88fefc62a",
+    "fixtures/cases.json": "sha256:fcafbb1561618b54e03d6cac7340fd70ec0a003f71cff70e9574be88e57c42bf",
+    "fixtures/tool-cases.json": "sha256:1ef74f035cd6470c0a4eba3ce5416f7aa8d6df45681de47d3c26e1f9914889a6",
+    "get-observations.request.schema.json": "sha256:399b597c22f2e1905a519e2dc461e736f6eea37cecc317325764847dceded2a2",
+    "get-observations.response.schema.json": "sha256:e7cabd97e97a78028b30733f7927d3560e3ab82c994c7bb89a9f053196757fdc",
+    "semantics.md": "sha256:43237d3c3f8b4effaf5eb5baf6823c114e0ee593292cac2ad1c2a45f783e900e",
+    "tool-semantics.md": "sha256:03a32b9bd3c407d5095525b954738bef1893c732363fd2484ed189b1cae9e497"
+  },
+  "bundle_sha256": "sha256:ea542645aae94a541ad33ac1b7ede3ad5bbfa6b7f3d92d96f726df079ea6c149"
+}

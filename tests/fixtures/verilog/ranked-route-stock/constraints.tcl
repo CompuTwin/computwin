@@ -1,0 +1,7 @@
+set_property RT_CONNECTOR_POSITION_MM {1000 2000 1000} [get_pins site/left0/uplink]
+set_property RT_CONNECTOR_POSITION_MM {5000 2000 1000} [get_pins site/right0/uplink]
+set_property RT_ALLOWED_CABLE_STOCK {example.stock-a.v1 example.stock-b.v1} [get_cells site/link0]
+set_property RT_ROUTE_POLICY fixed [get_cells site/link0]
+set_property RT_REQUIRED_ROUTE {{a0x a0y} {b0x b0y b0z}} [get_cells site/link0]
+set_property RT_PREFERRED_CABLE_STOCK {example.stock-a.v1 example.stock-b.v1} [get_cells site/link0]
+set_property RT_PREFERRED_ROUTE {{b0x b0y b0z} {a0x a0y}} [get_cells site/link0]

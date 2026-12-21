@@ -1,0 +1,969 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.riscv-hall.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts",
+        "reference": "docs/contracts/riscv-hall.md",
+        "revision": "1"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {},
+      "containment": {
+        "allowed_parents": [],
+        "allowed_children": [
+          "hall"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-hall.hall.v1",
+      "revision": "1",
+      "kind": "hall",
+      "source": {
+        "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts",
+        "reference": "docs/contracts/riscv-hall.md",
+        "revision": "1"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {},
+      "containment": {
+        "allowed_parents": [
+          "datacenter"
+        ],
+        "allowed_children": [
+          "row",
+          "cable"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-hall.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts",
+        "reference": "docs/contracts/riscv-hall.md",
+        "revision": "1"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {},
+      "containment": {
+        "allowed_parents": [
+          "hall"
+        ],
+        "allowed_children": [
+          "rack",
+          "cable"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-hall.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts",
+        "reference": "docs/contracts/riscv-hall.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "network": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "network0",
+              "network1",
+              "network2",
+              "network3",
+              "network4",
+              "network5",
+              "network6",
+              "network7",
+              "network8",
+              "network9",
+              "network10",
+              "network11",
+              "network12",
+              "network13",
+              "network14",
+              "network15",
+              "network16",
+              "network17",
+              "network18",
+              "network19",
+              "network20",
+              "network21",
+              "network22",
+              "network23",
+              "network24",
+              "network25",
+              "network26",
+              "network27",
+              "network28",
+              "network29",
+              "network30",
+              "network31",
+              "network32",
+              "network33",
+              "network34",
+              "network35"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "network0",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "network1",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        },
+        {
+          "id": "network2",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 2
+        },
+        {
+          "id": "network3",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 3
+        },
+        {
+          "id": "network4",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 4
+        },
+        {
+          "id": "network5",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 5
+        },
+        {
+          "id": "network6",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 6
+        },
+        {
+          "id": "network7",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 7
+        },
+        {
+          "id": "network8",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 8
+        },
+        {
+          "id": "network9",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 9
+        },
+        {
+          "id": "network10",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 10
+        },
+        {
+          "id": "network11",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 11
+        },
+        {
+          "id": "network12",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 12
+        },
+        {
+          "id": "network13",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 13
+        },
+        {
+          "id": "network14",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 14
+        },
+        {
+          "id": "network15",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 15
+        },
+        {
+          "id": "network16",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 16
+        },
+        {
+          "id": "network17",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 17
+        },
+        {
+          "id": "network18",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 18
+        },
+        {
+          "id": "network19",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 19
+        },
+        {
+          "id": "network20",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 20
+        },
+        {
+          "id": "network21",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 21
+        },
+        {
+          "id": "network22",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 22
+        },
+        {
+          "id": "network23",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 23
+        },
+        {
+          "id": "network24",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 24
+        },
+        {
+          "id": "network25",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 25
+        },
+        {
+          "id": "network26",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 26
+        },
+        {
+          "id": "network27",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 27
+        },
+        {
+          "id": "network28",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 28
+        },
+        {
+          "id": "network29",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 29
+        },
+        {
+          "id": "network30",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 30
+        },
+        {
+          "id": "network31",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 31
+        },
+        {
+          "id": "network32",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 32
+        },
+        {
+          "id": "network33",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 33
+        },
+        {
+          "id": "network34",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 34
+        },
+        {
+          "id": "network35",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 35
+        }
+      ],
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 440
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 40
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 400
+          },
+          "unit": "millimeters"
+        }
+      },
+      "switch_tier": "leaf",
+      "containment": {
+        "allowed_parents": [
+          "rack"
+        ],
+        "allowed_children": []
+      }
+    },
+    {
+      "id": "configured.riscv-hall.spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts",
+        "reference": "docs/contracts/riscv-hall.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "network": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "network0",
+              "network1",
+              "network2",
+              "network3",
+              "network4",
+              "network5",
+              "network6",
+              "network7",
+              "network8",
+              "network9",
+              "network10",
+              "network11",
+              "network12",
+              "network13",
+              "network14",
+              "network15"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "network0",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "network1",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        },
+        {
+          "id": "network2",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 2
+        },
+        {
+          "id": "network3",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 3
+        },
+        {
+          "id": "network4",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 4
+        },
+        {
+          "id": "network5",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 5
+        },
+        {
+          "id": "network6",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 6
+        },
+        {
+          "id": "network7",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 7
+        },
+        {
+          "id": "network8",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 8
+        },
+        {
+          "id": "network9",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 9
+        },
+        {
+          "id": "network10",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 10
+        },
+        {
+          "id": "network11",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 11
+        },
+        {
+          "id": "network12",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 12
+        },
+        {
+          "id": "network13",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 13
+        },
+        {
+          "id": "network14",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 14
+        },
+        {
+          "id": "network15",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 15
+        }
+      ],
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 440
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 40
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 400
+          },
+          "unit": "millimeters"
+        }
+      },
+      "switch_tier": "spine",
+      "containment": {
+        "allowed_parents": [
+          "rack"
+        ],
+        "allowed_children": []
+      }
+    },
+    {
+      "id": "configured.riscv-hall.leaf-rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts",
+        "reference": "docs/contracts/riscv-hall.md",
+        "revision": "1"
+      },
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 2000
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "containment": {
+        "allowed_parents": [
+          "row"
+        ],
+        "allowed_children": [
+          "tray",
+          "switch"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-hall.spine-rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts",
+        "reference": "docs/contracts/riscv-hall.md",
+        "revision": "1"
+      },
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 2000
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "containment": {
+        "allowed_parents": [
+          "row"
+        ],
+        "allowed_children": [
+          "tray",
+          "switch"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-hall.compute-rack-11.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts",
+        "reference": "docs/contracts/riscv-hall.md",
+        "revision": "1"
+      },
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 2000
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "containment": {
+        "allowed_parents": [
+          "row"
+        ],
+        "allowed_children": [
+          "tray",
+          "switch"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-hall.compute-rack-12.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts",
+        "reference": "docs/contracts/riscv-hall.md",
+        "revision": "1"
+      },
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 2000
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "containment": {
+        "allowed_parents": [
+          "row"
+        ],
+        "allowed_children": [
+          "tray",
+          "switch"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-hall.compute-rack-21.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts",
+        "reference": "docs/contracts/riscv-hall.md",
+        "revision": "1"
+      },
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 2000
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "containment": {
+        "allowed_parents": [
+          "row"
+        ],
+        "allowed_children": [
+          "tray",
+          "switch"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-hall.compute-rack-22.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts",
+        "reference": "docs/contracts/riscv-hall.md",
+        "revision": "1"
+      },
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 2000
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "containment": {
+        "allowed_parents": [
+          "row"
+        ],
+        "allowed_children": [
+          "tray",
+          "switch"
+        ]
+      }
+    }
+  ]
+}

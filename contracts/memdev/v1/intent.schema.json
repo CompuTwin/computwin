@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/memdev/v1/intent.schema.json",
+  "title": "Normalized source intent and effective scope context",
+  "$ref": "#/$defs/ScopeContext",
+  "$defs": {
+    "Origin": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {"const": "manifest"},
+            "binding_id": {"$ref": "common.schema.json#/$defs/Identifier"},
+            "location": {
+              "$ref": "common.schema.json#/$defs/Location",
+              "required": ["selector"]
+            }
+          },
+          "required": ["kind", "binding_id", "location"],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {"const": "annotation"},
+            "adapter": {
+              "type": "object",
+              "properties": {
+                "name": {"$ref": "common.schema.json#/$defs/Identifier"},
+                "version": {"$ref": "common.schema.json#/$defs/Identifier"}
+              },
+              "required": ["name", "version"],
+              "additionalProperties": true
+            },
+            "location": {
+              "$ref": "common.schema.json#/$defs/Location",
+              "required": ["span"],
+              "not": {"required": ["selector"]}
+            }
+          },
+          "required": ["kind", "adapter", "location"],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "Declaration": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "common.schema.json#/$defs/Identifier"},
+        "scope": {"$ref": "common.schema.json#/$defs/Scope"},
+        "origin": {"$ref": "#/$defs/Origin"},
+        "intent": {
+          "$ref": "common.schema.json#/$defs/IntentOutput",
+          "anyOf": [
+            {"required": ["target_role"]}, {"required": ["memory_role"]},
+            {"required": ["access"]}, {"required": ["objective"]}
+          ]
+        }
+      },
+      "required": ["id", "scope", "origin", "intent"],
+      "additionalProperties": true
+    },
+    "RoleBinding": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {"const": "resolved"},
+            "role": {"$ref": "common.schema.json#/$defs/Identifier"},
+            "entity": {"$ref": "https://computwin.invalid/contracts/development/v1/entity.schema.json#/$defs/EntityRefOutput"},
+            "node_kind": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/NodeKind"},
+            "component_kind": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/ComponentKind"},
+            "source_refs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/SourceReference"}
+            }
+          },
+          "required": ["state", "role", "entity", "source_refs"],
+          "oneOf": [
+            {"properties": {"entity": {"properties": {"kind": {"const": "device"}}}}, "required": ["node_kind"], "not": {"required": ["component_kind"]}},
+            {"properties": {"entity": {"properties": {"kind": {"const": "internal_component"}}}}, "required": ["component_kind"], "not": {"required": ["node_kind"]}}
+          ],
+          "not": {"anyOf": [{"required": ["reason"]}, {"required": ["diagnostic_id"]}]},
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {"const": "unresolved"},
+            "role": {"$ref": "common.schema.json#/$defs/Identifier"},
+            "reason": {"enum": ["missing_role", "missing_entity", "wrong_kind", "not_modeled"]},
+            "diagnostic_id": {"$ref": "common.schema.json#/$defs/Identifier"}
+          },
+          "required": ["state", "role", "reason", "diagnostic_id"],
+          "not": {"anyOf": [{"required": ["entity"]}, {"required": ["node_kind"]}, {"required": ["component_kind"]}, {"required": ["source_refs"]}]},
+          "additionalProperties": true
+        }
+      ]
+    },
+    "ScopeContext": {
+      "type": "object",
+      "properties": {
+        "scope": {"$ref": "common.schema.json#/$defs/Scope"},
+        "declarations": {"type": "array", "items": {"$ref": "#/$defs/Declaration"}},
+        "effective": {"$ref": "common.schema.json#/$defs/IntentOutput"},
+        "field_sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array", "minItems": 1, "uniqueItems": true,
+            "items": {"$ref": "common.schema.json#/$defs/Identifier"}
+          }
+        },
+        "role_bindings": {
+          "type": "object",
+          "properties": {"target_role": {"$ref": "#/$defs/RoleBinding"}, "memory_role": {"$ref": "#/$defs/RoleBinding"}},
+          "additionalProperties": true
+        },
+        "diagnostics": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/Diagnostic"}}
+      },
+      "required": ["scope", "declarations", "effective", "field_sources", "role_bindings", "diagnostics"],
+      "additionalProperties": true
+    }
+  }
+}

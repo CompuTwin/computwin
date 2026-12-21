@@ -1,0 +1,227 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "pathways": [],
+    "wiring_domains": [
+      {
+        "leg": "compute-to-leaf/floor_0/hall_0/row_0",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_0/RACK_*/*.compute",
+        "dst": "DC/HALL/ROW_0/LEAF_RACK_*/*.switch",
+        "src_port_range": null,
+        "dst_port_range": [
+          0,
+          1
+        ],
+        "src_mate_key_fn": "stdlib:clos/compute_to_leaf",
+        "dst_mate_key_fn": "stdlib:clos/leaf_downlink",
+        "planes": null,
+        "nics_per_plane": null,
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 2.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "compute-to-leaf/floor_0/hall_0/row_1",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "row",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_1/RACK_*/*.compute",
+        "dst": "DC/HALL/ROW_1/LEAF_RACK_*/*.switch",
+        "src_port_range": null,
+        "dst_port_range": [
+          0,
+          1
+        ],
+        "src_mate_key_fn": "stdlib:clos/compute_to_leaf",
+        "dst_mate_key_fn": "stdlib:clos/leaf_downlink",
+        "planes": null,
+        "nics_per_plane": null,
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 2.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "leaf-to-spine",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "row",
+        "src": "DC/HALL/ROW_*/LEAF_RACK_*/*.switch",
+        "dst": "DC/HALL/SPINE_ROW/SPINE_RACK_*/*.switch",
+        "src_port_range": [
+          2,
+          3
+        ],
+        "dst_port_range": [
+          0,
+          1
+        ],
+        "src_mate_key_fn": "stdlib:clos/leaf_uplink",
+        "dst_mate_key_fn": "stdlib:clos/spine_port",
+        "planes": null,
+        "nics_per_plane": null,
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 5.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "spine-to-core",
+        "topology_leg": "spine_to_core",
+        "topology_scope": "global",
+        "plane_assignment_scope": "global",
+        "src": "DC/HALL/SPINE_ROW/SPINE_RACK_*/*.switch",
+        "dst": "DC/HALL/CORE_ROW/CORE_RACK_*/*.switch",
+        "src_port_range": [
+          2,
+          3
+        ],
+        "dst_port_range": [
+          0,
+          3
+        ],
+        "src_mate_key_fn": "stdlib:clos/round_robin_src",
+        "dst_mate_key_fn": "stdlib:clos/round_robin_dst",
+        "planes": null,
+        "nics_per_plane": null,
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 10.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      }
+    ]
+  },
+  "nodes": {
+    "node_24d82fcafb12": {},
+    "node_94eb10257081": {},
+    "node_dc756d306ab0": {},
+    "node_cb3877067951": {},
+    "node_5f7ade80b36d": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_4217c3607648": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_263838ec29c3": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.0,
+        0.0,
+        2.4
+      ]
+    },
+    "node_720cbe118b7f": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_5c3e4cc22236": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        2.4,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_92de2a4513bd": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_e74789dd08ea": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_e4d455dcff5b": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_dd32ab03b1fb": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

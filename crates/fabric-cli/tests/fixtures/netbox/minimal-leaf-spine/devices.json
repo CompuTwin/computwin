@@ -1,0 +1,293 @@
+{
+  "count": 11,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "id": 1,
+      "url": "http://netbox.test/api/dcim/devices/1/",
+      "display": "hosts[0]/server",
+      "name": "hosts[0]/server",
+      "role": {
+        "id": 3,
+        "url": "http://netbox.test/api/dcim/device-roles/3/",
+        "display": "Fabric device",
+        "name": "Fabric device",
+        "slug": "fabric-device"
+      },
+      "site": {
+        "id": 1,
+        "url": "http://netbox.test/api/dcim/sites/1/",
+        "display": "DC1",
+        "name": "DC1",
+        "slug": "dc1"
+      },
+      "rack": null,
+      "position": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      }
+    },
+    {
+      "id": 2,
+      "url": "http://netbox.test/api/dcim/devices/2/",
+      "display": "hosts[1]/server",
+      "name": "hosts[1]/server",
+      "role": {
+        "id": 3,
+        "url": "http://netbox.test/api/dcim/device-roles/3/",
+        "display": "Fabric device",
+        "name": "Fabric device",
+        "slug": "fabric-device"
+      },
+      "site": {
+        "id": 1,
+        "url": "http://netbox.test/api/dcim/sites/1/",
+        "display": "DC1",
+        "name": "DC1",
+        "slug": "dc1"
+      },
+      "rack": null,
+      "position": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      }
+    },
+    {
+      "id": 3,
+      "url": "http://netbox.test/api/dcim/devices/3/",
+      "display": "hosts[2]/server",
+      "name": "hosts[2]/server",
+      "role": {
+        "id": 3,
+        "url": "http://netbox.test/api/dcim/device-roles/3/",
+        "display": "Fabric device",
+        "name": "Fabric device",
+        "slug": "fabric-device"
+      },
+      "site": {
+        "id": 1,
+        "url": "http://netbox.test/api/dcim/sites/1/",
+        "display": "DC1",
+        "name": "DC1",
+        "slug": "dc1"
+      },
+      "rack": null,
+      "position": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      }
+    },
+    {
+      "id": 4,
+      "url": "http://netbox.test/api/dcim/devices/4/",
+      "display": "hosts[3]/server",
+      "name": "hosts[3]/server",
+      "role": {
+        "id": 3,
+        "url": "http://netbox.test/api/dcim/device-roles/3/",
+        "display": "Fabric device",
+        "name": "Fabric device",
+        "slug": "fabric-device"
+      },
+      "site": {
+        "id": 1,
+        "url": "http://netbox.test/api/dcim/sites/1/",
+        "display": "DC1",
+        "name": "DC1",
+        "slug": "dc1"
+      },
+      "rack": null,
+      "position": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      }
+    },
+    {
+      "id": 5,
+      "url": "http://netbox.test/api/dcim/devices/5/",
+      "display": "hosts[4]/server",
+      "name": "hosts[4]/server",
+      "role": {
+        "id": 3,
+        "url": "http://netbox.test/api/dcim/device-roles/3/",
+        "display": "Fabric device",
+        "name": "Fabric device",
+        "slug": "fabric-device"
+      },
+      "site": {
+        "id": 1,
+        "url": "http://netbox.test/api/dcim/sites/1/",
+        "display": "DC1",
+        "name": "DC1",
+        "slug": "dc1"
+      },
+      "rack": null,
+      "position": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      }
+    },
+    {
+      "id": 6,
+      "url": "http://netbox.test/api/dcim/devices/6/",
+      "display": "hosts[5]/server",
+      "name": "hosts[5]/server",
+      "role": {
+        "id": 3,
+        "url": "http://netbox.test/api/dcim/device-roles/3/",
+        "display": "Fabric device",
+        "name": "Fabric device",
+        "slug": "fabric-device"
+      },
+      "site": {
+        "id": 1,
+        "url": "http://netbox.test/api/dcim/sites/1/",
+        "display": "DC1",
+        "name": "DC1",
+        "slug": "dc1"
+      },
+      "rack": null,
+      "position": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      }
+    },
+    {
+      "id": 7,
+      "url": "http://netbox.test/api/dcim/devices/7/",
+      "display": "hosts[6]/server",
+      "name": "hosts[6]/server",
+      "role": {
+        "id": 3,
+        "url": "http://netbox.test/api/dcim/device-roles/3/",
+        "display": "Fabric device",
+        "name": "Fabric device",
+        "slug": "fabric-device"
+      },
+      "site": {
+        "id": 1,
+        "url": "http://netbox.test/api/dcim/sites/1/",
+        "display": "DC1",
+        "name": "DC1",
+        "slug": "dc1"
+      },
+      "rack": null,
+      "position": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      }
+    },
+    {
+      "id": 8,
+      "url": "http://netbox.test/api/dcim/devices/8/",
+      "display": "hosts[7]/server",
+      "name": "hosts[7]/server",
+      "role": {
+        "id": 3,
+        "url": "http://netbox.test/api/dcim/device-roles/3/",
+        "display": "Fabric device",
+        "name": "Fabric device",
+        "slug": "fabric-device"
+      },
+      "site": {
+        "id": 1,
+        "url": "http://netbox.test/api/dcim/sites/1/",
+        "display": "DC1",
+        "name": "DC1",
+        "slug": "dc1"
+      },
+      "rack": null,
+      "position": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      }
+    },
+    {
+      "id": 9,
+      "url": "http://netbox.test/api/dcim/devices/9/",
+      "display": "leaf_a",
+      "name": "leaf_a",
+      "role": {
+        "id": 3,
+        "url": "http://netbox.test/api/dcim/device-roles/3/",
+        "display": "Fabric device",
+        "name": "Fabric device",
+        "slug": "fabric-device"
+      },
+      "site": {
+        "id": 1,
+        "url": "http://netbox.test/api/dcim/sites/1/",
+        "display": "DC1",
+        "name": "DC1",
+        "slug": "dc1"
+      },
+      "rack": null,
+      "position": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      }
+    },
+    {
+      "id": 10,
+      "url": "http://netbox.test/api/dcim/devices/10/",
+      "display": "leaf_b",
+      "name": "leaf_b",
+      "role": {
+        "id": 3,
+        "url": "http://netbox.test/api/dcim/device-roles/3/",
+        "display": "Fabric device",
+        "name": "Fabric device",
+        "slug": "fabric-device"
+      },
+      "site": {
+        "id": 1,
+        "url": "http://netbox.test/api/dcim/sites/1/",
+        "display": "DC1",
+        "name": "DC1",
+        "slug": "dc1"
+      },
+      "rack": null,
+      "position": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      }
+    },
+    {
+      "id": 11,
+      "url": "http://netbox.test/api/dcim/devices/11/",
+      "display": "spine",
+      "name": "spine",
+      "role": {
+        "id": 3,
+        "url": "http://netbox.test/api/dcim/device-roles/3/",
+        "display": "Fabric device",
+        "name": "Fabric device",
+        "slug": "fabric-device"
+      },
+      "site": {
+        "id": 1,
+        "url": "http://netbox.test/api/dcim/sites/1/",
+        "display": "DC1",
+        "name": "DC1",
+        "slug": "dc1"
+      },
+      "rack": null,
+      "position": null,
+      "status": {
+        "value": "active",
+        "label": "Active"
+      }
+    }
+  ]
+}

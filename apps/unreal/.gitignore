@@ -1,0 +1,10 @@
+/Binaries/
+/Content/Bodies/
+/Content/Developers/
+/Content/Collections/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+*.xcworkspace/
+*.sln
+.vs/

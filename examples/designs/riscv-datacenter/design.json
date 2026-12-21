@@ -1,0 +1,6 @@
+{
+  "format": "computwin.design.v1", "top": "design",
+  "sources": ["design.v", "../../../libraries/devices/riscv_datacenter.v", "../../../libraries/topologies/riscv_mesh.v"],
+  "library_dirs": [], "specifications": ["specifications.json"],
+  "constraints": ["constraints.tcl"], "parameters": {}, "parameter_domains": {}, "objectives": []
+}

@@ -1,0 +1,228 @@
+{
+  "schema": "racktwin.progression-blueprint/v2",
+  "stage": "C07",
+  "source": "tests/fixtures/progression/C07-dual-mpo8-two-leaf-rows.intent.yaml",
+  "source_sha256": "11bae011d2e0a5b8793d16c7d5a22223c5c682eaf2df31095c204d9c6838e346",
+  "origin": "independently_human_counted",
+  "counting_boundary": "materialized_physical_view",
+  "counting_model": {
+    "symbols": {
+      "computes": 8,
+      "transceiver_capacity_gbps": 800,
+      "breakout_faces_per_transceiver": 2,
+      "active_pairs_per_face": 4,
+      "planes": 8,
+      "leaf_rows": 2,
+      "planes_per_leaf_row": 4
+    },
+    "equations": {
+      "lane_rate_gbps": "800 / (2 MPO8 faces * 4 active Tx/Rx pairs per face) = 100",
+      "endpoint_lane_relations": "8 computes * (2 faces * 4 pairs) = 64",
+      "row_partition": "planes [0,1,2,3] in row 0; planes [4,5,6,7] in row 1",
+      "binary_cables": "144 structured endpoint + 64 direct tier + 64 NVLink = 272"
+    }
+  },
+  "expected_inventory": {
+    "racks": {
+      "value": 18,
+      "derivation": "2 authored GPU racks + 8 dedicated leaf racks across 2 rows + 8 plane-specific spine racks"
+    },
+    "panels": {
+      "value": 10,
+      "derivation": "1 two-row endpoint panel in each of 2 GPU racks + 1 panel in each of 8 leaf racks"
+    },
+    "devices": {
+      "value": 26,
+      "derivation": "8 computes + 2 NVSwitch trays + 8 leaves + 8 spines"
+    },
+    "switches": {
+      "value": 18,
+      "derivation": "16 fabric switches + 2 NVSwitch trays represented with device_type=switch"
+    },
+    "computes": {
+      "value": 8,
+      "derivation": "2 racks * 4 authored gpu_node components"
+    },
+    "leaf_switches": {
+      "value": 8,
+      "derivation": "2 leaf rows * 4 distinct plane-specific leaves"
+    },
+    "spine_switches": {
+      "value": 8,
+      "derivation": "8 planes * 1 spine switch per plane"
+    },
+    "ports": {
+      "value": 384,
+      "derivation": "8 * 8 logical lane ports + 16 * 16 fabric-switch ports + 2 * 32 NVSwitch ports"
+    },
+    "nvlink_ports": {
+      "value": 64,
+      "derivation": "8 computes * 8 authored GPU-side NVLink ports"
+    },
+    "transceivers": {
+      "value": 264,
+      "derivation": "8 endpoint OSFP cages + 16 * 16 fabric-switch cages"
+    },
+    "connectors": {
+      "value": 544,
+      "derivation": "2 real cable-end connectors * 272 binary cable segments"
+    },
+    "connector_positions": {
+      "value": 1152,
+      "derivation": "2 cable ends * 576 independently counted cable strand positions"
+    },
+    "cables": {
+      "value": 272,
+      "derivation": "16 MPO8 patches + 64 trunks + 64 LC drops + 64 tier cables + 64 NVLink cables"
+    },
+    "cable_strand_positions": {
+      "value": 576,
+      "derivation": "16 * 8 MPO positions + (64 + 64 + 64) * 2 LC positions + 64 * 1 NVLink position"
+    },
+    "mate_keys": {
+      "value": 272,
+      "derivation": "exactly 1 unique binary mate key per physical cable segment"
+    }
+  },
+  "expected_transceiver_stock": [
+    {
+      "owner_role": "compute",
+      "capacity_gbps": 800,
+      "connector_types": [
+        "Mpo8",
+        "Mpo8"
+      ],
+      "active_pairs_per_face": [
+        4,
+        4
+      ],
+      "endpoint_unit": "lane",
+      "count": 8,
+      "derivation": "8 computes * 1 installed dual-face 800G OSFP cage"
+    },
+    {
+      "owner_role": "leaf",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "lane",
+      "count": 128,
+      "derivation": "8 leaves * 16 provisioned SFP cages in lane-endpoint fabric mode"
+    },
+    {
+      "owner_role": "spine",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "lane",
+      "count": 128,
+      "derivation": "8 spines * 16 provisioned SFP cages in lane-endpoint fabric mode"
+    }
+  ],
+  "expected_connector_types": {
+    "LcDuplex": {
+      "value": 384,
+      "derivation": "192 binary LC-duplex trunk, drop, and tier assemblies * 2 ends"
+    },
+    "Mpo8": {
+      "value": 32,
+      "derivation": "16 binary endpoint patch assemblies * 2 MPO8 ends"
+    },
+    "Simplex": {
+      "value": 128,
+      "derivation": "64 binary NVLink segments * 2 simplex ends"
+    }
+  },
+  "expected_cable_stock": [
+    {
+      "segment_role": "source_patch",
+      "connector_types": [
+        "Mpo8",
+        "Mpo8"
+      ],
+      "medium": "fiber",
+      "length_m": 1.0,
+      "count": 16,
+      "derivation": "8 computes * 2 independently cabled MPO8 source faces"
+    },
+    {
+      "segment_role": "destination_drop",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 1.0,
+      "count": 64,
+      "derivation": "8 computes * 8 LC-duplex destination drops"
+    },
+    {
+      "segment_role": "trunk",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 24.0,
+      "count": 64,
+      "derivation": "8 computes * 8 independently counted LC-duplex trunks"
+    },
+    {
+      "segment_role": "tier",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 30.0,
+      "count": 64,
+      "derivation": "64 independently counted direct leaf-to-spine assemblies"
+    },
+    {
+      "segment_role": "nvlink",
+      "connector_types": [
+        "Simplex",
+        "Simplex"
+      ],
+      "medium": "copper_nvlink",
+      "length_m": 0.5,
+      "count": 64,
+      "derivation": "2 racks * 4 computes * 8 authored GPU-to-NVSwitch links"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C07.construction_stock",
+      "kind": "exact_construction_stock",
+      "assertion": "The two-row refinement preserves the exact role-bound cable stock and real connector-type histogram."
+    },
+    {
+      "id": "C07.row_partition",
+      "kind": "exact_physical_placement",
+      "assertion": "Planes 0-3 occupy one leaf row and planes 4-7 occupy a different leaf row, with exactly four distinct leaf racks in each row."
+    },
+    {
+      "id": "C07.partition_totality",
+      "kind": "exact_partition",
+      "assertion": "Every plane 0..7 occurs exactly once in the two authored row schedules; the rows are disjoint and exhaustive."
+    },
+    {
+      "id": "C07.parent_preservation",
+      "kind": "exact_parent_projection",
+      "assertion": "Relative to C06, C07 preserves the exact lane-to-plane and leaf-to-spine projections, role-bound connector/cable stock, structured segment counts, and NVLink incidence; only the declared leaf-row placement changes."
+    },
+    {
+      "id": "C07.binary_cable_bijection",
+      "kind": "exact_binary_mate_key_bijection",
+      "assertion": "Each of 272 physical cable segments has one unique mate key naming exactly two distinct real connectors."
+    }
+  ]
+}

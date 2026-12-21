@@ -1,0 +1,284 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.fill-in.cpu-group.v1",
+      "revision": "1",
+      "kind": "cpu",
+      "source": {
+        "title": "Authored fill-in CPU template; logical inventory only, unknown hardware internals and geometry",
+        "reference": "examples/templates/cpu-node.yaml",
+        "revision": "sha256:876f19296bb212702ef379dc712f4716ccbaffc6ea10e1f6cadfa0c4d786f6a3"
+      }
+    },
+    {
+      "id": "configured.fill-in.memory-group.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Authored fill-in CPU template; logical inventory only, unknown hardware internals and geometry",
+        "reference": "examples/templates/cpu-node.yaml",
+        "revision": "sha256:876f19296bb212702ef379dc712f4716ccbaffc6ea10e1f6cadfa0c4d786f6a3"
+      },
+      "facts": {
+        "capacity": {
+          "value": {
+            "unknown": "Fill-in logical memory group capacity has not been supplied"
+          },
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "configured.fill-in.nic.v1",
+      "revision": "1",
+      "kind": "nic",
+      "source": {
+        "title": "Authored fill-in CPU template; logical inventory only, unknown hardware internals and geometry",
+        "reference": "examples/templates/cpu-node.yaml",
+        "revision": "sha256:876f19296bb212702ef379dc712f4716ccbaffc6ea10e1f6cadfa0c4d786f6a3"
+      },
+      "interfaces": {
+        "fabric": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "fabric"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "fabric",
+          "modes": []
+        }
+      ]
+    },
+    {
+      "id": "configured.fill-in.cpu-node.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Authored fill-in CPU template; logical inventory only, unknown hardware internals and geometry",
+        "reference": "examples/templates/cpu-node.yaml",
+        "revision": "sha256:876f19296bb212702ef379dc712f4716ccbaffc6ea10e1f6cadfa0c4d786f6a3"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "logical_index": 0,
+          "modes": [],
+          "export": {
+            "instance": [
+              "nic"
+            ],
+            "interface": "fabric",
+            "bit": 0
+          },
+          "topology_direction": "up"
+        }
+      ],
+      "numa": {
+        "sockets": [
+          {
+            "id": "socket_a"
+          },
+          {
+            "id": "socket_b"
+          }
+        ],
+        "domains": [
+          {
+            "id": "domain_a",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_a"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_a"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_b",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_b"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_b"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_c",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_c"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_c"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_d",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_d"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_d"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_e",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_e"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_e"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_f",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_f"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_f"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_g",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_g"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_g"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_h",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_h"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_h"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "configured.fill-in.compute-boundary.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Authored fill-in GPU template; logical inventory only, unknown hardware internals and geometry",
+        "reference": "examples/templates/gpu-node.yaml",
+        "revision": "sha256:ea5b26558b537407a5b83b579e416f0e0afc5af89e4c5568f10cf6d4b6f2e7f5"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "logical_index": 0,
+          "modes": [],
+          "topology_direction": "up"
+        }
+      ]
+    }
+  ]
+}

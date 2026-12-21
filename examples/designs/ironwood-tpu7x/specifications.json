@@ -1,0 +1,190 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "tpu7x.chip.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Google Cloud, TPU7x (Ironwood), Dual-chiplet architecture and topology",
+        "reference": "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "revision": "Cloud TPU online guide (retrieved 2026-12-13)"
+      },
+      "stand_ins": [
+        {
+          "fact": "/modes/0/protocol",
+          "actual": "TPU injection point",
+          "reason": "Logical reachability adapter only. Connector, fiber, stock length and protocol do not describe ICI hardware."
+        },
+        {
+          "fact": "/terminals/0/connector",
+          "actual": "Internal to TPU",
+          "reason": "Logical reachability adapter only. Connector, fiber, stock length and protocol do not describe ICI hardware."
+        }
+      ],
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["local"]},
+          "required": false
+        }
+      },
+      "terminals": [
+        {"id": "local", "connector": "LcDuplex", "modes": ["optical"], "logical_index": 0}
+      ]
+    },
+    {
+      "id": "tpu7x.tensor.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Google Cloud, TPU7x (Ironwood), Dual-chiplet architecture and topology",
+        "reference": "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "revision": "Cloud TPU online guide (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "tpu7x.sparse.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Google Cloud, TPU7x (Ironwood), Dual-chiplet architecture and topology",
+        "reference": "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "revision": "Cloud TPU online guide (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "tpu7x.hbm.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Google Cloud, TPU7x (Ironwood), Dual-chiplet architecture and topology",
+        "reference": "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "revision": "Cloud TPU online guide (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 103079215104},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "tpu7x.direct.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Google Cloud, TPU7x (Ironwood), Dual-chiplet architecture and topology",
+        "reference": "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "revision": "Cloud TPU online guide (retrieved 2026-12-13)"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["a"]},
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["b"]},
+          "required": true
+        }
+      },
+      "terminals": [
+        {"id": "a", "modes": ["optical"], "connector": "LcDuplex"},
+        {"id": "b", "modes": ["optical"], "connector": "LcDuplex"}
+      ],
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "cable": {
+        "fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {"literal": 2}
+      },
+      "facts": {
+        "length": {
+          "value": {"literal": 1},
+          "unit": "millimeters"
+        }
+      },
+      "stand_ins": [
+        {
+          "fact": "",
+          "actual": "Direct ICI copper connection",
+          "reason": "Logical reachability adapter only. Connector, fiber, stock length and protocol do not describe ICI hardware."
+        }
+      ]
+    },
+    {
+      "id": "tpu7x.ocs_path.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Google Cloud, TPU7x (Ironwood), Dual-chiplet architecture and topology",
+        "reference": "https://docs.cloud.google.com/tpu/docs/tpu7x",
+        "revision": "Cloud TPU online guide (retrieved 2026-12-13)"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["a"]},
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["b"]},
+          "required": true
+        }
+      },
+      "terminals": [
+        {"id": "a", "modes": ["optical"], "connector": "LcDuplex"},
+        {"id": "b", "modes": ["optical"], "connector": "LcDuplex"}
+      ],
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "cable": {
+        "fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {"literal": 2}
+      },
+      "facts": {
+        "length": {
+          "value": {"literal": 1},
+          "unit": "millimeters"
+        }
+      },
+      "stand_ins": [
+        {
+          "fact": "",
+          "actual": "ICI wraparound path through optical circuit switching",
+          "reason": "Logical reachability adapter only. Connector, fiber, stock length and protocol do not describe ICI hardware."
+        }
+      ]
+    }
+  ]
+}

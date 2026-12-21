@@ -1,0 +1,26 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "gb200.aria_800g.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "parameter": "PLANE_ORDINAL"
+          },
+          "unit": "ordinal"
+        }
+      },
+      "source": {
+        "title": "Configured GB200 NVL72 reference original; no vendor SKU, panel density, cartridge or deployment claim",
+        "reference": "examples/reference/nvidia/gb200-nvl72/gb200_nvl72_aria_800g.intent.yaml",
+        "revision": "sha256:a284e4c099e39f0ea3f2359a7a2d0c94a02edb85816ec652c99098693f4ab2e3"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

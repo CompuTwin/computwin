@@ -1,0 +1,8 @@
+{
+  "copies": {
+    "numa": "examples/python-intent/machines/numa.yaml",
+    "nvl72": "examples/llm-topology/machines/two-racks.intent.yaml",
+    "datacenter": "examples/python-intent/machines/datacenter.yaml"
+  },
+  "purpose": "Standalone case-study VS Code workspace; logical definitions copied unchanged; no new observations"
+}

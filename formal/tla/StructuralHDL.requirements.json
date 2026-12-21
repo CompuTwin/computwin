@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "implementation_coverage": "partial",
+  "checked_refinement_authority": false,
+  "requirements": [
+    {
+      "id": "RT-HDL-SOURCE-001",
+      "input_contract": "Captured HDL, specification and Tcl input identities are separate from current files and the exact specification/Tcl bytes read by native preparation.",
+      "output_contract": "Acceptance requires current inputs and both parsed source identities to equal captured evidence; stale input is an input error rather than infeasibility.",
+      "limitation": "Digest tokens abstract cryptography and parser behavior. These targeted read-time checks do not establish an independent complete HDL-to-system-model refinement proof.",
+      "invariants": ["DecisionCorrect", "AcceptedSourcesExact"],
+      "rust_regressions": [
+        {"path": "crates/fabric-engine/tests/verilog_resolution.rs", "test": "stale_specification_registry_cannot_claim_current_source_evidence"},
+        {"path": "crates/fabric-engine/tests/verilog_constraints.rs", "test": "changed_constraint_bytes_cannot_reuse_elaboration_evidence"}
+      ]
+    },
+    {
+      "id": "RT-HDL-RELATION-001",
+      "input_contract": "A candidate supplies explicit hardware facts and cable-ID/endpoint relations for the captured structural HDL and specification revisions.",
+      "output_contract": "Accepted relations equal the source-specific oracle; preserving cable/endpoint counts does not excuse changed wiring or facts.",
+      "limitation": "The bounded two-cable oracle is not a complete native implementation translation validator. Mapped Rust fixtures assert exact endpoint and chip ownership behavior, not arbitrary-source checked refinement.",
+      "invariants": ["DecisionCorrect", "AcceptedRelationsExact"],
+      "rust_regressions": [
+        {"path": "crates/fabric-engine/tests/verilog_authoring.rs", "test": "shipped_minimal_fabric_builds_native_exact_connectivity"},
+        {"path": "crates/fabric-engine/tests/verilog_rack.rs", "test": "native_rack_preserves_each_chip_owner_capacity_mode_and_numa_membership"}
+      ]
+    },
+    {
+      "id": "RT-HDL-CONSTRAINT-001",
+      "input_contract": "Source-bound constraint inputs impose an exact maximum on known candidate cable lengths after source and relation validation.",
+      "output_contract": "Feasible valid candidates are accepted; known failed bounds are infeasible. Invalid inputs and rejected relations remain distinct outcomes.",
+      "limitation": "This model covers one finite length obligation, not every Tcl command, missing-fact category, routing constraint or finite-domain optimization objective.",
+      "invariants": ["DecisionCorrect", "AcceptedConstraintsHold", "ValidCandidateAccepted"],
+      "rust_regressions": [
+        {"path": "crates/fabric-engine/tests/verilog_constraints.rs", "test": "cumulative_length_bounds_select_the_feasible_stock_and_preserve_clauses"},
+        {"path": "crates/fabric-engine/tests/verilog_resolution.rs", "test": "all_known_rejections_are_reported_as_exhaustive_infeasibility"},
+        {"path": "crates/fabric-engine/tests/verilog_resolution.rs", "test": "missing_physical_facts_do_not_become_infeasibility"}
+      ]
+    },
+    {
+      "id": "RT-HDL-CHOICE-001",
+      "input_contract": "Source-bound constraint inputs declare a finite permitted set for one resolver decision (an authored port pool or permitted rack start); the candidate supplies the selected member.",
+      "output_contract": "Acceptance requires the selected choice to be a member of the captured permitted set; a selection outside it is rejected as an unfaithful candidate, never accepted and never reported as infeasibility.",
+      "limitation": "One abstract decision over three opaque choices. Ranking by ordered objectives, ties and multi-decision candidates are covered by the mapped exhaustive Rust oracles, not by this model.",
+      "invariants": ["DecisionCorrect", "AcceptedChoicePermitted"],
+      "rust_regressions": [
+        {"path": "crates/fabric-engine/tests/verilog_port_assignment.rs", "test": "exhaustive_port_pool_oracle_matches_selection_ranking_and_infeasibility_proofs"},
+        {"path": "crates/fabric-engine/tests/verilog_port_assignment.rs", "test": "persisted_port_decisions_reject_tampering"},
+        {"path": "crates/fabric-engine/tests/verilog_placement_choice.rs", "test": "exhaustive_placement_oracle_matches_selection_ranking_and_infeasibility_proofs"},
+        {"path": "crates/fabric-engine/tests/verilog_placement_choice.rs", "test": "persisted_placement_decisions_reject_tampering"}
+      ]
+    }
+  ]
+}

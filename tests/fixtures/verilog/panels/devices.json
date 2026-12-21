@@ -1,0 +1,384 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "example.server.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Illustrative server",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "logical_index": 0,
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "example.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Illustrative cable",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      },
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "fixture.panel.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Illustrative server",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0",
+              "f1",
+              "f2"
+            ]
+          },
+          "required": true
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f1",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f2",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b1",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b2",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0",
+          "f1",
+          "f2"
+        ],
+        "back": [
+          "b0",
+          "b1",
+          "b2"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity"
+      }
+    },
+    {
+      "id": "fixture.rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Test rack",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "fixture.panel-plain.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Illustrative server",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0",
+              "f1",
+              "f2"
+            ]
+          },
+          "required": true
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f1",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f2",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b1",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b2",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0",
+          "f1",
+          "f2"
+        ],
+        "back": [
+          "b0",
+          "b1",
+          "b2"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity"
+      }
+    }
+  ]
+}

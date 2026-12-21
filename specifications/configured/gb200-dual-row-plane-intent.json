@@ -1,0 +1,26 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "gb200.dual_row.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "parameter": "PLANE_ORDINAL"
+          },
+          "unit": "ordinal"
+        }
+      },
+      "source": {
+        "title": "Configured GB200 NVL72 reference original; no vendor SKU, panel density, cartridge or deployment claim",
+        "reference": "examples/reference/nvidia/gb200-nvl72/nvl72_32plane_dual_row.intent.yaml",
+        "revision": "sha256:b3cedf56f94f37d2739727d4407c26f4f5cb9472b35b9ffd96bc6f57b9b8fea9"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

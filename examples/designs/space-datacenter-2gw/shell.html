@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompuTwin · Spherical datacenter</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --background: Canvas;
+    --foreground: CanvasText;
+    --muted-foreground: color-mix(in srgb, CanvasText 72%, Canvas);
+    --viz-series-1: light-dark(#006b91, #73d2f7);
+    --viz-series-2: light-dark(#ae5705, #ffb555);
+    --destructive: light-dark(#a41832, #ff8396);
+    --font-size-base: 1rem;
+    font: 100%/1.5 system-ui, sans-serif;
+  }
+  body { max-width: 66rem; margin: auto; padding: clamp(.7rem, 3vw, 2.5rem); }
+  h1, h2, h3, p { margin: 0; font-weight: 500; }
+  h2 { font-size: 1.25rem; }
+  h3 { font-size: 1rem; }
+  main { display: grid; gap: 1.25rem; }
+  .text-small, footer { font-size: .875rem; }
+  .text-muted, footer { color: var(--muted-foreground); }
+  .text-destructive { color: var(--destructive); }
+  .viz-row { display: flex; gap: .5em; flex-wrap: wrap; align-items: center; }
+  .btn, .form-select {
+    color: inherit; background: var(--background); padding: .45em .75em;
+    border: 1px solid color-mix(in srgb, CanvasText 30%, Canvas);
+    border-radius: .5em; font: inherit; cursor: pointer; min-height: 44px;
+  }
+  .btn[aria-pressed=true] { background: var(--foreground); color: var(--background); }
+  .form-range { min-height: 44px; width: 100%; accent-color: var(--foreground); margin: 0; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  footer { overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<main>
+<div id="ct-space-shell">
+  <style>
+    #ct-space-shell { display: grid; gap: var(--font-size-base); container-type: inline-size; }
+    #ct-space-shell .ct-layout {
+      display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--font-size-base); align-items: center;
+    }
+    #ct-space-shell .ct-side { min-width: 0; display: grid; gap: calc(.5 * var(--font-size-base)); }
+    #ct-space-shell .ct-pod { display: block; width: 100%; }
+    #ct-space-shell .ct-world { width: 100%; touch-action: none; cursor: grab; user-select: none; }
+    #ct-space-shell .ct-world:active { cursor: grabbing; }
+    #ct-space-shell .ct-world line, #ct-space-shell .ct-world text { pointer-events: none; }
+    #ct-space-shell .ct-detail { display: grid; grid-template-columns: 1fr auto; gap: .3em .75em; }
+    #ct-space-shell .ct-detail > :nth-child(even) { text-align: end; }
+    #ct-space-shell .ct-key { display: flex; flex-wrap: wrap; column-gap: 1em; }
+    #ct-space-shell .ct-key > span { white-space: nowrap; }
+    #ct-space-shell .ct-thermal {
+      display: grid; grid-template-columns: auto 1fr; gap: 0 .8em; align-items: center;
+    }
+    #ct-space-shell .ct-thermal > div { min-width: 0; display: grid; }
+    #ct-space-shell .ct-leaf { color: var(--viz-series-2); }
+    #ct-space-shell .ct-bank { color: var(--viz-series-1); }
+    @container (max-width: 560px) {
+      #ct-space-shell .ct-layout { grid-template-columns: 1fr; }
+      #ct-space-shell .ct-side { grid-template-columns: 1fr 1.3fr; align-items: center; }
+      #ct-space-shell .ct-side h3, #ct-space-shell .ct-key { grid-column: 1 / -1; }
+      #ct-space-shell .ct-detail { gap: .3em; }
+    }
+  </style>
+  <div>
+    <h2>Spherical datacenter</h2>
+    <p class="text-small text-muted tabular-nums" id="ct-total"></p>
+  </div>
+  <div class="viz-row">
+    <button type="button" class="btn" id="ct-cut" aria-pressed="true">Cutaway</button>
+    <button type="button" class="btn" id="ct-shell" aria-pressed="false">Radiators</button>
+    <label class="form-label">
+      <select class="form-select" aria-label="Focus on a pod" id="ct-choice"></select>
+    </label>
+  </div>
+  <div class="ct-layout">
+    <svg class="ct-world" role="img" aria-label="Rotatable 3D shell. The cutaway shows radial connections to the core. Select a pod to orient the view." xmlns="http://www.w3.org/2000/svg"></svg>
+    <section class="ct-side" aria-live="polite">
+      <h3 id="ct-focus"></h3>
+      <svg class="ct-pod" role="img" aria-label="Magnified bank grid and two leaf racks seen in the local frame" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="ct-detail text-small tabular-nums">
+        <span>Load</span><span id="ct-load"></span>
+        <span>Sunlight</span><span id="ct-sun"></span>
+        <span>Emission</span><span id="ct-emission"></span>
+        <span>Margin</span><span id="ct-margin"></span>
+      </div>
+      <div class="ct-key text-small">
+        <span><span class="ct-bank" aria-hidden="true">■</span> <span id="ct-banks"></span></span>
+        <span><span class="ct-leaf" aria-hidden="true">◆</span> <span id="ct-leaves"></span></span>
+      </div>
+    </section>
+  </div>
+  <div>
+    <div class="ct-thermal">
+      <label class="form-label" for="ct-temperature">
+        Radiator <output id="ct-kelvin" class="tabular-nums" for="ct-temperature"></output>
+      </label>
+      <div><input id="ct-temperature" type="range" class="form-range" min="200" max="380" step="1"></div>
+    </div>
+    <p class="text-small tabular-nums" id="ct-balance" aria-live="polite"></p>
+  </div>
+  <script type="application/json" id="ct-model">__SHELL_MODEL__</script>
+</div>
+<script>
+(() => {
+  const root = document.getElementById("ct-space-shell");
+  const get = selector => root.querySelector(selector);
+  const data = get("#ct-model").textContent;
+  if (!data.startsWith("{")) {
+    root.textContent = "Generate this view with thermal.py GRAPH --html /tmp/space.html";
+    return;
+  }
+  const model = JSON.parse(data);
+  const { faces, cores, vertices } = model;
+  const world = get(".ct-world"), pod = get(".ct-pod"), choice = get("#ct-choice");
+  const base = "var(--background)", ink = "var(--foreground)";
+  const active = "var(--viz-series-1)", leaf = "var(--viz-series-2)";
+  const mix = (color, percent) => "color-mix(in srgb, " + color + " " + percent + "%, " + base + ")";
+  const edge = mix(ink, 48), seam = mix(ink, 28);
+  const dot = (a, b) => a.reduce((sum, v, i) => sum + v*b[i], 0);
+  const num = n => n.toLocaleString("en-US", {maximumFractionDigits: 2});
+  const power = v => v.toFixed(2) + " MW";
+  const label = f => "Face " + String(f.index).padStart(2, "0");
+  function svg(parent, tag, attrs) {
+    const item = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key, value] of Object.entries(attrs)) item.setAttribute(key, value);
+    parent.append(item);
+    return item;
+  }
+  function polygon(parent, points, fill, stroke, width = 1) {
+    return svg(parent, "polygon", { points: points.join(" "), fill, stroke,
+      "stroke-width": width, "stroke-linejoin": "round" });
+  }
+  function segment(parent, a, b, stroke, width = 1) {
+    svg(parent, "line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke, "stroke-width": width });
+  }
+  function text(parent, x, y, value) {
+    svg(parent, "text", { x, y, fill: ink, "class": "text-small" }).textContent = value;
+  }
+  const bankCount = faces.reduce((n, f) => n + f.banks.length, 0);
+  get("#ct-total").textContent = num(model.used_mw) + " MW · " + num(bankCount) +
+    " compute banks · " + num(2 * model.vertex_radius_m) + " m diameter";
+  // Vary only emission. Sun direction, absorbed flux and load stay fixed.
+  const temperature = get("#ct-temperature");
+  temperature.min = Math.min(+temperature.min, model.kelvin);
+  temperature.max = Math.max(+temperature.max, model.kelvin);
+  if (!Number.isInteger(model.kelvin)) temperature.step = "any";
+  temperature.value = model.kelvin;
+  for (const f of faces) {
+    choice.add(new Option(label(f) + (f.sides === 5 ? " · Pentagon" : " · Hexagon"), f.index));
+  }
+  function balance(kelvin) {
+    const flux = model.emitted_mw / model.shell_m2 * (kelvin / model.kelvin) ** 4;
+    let minimum = Infinity, overloaded = 0;
+    for (const f of faces) {
+      f.margin_mw = f.area_m2 * flux - f.load_mw - f.absorbed_mw;
+      minimum = Math.min(minimum, f.margin_mw);
+      if (f.margin_mw < 0) overloaded++;
+    }
+    get("#ct-kelvin").value = num(kelvin) + " K";
+    temperature.setAttribute("aria-valuetext", num(kelvin) + " kelvin");
+    const summary = get("#ct-balance");
+    summary.textContent = overloaded + " of " + faces.length + " faces overloaded · " +
+      power(minimum) + " minimum margin";
+    summary.classList.toggle("text-destructive", overloaded > 0);
+  }
+  let selected = faces.reduce((a,b) => a.margin_mw <= b.margin_mw ? a : b);
+  let cut = true, yaw, pitch;
+  function aim() {
+    const [x, y, z] = selected.normal;
+    yaw = Math.atan2(x,z) - (cut ? 2.55 : 0.2);
+    pitch = Math.asin(y) * (cut ? -0.65 : 0.85) + 0.32 * Math.hypot(x,z);
+  }
+
+  // Magnify the real offsets in a pod's tangent frame. Marks denote origins.
+  function detail() {
+    const f = selected;
+    choice.value = f.index;
+    get("#ct-focus").textContent = "Pod " + f.index + " · " + num(f.area_m2 / 10000) + " ha face";
+    get("#ct-load").textContent = power(f.load_mw);
+    get("#ct-sun").textContent = power(f.absorbed_mw);
+    get("#ct-emission").textContent = power(f.load_mw + f.absorbed_mw + f.margin_mw);
+    get("#ct-margin").textContent = (f.margin_mw > 0 ? "+" : "") + power(f.margin_mw);
+    get("#ct-margin").classList.toggle("text-destructive", f.margin_mw < 0);
+    get("#ct-banks").textContent = f.banks.length + " compute banks";
+    get("#ct-leaves").textContent = f.leaves.length + " leaf racks";
+    const x = f.tangent, y = f.normal;
+    const z = x.map((_,i) => x[(i+1)%3]*y[(i+2)%3] - x[(i+2)%3]*y[(i+1)%3]);
+    function local(point) {
+      const d = point.map((v,i) => v - f.center[i]);
+      return [dot(x,d), dot(y,d) + 30, dot(z,d)];
+    }
+    const at = ([a,b,c]) => [0.87*a - 0.50*c, 0.175*a - 0.94*b + 0.303*c];
+    pod.replaceChildren();
+    pod.setAttribute("viewBox", "-30 -14 60 26");
+    const grid = f.banks.map(local).sort((a,b) => at(a)[1] - at(b)[1]);
+    for (const [a,b,c] of grid) {
+      const p = [[-2,-2],[2,-2],[2,2],[-2,2]].map(([i,j]) => at([a+i,b,c+j]));
+      const side = p.slice(1).map(([u,v]) => [u,v+0.75]);
+      polygon(pod, p.slice(1).concat(side.reverse()), mix(active, 94), "none");
+      polygon(pod, p, mix(active, 42), active, 0.12);
+    }
+    for (const p of f.leaves) {
+      const [u,v] = at(local(p));
+      for (const b of grid) segment(pod, [u,v], at(b), "color-mix(in srgb, " + leaf + " 38%, transparent)", 0.08);
+      polygon(pod, [[u-2,v],[u,v-1.2],[u+2,v],[u,v+1.2]], leaf, "none");
+    }
+  }
+
+  function draw() {
+    const w = world.clientWidth;
+    if (!w) return;
+    const h = w * 0.94, radius = 0.444*w, scale = radius/model.vertex_radius_m;
+    world.setAttribute("viewBox", [0,0,w,h].join(" "));
+    world.replaceChildren();
+    const sin = Math.sin(yaw), cos = Math.cos(yaw), u = Math.sin(pitch), v = Math.cos(pitch);
+    const right = [cos,0,-sin], up = [-u*sin,v,-u*cos], eye = [v*sin,u,v*cos];
+    const project = p => [w*0.5 + scale*dot(p,right), h*0.48 - scale*dot(p,up)];
+    const placed = faces.map(f => ({
+      f, depth: dot(f.normal,eye),
+      open: cut && dot(f.normal,right)*0.65 + dot(f.normal,eye)*0.76 > 0.38,
+    })).sort((a,b) => a.depth - b.depth);
+    function surface({ f, depth }) {
+      const focus = f === selected, hot = f.margin_mw < 0;
+      const group = svg(world,"g",{"data-face":f.index, "data-overloaded":hot});
+      const tint = hot ? "var(--destructive)" : focus ? active : ink;
+      const light = dot(f.normal, model.sun);
+      const shade = focus ? 31 : hot ? 17 : 2 + (depth < 0 ? 11 : 0) + 6*(1-light);
+      const corners = f.corners.map(i => project(vertices[i]));
+      polygon(group,corners,mix(tint,shade),edge);
+      const center = project(f.center);
+      // The sector boundaries run from the center to each vertex.
+      for (const p of corners) segment(group, center, p, mix(tint,shade+9), 0.8);
+      const rim = corners.map(p => p.map((a,i) => 0.915*a + 0.085*center[i]));
+      const border = polygon(group,rim,"none",mix(tint,hot ? 75 : shade+14),hot ? 1.2 : 0.8);
+      if (hot) border.setAttribute("stroke-dasharray","4 3");
+      if (focus) polygon(group,corners,"none",active,1.8);
+    }
+    if (cut) {
+      for (const entry of placed) if (entry.depth < 0 && !entry.open) surface(entry);
+      // Each leaf has a separate link to each spine in its plane.
+      const routes = svg(world, "g", {"pointer-events":"none"});
+      // Draw the selected bundle last so the core remains legible.
+      for (const { f, depth } of placed.slice().sort((a,b) => (a.f === selected) - (b.f === selected))) {
+        if (depth > 0) continue;
+        const focus = f === selected;
+        f.leaves.forEach((l, p) => {
+          for (const s of cores[p].spines) {
+            segment(routes,project(l),project(s),focus ? active : seam, focus ? 1.3 : 0.55);
+          }
+        });
+        const group = svg(world,"g",{"data-face": f.index});
+        for (const b of f.banks) {
+          const [cx,cy] = project(b);
+          svg(group,"circle",{cx,cy,r:Math.max(0.5,scale*1.9),fill:focus ? active : edge});
+        }
+        for (const l of f.leaves) {
+          const [cx,cy] = project(l);
+          svg(group,"circle",{cx,cy,r:1.4,fill:leaf});
+        }
+      }
+      for (const core of cores) {
+        for (const s of core.spines) {
+          const [x,y] = project(s);
+          svg(world,"rect",{x:x-1,y:y-1,width:2,height:2,fill:ink});
+        }
+      }
+    }
+    for (const entry of placed) if (entry.depth >= 0 && !entry.open) surface(entry);
+    const bar = scale*200;
+    segment(world,[8,h-8],[8+bar,h-8],ink);
+    for (const x of [8,8+bar]) segment(world,[x,h-12],[x,h-5],ink);
+    text(world,8,h-17,"200 m");
+    if (cut) {
+      const p = [w*0.5,h*0.48], q = [w*0.74,h*0.93];
+      svg(world,"circle",{cx:p[0],cy:p[1],r:5,stroke:ink,fill:"none"});
+      segment(world,p,q,edge);
+      segment(world,q,[q[0]+9,q[1]],ink);
+      text(world,q[0]+13,q[1]+4,"Core");
+    }
+  }
+
+  function show() {
+    get("#ct-cut").setAttribute("aria-pressed", cut);
+    get("#ct-shell").setAttribute("aria-pressed", !cut);
+    detail();
+    draw();
+  }
+  function choose(face, cutaway) {
+    selected = face;
+    cut = cutaway;
+    aim();
+    show();
+  }
+  choice.addEventListener("change", () => choose(faces[Number(choice.value)],cut));
+  temperature.addEventListener("input", () => {
+    balance(temperature.valueAsNumber);
+    show();
+  });
+  get("#ct-cut").onclick = () => choose(selected,true);
+  get("#ct-shell").onclick = () => choose(selected,false);
+  let drag;
+  world.onpointerdown = event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    world.setPointerCapture(event.pointerId);
+    drag = { x:event.clientX, y:event.clientY, yaw, pitch,
+             face:event.target.closest("[data-face]")?.getAttribute("data-face") };
+  };
+  world.onpointermove = event => {
+    if (!event.isPrimary || !drag) return;
+    const dx = event.clientX - drag.x, dy = event.clientY - drag.y;
+    if (Math.hypot(dx,dy) < 4 && !drag.moved) return;
+    drag.moved = true;
+    yaw = drag.yaw - dx*4/world.clientWidth;
+    pitch = Math.max(-1.56, Math.min(1.56, drag.pitch + dy*4/world.clientWidth));
+    draw();
+  };
+  world.onpointerup = event => {
+    if (!event.isPrimary || !drag) return;
+    if (!drag.moved && drag.face != null) choose(faces[Number(drag.face)],cut);
+    drag = null;
+  };
+  world.onlostpointercapture = () => { drag = null; };
+  balance(model.kelvin);
+  aim();
+  show();
+  new ResizeObserver(draw).observe(world);
+})();
+</script>
+<footer>
+  Drag to rotate or choose a face to center the view. The inset magnifies the selected pod.
+  The radial lines join rack origins. Dashed rims mark overloaded faces.
+  Vary the radiator temperature at fixed power and Sun direction.
+  <div id="snapshot"></div>
+</footer>
+<script>
+  const payload = document.getElementById("ct-model");
+  if (payload) {
+    const data = JSON.parse(payload.textContent);
+    document.getElementById("snapshot").textContent = "Model " + data.model_id +
+      " · Initial " + data.kelvin + " K · Sun direction (" +
+      data.sun.map(x => +x.toFixed(4)).join(", ") + ")";
+  }
+</script>
+</main>
+</body>
+</html>

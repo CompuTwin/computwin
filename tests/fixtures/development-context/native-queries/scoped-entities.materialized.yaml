@@ -1,0 +1,67 @@
+kind: materialized
+version: "1"
+units: m
+racks: []
+panels: []
+devices:
+  - path: alpha.host
+    name: same label
+    device_type: compute
+    node_kind: compute
+    num_ports: 1
+    ports: [{ index: 0, path: unrelated.nic, direction: Fabric }]
+    nvlink_ports: [{ index: 0, path: foreign.spelling.gpu, direction: Fabric }]
+    height_u: 1
+  - path: alpha.host.shadow
+    name: same label
+    device_type: compute
+    node_kind: compute
+    num_ports: 1
+    ports: [{ index: 0, path: independent.nic, direction: Fabric }]
+    height_u: 1
+connectors: []
+cables:
+  - id: hand-wired
+    connector_a: opaque-left
+    connector_b: opaque-right
+    strand_count: 1
+    length_m: 0
+    mate_key: hand-wired
+    medium: fiber
+strands: []
+bundles: []
+bom: []
+internal_topology:
+  hierarchy:
+    - { local_id: first, path: alpha.host, parent_path: null, kind: compute, sibling_order: 0, traversal_order: 0 }
+    - { local_id: second, path: alpha.host.shadow, parent_path: null, kind: compute, sibling_order: 1, traversal_order: 1 }
+  instances:
+    - owner_path: alpha.host
+      template: first_host
+      topology:
+        components:
+          - { id: memory, kind: memory, ports: [bus] }
+          - { id: nic, kind: nic, ports: [pcie, fabric], pcie: { generation: 4, lanes: 8 } }
+        resources:
+          - { id: shared, capacity_bytes_per_second: 18446744073709551615 }
+          - { id: unknown }
+        links: []
+      bindings:
+        - { endpoint: { component: nic, port: fabric }, fabric_port_path: unrelated.nic }
+    - owner_path: alpha.host.shadow
+      template: second_host
+      topology:
+        components:
+          - { id: memory, kind: memory, ports: [bus] }
+          - { id: nic, kind: nic, ports: [pcie, fabric], pcie: { generation: 4, lanes: 8 } }
+        resources:
+          - { id: shared, capacity_bytes_per_second: 800000000 }
+          - { id: unknown }
+        links: []
+      bindings:
+        - { endpoint: { component: nic, port: fabric }, fabric_port_path: independent.nic }
+  fabric_links: []
+  fabric:
+    resources: [{ id: shared }]
+    transits: []
+    links: []

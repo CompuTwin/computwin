@@ -1,0 +1,22 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "parts.v",
+    "devices-pico.v"
+  ],
+  "library_dirs": [],
+  "specifications": [
+    "specifications.json"
+  ],
+  "constraints": [
+    "constraints.tcl",
+    "constraints-contract.tcl"
+  ],
+  "parameters": {
+    "MANAGEMENT": 1
+  },
+  "parameter_domains": {},
+  "objectives": []
+}

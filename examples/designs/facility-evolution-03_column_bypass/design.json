@@ -1,0 +1,17 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/facility-evolution-03_column_bypass.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ]
+}

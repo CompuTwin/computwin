@@ -1,0 +1,882 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "pathways": [],
+    "wiring_domains": []
+  },
+  "nodes": {
+    "node_1dc478b3d8d7": {},
+    "node_836fcbcce55f": {},
+    "node_55656835f42a": {},
+    "node_d3964e2ccd09": {},
+    "node_646c49719cbb": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_8a45cba53ed9": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_709014850686": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_720cbe118b7f": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_bcf7ffcf316d": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        9.6,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_efa7de2b9f9d": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_24ec1028c129": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_954de2705f88": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_e8ea9739eacb": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        117.6,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_29c768cf9ee8": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        147.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_cb9aadb76ed0": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        176.39999999999998,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_4f51f4f4c5d1": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        205.79999999999998,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_0ff18df49455": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_523dd28a0234": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_00fa53586fa4": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_02d0e0e63035": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        9.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_2d239782a036": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_72dbbdff1788": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        117.6,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_7ec1d9e2f5bd": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        147.0,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_fa8fc4b695a5": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        176.39999999999998,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_b880819cb113": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        205.79999999999998,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_ce3878037217": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_5645dca84b62": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_3b8a5f3783eb": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_60b34487af1c": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_6904d0e73995": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        117.6,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_0b795cb7cb5a": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        147.0,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_a1d241e9bc23": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        176.39999999999998,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_68f8034ef8ac": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        205.79999999999998,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_eec1abb110d9": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_2eb2eab967e4": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_21311b88adaa": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_9cb5994e509c": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_ada8284be037": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        117.6,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_7e8217030c72": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        147.0,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_f6e9dad9fac2": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        176.39999999999998,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_76b8bb19ffb4": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        205.79999999999998,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_3fb39f5d5d3c": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_246767132c5f": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_46974752b58f": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_1b555833135f": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_136ef95e3398": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        117.6,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_9ab5883a77de": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        147.0,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_c5bf2c0fb25a": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        176.39999999999998,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_6d8300730348": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        205.79999999999998,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_6c7adc9c8636": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_f4d67f9df2ee": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_a5133e3ff922": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_f59535f96ef6": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_ea689dd31aae": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        117.6,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_7720e203204d": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        147.0,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_b3634c044703": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        176.39999999999998,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_5b9fcfb7dbc9": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        205.79999999999998,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_2900c34ccac3": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        14.399999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_34ab6d12a920": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        14.399999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_55fc96685f02": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        14.399999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_04cd5fdf0a37": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        14.399999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_b4250a95375c": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        117.6,
+        0.0,
+        14.399999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_9e8ba684eb4a": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        147.0,
+        0.0,
+        14.399999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_7c7e57a99c5c": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        176.39999999999998,
+        0.0,
+        14.399999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_376070daf9e9": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        205.79999999999998,
+        0.0,
+        14.399999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_7af5fb5c5ad9": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        16.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_753be8b3ef22": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        16.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_a1094d0864f4": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        16.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_0c01ed656a42": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        16.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_8a0efb413332": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        117.6,
+        0.0,
+        16.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_d7b0343978af": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        147.0,
+        0.0,
+        16.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_76eec1a13013": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        176.39999999999998,
+        0.0,
+        16.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_c20fa9be68be": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        205.79999999999998,
+        0.0,
+        16.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_6a4600fa3ffc": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        19.2
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_cda6c05315ed": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        19.2
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_21de58a86469": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        19.2
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_19551c837296": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        19.2
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_b8bd5c2dec93": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        117.6,
+        0.0,
+        19.2
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_decad2f9c1cd": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        147.0,
+        0.0,
+        19.2
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_71e8958ace2a": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        176.39999999999998,
+        0.0,
+        19.2
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_374ebb328c0b": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        205.79999999999998,
+        0.0,
+        19.2
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_04bf9b865bf7": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        21.599999999999998
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_07c7c5ca11be": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        21.599999999999998
+      ],
+      "row_spacing": null,
+      "spacing": null
+    }
+  }
+}

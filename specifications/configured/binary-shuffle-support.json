@@ -1,0 +1,397 @@
+{
+  "components": [
+    {
+      "facts": {
+        "rack_units": {
+          "unit": "rack_units",
+          "value": {
+            "literal": 1
+          }
+        }
+      },
+      "id": "configured.binary-shuffle-leaf.v1",
+      "interfaces": {
+        "f0": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "l0",
+              "l1",
+              "l2",
+              "l3"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": true
+        },
+        "f1": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "m0",
+              "m1",
+              "m2",
+              "m3"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": true
+        },
+        "uplink": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "uplink"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": true
+        }
+      },
+      "kind": "switch",
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "l0",
+            "l1",
+            "l2",
+            "l3"
+          ]
+        },
+        {
+          "id": "uplink_face",
+          "terminals": [
+            "uplink"
+          ]
+        },
+        {
+          "id": "face1",
+          "terminals": [
+            "m0",
+            "m1",
+            "m2",
+            "m3"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "port_capacity_partitions": [
+        {
+          "capacity_bps": 400000000000,
+          "form_factor": "QSFP-DD",
+          "id": "cage0",
+          "lane_mapping_unknown": "Configured optical face convention; electrical lane mapping and vendor pinout are unknown",
+          "slices": [
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l0"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l1"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l2"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l3"
+            }
+          ]
+        },
+        {
+          "capacity_bps": 100000000000,
+          "form_factor": "SFP",
+          "id": "cage1",
+          "lane_mapping_unknown": "Configured single-lane LC uplink; electrical mapping and vendor pinout are unknown",
+          "slices": [
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "uplink"
+            }
+          ]
+        },
+        {
+          "capacity_bps": 400000000000,
+          "form_factor": "QSFP-DD",
+          "id": "cage2",
+          "lane_mapping_unknown": "Configured optical face convention; electrical lane mapping and vendor pinout are unknown",
+          "slices": [
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "m0"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "m1"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "m2"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "m3"
+            }
+          ]
+        }
+      ],
+      "revision": "1",
+      "source": {
+        "reference": "examples/designs/binary-cable-shuffle/design.v",
+        "revision": "1",
+        "title": "Configured demonstrator; no vendor identity or pinout claimed"
+      },
+      "switch_tier": "leaf",
+      "terminals": [
+        {
+          "connector": "Mpo8",
+          "id": "l0",
+          "lane_group": "face0",
+          "logical_index": 0,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "l1",
+          "lane_group": "face0",
+          "logical_index": 1,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "l2",
+          "lane_group": "face0",
+          "logical_index": 2,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "l3",
+          "lane_group": "face0",
+          "logical_index": 3,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "LcDuplex",
+          "id": "uplink",
+          "lane_group": "uplink_face",
+          "logical_index": 4,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "m0",
+          "lane_group": "face1",
+          "logical_index": 5,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "m1",
+          "lane_group": "face1",
+          "logical_index": 6,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "m2",
+          "lane_group": "face1",
+          "logical_index": 7,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "m3",
+          "lane_group": "face1",
+          "logical_index": 8,
+          "modes": [
+            "eth100"
+          ]
+        }
+      ],
+      "transceivers": [
+        {
+          "catalog_ref": "fixture_400g_4x100g",
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0
+        },
+        {
+          "catalog_ref": "configured_100g_lc",
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1
+        },
+        {
+          "catalog_ref": "fixture_400g_4x100g",
+          "id": "xcvr2",
+          "partition": "cage2",
+          "port_index": 2
+        }
+      ]
+    },
+    {
+      "facts": {
+        "rack_units": {
+          "unit": "rack_units",
+          "value": {
+            "literal": 2
+          }
+        }
+      },
+      "id": "configured.binary-shuffle-server.v1",
+      "interfaces": {
+        "uplink": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "link",
+          "required": true
+        }
+      },
+      "kind": "computer",
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "revision": "1",
+      "source": {
+        "reference": "examples/designs/binary-cable-shuffle/design.v",
+        "revision": "1",
+        "title": "Configured demonstrator; no vendor identity or pinout claimed"
+      },
+      "terminals": [
+        {
+          "connector": "LcDuplex",
+          "id": "nic0",
+          "logical_index": 0,
+          "modes": [
+            "eth100"
+          ]
+        }
+      ]
+    },
+    {
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      },
+      "facts": {
+        "length": {
+          "unit": "millimeters",
+          "value": {
+            "literal": 1000
+          }
+        }
+      },
+      "id": "configured.binary-shuffle-patch.v1",
+      "interfaces": {
+        "a": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "link",
+          "required": true
+        },
+        "b": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "link",
+          "required": true
+        }
+      },
+      "kind": "cable",
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "revision": "1",
+      "source": {
+        "reference": "examples/designs/binary-cable-shuffle/design.v",
+        "revision": "1",
+        "title": "Configured demonstrator; no vendor identity or pinout claimed"
+      },
+      "terminals": [
+        {
+          "connector": "LcDuplex",
+          "id": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "LcDuplex",
+          "id": "b",
+          "modes": [
+            "eth100"
+          ]
+        }
+      ]
+    }
+  ],
+  "format": "computwin.specifications.v1"
+}

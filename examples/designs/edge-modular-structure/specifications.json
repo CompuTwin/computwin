@@ -1,0 +1,1537 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.small_dc.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      }
+    },
+    {
+      "id": "configured.small_dc.hall.v1",
+      "revision": "1",
+      "kind": "hall",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      }
+    },
+    {
+      "id": "configured.small_dc.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      }
+    },
+    {
+      "id": "configured.small_dc.compute_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ]
+    },
+    {
+      "id": "configured.small_dc.leaf_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ]
+    },
+    {
+      "id": "configured.small_dc.spine_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ]
+    },
+    {
+      "id": "configured.small_dc.computer.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex",
+          "topology_direction": "up"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.small_dc.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 2,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 3,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 4,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 5,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 6,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 7,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 8,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 9,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 10,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 11,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 12,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 13,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 14,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 15,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p16",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 16,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p17",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 17,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p18",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 18,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p19",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 19,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p20",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 20,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p21",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 21,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p22",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 22,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p23",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 23,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "leaf"
+    },
+    {
+      "id": "configured.small_dc.spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23",
+              "p24",
+              "p25",
+              "p26",
+              "p27",
+              "p28",
+              "p29",
+              "p30",
+              "p31"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 2,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 3,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 4,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 5,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 6,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 7,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 8,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 9,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 10,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 11,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 12,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 13,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 14,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 15,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p16",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 16,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p17",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 17,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p18",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 18,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p19",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 19,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p20",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 20,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p21",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 21,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p22",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 22,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p23",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 23,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p24",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 24,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p25",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 25,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p26",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 26,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p27",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 27,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p28",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 28,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p29",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 29,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p30",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 30,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p31",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 31,
+          "connector": "LcDuplex",
+          "topology_direction": "fabric"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "spine"
+    },
+    {
+      "id": "configured.small_dc.compute_panel.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0",
+              "f1",
+              "f2",
+              "f3"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 2,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 3,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 4,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 5,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 6,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 7,
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0",
+          "f1",
+          "f2",
+          "f3"
+        ],
+        "back": [
+          "b0",
+          "b1",
+          "b2",
+          "b3"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity"
+      }
+    },
+    {
+      "id": "configured.small_dc.leaf_panel.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0",
+              "f1",
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "f7",
+              "f8",
+              "f9",
+              "f10",
+              "f11",
+              "f12",
+              "f13",
+              "f14",
+              "f15",
+              "f16",
+              "f17",
+              "f18",
+              "f19",
+              "f20",
+              "f21",
+              "f22",
+              "f23"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "b8",
+              "b9",
+              "b10",
+              "b11",
+              "b12",
+              "b13",
+              "b14",
+              "b15",
+              "b16",
+              "b17",
+              "b18",
+              "b19",
+              "b20",
+              "b21",
+              "b22",
+              "b23"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 2,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 3,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f4",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 4,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f5",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 5,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f6",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 6,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f7",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 7,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f8",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 8,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f9",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 9,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f10",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 10,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f11",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 11,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f12",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 12,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f13",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 13,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f14",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 14,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f15",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 15,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f16",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 16,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f17",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 17,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f18",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 18,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f19",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 19,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f20",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 20,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f21",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 21,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f22",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 22,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f23",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 23,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 24,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 25,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 26,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 27,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b4",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 28,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b5",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 29,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b6",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 30,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b7",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 31,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b8",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 32,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b9",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 33,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b10",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 34,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b11",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 35,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b12",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 36,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b13",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 37,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b14",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 38,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b15",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 39,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b16",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 40,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b17",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 41,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b18",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 42,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b19",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 43,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b20",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 44,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b21",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 45,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b22",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 46,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b23",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 47,
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7",
+          "f8",
+          "f9",
+          "f10",
+          "f11",
+          "f12",
+          "f13",
+          "f14",
+          "f15",
+          "f16",
+          "f17",
+          "f18",
+          "f19",
+          "f20",
+          "f21",
+          "f22",
+          "f23"
+        ],
+        "back": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "b8",
+          "b9",
+          "b10",
+          "b11",
+          "b12",
+          "b13",
+          "b14",
+          "b15",
+          "b16",
+          "b17",
+          "b18",
+          "b19",
+          "b20",
+          "b21",
+          "b22",
+          "b23"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity"
+      }
+    },
+    {
+      "id": "configured.small_dc.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Exact configured original structure; unknown facts retained",
+        "reference": "examples/edge/edge_modular_90kw.structure.yaml",
+        "revision": "sha256:f431793f8de18b7800962b03216a5e0b9eac0e3047fd91620a131e81deff1475"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,876 @@
+{
+ "format": "computwin.site-to-die-cases/v1",
+ "design": "design.json",
+ "cases": [
+  {
+   "id": "A1",
+   "work": "works 1, 2, 4",
+   "variant": {
+    "name": "reference",
+    "first_spec": null,
+    "edits": []
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ],
+    [
+     "build",
+     "{design}",
+     "-o",
+     "{graph}"
+    ],
+    [
+     "trace",
+     "{graph}",
+     "--from",
+     "SITE/hall/row/racks[0]/rack/nodes[0]/node/board/pkg/die/tx",
+     "--to",
+     "SITE/hall/row/racks[1]/rack/nodes[0]/node/board/pkg/die/rx"
+    ]
+   ],
+   "target": {
+    "summary": "builds and validates; trace from die A to die B crosses die, package, board, cable and switch hops with exact length at every hop",
+    "expect": {
+     "step": 2,
+     "exit": 0,
+     "contains": [
+      "Path trace",
+      "length=",
+      "medium="
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 2,
+    "exit": 0,
+    "rule": null,
+    "first_blocker": "none",
+    "contains": [
+     "Path trace",
+     "length=25 mm",
+     "length=1.5 m",
+     "medium="
+    ]
+   }
+  },
+  {
+   "id": "A2",
+   "work": "work 3",
+   "variant": {
+    "name": "pdu-over-limit",
+    "first_spec": "power.json",
+    "edits": [
+     {
+      "file": "power.json",
+      "find": "{\"id\": \"pdu_in\", \"protocol\": \"power\", \"voltage_min_mv\": 200000, \"voltage_max_mv\": 240000, \"current_limit_ma\": 16000}",
+      "replace": "{\"id\": \"pdu_in\", \"protocol\": \"power\", \"voltage_min_mv\": 200000, \"voltage_max_mv\": 240000, \"current_limit_ma\": 300}"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "budget failure on the PDU",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "SITE/hall/row/racks[0]/rack/pdu"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": "P1:DownstreamPowerBudget",
+    "first_blocker": "none",
+    "contains": [
+     "downstream power budget at SITE/hall/row/racks[0]/rack/pdu/feed",
+     "over its 300 mA limit"
+    ]
+   },
+   "pair": "A3"
+  },
+  {
+   "id": "A3",
+   "work": "work 3",
+   "variant": {
+    "name": "regulator-over-limit",
+    "first_spec": "power.json",
+    "edits": [
+     {
+      "file": "power.json",
+      "find": "{\"id\": \"buck_out\", \"protocol\": \"power\", \"voltage_min_mv\": 855, \"voltage_max_mv\": 945, \"current_limit_ma\": 20000}",
+      "replace": "{\"id\": \"buck_out\", \"protocol\": \"power\", \"voltage_min_mv\": 855, \"voltage_max_mv\": 945, \"current_limit_ma\": 1000}"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "budget failure on the board regulator, same rule and message template as A2",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "SITE/hall/row/racks[0]/rack/nodes[0]/node/board/buck"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": "P1:DownstreamPowerBudget",
+    "first_blocker": "none",
+    "contains": [
+     "downstream power budget at SITE/hall/row/racks[0]/rack/nodes[0]/node/board/buck/vout",
+     "over its 1000 mA limit"
+    ]
+   },
+   "pair": "A2"
+  },
+  {
+   "id": "A4",
+   "work": "work 3",
+   "variant": {
+    "name": "psu-output-off-board-range",
+    "first_spec": "power.json",
+    "edits": [
+     {
+      "file": "power.json",
+      "find": "{\"id\": \"psu_dc_out\", \"protocol\": \"power\", \"voltage_min_mv\": 11400, \"voltage_max_mv\": 12600,",
+      "replace": "{\"id\": \"psu_dc_out\", \"protocol\": \"power\", \"voltage_min_mv\": 4750, \"voltage_max_mv\": 5250,"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "compatibility failure: the PSU output range does not overlap the board 12 V input range",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "psu"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": "P2:PowerLinkCompatibility",
+    "first_blocker": "none",
+    "contains": [
+     "power link",
+     "psu_to_board",
+     "delivers 4750-5250 mV but load"
+    ]
+   },
+   "pair": "A5"
+  },
+  {
+   "id": "A5",
+   "work": "work 3",
+   "variant": {
+    "name": "regulator-output-off-die-rail",
+    "first_spec": "power.json",
+    "edits": [
+     {
+      "file": "power.json",
+      "find": "{\"id\": \"buck_out\", \"protocol\": \"power\", \"voltage_min_mv\": 855, \"voltage_max_mv\": 945,",
+      "replace": "{\"id\": \"buck_out\", \"protocol\": \"power\", \"voltage_min_mv\": 1045, \"voltage_max_mv\": 1155,"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "compatibility failure: the regulator output range does not overlap the die rail range, same rule and message template as A4",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "buck"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": "P2:PowerLinkCompatibility",
+    "first_blocker": "none",
+    "contains": [
+     "power link",
+     "core_supply",
+     "delivers 1045-1155 mV but load"
+    ]
+   },
+   "pair": "A4"
+  },
+  {
+   "id": "A6",
+   "work": "work 3",
+   "variant": {
+    "name": "reference",
+    "first_spec": "power.json",
+    "edits": []
+   },
+   "commands": [
+    [
+     "build",
+     "{design}",
+     "-o",
+     "{graph}"
+    ],
+    [
+     "simulate",
+     "{graph}",
+     "--fail-vertex",
+     "SITE/hall/row/racks[0]/rack/pdu"
+    ],
+    [
+     "simulate",
+     "{graph}",
+     "--fail-vertex",
+     "SITE/hall/row/racks[0]/rack/nodes[0]/node/board/buck"
+    ]
+   ],
+   "target": {
+    "summary": "both failures use the same report form and list the lost loads down to the dies",
+    "expect": {
+     "step": 2,
+     "exit": 0,
+     "contains": [
+      "pkg/die"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 2,
+    "exit": 0,
+    "rule": null,
+    "first_blocker": "none",
+    "contains": [
+     "Domain members that lost every member they depended on: 1",
+     "SITE/hall/row/racks[0]/rack/nodes[0]/node/board/pkg/die/vdd"
+    ]
+   }
+  },
+  {
+   "id": "A7",
+   "work": "work 2",
+   "variant": {
+    "name": "fiber-connector-mismatch",
+    "first_spec": null,
+    "edits": [
+     {
+      "file": "site-and-network.json",
+      "find": "{\"id\": \"p0\", \"modes\": [\"eth1g\"], \"logical_index\": 0, \"connector\": \"LcDuplex\"}",
+      "replace": "{\"id\": \"p0\", \"modes\": [\"eth1g\"], \"logical_index\": 0, \"connector\": \"Mpo12\"}"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "connector mating failure between unlike connectors: the switch port (Mpo12) cannot mate with the fiber cable end (LcDuplex)",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "Mpo12",
+      "LcDuplex"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": "MK7:ConnectorMating",
+    "first_blocker": "none",
+    "contains": [
+     "Mpo12",
+     "LcDuplex"
+    ]
+   },
+   "pair": "A8"
+  },
+  {
+   "id": "A8",
+   "work": "work 2",
+   "variant": {
+    "name": "usb-receptacle-wrong-pin-function",
+    "first_spec": null,
+    "edits": [
+     {
+      "file": "connectors.json",
+      "find": "{\"id\": \"UsbC4Receptacle\", \"kind\": \"electrical\", \"positions\": 4, \"mates_with\": [\"UsbC4Plug\"], \"contacts\": [{\"position\": 0, \"function\": \"vbus\"}, {\"position\": 1, \"function\": \"d_minus\"}, {\"position\": 2, \"function\": \"d_plus\"}",
+      "replace": "{\"id\": \"UsbC4Receptacle\", \"kind\": \"electrical\", \"positions\": 4, \"mates_with\": [\"UsbC4Plug\"], \"contacts\": [{\"position\": 0, \"function\": \"vbus\"}, {\"position\": 1, \"function\": \"d_plus\"}, {\"position\": 2, \"function\": \"d_minus\"}"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "contact-function disagreement: contact 1 of UsbC4Receptacle is d_plus where the plug it mates with has d_minus, same rule and message template as A7",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "UsbC4Receptacle",
+      "d_minus"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": "MK7:ConnectorMating",
+    "first_blocker": "none",
+    "contains": [
+     "UsbC4Receptacle",
+     "d_minus"
+    ]
+   },
+   "pair": "A7"
+  },
+  {
+   "id": "A9",
+   "work": "work 4",
+   "variant": {
+    "name": "die-port-without-pad",
+    "first_spec": null,
+    "edits": [
+     {
+      "file": "rtl/st_core.v",
+      "find": "    input  wire tdi,\n",
+      "replace": "    input  wire tdi,\n    input  wire spare,\n"
+     }
+    ]
+   },
+   "design": "die-rtl/design.json",
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "pin-map failure naming the RTL port that has no pad binding",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "spare"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": null,
+    "contains": [
+     "spare"
+    ],
+    "first_blocker": "none"
+   }
+  },
+  {
+   "id": "A10",
+   "work": "work 4",
+   "variant": {
+    "name": "pad-bound-with-wrong-direction",
+    "first_spec": null,
+    "edits": [
+     {
+      "file": "package.json",
+      "find": "\"tx\": {\"direction\": \"output\", \"granularity\": \"pin\", \"binding\": {\"kind\": \"fixed\", \"terminals\": [\"tx\"]}, \"required\": true}",
+      "replace": "\"tx\": {\"direction\": \"input\", \"granularity\": \"pin\", \"binding\": {\"kind\": \"fixed\", \"terminals\": [\"tx\"]}, \"required\": true}"
+     }
+    ]
+   },
+   "design": "die-rtl/design.json",
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "pin-map failure naming both sides and the word direction: the RTL port tx is an output, the specification interface tx is an input",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "tx",
+      "direction"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": null,
+    "contains": [
+     "tx",
+     "direction"
+    ],
+    "first_blocker": "none"
+   }
+  },
+  {
+   "id": "A11",
+   "work": "work 5",
+   "variant": {
+    "name": "ball-function-disagrees-with-vendor-table",
+    "first_spec": "package.json",
+    "edits": [
+     {
+      "file": "vendor/st-package-pins.csv",
+      "find": "B2,tx\n",
+      "replace": "B2,txd\n"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "failure naming the ball whose function disagrees with the supplied vendor pin table",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "B2",
+      "function"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": null,
+    "first_blocker": "none",
+    "contains": [
+     "B2",
+     "function"
+    ]
+   }
+  },
+  {
+   "id": "A12",
+   "work": "work 2",
+   "variant": {
+    "name": "recovery-link-removed",
+    "first_spec": "recovery.json",
+    "edits": [
+     {
+      "file": "design.v",
+      "find": "for (i = 0; i < 4; i = i + 1) begin : recovery",
+      "replace": "for (i = 0; i < 3; i = i + 1) begin : recovery"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "the recovery domain fails with the same reachability check and message template as a server that loses its management link",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "recovery"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": null,
+    "first_blocker": "none",
+    "contains": [
+     "hop domain domain:recovery",
+     "are unreachable (not a finite hop distance)"
+    ]
+   }
+  },
+  {
+   "id": "A13",
+   "work": "work 1",
+   "variant": {
+    "name": "board-trace-length-unknown",
+    "first_spec": null,
+    "edits": [
+     {
+      "file": "site-and-network.json",
+      "find": "\"facts\": {\"length\": {\"value\": {\"parameter\": \"TRACE_MM\"}, \"unit\": \"millimeters\"}}",
+      "replace": "\"facts\": {\"length\": {\"value\": {\"unknown\": \"routed length not measured\"}, \"unit\": \"millimeters\"}}"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "build",
+     "{design}",
+     "-o",
+     "{graph}"
+    ],
+    [
+     "trace",
+     "{graph}",
+     "--from",
+     "SITE/hall/row/racks[0]/rack/nodes[0]/node/board/pkg/die/tx",
+     "--to",
+     "SITE/hall/row/racks[1]/rack/nodes[0]/node/board/pkg/die/rx"
+    ]
+   ],
+   "target": {
+    "summary": "builds; the unknown length is preserved and trace prints it as unknown with its reason, like an unknown cable length (RT-ARCH-794)",
+    "expect": {
+     "step": 1,
+     "exit": 0,
+     "contains": [
+      "length=unknown (routed length not measured)"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 1,
+    "exit": 0,
+    "rule": null,
+    "first_blocker": "none",
+    "contains": [
+     "length=unknown (routed length not measured)"
+    ]
+   }
+  },
+  {
+   "id": "A14",
+   "work": "work 6",
+   "variant": {
+    "name": "routed-copper-differs",
+    "first_spec": null,
+    "edits": [
+     {
+      "file": "board/st-board.dsn",
+      "find": "    (wire (path F.Cu 200  6500 -3000  11000 -3000)(net RX_CAP_CAGE)(type normal))\n",
+      "replace": ""
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ],
+    [
+     "build",
+     "{design}",
+     "-o",
+     "{dir}/graph"
+    ],
+    [
+     "route",
+     "job",
+     "{dir}/board/st-board.dsn",
+     "-o",
+     "{dir}/route-job.json"
+    ],
+    [
+     "route",
+     "check",
+     "{dir}/route-job.json",
+     "{dir}/board/st-board.dsn",
+     "--design",
+     "{dir}/graph"
+    ]
+   ],
+   "target": {
+    "summary": "the routed board's open connection is reported against the design model in the existing reconcile report form: a [MISSING] difference naming the net",
+    "expect": {
+     "step": 3,
+     "exit": 1,
+     "contains": [
+      "RX_CAP_CAGE",
+      "[MISSING]"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 3,
+    "exit": 1,
+    "rule": null,
+    "first_blocker": "none",
+    "contains": [
+     "RX_CAP_CAGE",
+     "[MISSING]"
+    ]
+   }
+  },
+  {
+   "id": "A15",
+   "work": "work 3",
+   "variant": {
+    "name": "pdu-outlet-over-limit",
+    "first_spec": "power.json",
+    "edits": [
+     {
+      "file": "power.json",
+      "find": "{\"id\": \"pdu_out\", \"protocol\": \"power\", \"voltage_min_mv\": 200000, \"voltage_max_mv\": 240000, \"current_limit_ma\": 10000}",
+      "replace": "{\"id\": \"pdu_out\", \"protocol\": \"power\", \"voltage_min_mv\": 200000, \"voltage_max_mv\": 240000, \"current_limit_ma\": 899}"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "budget failure on an outlet of the PDU (a node's 180 W is 900 mA at the PDU's 200 V; the outlet limit is one milliamp less), same rule and message template as A2 and A3",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "SITE/hall/row/racks[0]/rack/pdu/out0"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": "P1:DownstreamPowerBudget",
+    "first_blocker": "none",
+    "contains": [
+     "downstream power budget at SITE/hall/row/racks[0]/rack/pdu/out0",
+     "draws 900 mA at 200000 mV, over its 899 mA limit"
+    ]
+   },
+   "pair": "A16"
+  },
+  {
+   "id": "A16",
+   "work": "work 3",
+   "variant": {
+    "name": "cord-over-rating",
+    "first_spec": "power.json",
+    "edits": [
+     {
+      "file": "power.json",
+      "find": "\"current_rating\": {\"value\": {\"literal\": 10000}, \"unit\": \"milliamps\"}",
+      "replace": "\"current_rating\": {\"value\": {\"literal\": 899}, \"unit\": \"milliamps\"}"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "budget failure on the cord of a node (the cord is rated one milliamp less than the 900 mA its node draws), same rule and message template as A15",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "SITE/hall/row/racks[0]/rack/nodes[0]/node_cord"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": "P1:DownstreamPowerBudget",
+    "first_blocker": "none",
+    "contains": [
+     "downstream power budget at SITE/hall/row/racks[0]/rack/nodes[0]/node_cord",
+     "draws 900 mA at 200000 mV, over its 899 mA limit"
+    ]
+   },
+   "pair": "A15"
+  },
+  {
+   "id": "A17",
+   "work": "work 3",
+   "variant": {
+    "name": "ups-input-over-limit",
+    "first_spec": "power.json",
+    "edits": [
+     {
+      "file": "power.json",
+      "find": "{\"id\": \"ups_in\", \"protocol\": \"power\", \"voltage_min_mv\": 176000, \"voltage_max_mv\": 276000, \"current_limit_ma\": 16000}",
+      "replace": "{\"id\": \"ups_in\", \"protocol\": \"power\", \"voltage_min_mv\": 176000, \"voltage_max_mv\": 276000, \"current_limit_ma\": 3652}"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "budget failure on the input of the UPS (the two PDUs' 840 W are 3653 mA at the supplied 230 V; the limit is one milliamp less), same rule and message template as A2",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "SITE/ups/feed"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": "P1:DownstreamPowerBudget",
+    "first_blocker": "none",
+    "contains": [
+     "downstream power budget at SITE/ups/feed",
+     "draws 3653 mA at 230000 mV, over its 3652 mA limit"
+    ]
+   }
+  },
+  {
+   "id": "A18",
+   "work": "work 3",
+   "variant": {
+    "name": "circuit-budget-below-rating",
+    "first_spec": null,
+    "edits": [
+     {
+      "file": "constraints.tcl",
+      "find": "# Board as built:",
+      "replace": "set members {}\nlappend members {*}[get_cells {SITE/hall/row/racks[0]/rack/nodes[0]/node/psu}]\nlappend members {*}[get_cells {SITE/hall/row/racks[0]/rack/nodes[1]/node/psu}]\nset_property RT_POWER_MEMBERS $members [get_cells {SITE/hall/row/racks[0]/rack}]\nset_property RT_MAX_POWER_MILLIWATTS 359999 [get_cells {SITE/hall/row/racks[0]/rack}]\n# Board as built:"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "a designer's circuit budget for the first rack's two PSUs is one milliwatt under their 360 W and fails by name",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "SITE/hall/row/racks[0]/rack"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": null,
+    "first_blocker": "none",
+    "contains": [
+     "power budget SITE/hall/row/racks[0]/rack",
+     "uses 360000 mW, exceeding 359999 mW"
+    ]
+   }
+  },
+  {
+   "id": "A19",
+   "work": "work 2",
+   "variant": {
+    "name": "node-cord-connector-end-on-a-connector-face",
+    "first_spec": null,
+    "edits": [
+     {
+      "file": "power.json",
+      "find": "{\"id\": \"ac\", \"modes\": [\"psu_ac_in\"], \"connector\": \"IecC14\"}",
+      "replace": "{\"id\": \"ac\", \"modes\": [\"psu_ac_in\"], \"connector\": \"IecC13\"}"
+     },
+     {
+      "file": "site-and-network.json",
+      "find": "{\"id\": \"ac\", \"modes\": [\"node_ac_in\"], \"export\": {\"instance\": [\"psu\"], \"interface\": \"ac\", \"bit\": 0}, \"connector\": \"IecC14\"}",
+      "replace": "{\"id\": \"ac\", \"modes\": [\"node_ac_in\"], \"export\": {\"instance\": [\"psu\"], \"interface\": \"ac\", \"bit\": 0}, \"connector\": \"IecC13\"}"
+     }
+    ]
+   },
+   "commands": [
+    [
+     "validate",
+     "{design}"
+    ]
+   ],
+   "target": {
+    "summary": "a node cord whose IEC C13 connector end meets a C13 face (the PSU inlet spelled C13 instead of C14) is refused by the connector mating rule with one message that names the cord, its end, both connectors and that they do not mate (RT-ARCH-974)",
+    "expect": {
+     "step": 0,
+     "exit": 1,
+     "contains": [
+      "IecC13",
+      "does not mate"
+     ]
+    }
+   },
+   "status": "pass",
+   "today": {
+    "step": 0,
+    "exit": 1,
+    "rule": "MK7:ConnectorMating",
+    "first_blocker": "none",
+    "contains": [
+     "IecC13",
+     "does not mate"
+    ]
+   }
+  }
+ ]
+}

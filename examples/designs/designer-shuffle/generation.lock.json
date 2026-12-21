@@ -1,0 +1,18 @@
+{
+  "admission": "Normal build and source-free reopen hash-check declared bytes without executing the generator",
+  "format": "computwin.offline-generation-lock.v1",
+  "generator": {
+    "path": "scripts/generate_shuffle_parts.py",
+    "sha256": "eddd66d6f8847ce195153fe689f873e8a465af46f452a9618ddd3bade1ad1102"
+  },
+  "inputs": {
+    "examples/designs/designer-shuffle/mapping.json": "79856e7723d3be6ac0370b257610e1dde63ecd3baaa568f53ce086c3c5d3b699",
+    "examples/designs/designer-shuffle/mapping.py": "35115412f63834507cd89ae8e38674df00b466516d83fa300e2edecd64176e5e"
+  },
+  "mapping_source": "code",
+  "outputs": {
+    "libraries/devices/designer_shuffle_parts.v": "1ed6ed5ca45c7dd04a6430e5f076a05408226b8d256a885ddd5a7aac013b2404",
+    "specifications/configured/designer-shuffle-parts.json": "fc4ab49be3c979996a6c8522d6d6e27b920a4b737f74885518b473bb13c40c0c"
+  },
+  "runtime_contract": "Python >=3.10; standard library; canonical UTF-8 JSON; no OS-specific facts"
+}

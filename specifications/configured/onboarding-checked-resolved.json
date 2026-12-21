@@ -1,0 +1,467 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.gs06.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Configured getting-started 06 source; geometry, chip inventory and vendor parts not supplied",
+        "reference": "examples/getting-started/06-checked-resolved-design.intent.yaml",
+        "revision": "sha256:21f7929e45027c1b53adcaabf2ecbe3a49760c1b044742037e6adcb1bf547673"
+      }
+    },
+    {
+      "id": "configured.gs06.hall.v1",
+      "revision": "1",
+      "kind": "hall",
+      "source": {
+        "title": "Configured getting-started 06 source; geometry, chip inventory and vendor parts not supplied",
+        "reference": "examples/getting-started/06-checked-resolved-design.intent.yaml",
+        "revision": "sha256:21f7929e45027c1b53adcaabf2ecbe3a49760c1b044742037e6adcb1bf547673"
+      }
+    },
+    {
+      "id": "configured.gs06.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Configured getting-started 06 source; geometry, chip inventory and vendor parts not supplied",
+        "reference": "examples/getting-started/06-checked-resolved-design.intent.yaml",
+        "revision": "sha256:21f7929e45027c1b53adcaabf2ecbe3a49760c1b044742037e6adcb1bf547673"
+      }
+    },
+    {
+      "id": "configured.gs06.computer.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured getting-started 06 source; geometry, chip inventory and vendor parts not supplied",
+        "reference": "examples/getting-started/06-checked-resolved-design.intent.yaml",
+        "revision": "sha256:21f7929e45027c1b53adcaabf2ecbe3a49760c1b044742037e6adcb1bf547673"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex",
+          "topology_direction": "up"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        }
+      },
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "QSFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "nic0",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "optic"
+        }
+      ]
+    },
+    {
+      "id": "configured.gs06.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured getting-started 06 source; geometry, chip inventory and vendor parts not supplied",
+        "reference": "examples/getting-started/06-checked-resolved-design.intent.yaml",
+        "revision": "sha256:21f7929e45027c1b53adcaabf2ecbe3a49760c1b044742037e6adcb1bf547673"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "QSFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "QSFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p1",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "optic"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "optic"
+        }
+      ],
+      "switch_tier": "leaf"
+    },
+    {
+      "id": "configured.gs06.spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured getting-started 06 source; geometry, chip inventory and vendor parts not supplied",
+        "reference": "examples/getting-started/06-checked-resolved-design.intent.yaml",
+        "revision": "sha256:21f7929e45027c1b53adcaabf2ecbe3a49760c1b044742037e6adcb1bf547673"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "QSFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "QSFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p1",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "optic"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "optic"
+        }
+      ],
+      "switch_tier": "spine"
+    },
+    {
+      "id": "configured.gs06.compute_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured getting-started 06 source; geometry, chip inventory and vendor parts not supplied",
+        "reference": "examples/getting-started/06-checked-resolved-design.intent.yaml",
+        "revision": "sha256:21f7929e45027c1b53adcaabf2ecbe3a49760c1b044742037e6adcb1bf547673"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.gs06.leaf_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured getting-started 06 source; geometry, chip inventory and vendor parts not supplied",
+        "reference": "examples/getting-started/06-checked-resolved-design.intent.yaml",
+        "revision": "sha256:21f7929e45027c1b53adcaabf2ecbe3a49760c1b044742037e6adcb1bf547673"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.gs06.spine_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured getting-started 06 source; geometry, chip inventory and vendor parts not supplied",
+        "reference": "examples/getting-started/06-checked-resolved-design.intent.yaml",
+        "revision": "sha256:21f7929e45027c1b53adcaabf2ecbe3a49760c1b044742037e6adcb1bf547673"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.gs06.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured getting-started 06 source; geometry, chip inventory and vendor parts not supplied",
+        "reference": "examples/getting-started/06-checked-resolved-design.intent.yaml",
+        "revision": "sha256:21f7929e45027c1b53adcaabf2ecbe3a49760c1b044742037e6adcb1bf547673"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      }
+    }
+  ]
+}

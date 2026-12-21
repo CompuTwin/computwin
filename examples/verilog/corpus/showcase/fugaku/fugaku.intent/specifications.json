@@ -1,0 +1,1334 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "kind": "structure",
+    "internal_topology": {
+      "templates": {
+        "hpc:fugaku_shelf": {
+          "components": [
+            {
+              "id": "a64fx_0",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_1",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_2",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_3",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_4",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_5",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_6",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_7",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_8",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_9",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_10",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_11",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_12",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_13",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_14",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_15",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_16",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_17",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_18",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_19",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_20",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_21",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_22",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_23",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_24",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_25",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_26",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_27",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_28",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_29",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_30",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_31",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_32",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_33",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_34",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_35",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_36",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_37",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_38",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_39",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_40",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_41",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_42",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_43",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_44",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_45",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_46",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "a64fx_47",
+              "kind": "cpu",
+              "ports": []
+            },
+            {
+              "id": "tofu_0",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_1",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_2",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_3",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_4",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_5",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_6",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_7",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_8",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_9",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_10",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_11",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_12",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_13",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_14",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_15",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_16",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_17",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_18",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_19",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_20",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_21",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_22",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_23",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_24",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_25",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_26",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_27",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_28",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_29",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_30",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_31",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_32",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_33",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_34",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_35",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_36",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_37",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_38",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_39",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_40",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_41",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_42",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_43",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_44",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_45",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_46",
+              "kind": "crossbar",
+              "ports": []
+            },
+            {
+              "id": "tofu_47",
+              "kind": "crossbar",
+              "ports": []
+            }
+          ],
+          "resources": [],
+          "links": [
+            {
+              "id": "attachment0",
+              "from": {
+                "component": "a64fx_0"
+              },
+              "to": {
+                "component": "tofu_0"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment1",
+              "from": {
+                "component": "a64fx_1"
+              },
+              "to": {
+                "component": "tofu_1"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment2",
+              "from": {
+                "component": "a64fx_2"
+              },
+              "to": {
+                "component": "tofu_2"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment3",
+              "from": {
+                "component": "a64fx_3"
+              },
+              "to": {
+                "component": "tofu_3"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment4",
+              "from": {
+                "component": "a64fx_4"
+              },
+              "to": {
+                "component": "tofu_4"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment5",
+              "from": {
+                "component": "a64fx_5"
+              },
+              "to": {
+                "component": "tofu_5"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment6",
+              "from": {
+                "component": "a64fx_6"
+              },
+              "to": {
+                "component": "tofu_6"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment7",
+              "from": {
+                "component": "a64fx_7"
+              },
+              "to": {
+                "component": "tofu_7"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment8",
+              "from": {
+                "component": "a64fx_8"
+              },
+              "to": {
+                "component": "tofu_8"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment9",
+              "from": {
+                "component": "a64fx_9"
+              },
+              "to": {
+                "component": "tofu_9"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment10",
+              "from": {
+                "component": "a64fx_10"
+              },
+              "to": {
+                "component": "tofu_10"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment11",
+              "from": {
+                "component": "a64fx_11"
+              },
+              "to": {
+                "component": "tofu_11"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment12",
+              "from": {
+                "component": "a64fx_12"
+              },
+              "to": {
+                "component": "tofu_12"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment13",
+              "from": {
+                "component": "a64fx_13"
+              },
+              "to": {
+                "component": "tofu_13"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment14",
+              "from": {
+                "component": "a64fx_14"
+              },
+              "to": {
+                "component": "tofu_14"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment15",
+              "from": {
+                "component": "a64fx_15"
+              },
+              "to": {
+                "component": "tofu_15"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment16",
+              "from": {
+                "component": "a64fx_16"
+              },
+              "to": {
+                "component": "tofu_16"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment17",
+              "from": {
+                "component": "a64fx_17"
+              },
+              "to": {
+                "component": "tofu_17"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment18",
+              "from": {
+                "component": "a64fx_18"
+              },
+              "to": {
+                "component": "tofu_18"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment19",
+              "from": {
+                "component": "a64fx_19"
+              },
+              "to": {
+                "component": "tofu_19"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment20",
+              "from": {
+                "component": "a64fx_20"
+              },
+              "to": {
+                "component": "tofu_20"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment21",
+              "from": {
+                "component": "a64fx_21"
+              },
+              "to": {
+                "component": "tofu_21"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment22",
+              "from": {
+                "component": "a64fx_22"
+              },
+              "to": {
+                "component": "tofu_22"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment23",
+              "from": {
+                "component": "a64fx_23"
+              },
+              "to": {
+                "component": "tofu_23"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment24",
+              "from": {
+                "component": "a64fx_24"
+              },
+              "to": {
+                "component": "tofu_24"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment25",
+              "from": {
+                "component": "a64fx_25"
+              },
+              "to": {
+                "component": "tofu_25"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment26",
+              "from": {
+                "component": "a64fx_26"
+              },
+              "to": {
+                "component": "tofu_26"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment27",
+              "from": {
+                "component": "a64fx_27"
+              },
+              "to": {
+                "component": "tofu_27"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment28",
+              "from": {
+                "component": "a64fx_28"
+              },
+              "to": {
+                "component": "tofu_28"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment29",
+              "from": {
+                "component": "a64fx_29"
+              },
+              "to": {
+                "component": "tofu_29"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment30",
+              "from": {
+                "component": "a64fx_30"
+              },
+              "to": {
+                "component": "tofu_30"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment31",
+              "from": {
+                "component": "a64fx_31"
+              },
+              "to": {
+                "component": "tofu_31"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment32",
+              "from": {
+                "component": "a64fx_32"
+              },
+              "to": {
+                "component": "tofu_32"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment33",
+              "from": {
+                "component": "a64fx_33"
+              },
+              "to": {
+                "component": "tofu_33"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment34",
+              "from": {
+                "component": "a64fx_34"
+              },
+              "to": {
+                "component": "tofu_34"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment35",
+              "from": {
+                "component": "a64fx_35"
+              },
+              "to": {
+                "component": "tofu_35"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment36",
+              "from": {
+                "component": "a64fx_36"
+              },
+              "to": {
+                "component": "tofu_36"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment37",
+              "from": {
+                "component": "a64fx_37"
+              },
+              "to": {
+                "component": "tofu_37"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment38",
+              "from": {
+                "component": "a64fx_38"
+              },
+              "to": {
+                "component": "tofu_38"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment39",
+              "from": {
+                "component": "a64fx_39"
+              },
+              "to": {
+                "component": "tofu_39"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment40",
+              "from": {
+                "component": "a64fx_40"
+              },
+              "to": {
+                "component": "tofu_40"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment41",
+              "from": {
+                "component": "a64fx_41"
+              },
+              "to": {
+                "component": "tofu_41"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment42",
+              "from": {
+                "component": "a64fx_42"
+              },
+              "to": {
+                "component": "tofu_42"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment43",
+              "from": {
+                "component": "a64fx_43"
+              },
+              "to": {
+                "component": "tofu_43"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment44",
+              "from": {
+                "component": "a64fx_44"
+              },
+              "to": {
+                "component": "tofu_44"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment45",
+              "from": {
+                "component": "a64fx_45"
+              },
+              "to": {
+                "component": "tofu_45"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment46",
+              "from": {
+                "component": "a64fx_46"
+              },
+              "to": {
+                "component": "tofu_46"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            },
+            {
+              "id": "attachment47",
+              "from": {
+                "component": "a64fx_47"
+              },
+              "to": {
+                "component": "tofu_47"
+              },
+              "medium": "pcie",
+              "bidirectional": false,
+              "resources": []
+            }
+          ]
+        }
+      },
+      "instances": [],
+      "catalog_templates": [
+        "hpc:fugaku_shelf"
+      ],
+      "fabric": {
+        "resources": [],
+        "transits": [],
+        "links": []
+      }
+    },
+    "version": "2",
+    "name": "fugaku",
+    "transceiver_endpoint_unit": "connector",
+    "parts_library": null,
+    "panel_templates": {},
+    "templates": {},
+    "tray_templates": {},
+    "hierarchy": [],
+    "connections": [],
+    "transceivers": {
+      "sfp_54g_lc": {
+        "form_factor": "SFP",
+        "capacity_gbps": 54,
+        "breakout": [
+          {
+            "connector": "LcDuplex"
+          }
+        ]
+      }
+    },
+    "components": {
+      "compute_tray": {
+        "type": "compute",
+        "height_u": 5,
+        "gpus": null,
+        "nics": 1,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      }
+    },
+    "rack_elevations": {
+      "compute_rack": {
+        "rack_units": 49,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 5,
+            "c": "compute_tray",
+            "n": 8
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      }
+    }
+  },
+  "nodes": {
+    "node_9d5e6421fda5": {
+      "panel_template": null,
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "part_ref": null,
+      "slot_h": 5,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_1549959cf56c": {
+      "panel_template": null,
+      "tier": null,
+      "ports": null,
+      "transceiver": "sfp_54g_lc",
+      "nics": 1,
+      "part_ref": null,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_a94145ba0cbe": {
+      "panel_template": null,
+      "tier": "compute",
+      "ports": 8,
+      "transceiver": "sfp_54g_lc",
+      "nics": null,
+      "part_ref": null,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_347806a87e64": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_444272e9f94c": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_a6a8a28a082e": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_720cbe118b7f": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_10bf83ad0352": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_cdc48a94cbcc": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    }
+  },
+  "templates": {
+    "templates/compute_rack": {
+      "description": "Blade cabinet \u2014 integrated compute/router trays",
+      "rack_type": "standard",
+      "rack_units": 49,
+      "part_ref": null,
+      "params": {},
+      "_children_present": true
+    },
+    "templates/compute_rack_partial_192": {
+      "description": "Torus blade cabinet \u2014 192 routers, 192 endpoints",
+      "rack_type": "standard",
+      "rack_units": 49,
+      "part_ref": null,
+      "params": {},
+      "_children_present": true
+    },
+    "tray_templates/hpc:fugaku_shelf": {
+      "topology_catalog_ref": "hpc:fugaku_shelf",
+      "description": "Fugaku blade shelf \u2014 48x A64FX with integrated TofuD router",
+      "part_ref": null,
+      "_children_present": true
+    }
+  },
+  "connections": {
+    "connection_0": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 1.0,
+      "part_ref": null,
+      "from_ports": null,
+      "starlark": null,
+      "mate_scope": 5,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": null,
+      "dst_mate_key_fn": null,
+      "family": "torus"
+    },
+    "connection_1": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 2.0,
+      "part_ref": null,
+      "from_ports": [
+        2,
+        7
+      ],
+      "starlark": null,
+      "mate_scope": null,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": "stdlib:torus/torus_fwd_src",
+      "dst_mate_key_fn": "stdlib:torus/torus_fwd_dst",
+      "extras": {
+        "blade_mode": 1,
+        "dim_size_0": 24,
+        "dim_size_1": 23,
+        "dim_size_2": 24,
+        "nodes_per_rack": 384,
+        "nodes_per_tray": 48,
+        "racks_per_row": 7,
+        "torus_ndim": 3,
+        "torus_total_nodes": 13248,
+        "wrap_0": 1,
+        "wrap_1": 1,
+        "wrap_2": 1
+      },
+      "family": "torus"
+    }
+  }
+}

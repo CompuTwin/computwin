@@ -1,0 +1,26 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../../../libraries/devices/hyperscale_200mw.v",
+    "../../../libraries/topologies/hyperscale_200mw_fabric.v",
+    "../../../libraries/topologies/rotating_tier.v"
+  ],
+  "specifications": [
+    "../../../specifications/configured/hyperscale-200mw.json",
+    "../../../specifications/configured/hyperscale-200mw-plane-structure.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {},
+  "resource_budgets": {
+    "elaboration_seconds": 1800,
+    "elaboration_output_bytes": 2147483648,
+    "constraint_seconds": 600,
+    "constraint_commands": 20000,
+    "constraint_memory_bytes": 4294967296,
+    "resolution_seconds": 7200
+  }
+}

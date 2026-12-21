@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Capture a datacenter definition, plan inference with python3 -m examples.workloads infer, and read the launch mapping."><title>Datacenter inference · CompuTwin</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a><header><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">▦</span>CompuTwin<span class="brand-detail">Machine-aware development</span></a><nav aria-label="Main"><a href="index.html">Overview</a><a href="getting-started.html">Get started</a><a href="llm-examples.html">Inference</a><a href="hardware-runs.html">Hardware runs</a><a href="datacenter.html" aria-current="page">Datacenter</a><a href="how-it-works.html">How it works</a><a href="case-studies.html">Case studies</a><a href="contributing.html">Contribute</a></nav></header>
+<main id="main">
+<p class="eyebrow">Datacenter · Inference</p><h1>From a datacenter design to a launch mapping.</h1>
+<p class="lead">Author hardware in <a href="design-language.html">Verilog</a>, build a system model, and capture a named scope from that output. The consuming application owns inference planning and runtime configuration. The source client under <code>examples/workloads</code> demonstrates that boundary.</p>
+<section><h2>1. Choose a design and an exact scope</h2>
+<div class="table-scroll"><table><thead><tr><th>Design</th><th>Scope</th><th>Configured inventory</th></tr></thead><tbody>
+<tr><td><code>examples/designs/nvl72-one-rack/design.v</code></td><td><code>DC/HALL/ROW_0/RACK_0</code></td><td>18 compute trays, 72 GPU components and nine NVSwitch trays.</td></tr>
+<tr><td><code>examples/designs/nvl72-two-racks/design.v</code></td><td><code>DC/HALL/ROW_0</code></td><td>Two compute racks with 144 GPU components. Rack membership follows exact parent references.</td></tr>
+<tr><td><code>examples/designs/datacenter/design.v</code></td><td><code>DC/HALL/compute_budget/rows[0]/row/computes[0]/unit</code></td><td>The first rack of the 200 MW design: eight computers with 64 GPU components and one NVSwitch tray.</td></tr>
+</tbody></table></div>
+<p>The separate 24-rack replay in <code>examples/case_studies/fixtures/datacenter.json</code> supports <a href="case-rack-aggregation.html">rack aggregation</a>. It records 192 compute devices for that study; it is not a GPU-component capture for inference.</p>
+</section>
+<section><h2>2. Build, then capture the system model</h2>
+<p>Run from the source checkout after preparing the <a href="getting-started.html">CLI and client toolkit</a>. The first command elaborates the Verilog project and its declared specifications and constraints. The capture command consumes its output.</p>
+<pre><code>cargo run -p fabric-cli -- build examples/designs/nvl72-one-rack/design.v \
+  -o /tmp/nvl72-inference.graph
+node scripts/capture_machine.mjs \
+  --bundle /absolute/path/to/computwin-package \
+  --machine /tmp/nvl72-inference.graph/model.sqlite \
+  --root /tmp/nvl72-inference.graph \
+  --owner DC/HALL/ROW_0/RACK_0 \
+  --scratch /tmp/nvl72-inference-scratch \
+  --out /tmp/nvl72-inference.json \
+  --kind nvl --include-components</code></pre>
+<p><code>--kind nvl</code> captures incident physical cables and typed logical links; <code>--include-components</code> adds exact GPU identities, bindings and explicit ASIC forwarding. <code>--kind rack</code> is inventory without connections. The separate NUMA workflow uses <code>--kind numa --numa-facts</code>.</p>
+<p>The client needs no HDL elaborator or original design files to inspect the built model. Keep its recorded source evidence. Source-free inspection does not create original-source authority or observed hardware measurements.</p>
+<p>Device specifications supply GPU packages, capacities and pinouts. Correct a missing fact in the specification and rebuild. Unavailable vendor facts remain unknown. Logical NVLink incidence and explicit ASIC forwarding establish the modeled domains; they do not establish cable mechanics, effective bandwidth or physical reach.</p>
+</section>
+<section><h2>3. Let the client plan inference</h2>
+<pre><code>.venv/bin/python -m examples.workloads infer /tmp/nvl72-inference.json \
+  --mode inference \
+  --model examples/llm-topology/model-405b.json \
+  --assumptions examples/llm-topology/configured-gpus.json \
+  --launch-map /tmp/nvl72-launch-mapping.json</code></pre>
+<p>The command prints <code>planned</code> or <code>unsupported</code> with a reason. Exact components and bindings are required. <code>configured_gpu_count</code> checks completeness; a count never creates GPU identities. Missing connections or forwarding cannot be filled in from a device name. With an explicitly empty connection set, each exact GPU remains independent.</p>
+<p>A tensor-parallel group stays inside one connected domain. The default degree is the largest head-compatible divisor that fits in the largest domain; an explicit degree that fits nowhere returns <code>unsupported</code>. Pipeline parallelism stays 1. GPUs are endpoints, not implicit forwarding switches.</p>
+<p><code>configured-gpus.json</code> supplies the client estimate input <code>gpu_memory_bytes</code> (180 GB). The plan records it as <code>estimate_capacity_bytes</code>. It is separate from a GPU component's captured <code>capacity_bytes</code>. Unknown configured capacity stays null. Per-GPU balances retain heterogeneous capacities; shared capacity summaries exist only when all selected ranks have equal known capacity. A negative estimated balance remains information and the plan stays <code>planned</code>.</p>
+</section>
+<section><h2>4. Read the exact GPU launch mapping</h2>
+<p>A successful plan writes <code>computwin-launch-mapping-v1</code>. Each rank retains <code>owner_path</code>, <code>component_id</code>, <code>rack_id</code> and <code>capacity_bytes</code>, alongside <code>rank</code>, <code>replica</code>, <code>tensor_rank</code> and <code>nvlink_domain</code>. This identity refers to a particular GPU component in the built model.</p>
+<p><code>host</code> and <code>cuda_ordinal</code> stay null unless explicitly captured. An ordinal belongs to the GPU component; a tray-level value cannot assign all its GPUs. Ranks in one inference replica share a KV cache. A configured plan does not perform device assignment or prove a runtime deployment.</p>
+<p><a href="hardware-runs.html">Hardware runs</a> explains how to record observed devices and bind runtime identifiers. <a href="llm-examples.html">The LLM examples</a> cover training, metadata traces and reduced local execution.</p>
+</section>
+<section><h2>5. Use the same output in the editor</h2>
+<p>In a <code>memdev.json</code> profile, set <code>machine</code> to the generated <code>model.sqlite</code> and keep its <code>trust/model.sqlite.json</code> seal. Bind roles to exact paths from inspection. The first NVL72 compute tray is <code>DC/HALL/ROW_0/RACK_0/gb200_tray_s0_0</code>, with first GPU <code>gpus[0]/chip</code>. Follow the <a href="vscode-project.html">editor walkthrough</a> for the build, capture and role-binding sequence.</p>
+</section>
+</main>
+<footer><div><strong>CompuTwin</strong><p>Machine facts. Explainable choices. Executable code.</p></div><nav aria-label="More"><a href="status.html">Capabilities &amp; evidence</a><a href="playthrough.html">Follow the walkthrough</a><a href="contributing.html#license">MIT OR Apache-2.0</a></nav><p class="fine">Documentation and examples for topology-aware software development.</p></footer>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "format": "computwin-launch-commands-v1",
+  "status": "unsupported",
+  "executed": false,
+  "mapping": {
+    "format": "computwin-launch-mapping-v1",
+    "ranks": [
+      {
+        "rank": 0,
+        "replica": 0,
+        "tensor_rank": 0,
+        "host": "gpu-a",
+        "cuda_ordinal": 0,
+        "nvlink_domain": 0,
+        "shares_nvlink_domain_with": [
+          1
+        ],
+        "owner_path": "rack.gpu0",
+        "component_id": "gpu",
+        "rack_id": "rack",
+        "capacity_bytes": 80000000000
+      },
+      {
+        "rank": 1,
+        "replica": 0,
+        "tensor_rank": 1,
+        "host": "gpu-b",
+        "cuda_ordinal": 0,
+        "nvlink_domain": 0,
+        "shares_nvlink_domain_with": [
+          0
+        ],
+        "owner_path": "rack.gpu1",
+        "component_id": "gpu",
+        "rack_id": "rack",
+        "capacity_bytes": 40000000000
+      }
+    ]
+  },
+  "replicas": [
+    {
+      "replica": 0,
+      "hosts": [
+        "gpu-a",
+        "gpu-b"
+      ],
+      "execution_host": null,
+      "status": "unsupported",
+      "missing_inputs": [],
+      "llama_cpp": null,
+      "vllm": null,
+      "reason": "The multi-host executor is not implemented; retain the per-host mapping.",
+      "endpoint": {
+        "host": null,
+        "port": 8000,
+        "selection": "base_port",
+        "availability": "not_checked"
+      }
+    }
+  ],
+  "reason": "One or more replicas have unknown or unsupported execution wiring; see replicas."
+}

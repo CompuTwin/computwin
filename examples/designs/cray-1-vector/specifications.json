@@ -1,0 +1,223 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "cray1.system.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Table 1-1, system options",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 0},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "cray1.bank.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Table 1-1 and section 5, 65536 64-bit data words per bank",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 524288},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "cray1.data_bit.v1",
+      "revision": "1",
+      "kind": "memory_module",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Section 5, data bit module",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "cray1.check_bit.v1",
+      "revision": "1",
+      "kind": "memory_module",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Section 5, error correction bit module",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "cray1.computation.v1",
+      "revision": "1",
+      "kind": "cpu",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Section 3, computation section",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "cray1.address_unit.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Section 3, address functional units",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "cray1.scalar_unit.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Section 3, scalar functional units",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "cray1.vector_unit.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Section 3, vector functional units",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "cray1.floating_unit.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Section 3, shared floating point units",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "cray1.a.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Table 1-1, A register",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 3},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "cray1.b.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Table 1-1, B register",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 3},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "cray1.s.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Table 1-1, S register",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 8},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "cray1.t.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Table 1-1, T register",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 8},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "cray1.v.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Table 1-1, V register",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 512},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "cray1.buffer.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Table 1-1, instruction buffer",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 128},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "cray1.input.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Table 1-1, input channel",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "cray1.output.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Cray Research, CRAY-1 Hardware Reference Manual. Table 1-1, output channel",
+        "reference": "https://bitsavers.trailing-edge.com/pdf/cray/CRAY-1/HR-0004F_CRAY-1_Computer_Systems_Hardware_Reference_Manual_May82.pdf",
+        "revision": "HR-0004F, May 1982 (retrieved 2026-12-13)"
+      }
+    }
+  ]
+}

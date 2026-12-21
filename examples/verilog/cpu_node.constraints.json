@@ -1,0 +1,21 @@
+{
+  "format": "computwin-verilog-physical-v1",
+  "top": "cpu_node",
+  "source": "examples/templates/cpu-node.yaml",
+  "bindings": [
+    {
+      "target": "cpu_node.Lab.FillIn",
+      "facts": {
+        "rack_type": "rack",
+        "rack_units": 4,
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "slot_pitch_m": 0.04445,
+        "width_m": 0.6
+      }
+    }
+  ]
+}

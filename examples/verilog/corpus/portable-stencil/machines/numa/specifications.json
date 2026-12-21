@@ -1,0 +1,234 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "kind": "structure",
+    "version": "2",
+    "name": "dual-epyc-9654-nps4",
+    "physical_templates": {
+      "racks": {
+        "test_rack": {
+          "slot_pitch_m": 0.04445,
+          "width_m": 0.6
+        }
+      }
+    },
+    "tray_templates": {},
+    "templates": {},
+    "hierarchy": [],
+    "internal_topology": {
+      "templates": {
+        "host": {
+          "components": [
+            {
+              "id": "cpu_a",
+              "kind": "cpu"
+            },
+            {
+              "id": "cpu_b",
+              "kind": "cpu"
+            },
+            {
+              "id": "cpu_c",
+              "kind": "cpu"
+            },
+            {
+              "id": "cpu_d",
+              "kind": "cpu"
+            },
+            {
+              "id": "cpu_e",
+              "kind": "cpu"
+            },
+            {
+              "id": "cpu_f",
+              "kind": "cpu"
+            },
+            {
+              "id": "cpu_g",
+              "kind": "cpu"
+            },
+            {
+              "id": "cpu_h",
+              "kind": "cpu"
+            },
+            {
+              "id": "memory_a",
+              "kind": "memory"
+            },
+            {
+              "id": "memory_b",
+              "kind": "memory"
+            },
+            {
+              "id": "memory_c",
+              "kind": "memory"
+            },
+            {
+              "id": "memory_d",
+              "kind": "memory"
+            },
+            {
+              "id": "memory_e",
+              "kind": "memory"
+            },
+            {
+              "id": "memory_f",
+              "kind": "memory"
+            },
+            {
+              "id": "memory_g",
+              "kind": "memory"
+            },
+            {
+              "id": "memory_h",
+              "kind": "memory"
+            },
+            {
+              "id": "nic",
+              "kind": "nic",
+              "ports": [
+                "fabric"
+              ]
+            }
+          ],
+          "links": [],
+          "configured_numa": {
+            "sockets": [
+              "socket_a",
+              "socket_b"
+            ],
+            "domains": [
+              {
+                "id": "domain_a",
+                "socket_id": "socket_a",
+                "cpu_components": [
+                  "cpu_a"
+                ],
+                "memory_components": [
+                  "memory_a"
+                ]
+              },
+              {
+                "id": "domain_b",
+                "socket_id": "socket_a",
+                "cpu_components": [
+                  "cpu_b"
+                ],
+                "memory_components": [
+                  "memory_b"
+                ]
+              },
+              {
+                "id": "domain_c",
+                "socket_id": "socket_a",
+                "cpu_components": [
+                  "cpu_c"
+                ],
+                "memory_components": [
+                  "memory_c"
+                ]
+              },
+              {
+                "id": "domain_d",
+                "socket_id": "socket_a",
+                "cpu_components": [
+                  "cpu_d"
+                ],
+                "memory_components": [
+                  "memory_d"
+                ]
+              },
+              {
+                "id": "domain_e",
+                "socket_id": "socket_b",
+                "cpu_components": [
+                  "cpu_e"
+                ],
+                "memory_components": [
+                  "memory_e"
+                ]
+              },
+              {
+                "id": "domain_f",
+                "socket_id": "socket_b",
+                "cpu_components": [
+                  "cpu_f"
+                ],
+                "memory_components": [
+                  "memory_f"
+                ]
+              },
+              {
+                "id": "domain_g",
+                "socket_id": "socket_b",
+                "cpu_components": [
+                  "cpu_g"
+                ],
+                "memory_components": [
+                  "memory_g"
+                ]
+              },
+              {
+                "id": "domain_h",
+                "socket_id": "socket_b",
+                "cpu_components": [
+                  "cpu_h"
+                ],
+                "memory_components": [
+                  "memory_h"
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "instances": [
+        {
+          "owner_path": "Lab.A.machine.host",
+          "template": "host",
+          "bindings": [
+            {
+              "endpoint": {
+                "component": "nic",
+                "port": "fabric"
+              },
+              "fabric_port_path": "Lab.A.machine.host.nic0"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "nodes": {
+    "node_e29fdcc5c034": {
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_826cef5f417c": {
+      "nics": 1,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_b7b039899166": {
+      "_children_present": true,
+      "_template_nulls": []
+    },
+    "node_6c167b68db12": {
+      "_children_present": false,
+      "_template_nulls": []
+    }
+  },
+  "templates": {
+    "templates/machine_rack": {
+      "rack_type": "test_rack",
+      "rack_units": 4,
+      "_children_present": true
+    },
+    "tray_templates/machine": {
+      "_children_present": true
+    }
+  },
+  "connections": {}
+}

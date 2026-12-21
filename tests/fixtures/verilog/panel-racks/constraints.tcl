@@ -1,0 +1,10 @@
+set row DC/HALL/ROW_0
+set_property RT_POSITION_MM {0 0 0} [get_cells $row/SRC_RACK]
+set_property RT_POSITION_MM {1000 0 0} [get_cells $row/DST_RACK]
+set_property RT_ROW [get_cells $row] [get_cells $row/SRC_RACK]
+set_property RT_ROW [get_cells $row] [get_cells $row/DST_RACK]
+set_property RT_RACK_U 1 [get_cells $row/SRC_RACK/sw]
+set_property RT_RACK_U 3 [get_cells $row/SRC_RACK/pp1]
+set_property RT_RACK_U 1 [get_cells $row/DST_RACK/node0]
+set_property RT_RACK_U 3 [get_cells $row/DST_RACK/node1]
+set_property RT_RACK_U 5 [get_cells $row/DST_RACK/pp1]

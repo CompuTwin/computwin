@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Launch the optional Unreal client directly or via COMPUTWIN_DESKTOP_BIN."""
+
+import argparse
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
+from build import cli, prepare  # noqa: E402
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("input", nargs="?", help="design.v, design.json, graph directory or model.sqlite")
+    parser.add_argument("--api", help="Attach to http://127.0.0.1:PORT")
+    parser.add_argument("--build", action="store_true", help="Stage, compile, import, print the project and exit")
+    parser.add_argument("--scope", help="Open a placement address")
+    parser.add_argument("--select", help="Select a visible model address")
+    parser.add_argument("--from-port", help="Initial path source address")
+    parser.add_argument("--to-port", help="Initial path destination address")
+    parser.add_argument("--play", action="store_true", help="Play the initial path hop by hop")
+    parser.add_argument("--capture", type=Path, help="Render one PNG with the UI offscreen, then exit")
+    # DesktopLaunch passes a separator before its native arguments.
+    args = parser.parse_args(argv[1:] if argv[:1] == ["--"] else argv)
+    if sum(map(bool, (args.build, args.input, args.api))) != 1:
+        parser.error("choose a model, --api or --build")
+    if args.api:
+        port = re.fullmatch(r"http://127\.0\.0\.1:([0-9]{1,5})", args.api)
+        if not port or not 0 < int(port[1]) < 65536:
+            parser.error("expected http://127.0.0.1:PORT with a valid, nonzero port")
+    if args.capture and args.capture.suffix.lower() != ".png":
+        parser.error("--capture requires a .png path")
+    if args.play and not (args.from_port and args.to_port):
+        parser.error("--play requires --from-port and --to-port")
+    options = {
+        "Scope": args.scope, "Select": args.select, "From": args.from_port, "To": args.to_port,
+        "Capture": str(args.capture.resolve()) if args.capture else None,
+        "Play": "1" if args.play else None,
+    }
+    if args.input:
+        # Delegate server ownership and shutdown to the Rust CLI. It relaunches
+        # this file with just --api, so no arguments are passed through a shell.
+        executable = cli()
+        os.environ["COMPUTWIN_DESKTOP_BIN"] = str(Path(__file__).resolve())
+        for key, value in options.items():
+            if value:
+                os.environ["COMPUTWIN_UE_" + key.upper()] = value
+        os.execvp(executable, [executable, "view", args.input, "--port", "0"])
+
+    editor, project = prepare()
+    if args.build:
+        print(project)
+        return
+    flags = [str(editor), str(project), "/Engine/Maps/Entry", "-game", "-windowed",
+             "-ResX=1440", "-ResY=900", "-nosplash", "-nosound", "-nop4", "-NoLiveCoding",
+             "-NoAnalytics", "-NoScreenMessages", f"-CTApi={args.api}"]
+    if sys.platform == "darwin":
+        flags.append("-sm5")
+    output = options.pop("Capture") or os.environ.get("COMPUTWIN_UE_CAPTURE")
+    if options.pop("Play") or os.environ.get("COMPUTWIN_UE_PLAY") == "1":
+        flags.append("-CTPlay")
+    for key, value in options.items():
+        value = value or os.environ.get("COMPUTWIN_UE_" + key.upper())
+        if not value:
+            continue
+        if '"' in value or any(ch in value for ch in "\r\n"):
+            parser.error(f"invalid character in {key}")
+        flags.append(f"-CT{key}={value}")
+    if not output:
+        os.execv(editor, flags)
+    if Path(output).suffix.lower() != ".png":
+        parser.error("--capture requires a .png path")
+    # The macOS game loop can exit zero after a failed capture. Publish only
+    # a new frame, leaving any previous successful capture intact on failure.
+    with tempfile.TemporaryDirectory(dir="/tmp", prefix="computwin-frame-") as directory:
+        frame = Path(directory) / "frame.png"
+        flags += ["-RenderOffScreen", "-ForceRes", "-unattended", "-NoCrashDialog",
+                  "-NoShaderWorker", "-NoTrace", "-stdout", "-FullStdOutLogOutput",
+                  f"-CTCapture={frame}"]
+        result = subprocess.run(flags)
+        if result.returncode or not frame.is_file() or not frame.stat().st_size:
+            raise RuntimeError("Unreal did not capture the requested view. Check the model and addresses.")
+        shutil.copyfile(frame, output)
+
+
+if __name__ == "__main__":
+    try:
+        main(sys.argv[1:])
+    except (OSError, RuntimeError, ValueError) as exc:
+        sys.exit(f"CompuTwin Unreal viewer: {exc}")

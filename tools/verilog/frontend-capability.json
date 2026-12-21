@@ -1,0 +1,314 @@
+{
+  "format": "computwin.frontend-capability.v1",
+  "frontend": "verilog",
+  "profile": "computwin.verilog-2005.v1",
+  "elaborator": {
+    "default": "computwin native front end 1 (Yosys 0.70 contract)",
+    "fallback": {
+      "tool": "yosys",
+      "runtime": "native",
+      "version_prefix": "Yosys 0.70 (git sha1 28ba3cb92,"
+    }
+  },
+  "constraint_profile": "computwin.tcl.v1",
+  "project_format": "computwin.design.v1",
+  "entry_inputs": [
+    "design.v with adjacent design.json",
+    "design.json"
+  ],
+  "commands": [
+    "validate",
+    "build",
+    "inspect",
+    "view"
+  ],
+  "persisted_reload": "evidence.profile and constraints.profile must equal this manifest; evidence.tool_version must name the front end that elaborated the model: the native front end identity, or the native pinned Yosys release and commit (compiler suffix retained) when Yosys elaborated; otherwise the model is not current",
+  "constraint_properties": [
+    {
+      "name": "RT_RACK_U",
+      "refinement": "checked"
+    },
+    {
+      "name": "RT_SIBLING_ORDER",
+      "refinement": "checked"
+    },
+    {
+      "name": "RT_POSITION_MM",
+      "refinement": "unsupported",
+      "decision": "physical_geometry"
+    },
+    {
+      "name": "RT_ROTATION_DEG",
+      "refinement": "unsupported",
+      "decision": "physical_geometry"
+    },
+    {
+      "name": "RT_CONNECTOR_POSITION_MM",
+      "refinement": "unsupported",
+      "decision": "physical_geometry"
+    },
+    {
+      "name": "RT_ROUTE_POLICY",
+      "refinement": "unsupported",
+      "decision": "route"
+    },
+    {
+      "name": "RT_ROUTE_SEGMENTS",
+      "refinement": "unsupported",
+      "decision": "route"
+    },
+    {
+      "name": "RT_ROW",
+      "refinement": "unsupported",
+      "decision": "physical_geometry"
+    },
+    {
+      "name": "RT_PHYSICAL_PORT",
+      "refinement": "checked"
+    },
+    {
+      "name": "RT_REQUIRE_RATE_BPS",
+      "refinement": "unsupported",
+      "decision": "link_requirement"
+    },
+    {
+      "name": "RT_MIN_RATE_BPS",
+      "refinement": "unsupported",
+      "decision": "link_requirement"
+    },
+    {
+      "name": "RT_BANDWIDTH_DOWNLINKS",
+      "refinement": "unsupported",
+      "decision": "bandwidth"
+    },
+    {
+      "name": "RT_BANDWIDTH_UPLINKS",
+      "refinement": "unsupported",
+      "decision": "bandwidth"
+    },
+    {
+      "name": "RT_MAX_OVERSUBSCRIPTION",
+      "refinement": "unsupported",
+      "decision": "bandwidth"
+    },
+    {
+      "name": "RT_BANDWIDTH_DOWNLINK_CELLS",
+      "refinement": "unsupported",
+      "decision": "bandwidth"
+    },
+    {
+      "name": "RT_BANDWIDTH_UPLINK_CELLS",
+      "refinement": "unsupported",
+      "decision": "bandwidth"
+    },
+    {
+      "name": "RT_REQUIRE_MODE",
+      "refinement": "unsupported",
+      "decision": "link_requirement"
+    },
+    {
+      "name": "RT_ALLOWED_CABLE_STOCK",
+      "refinement": "unsupported",
+      "decision": "link_requirement"
+    },
+    {
+      "name": "RT_MAX_LENGTH_MM",
+      "refinement": "unsupported",
+      "decision": "link_requirement"
+    },
+    {
+      "name": "RT_REACHABILITY_TERMINALS",
+      "refinement": "unsupported",
+      "decision": "reachability"
+    },
+    {
+      "name": "RT_PROVE_CABLE_FAILURES",
+      "refinement": "unsupported",
+      "decision": "survivable_reachability"
+    },
+    {
+      "name": "RT_MAX_HOP_COUNT",
+      "refinement": "unsupported",
+      "decision": "reachability"
+    },
+    {
+      "name": "RT_POWER_MEMBERS",
+      "refinement": "unsupported",
+      "decision": "power"
+    },
+    {
+      "name": "RT_MAX_POWER_MILLIWATTS",
+      "refinement": "unsupported",
+      "decision": "power"
+    },
+    {
+      "name": "RT_REQUIRED_ROUTE",
+      "refinement": "unsupported",
+      "decision": "route"
+    },
+    {
+      "name": "RT_PLANE_ELEMENTS",
+      "refinement": "unsupported",
+      "decision": "isolation"
+    },
+    {
+      "name": "RT_PLANE_FROM_DOMAIN",
+      "refinement": "unsupported",
+      "decision": "isolation"
+    },
+    {
+      "name": "RT_CONTRACT_PLANES",
+      "refinement": "unsupported",
+      "decision": "isolation"
+    },
+    {
+      "name": "RT_CONTRACT_DISJOINT",
+      "refinement": "unsupported",
+      "decision": "isolation"
+    },
+    {
+      "name": "RT_CONTRACT_ALLOW_SHARED",
+      "refinement": "unsupported",
+      "decision": "isolation"
+    },
+    {
+      "name": "RT_CONTRACT_SEVERITY",
+      "refinement": "unsupported",
+      "decision": "isolation"
+    },
+    {
+      "name": "RT_CONTRACT_JUDGE_ENDPOINT_LOCAL",
+      "refinement": "unsupported",
+      "decision": "isolation"
+    },
+    {
+      "name": "RT_CONTRACT_MIN_PLANES",
+      "refinement": "unsupported",
+      "decision": "isolation"
+    },
+    {
+      "name": "RT_CONTRACT_MAX_PLANES_LOST",
+      "refinement": "unsupported",
+      "decision": "isolation"
+    },
+    {
+      "name": "RT_CONTRACT_ENDPOINTS",
+      "refinement": "unsupported",
+      "decision": "isolation"
+    },
+    {
+      "name": "RT_CONTRACT_FAILURE_KINDS",
+      "refinement": "unsupported",
+      "decision": "isolation"
+    },
+    {
+      "name": "RT_WIRING_FROM",
+      "refinement": "unsupported",
+      "decision": "wiring"
+    },
+    {
+      "name": "RT_WIRING_TO",
+      "refinement": "unsupported",
+      "decision": "wiring"
+    },
+    {
+      "name": "RT_WIRING_PATTERN",
+      "refinement": "unsupported",
+      "decision": "wiring"
+    },
+    {
+      "name": "RT_WIRING_MAP",
+      "refinement": "unsupported",
+      "decision": "wiring"
+    },
+    {
+      "name": "RT_WIRING_PAIRS",
+      "refinement": "unsupported",
+      "decision": "wiring"
+    },
+    {
+      "name": "RT_WIRING_SEVERITY",
+      "refinement": "unsupported",
+      "decision": "wiring"
+    },
+    {
+      "name": "RT_PREFERRED_MODE",
+      "refinement": "unsupported",
+      "decision": "preference"
+    },
+    {
+      "name": "RT_PREFERRED_CABLE_STOCK",
+      "refinement": "unsupported",
+      "decision": "preference"
+    },
+    {
+      "name": "RT_ALLOWED_DEVICES",
+      "refinement": "unsupported",
+      "decision": "selection_domain"
+    },
+    {
+      "name": "RT_PREFERRED_DEVICE",
+      "refinement": "unsupported",
+      "decision": "preference"
+    },
+    {
+      "name": "RT_PREFERRED_ROUTE",
+      "refinement": "unsupported",
+      "decision": "preference"
+    },
+    {
+      "name": "RT_PREFERRED_PORT",
+      "refinement": "unsupported",
+      "decision": "preference"
+    },
+    {
+      "name": "RT_ALLOWED_RACK_U",
+      "refinement": "unsupported",
+      "decision": "selection_domain"
+    },
+    {
+      "name": "RT_PREFERRED_RACK_U",
+      "refinement": "unsupported",
+      "decision": "preference"
+    },
+    {
+      "name": "RT_REFERENCE_DESIGNATOR",
+      "refinement": "unsupported",
+      "decision": "reference_designator"
+    },
+    {
+      "name": "RT_PLACEMENT",
+      "refinement": "unsupported",
+      "decision": "board"
+    },
+    {
+      "name": "RT_NO_CONNECT",
+      "refinement": "unsupported",
+      "decision": "board"
+    },
+    {
+      "name": "RT_MAX_LATENCY_PS",
+      "refinement": "unsupported",
+      "decision": "reachability"
+    },
+    {
+      "name": "RT_ORIENTATION_AXES",
+      "refinement": "unsupported",
+      "decision": "physical_geometry"
+    },
+    {
+      "name": "RT_MAX_LATENCY_PATH_SPREAD_PS",
+      "refinement": "unsupported",
+      "decision": "reachability"
+    },
+    {
+      "name": "RT_MAX_LATENCY_PAIR_SPREAD_PS",
+      "refinement": "unsupported",
+      "decision": "reachability"
+    },
+    {
+      "name": "RT_SWITCH_TIER",
+      "refinement": "checked"
+    }
+  ]
+}

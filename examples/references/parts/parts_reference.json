@@ -1,0 +1,753 @@
+{
+  "parts": [
+    {
+      "key": "ORV3-21IN-RACK",
+      "manufacturer": "OCP",
+      "part_number": "ORV3-21IN-RACK",
+      "sku": null,
+      "vendor": null,
+      "description": "Open Rack v3 21in rack (spec only; pricing varies by vendor)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "rack",
+        "ocp",
+        "21in"
+      ]
+    },
+    {
+      "key": "EIA-19IN-42U-RACK",
+      "manufacturer": "Generic",
+      "part_number": "EIA-19IN-42U-RACK",
+      "sku": null,
+      "vendor": null,
+      "description": "EIA 19in 42U rack (spec only; pricing varies by vendor)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "rack",
+        "eia",
+        "42u"
+      ]
+    },
+    {
+      "key": "PANEL-FRAME",
+      "manufacturer": "Generic",
+      "part_number": "PANEL-FRAME",
+      "sku": null,
+      "vendor": null,
+      "description": "Patch panel frame",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "panel",
+        "frame"
+      ]
+    },
+    {
+      "key": "MPO-1U-CHASSIS",
+      "manufacturer": "CommScope",
+      "part_number": "MPO-1U-CHASSIS",
+      "sku": null,
+      "vendor": null,
+      "description": "MPO 1U chassis (spec only; pricing varies by vendor)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "panel",
+        "mpo",
+        "1u"
+      ]
+    },
+    {
+      "key": "MPO-2U-CHASSIS",
+      "manufacturer": "CommScope",
+      "part_number": "MPO-2U-CHASSIS",
+      "sku": null,
+      "vendor": null,
+      "description": "MPO 2U chassis (spec only; pricing varies by vendor)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "panel",
+        "mpo",
+        "2u"
+      ]
+    },
+    {
+      "key": "MPO-CHASSIS",
+      "manufacturer": "Generic",
+      "part_number": "MPO-CHASSIS",
+      "sku": null,
+      "vendor": null,
+      "description": "MPO chassis (spec only; pricing varies by vendor)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "panel",
+        "mpo"
+      ]
+    },
+    {
+      "key": "MPO24-ADAPTER",
+      "manufacturer": "Generic",
+      "part_number": "MPO24-ADAPTER",
+      "sku": null,
+      "vendor": null,
+      "description": "MPO-24 adapter module (spec only; pricing varies by vendor)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "panel",
+        "mpo24",
+        "adapter"
+      ]
+    },
+    {
+      "key": "MPO8-ADAPTER",
+      "manufacturer": "CommScope",
+      "part_number": "MPO8-ADAPTER",
+      "sku": null,
+      "vendor": null,
+      "description": "MPO-8 adapter module (spec only; pricing varies by vendor)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "panel",
+        "mpo8",
+        "adapter"
+      ]
+    },
+    {
+      "key": "LEAF-48x25G-4x100G",
+      "manufacturer": "Generic",
+      "part_number": "LEAF-48x25G-4x100G",
+      "sku": null,
+      "vendor": null,
+      "description": "Leaf switch 48x25G + 4x100G (spec only)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "switch",
+        "leaf",
+        "25g",
+        "100g"
+      ]
+    },
+    {
+      "key": "SPINE-32x100G",
+      "manufacturer": "Generic",
+      "part_number": "SPINE-32x100G",
+      "sku": null,
+      "vendor": null,
+      "description": "Spine switch 32x100G (spec only)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "switch",
+        "spine",
+        "100g"
+      ]
+    },
+    {
+      "key": "LEAF-48x25G-8x100G",
+      "manufacturer": "Generic",
+      "part_number": "LEAF-48x25G-8x100G",
+      "sku": null,
+      "vendor": null,
+      "description": "Leaf switch 48x25G + 8x100G (spec only)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "switch",
+        "leaf",
+        "25g",
+        "100g"
+      ]
+    },
+    {
+      "key": "SPINE-64x100G",
+      "manufacturer": "Generic",
+      "part_number": "SPINE-64x100G",
+      "sku": null,
+      "vendor": null,
+      "description": "Spine switch 64x100G (spec only)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "switch",
+        "spine",
+        "100g"
+      ]
+    },
+    {
+      "key": "LEAF-32x400G",
+      "manufacturer": "Generic",
+      "part_number": "LEAF-32x400G",
+      "sku": null,
+      "vendor": null,
+      "description": "Leaf switch 32x400G (spec only)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "switch",
+        "leaf",
+        "400g"
+      ]
+    },
+    {
+      "key": "SPINE-64x400G",
+      "manufacturer": "Generic",
+      "part_number": "SPINE-64x400G",
+      "sku": null,
+      "vendor": null,
+      "description": "Spine switch 64x400G (spec only)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "switch",
+        "spine",
+        "400g"
+      ]
+    },
+    {
+      "key": "LEAF-64x800G",
+      "manufacturer": "Generic",
+      "part_number": "LEAF-64x800G",
+      "sku": null,
+      "vendor": null,
+      "description": "Leaf switch 64x800G (spec only)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "switch",
+        "leaf",
+        "800g"
+      ]
+    },
+    {
+      "key": "SPINE-64x800G",
+      "manufacturer": "Generic",
+      "part_number": "SPINE-64x800G",
+      "sku": null,
+      "vendor": null,
+      "description": "Spine switch 64x800G (spec only)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "switch",
+        "spine",
+        "800g"
+      ]
+    },
+    {
+      "key": "LC-DUPLEX-3M",
+      "manufacturer": "CommScope",
+      "part_number": "FEXLCLC42-MXM003",
+      "sku": "FEXLCLC42-MXM003",
+      "vendor": "CDW",
+      "description": "CommScope SYSTIMAX InstaPATCH 360 LC/UPC-LC/UPC OM4 3m patch cord",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": "55.99",
+      "currency": "USD",
+      "tags": [
+        "patch",
+        "lc",
+        "om4",
+        "3m"
+      ]
+    },
+    {
+      "key": "LC-DUPLEX-3.5M",
+      "manufacturer": "Generic",
+      "part_number": "LC-DUPLEX-3.5M",
+      "sku": null,
+      "vendor": null,
+      "description": "LC duplex patch cord 3.5m (custom length; pricing varies)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "patch",
+        "lc",
+        "3.5m"
+      ]
+    },
+    {
+      "key": "MPO12-12M",
+      "manufacturer": "Add-On",
+      "part_number": "ADDMPOMPO12M5OM4",
+      "sku": "ADDMPOMPO12M5OM4",
+      "vendor": "SuperWarehouse",
+      "description": "Add-On MPO (F/F) OM4 12-strand patch cable 12m",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": "257.80",
+      "currency": "USD",
+      "tags": [
+        "patch",
+        "mpo12",
+        "om4",
+        "12m"
+      ]
+    },
+    {
+      "key": "MPO12-15M",
+      "manufacturer": "Proline",
+      "part_number": "PRO-MPOMPO-15M5OM4",
+      "sku": "PRO-MPOMPO-15M5OM4",
+      "vendor": "CDW",
+      "description": "Proline MPO (F/F) OM4 12-strand patch cable 15m",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": "247.99",
+      "currency": "USD",
+      "tags": [
+        "patch",
+        "mpo12",
+        "om4",
+        "15m"
+      ]
+    },
+    {
+      "key": "MPO16-4M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO16-4M",
+      "sku": "MPO16-4M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-16 OM4 trunk/patch cable 4m (price computed from length add-on)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": "200.00",
+      "currency": "USD",
+      "tags": [
+        "patch",
+        "mpo16",
+        "om4",
+        "4m"
+      ]
+    },
+    {
+      "key": "MPO16-20M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO16-20M",
+      "sku": "MPO16-20M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-16 OM4 trunk/patch cable 20m (price computed from length add-on)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": "283.00",
+      "currency": "USD",
+      "tags": [
+        "patch",
+        "mpo16",
+        "om4",
+        "20m"
+      ]
+    },
+    {
+      "key": "MPO24-TRUNK-30M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO24-TRUNK-30M",
+      "sku": "MPO24-TRUNK-30M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-24 OM4 trunk cable 30m (price computed from length add-on)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": "238.00",
+      "currency": "USD",
+      "tags": [
+        "trunk",
+        "mpo24",
+        "om4",
+        "30m"
+      ]
+    },
+    {
+      "key": "MPO24-TRUNK-40M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO24-TRUNK-40M",
+      "sku": "MPO24-TRUNK-40M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-24 OM4 trunk cable 40m (custom length; pricing varies)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "trunk",
+        "mpo24",
+        "om4",
+        "40m"
+      ]
+    },
+    {
+      "key": "MPO24-TRUNK-60M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO24-TRUNK-60M",
+      "sku": "MPO24-TRUNK-60M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-24 OM4 trunk cable 60m (custom length; pricing varies)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "trunk",
+        "mpo24",
+        "om4",
+        "60m"
+      ]
+    },
+    {
+      "key": "MPO24-TRUNK-80M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO24-TRUNK-80M",
+      "sku": "MPO24-TRUNK-80M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-24 OM4 trunk cable 80m (custom length; pricing varies)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "trunk",
+        "mpo24",
+        "om4",
+        "80m"
+      ]
+    },
+    {
+      "key": "MPO24-TRUNK-120M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO24-TRUNK-120M",
+      "sku": "MPO24-TRUNK-120M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-24 OM4 trunk cable 120m (custom length; pricing varies)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "trunk",
+        "mpo24",
+        "om4",
+        "120m"
+      ]
+    },
+    {
+      "key": "MPO8-PATCH-1M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO8-PATCH-1M",
+      "sku": "MPO8-PATCH-1M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-8 OM3 trunk/patch cable 1m (8 fibers / 12-strand format)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": "46.60",
+      "currency": "USD",
+      "tags": [
+        "patch",
+        "mpo8",
+        "om3",
+        "1m"
+      ]
+    },
+    {
+      "key": "MPO8-PATCH-4M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO8-PATCH-4M",
+      "sku": "MPO8-PATCH-4M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-8 OM3 trunk/patch cable 4m (custom length; pricing varies)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "patch",
+        "mpo8",
+        "om3",
+        "4m"
+      ]
+    },
+    {
+      "key": "MPO8-TRUNK-6M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO8-TRUNK-6M",
+      "sku": "MPO8-TRUNK-6M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-8 OM3 trunk/patch cable 6m (custom length; pricing varies)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "trunk",
+        "mpo8",
+        "om3",
+        "6m"
+      ]
+    },
+    {
+      "key": "MPO8-PATCH-20M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO8-PATCH-20M",
+      "sku": "MPO8-PATCH-20M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-8 OM3 trunk/patch cable 20m (custom length; pricing varies)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "patch",
+        "mpo8",
+        "om3",
+        "20m"
+      ]
+    },
+    {
+      "key": "MPO8-TRUNK-10M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO8-TRUNK-10M",
+      "sku": "MPO8-TRUNK-10M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-8 OM3 trunk/patch cable 10m (custom length; pricing varies)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "trunk",
+        "mpo8",
+        "om3",
+        "10m"
+      ]
+    },
+    {
+      "key": "MPO8-TRUNK-50M",
+      "manufacturer": "Fiber-Mart",
+      "part_number": "MPO8-TRUNK-50M",
+      "sku": "MPO8-TRUNK-50M",
+      "vendor": "Fiber-Mart",
+      "description": "MPO-8 OM3 trunk/patch cable 50m (custom length; pricing varies)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "trunk",
+        "mpo8",
+        "om3",
+        "50m"
+      ]
+    },
+    {
+      "key": "GB200-NVL72-RACK",
+      "manufacturer": "NVIDIA",
+      "part_number": "GB200-NVL72-RACK",
+      "sku": null,
+      "vendor": null,
+      "description": "GB200 NVL72 compute rack (pricing not public)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "gb200",
+        "nvl72",
+        "rack"
+      ]
+    },
+    {
+      "key": "GB200-T0-RACK",
+      "manufacturer": "NVIDIA",
+      "part_number": "GB200-T0-RACK",
+      "sku": null,
+      "vendor": null,
+      "description": "Tier-0 switch rack (pricing not public)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "gb200",
+        "t0",
+        "rack"
+      ]
+    },
+    {
+      "key": "T0-SW-64P-400G",
+      "manufacturer": "NVIDIA",
+      "part_number": "T0-SW-64P-400G",
+      "sku": null,
+      "vendor": null,
+      "description": "Tier-0 64x400G switch (pricing not public)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "switch",
+        "400g"
+      ]
+    },
+    {
+      "key": "T0-SW-64P-800G",
+      "manufacturer": "NVIDIA",
+      "part_number": "T0-SW-64P-800G",
+      "sku": null,
+      "vendor": null,
+      "description": "Tier-0 64x800G switch (pricing not public)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "switch",
+        "800g"
+      ]
+    },
+    {
+      "key": "ARIA-SW-800G-64-TH5-ACF",
+      "manufacturer": "Aria Networks",
+      "part_number": "SW-800G-64-TH5-ACF",
+      "sku": null,
+      "vendor": "Aria Networks",
+      "model": "Aria Switch 800G TH5",
+      "description": "64 x 800GbE OSFP 2RU data center switch with Broadcom Tomahawk 5 and Aria Enterprise SONiC",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "switch",
+        "800g",
+        "osfp",
+        "aria",
+        "th5",
+        "roce"
+      ]
+    },
+    {
+      "key": "GB200-TRAY",
+      "manufacturer": "NVIDIA",
+      "part_number": "GB200-TRAY",
+      "sku": null,
+      "vendor": null,
+      "description": "GB200 GPU tray (pricing not public)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "gb200",
+        "tray"
+      ]
+    },
+    {
+      "key": "NVLINK4-COPPER-30CM",
+      "manufacturer": "NVIDIA",
+      "part_number": "NVLINK4-COPPER-30CM",
+      "sku": null,
+      "vendor": null,
+      "description": "NVLink4 copper cable 30cm (DGX-H100 intra-node)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "nvlink",
+        "copper",
+        "30cm"
+      ]
+    },
+    {
+      "key": "NVLINK-COPPER-1M",
+      "manufacturer": "NVIDIA",
+      "part_number": "NVLINK-COPPER-1M",
+      "sku": null,
+      "vendor": null,
+      "description": "NVLink copper cable 1m (GB200-NVL72 inter-tray)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "nvlink",
+        "copper",
+        "1m"
+      ]
+    },
+    {
+      "key": "DAC-400G-QSFPDD-2M",
+      "manufacturer": "Generic",
+      "part_number": "DAC-400G-QSFPDD-2M",
+      "sku": null,
+      "vendor": null,
+      "description": "400G QSFP-DD DAC copper cable 2m",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "dac",
+        "copper",
+        "400g",
+        "2m"
+      ]
+    },
+    {
+      "key": "DGX-H100",
+      "manufacturer": "NVIDIA",
+      "part_number": "DGX-H100",
+      "sku": null,
+      "vendor": null,
+      "description": "NVIDIA DGX H100 system (pricing not public)",
+      "uom": "each",
+      "qty": 1,
+      "unit_price": null,
+      "currency": "USD",
+      "tags": [
+        "dgx",
+        "h100",
+        "gpu"
+      ]
+    }
+  ]
+}

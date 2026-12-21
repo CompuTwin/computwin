@@ -1,0 +1,91 @@
+kind: materialized
+version: "1"
+units: m
+racks: []
+panels: []
+devices:
+  - path: alpha.host
+    name: repeated label
+    device_type: compute
+    node_kind: compute
+    num_ports: 1
+    height_u: 1
+    ports: [{ path: unrelated.nic, index: 0, direction: Fabric }]
+    nvlink_ports: [{ path: foreign.gpu, index: 0, direction: Fabric }]
+  - path: alpha.host.shadow
+    name: repeated label
+    device_type: compute
+    node_kind: compute
+    num_ports: 1
+    height_u: 1
+    ports: [{ path: shadow.nic, index: 0, direction: Fabric }]
+  - path: switch.S
+    name: leaf
+    device_type: switch
+    node_kind: switch
+    num_ports: 3
+    height_u: 1
+    ports:
+      - { path: fabric.in, index: 0, direction: Fabric }
+      - { path: fabric.out, index: 1, direction: Fabric }
+      - { path: fabric.unwired, index: 2, direction: Fabric }
+connectors:
+  - { id: opaque-a, connector_type: LcDuplex, capacity: 2, bind_port: unrelated.nic }
+  - { id: opaque-b, connector_type: LcDuplex, capacity: 2, bind_port: fabric.in }
+  - { id: opaque-gpu, connector_type: LcDuplex, capacity: 2, bind_port: foreign.gpu }
+  # This spelling deliberately matches a port without establishing a binding.
+  - { id: foreign.gpu, connector_type: LcDuplex, capacity: 2, bind_port: null }
+cables:
+  - { id: segment-0, connector_a: opaque-a, connector_b: opaque-b, strand_count: 2, length_m: 0, mate_key: segment-0, medium: fiber }
+  - { id: unbound-1, connector_a: foreign.gpu, connector_b: fabric.unwired, strand_count: 2, length_m: 1, mate_key: unbound-1, medium: fiber }
+  - { id: partial-2, connector_a: opaque-gpu, connector_b: no-known-port, strand_count: 2, length_m: 2, mate_key: partial-2, medium: fiber }
+strands: []
+bundles: []
+bom: []
+internal_topology:
+  hierarchy:
+    - { local_id: box, path: enclosure, kind: tray, parent_path: null, sibling_order: 0, traversal_order: 0 }
+    - { local_id: child, path: alpha.host, kind: compute, parent_path: enclosure, sibling_order: 0, traversal_order: 1 }
+    - { local_id: independent, path: alpha.host.shadow, kind: compute, parent_path: null, sibling_order: 1, traversal_order: 2 }
+    - { local_id: leaf, path: switch.S, kind: switch, parent_path: null, sibling_order: 2, traversal_order: 3 }
+  instances:
+    - owner_path: enclosure
+      template: host
+      topology:
+        components:
+          - { id: cpu, kind: cpu, ports: [read, io] }
+          - { id: memory, kind: memory, ports: [bus] }
+          - { id: nic, kind: nic, ports: [pcie, fabric, nvlink, spare], pcie: { generation: 4, lanes: 8 } }
+          - { id: legacy, kind: memory, ports: [] }
+        resources:
+          - { id: shared, capacity_bytes_per_second: 800000000 }
+          - { id: unknown }
+        links:
+          - { id: repeat, from: { component: cpu, port: read }, to: { component: memory, port: bus }, medium: memory, bidirectional: false, resources: [shared] }
+          - { id: back, from: { component: memory, port: bus }, to: { component: cpu, port: io }, medium: memory, bidirectional: true, resources: [shared, unknown] }
+          - { id: legacy-attachment, from: { component: cpu }, to: { component: legacy }, medium: attachment, bidirectional: false, resources: [] }
+          - { id: io-edge, from: { component: cpu, port: io }, to: { component: nic, port: pcie }, medium: pcie, bidirectional: false, resources: [unknown] }
+      bindings:
+        - { endpoint: { component: nic, port: fabric }, fabric_port_path: unrelated.nic }
+        - { endpoint: { component: nic, port: nvlink }, fabric_port_path: foreign.gpu }
+    - owner_path: alpha.host.shadow
+      template: other-host
+      topology:
+        components:
+          - { id: cpu, kind: cpu, ports: [read] }
+          - { id: memory, kind: memory, ports: [bus] }
+        resources: [{ id: shared }]
+        links:
+          - { id: repeat, from: { component: cpu, port: read }, to: { component: memory, port: bus }, medium: memory, bidirectional: true, resources: [shared] }
+      bindings: []
+  fabric_links:
+    - { id: uplink, from_port: unrelated.nic, to_port: fabric.in, medium: fiber, segment_cable_ids: [segment-0], resources: [shared] }
+    - { id: gpu-wire, from_port: foreign.gpu, to_port: fabric.out, medium: fiber, segment_cable_ids: [partial-2], resources: [unknown] }
+    - { id: reverse-labelled, from_port: fabric.out, to_port: shadow.nic, medium: fiber, segment_cable_ids: [unmaterialized-segment], resources: [] }
+  fabric:
+    resources:
+      - { id: shared, capacity_bytes_per_second: 1200000000 }
+      - { id: unknown }
+    transits:
+      - { id: switch-step, from_port: fabric.in, to_port: fabric.out, bidirectional: false, resources: [shared] }
+    links: []

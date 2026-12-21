@@ -1,0 +1,33 @@
+[package]
+name = "fabric-verify"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Formal and property-based invariant checks for CompuTwin fabrics"
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[[test]]
+name = "tlc_integration"
+path = "tests/tlc_integration.rs"
+
+[dependencies]
+fabric-model = { path = "../fabric-model", version = "0.1.0" }
+fabric-engine = { path = "../fabric-engine", version = "0.1.0", default-features = false, features = ["graph-lowering"] }
+fabric-graph = { path = "../fabric-graph", version = "0.1.0" }
+fabric-analysis = { path = "../fabric-analysis", version = "0.1.0" }
+fabric-validate = { path = "../fabric-validate", version = "0.1.0", default-features = false, features = ["graph"] }
+fabric-reconcile = { path = "../fabric-reconcile", version = "0.1.0" }
+anyhow.workspace = true
+tempfile.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+fabric-trust = { path = "../fabric-trust", version = "0.1.0" }
+fabric-engine = { path = "../fabric-engine", version = "0.1.0", default-features = false, features = ["verilog", "graph-lowering"] }

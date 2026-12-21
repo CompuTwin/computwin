@@ -1,0 +1,20 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices"
+  ],
+  "specifications": [
+    "../../../specifications/configured/onboarding.json",
+    "../../../specifications/configured/onboarding-cluster.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {
+    "ROWS": 2
+  }
+}

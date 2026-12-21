@@ -1,0 +1,47 @@
+site_name: CompuTwin
+site_description: Model physical compute from site to die and use the same model to write software with your coding agent.
+site_url: https://computwin.org/computwin/
+repo_url: https://github.com/CompuTwin/computwin
+edit_uri: ""
+docs_dir: docs
+site_dir: ../../../site/docs/computwin
+use_directory_urls: true
+
+theme:
+  name: readthedocs
+  highlightjs: false
+
+extra_css:
+  - assets/guide.css
+extra_javascript:
+  - assets/copy.js
+
+nav:
+  - Home: index.md
+  - Use with a coding agent: learning/coding-agent.md
+  - Set up the CLI: learning/setup.md
+  - Build a system:
+      - Build and inspect: learning/getting-started.md
+      - Concepts and Formats: dsl/index.md
+      - Read the first design: dsl/walkthrough.md
+      - Compare observed cabling: samples/cutsheets.md
+  - Example Walkthroughs:
+      - Choose a Sample: samples/index.md
+      - Place work on Ironwood: learning/rank-placement.md
+      - Customer Eval Scenarios: samples/customer-evals.md
+      - AI and GPU Fabrics: samples/ai-gpu.md
+      - Datacenter Scale: samples/datacenter-scale.md
+      - Topology and Wiring Patterns: samples/topologies-wiring.md
+  - Reference:
+      - Verilog Composition: dsl/verilog.md
+      - Engine Pipeline: dsl/engine.md
+      - Tcl Constraints: dsl/constraints.md
+      - Saved System Model: dsl/system-model.md
+      - Deep Reference Map: learning/reference-map.md
+
+markdown_extensions:
+  - admonition
+  - fenced_code
+  - tables
+  - toc:
+      permalink: true

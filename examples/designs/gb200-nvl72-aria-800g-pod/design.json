@@ -1,0 +1,18 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/gb200-nvl72-aria-pod.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {}
+}

@@ -1,0 +1,23 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "parts.v",
+    "devices.v"
+  ],
+  "library_dirs": [],
+  "specifications": [
+    "specifications.json"
+  ],
+  "constraints": [
+    "constraints.tcl",
+    "constraints-contract.tcl",
+    "constraints-wiring.tcl"
+  ],
+  "parameters": {
+    "MANAGEMENT": 1
+  },
+  "parameter_domains": {},
+  "objectives": []
+}

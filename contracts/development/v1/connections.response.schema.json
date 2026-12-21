@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/connections.response.schema.json",
+  "title": "connections structured result",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "status": {
+          "const": "ok"
+        },
+        "snapshot": {
+          "$ref": "common.schema.json#/$defs/SnapshotRefOutput"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/Source"
+        },
+        "authority": {
+          "$ref": "common.schema.json#/$defs/Authority"
+        },
+        "coverage": {
+          "$ref": "common.schema.json#/$defs/Coverage"
+        },
+        "entity": {
+          "$ref": "entity.schema.json#/$defs/EntityRefOutput"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "relation.schema.json"
+          },
+          "minItems": 0,
+          "uniqueItems": false
+        },
+        "returned_count": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "next_cursor": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "total_count": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "caller_context": {
+          "$ref": "common.schema.json#/$defs/CallerContextReport"
+        },
+        "error": false
+      },
+      "required": [
+        "contract_version",
+        "status",
+        "snapshot",
+        "source",
+        "authority",
+        "coverage",
+        "entity",
+        "items",
+        "returned_count",
+        "next_cursor"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "$ref": "common.schema.json#/$defs/ErrorResult"
+    }
+  ]
+}

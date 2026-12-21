@@ -1,0 +1,1381 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "progression.computer",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "nic0",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "sfp_100g_lc"
+        }
+      ]
+    },
+    {
+      "id": "progression.leaf",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p1",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p2",
+          "logical_index": 2,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p3",
+          "logical_index": 3,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p4",
+          "logical_index": 4,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p5",
+          "logical_index": 5,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p6",
+          "logical_index": 6,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p7",
+          "logical_index": 7,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p8",
+          "logical_index": 8,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p9",
+          "logical_index": 9,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p10",
+          "logical_index": 10,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p11",
+          "logical_index": 11,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p12",
+          "logical_index": 12,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p13",
+          "logical_index": 13,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p14",
+          "logical_index": 14,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p15",
+          "logical_index": 15,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "leaf",
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p1",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage2",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p2",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage3",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p3",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage4",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p4",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage5",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p5",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage6",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p6",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage7",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p7",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage8",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p8",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage9",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p9",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage10",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p10",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage11",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p11",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage12",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p12",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage13",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p13",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage14",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p14",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage15",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p15",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr2",
+          "partition": "cage2",
+          "port_index": 2,
+          "port_label": "3",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr3",
+          "partition": "cage3",
+          "port_index": 3,
+          "port_label": "4",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr4",
+          "partition": "cage4",
+          "port_index": 4,
+          "port_label": "5",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr5",
+          "partition": "cage5",
+          "port_index": 5,
+          "port_label": "6",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr6",
+          "partition": "cage6",
+          "port_index": 6,
+          "port_label": "7",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr7",
+          "partition": "cage7",
+          "port_index": 7,
+          "port_label": "8",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr8",
+          "partition": "cage8",
+          "port_index": 8,
+          "port_label": "9",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr9",
+          "partition": "cage9",
+          "port_index": 9,
+          "port_label": "10",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr10",
+          "partition": "cage10",
+          "port_index": 10,
+          "port_label": "11",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr11",
+          "partition": "cage11",
+          "port_index": 11,
+          "port_label": "12",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr12",
+          "partition": "cage12",
+          "port_index": 12,
+          "port_label": "13",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr13",
+          "partition": "cage13",
+          "port_index": 13,
+          "port_label": "14",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr14",
+          "partition": "cage14",
+          "port_index": 14,
+          "port_label": "15",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr15",
+          "partition": "cage15",
+          "port_index": 15,
+          "port_label": "16",
+          "catalog_ref": "sfp_100g_lc"
+        }
+      ]
+    },
+    {
+      "id": "progression.spine",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p1",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p2",
+          "logical_index": 2,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p3",
+          "logical_index": 3,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p4",
+          "logical_index": 4,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p5",
+          "logical_index": 5,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p6",
+          "logical_index": 6,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p7",
+          "logical_index": 7,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p8",
+          "logical_index": 8,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p9",
+          "logical_index": 9,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p10",
+          "logical_index": 10,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p11",
+          "logical_index": 11,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p12",
+          "logical_index": 12,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p13",
+          "logical_index": 13,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p14",
+          "logical_index": 14,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p15",
+          "logical_index": 15,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "spine",
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p1",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage2",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p2",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage3",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p3",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage4",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p4",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage5",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p5",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage6",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p6",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage7",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p7",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage8",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p8",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage9",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p9",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage10",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p10",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage11",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p11",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage12",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p12",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage13",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p13",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage14",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p14",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage15",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p15",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr2",
+          "partition": "cage2",
+          "port_index": 2,
+          "port_label": "3",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr3",
+          "partition": "cage3",
+          "port_index": 3,
+          "port_label": "4",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr4",
+          "partition": "cage4",
+          "port_index": 4,
+          "port_label": "5",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr5",
+          "partition": "cage5",
+          "port_index": 5,
+          "port_label": "6",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr6",
+          "partition": "cage6",
+          "port_index": 6,
+          "port_label": "7",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr7",
+          "partition": "cage7",
+          "port_index": 7,
+          "port_label": "8",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr8",
+          "partition": "cage8",
+          "port_index": 8,
+          "port_label": "9",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr9",
+          "partition": "cage9",
+          "port_index": 9,
+          "port_label": "10",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr10",
+          "partition": "cage10",
+          "port_index": 10,
+          "port_label": "11",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr11",
+          "partition": "cage11",
+          "port_index": 11,
+          "port_label": "12",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr12",
+          "partition": "cage12",
+          "port_index": 12,
+          "port_label": "13",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr13",
+          "partition": "cage13",
+          "port_index": 13,
+          "port_label": "14",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr14",
+          "partition": "cage14",
+          "port_index": 14,
+          "port_label": "15",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr15",
+          "partition": "cage15",
+          "port_index": 15,
+          "port_label": "16",
+          "catalog_ref": "sfp_100g_lc"
+        }
+      ]
+    },
+    {
+      "id": "progression.source_patch",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b0",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 2000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      }
+    },
+    {
+      "id": "progression.tier",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b0",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 6000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      }
+    },
+    {
+      "id": "progression.compute_rack",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "progression.leaf_rack",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "progression.spine_rack",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "progression.plane0",
+      "revision": "1",
+      "kind": "plane",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "literal": 0
+          },
+          "unit": "ordinal"
+        }
+      }
+    },
+    {
+      "id": "progression.row",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    },
+    {
+      "id": "progression.hall",
+      "revision": "1",
+      "kind": "hall",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    },
+    {
+      "id": "progression.datacenter",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "revision": "sha256:f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

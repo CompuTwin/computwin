@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "configurations": {
+    "IntentExpansion.tla IntentExpansion.cfg": {
+      "classification": "single_state",
+      "init": "Init",
+      "stutter": [
+        "Next"
+      ],
+      "note": "Init enumerates every bounded design and its decision; Next == UNCHANGED vars."
+    },
+    "IntentExpansion.tla IntentExpansion_3tier.cfg": {
+      "classification": "single_state",
+      "init": "Init",
+      "stutter": [
+        "Next"
+      ],
+      "note": "Init enumerates every bounded three-tier design and its decision; Next == UNCHANGED vars."
+    },
+    "IntentExpansion.tla IntentExpansion_negative.cfg": {
+      "classification": "single_state",
+      "init": "Init",
+      "stutter": [
+        "Next"
+      ],
+      "note": "One infeasible design is enumerated by Init; Next == UNCHANGED vars."
+    },
+    "IntentExpansion.tla IntentExpansion_boundary.cfg": {
+      "classification": "single_state",
+      "init": "Init",
+      "stutter": [
+        "Next"
+      ],
+      "note": "Boundary designs are enumerated by Init; Next == UNCHANGED vars."
+    },
+    "TierSelection_bounded.tla TierSelection.cfg": {
+      "classification": "single_state",
+      "init": "Init",
+      "stutter": [
+        "Next"
+      ],
+      "note": "Init enumerates every bounded tier-selection configuration and its staged lexicographic optimum; Next == UNCHANGED vars."
+    },
+    "Reconciliation.tla Reconciliation.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Classify",
+        "Finish"
+      ]
+    },
+    "ExpansionPipeline.tla ExpansionPipeline.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Allocate",
+        "Accept"
+      ],
+      "zero": {
+        "Reject": "positive configuration: every bounded allocation completes and is accepted"
+      }
+    },
+    "ExpansionPipeline.tla ExpansionPipeline_negative.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Allocate",
+        "Reject"
+      ],
+      "zero": {
+        "Accept": "negative configuration: demand exceeds capacity, so no candidate may be accepted"
+      }
+    },
+    "MateKeyReconciliation.tla MateKeyReconciliation.cfg": {
+      "classification": "single_state",
+      "init": "Init",
+      "stutter": [
+        "Next"
+      ],
+      "note": "Init enumerates every bounded mate-key assignment and its decision; Next == UNCHANGED vars."
+    },
+    "PanelAllocation.tla PanelAllocation.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Allocate",
+        "Accept"
+      ],
+      "zero": {
+        "Reject": "positive configuration: panel capacity admits every bounded route"
+      }
+    },
+    "PanelAllocation.tla PanelAllocation_negative.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Allocate",
+        "Reject"
+      ],
+      "zero": {
+        "Accept": "negative configuration: panel capacity is insufficient, so no allocation may be accepted"
+      }
+    },
+    "PanelDomainAllocation.tla PanelDomainAllocation.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Allocate",
+        "Accept"
+      ],
+      "zero": {
+        "Reject": "positive configuration: every demand fits its exact panel domain"
+      }
+    },
+    "PanelDomainAllocation.tla PanelDomainAllocation_negative.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Allocate",
+        "Reject"
+      ],
+      "zero": {
+        "Accept": "negative configuration: one demand has no position in its domain"
+      }
+    },
+    "PipelineComposition.tla PipelineComposition.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Resolve",
+        "Materialize",
+        "DecodeCandidate",
+        "Validate"
+      ]
+    },
+    "PipelineComposition.tla PipelineComposition_negative.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Resolve",
+        "Materialize",
+        "DecodeCandidate",
+        "Validate"
+      ]
+    },
+    "GraphReachability.tla GraphReachability.cfg": {
+      "classification": "single_state",
+      "init": "Init",
+      "stutter": [
+        "Next"
+      ],
+      "note": "Init enumerates every single cable/node failure scenario; Next == UNCHANGED vars."
+    },
+    "ExteriorPlaneReachability.tla ExteriorPlaneReachability.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Cut",
+        "Miswire"
+      ]
+    },
+    "StructuralHDL.tla StructuralHDL.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "BuildCandidate",
+        "Decide"
+      ],
+      "stutter": [
+        "Next"
+      ],
+      "note": "The anonymous Next arm is the explicit terminal stutter (stage = \"done\" /\\ UNCHANGED vars)."
+    },
+    "PhysicalIsolation.tla PhysicalIsolation.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "PlacePlane",
+        "Accept",
+        "Reject"
+      ]
+    },
+    "PhysicalIsolation.tla PhysicalIsolation_negative.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "PlacePlane",
+        "Reject"
+      ],
+      "zero": {
+        "Accept": "negative configuration: the plane cannot be physically isolated, so no placement may be accepted"
+      }
+    },
+    "SimulationTransition.tla SimulationTransition.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Configure",
+        "ExecuteFirst",
+        "ExecuteReplay",
+        "Accept",
+        "Reject"
+      ],
+      "stutter": [
+        "Done"
+      ],
+      "note": "Done is the explicit terminal stutter after a decision."
+    },
+    "SimulationTransition.tla SimulationTransition_negative.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Configure",
+        "ExecuteFirst",
+        "ExecuteReplay",
+        "Reject"
+      ],
+      "zero": {
+        "Accept": "negative configuration: no explored run carries explicit reproducibility evidence"
+      },
+      "stutter": [
+        "Done"
+      ]
+    },
+    "SimulationTransition.tla SimulationTransition_untyped.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Configure",
+        "ExecuteFirst",
+        "ExecuteReplay",
+        "Reject"
+      ],
+      "zero": {
+        "Accept": "negative configuration: no explored run carries explicit reproducibility evidence"
+      },
+      "stutter": [
+        "Done"
+      ]
+    },
+    "CableAssembly.tla CableAssembly.cfg": {
+      "classification": "single_state",
+      "init": "Init",
+      "stutter": [
+        "Next"
+      ],
+      "note": "RT-ARCH-105: Init enumerates every strand map and declared leg set over a fully active MPO8-style common face; Next == UNCHANGED vars."
+    },
+    "CableAssembly.tla CableAssembly_unused.cfg": {
+      "classification": "single_state",
+      "init": "Init",
+      "stutter": [
+        "Next"
+      ],
+      "note": "RT-ARCH-105: Init enumerates every strand map and declared leg set over an MPO12-style face with unused positions; Next == UNCHANGED vars."
+    },
+    "prd/CompuTwinPRD.tla prd/CompuTwinPRD.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "DecodeCandidate",
+        "ResolveCandidate",
+        "ResolvePortablePreview",
+        "ElaborateCandidate",
+        "ExpandCandidate",
+        "RecordExactMedium",
+        "RecordGuidedHypothesis",
+        "ConfirmHypothesis",
+        "MaterializeCandidate",
+        "LowerGraphCandidate",
+        "AnalyzeCandidate",
+        "ReconcileCandidate",
+        "EmitArtifactCandidate",
+        "ServeViewerCandidate",
+        "AssessReleaseCandidate",
+        "ValidateOne",
+        "RejectOne",
+        "ValidateReleaseEvidence"
+      ],
+      "note": "Candidate production, non-release validation (ValidateOne), rejection (RejectOne), release assessment, and checked release (ValidateReleaseEvidence) are separate obligations."
+    },
+    "prd/CompuTwinPRD.tla prd/CompuTwinPRD_success.cfg": {
+      "classification": "existential_witness",
+      "checked_by": "formal/tla/prd/check_success.py",
+      "note": "Deliberately violates NoSuccessfulReleaseYet; only its counterexample counts."
+    },
+    "DedicatedLeafRows.tla DedicatedLeafRows.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "AdmitRelation",
+        "RejectRelation",
+        "ScanRouter",
+        "RejectRouter",
+        "Finish",
+        "RejectUncovered"
+      ]
+    },
+    "NativePipeline.tla NativePipeline.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "Propose",
+        "Decide"
+      ]
+    },
+    "PhysicalSnapshotLifecycle.tla PhysicalSnapshotLifecycle.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "RemoveSources",
+        "MutateBytesWithoutReseal",
+        "ResealForgedFinding",
+        "ResealMutatedPortBinding",
+        "ResealMutatedAuthoredClause",
+        "ResealForgedDerivedScope",
+        "ResealForgedInfeasibleCandidate",
+        "OmitModelFormat",
+        "OpenSealed",
+        "ReadNormalized",
+        "VerifyProofDeclarations",
+        "VerifyInstallationClauses",
+        "VerifyRackAndStockSearch",
+        "ReplayAuthoredClauses",
+        "RederiveEngineeringFindings",
+        "AdmitCheckedCertificate"
+      ],
+      "stutter": [
+        "Done"
+      ],
+      "note": "Done is the explicit terminal stutter after Admitted or Rejected."
+    },
+    "ScopedConstraintEquivalence.tla ScopedConstraintEquivalence.cfg": {
+      "classification": "transition",
+      "init": "Init",
+      "required": [
+        "FoldContexts",
+        "SpecializeBlock",
+        "CompareFlatExpansion"
+      ],
+      "stutter": [
+        "Done"
+      ],
+      "note": "Done is the explicit terminal stutter after CompareFlatExpansion."
+    }
+  }
+}

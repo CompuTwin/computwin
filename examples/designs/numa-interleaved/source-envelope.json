@@ -1,0 +1,15 @@
+{
+  "format": "computwin.design.v1",
+  "top": "source_envelope",
+  "sources": [
+    "source-envelope.v",
+    "../numa/components.v"
+  ],
+  "specifications": [
+    "../numa/specifications.json",
+    "../numa/source-envelope.specifications.json"
+  ],
+  "constraints": [
+    "source-envelope.tcl"
+  ]
+}

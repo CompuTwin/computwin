@@ -1,0 +1,33 @@
+; CompuTwin desktop. The web export, if added, is a separate quality target.
+config_version=5
+
+[application]
+boot_splash/show_image=false
+boot_splash/bg_color=Color(0.09, 0.129, 0.176, 1)
+config/name="CompuTwin"
+config/description="Explore an engine-backed digital twin of your fabric."
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.4", "Forward Plus")
+config/icon="res://icon.svg"
+run/max_fps=60
+
+[display]
+window/size/viewport_width=1440
+window/size/viewport_height=900
+window/size/window_width_override=1440
+window/size/window_height_override=900
+window/size/min_width=1100
+window/size/min_height=700
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+environment/defaults/default_clear_color=Color(0.063, 0.106, 0.145, 1)
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false
+anti_aliasing/quality/msaa_3d=2
+textures/default_filters/anisotropic_filtering_level=3
+renderer/rendering_method="forward_plus"
+
+[gui]
+theme/default_font_multichannel_signed_distance_field=true

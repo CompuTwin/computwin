@@ -1,0 +1,427 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "ec2.p5.48xlarge.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 8},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "ec2.p5e.48xlarge.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 8},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "ec2.p5en.48xlarge.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 8},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "ec2.p6-b200.48xlarge.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 8},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "ec2.p6-b300.48xlarge.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 8},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "ec2.p6e-gb200.36xlarge.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 4},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "azure.nd96isr_h100_v5.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Microsoft Learn, ND-H100-v5 series, VM size and accelerator tables",
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series",
+        "revision": "2026-09-25 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 8},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "ec2.7r13.v1",
+      "revision": "1",
+      "kind": "cpu",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "core_count": {
+          "value": {"literal": 96},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "ec2.sapphire.v1",
+      "revision": "1",
+      "kind": "cpu",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "core_count": {
+          "value": {"literal": 96},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "ec2.emerald.v1",
+      "revision": "1",
+      "kind": "cpu",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "core_count": {
+          "value": {"literal": 96},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "ec2.grace.v1",
+      "revision": "1",
+      "kind": "cpu",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "core_count": {
+          "value": {"literal": 144},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "azure.sapphire.v1",
+      "revision": "1",
+      "kind": "cpu",
+      "source": {
+        "title": "Microsoft Learn, ND-H100-v5 series, VM size and accelerator tables",
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series",
+        "revision": "2026-09-25 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "core_count": {
+          "value": {"literal": 96},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "ec2.h100.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 85899345920},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "ec2.h200.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 151397597184},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "ec2.b200.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 192199786496},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "ec2.b300.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"unknown": "EC2 lists 2148 GiB total and 8 x 268 GiB. The figures disagree."},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "ec2.gb200_gpu.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 198642237440},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "azure.h100.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Microsoft Learn, ND-H100-v5 series, VM size and accelerator tables",
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series",
+        "revision": "2026-09-25 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 80000000000},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "ec2.memory_2048.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 2199023255552},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "ec2.memory_4096.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 4398046511104},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "ec2.memory_960.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 1030792151040},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "azure.memory.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Microsoft Learn, ND-H100-v5 series, VM size and accelerator tables",
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series",
+        "revision": "2026-09-25 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 2040109465600},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "ec2.card.v1",
+      "revision": "1",
+      "kind": "nic",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "azure.cx7.v1",
+      "revision": "1",
+      "kind": "nic",
+      "source": {
+        "title": "Microsoft Learn, ND-H100-v5 series, VM size and accelerator tables",
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series",
+        "revision": "2026-09-25 (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "ec2.nvme_3800.v1",
+      "revision": "1",
+      "kind": "storage_device",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 3800000000000},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "ec2.nvme_7500.v1",
+      "revision": "1",
+      "kind": "storage_device",
+      "source": {
+        "title": "Amazon EC2 accelerated computing instances, performance, network and instance store tables",
+        "reference": "https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html",
+        "revision": "EC2 online instance specifications (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 7500000000000},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "azure.local.v1",
+      "revision": "1",
+      "kind": "storage_device",
+      "source": {
+        "title": "Microsoft Learn, ND-H100-v5 series, VM size and accelerator tables",
+        "reference": "https://learn.microsoft.com/en-us/azure/virtual-machines/nd-h100-v5-series",
+        "revision": "2026-09-25 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 1099511627776},
+          "unit": "bytes"
+        }
+      }
+    }
+  ]
+}

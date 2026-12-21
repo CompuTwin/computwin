@@ -1,0 +1,213 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "pathways": [],
+    "wiring_domains": [
+      {
+        "leg": "compute-to-leaf",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "hall",
+        "plane_assignment_scope": "hall",
+        "src": "DC/HALL/ROW_*/RACK_*/*.compute",
+        "dst": "DC/HALL/LEAF_ROW/LEAF_RACK_*/*.switch",
+        "src_port_range": null,
+        "dst_port_range": [
+          0,
+          35
+        ],
+        "src_mate_key_fn": "stdlib:clos/compute_to_leaf_planar",
+        "dst_mate_key_fn": "stdlib:clos/leaf_downlink_planar",
+        "planes": 2,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1
+        ],
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 1.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "leaf-to-spine",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "hall",
+        "src": "DC/HALL/LEAF_ROW/LEAF_RACK_*/*.switch",
+        "dst": "DC/HALL/PLANE_*/SPINE_ROW/SPINE_RACK_*/*.switch",
+        "src_port_range": [
+          36,
+          71
+        ],
+        "dst_port_range": [
+          0,
+          71
+        ],
+        "src_mate_key_fn": "stdlib:clos/planar_src",
+        "dst_mate_key_fn": "stdlib:clos/planar_dst",
+        "planes": 2,
+        "nics_per_plane": null,
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 15.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      }
+    ],
+    "compute_reachability_domains": [
+      {
+        "nic_indices": [
+          0,
+          1,
+          4,
+          5
+        ]
+      },
+      {
+        "nic_indices": [
+          2,
+          3,
+          6,
+          7
+        ]
+      }
+    ]
+  },
+  "nodes": {
+    "node_e96b972f0372": {},
+    "node_14d008204a04": {},
+    "node_d9da7ef2911e": {},
+    "node_434bd94c8e48": {},
+    "node_042b149d4ef8": {},
+    "node_565d5831ce25": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_5587d1c00532": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_480833295bcb": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.0,
+        0.0,
+        2.4
+      ]
+    },
+    "node_720cbe118b7f": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_550797e9da0d": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_f05a036b1ac1": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_bde6fff5936e": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_c550127f8d9c": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_e74789dd08ea": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_8b2ef674f51c": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_41386c7cccdd": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    }
+  }
+}

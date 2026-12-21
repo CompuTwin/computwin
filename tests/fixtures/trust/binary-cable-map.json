@@ -1,0 +1,219 @@
+{
+  "device_hardware_facts": {
+    "left": {
+      "specification_id": "example.server.v1",
+      "inventory_complete": false,
+      "source": {
+        "title": "Illustrative server",
+        "reference": "fixture",
+        "revision": "1"
+      }
+    },
+    "right": {
+      "specification_id": "example.server.v1",
+      "inventory_complete": false,
+      "source": {
+        "title": "Illustrative server",
+        "reference": "fixture",
+        "revision": "1"
+      }
+    }
+  },
+  "name": "fixed binary map fixture",
+  "groups": [],
+  "switches": [],
+  "computes": [
+    {
+      "name": "left",
+      "path": "left",
+      "num_nics": 1,
+      "ports": [
+        {
+          "index": 0,
+          "path": "left/nic0",
+          "direction": "Fabric"
+        }
+      ],
+      "num_nvlink_ports": 0,
+      "location": null,
+      "position_3d": null,
+      "part": null,
+      "height_u": 2
+    },
+    {
+      "name": "right",
+      "path": "right",
+      "num_nics": 1,
+      "ports": [
+        {
+          "index": 0,
+          "path": "right/nic0",
+          "direction": "Fabric"
+        }
+      ],
+      "num_nvlink_ports": 0,
+      "location": null,
+      "position_3d": null,
+      "part": null,
+      "height_u": 2
+    }
+  ],
+  "connections": [
+    {
+      "src_path": "left/nic0",
+      "dst_path": "right/nic0",
+      "strands": 2,
+      "length_nm": 1000000000,
+      "cable_name": "cable",
+      "segment_cable_ids": [
+        "cable"
+      ],
+      "bundle_name": null,
+      "medium": "fiber",
+      "mate_key": null
+    }
+  ],
+  "bundles": [],
+  "connectors": [
+    {
+      "authored_cable_id": "fixed-part-instance",
+      "id": "zeta",
+      "connector_type": "Mpo8",
+      "bind_port": "left/nic0",
+      "position": null,
+      "mate_key": "separate-mate-key",
+      "bundle_name": null,
+      "label": null,
+      "label_positions": null,
+      "length_m": 1.0,
+      "part": null,
+      "medium": "fiber"
+    },
+    {
+      "authored_cable_id": "fixed-part-instance",
+      "id": "alpha",
+      "connector_type": "Mpo8",
+      "bind_port": "right/nic0",
+      "position": null,
+      "mate_key": "separate-mate-key",
+      "bundle_name": null,
+      "label": null,
+      "label_positions": null,
+      "length_m": 1.0,
+      "part": null,
+      "medium": "fiber"
+    }
+  ],
+  "racks": [],
+  "panels": [],
+  "transceivers": [],
+  "graph_hierarchy": [
+    {
+      "local_id": "left",
+      "path": "left",
+      "parent_path": null,
+      "kind": "compute",
+      "sibling_order": 0,
+      "traversal_order": 0
+    },
+    {
+      "local_id": "right",
+      "path": "right",
+      "parent_path": null,
+      "kind": "compute",
+      "sibling_order": 1,
+      "traversal_order": 1
+    }
+  ],
+  "binary_cable_position_maps": {
+    "fixed-part-instance": {
+      "schema_version": 1,
+      "specification_id": "configured.test.cycle",
+      "specification_revision": "1",
+      "connector_a": "zeta",
+      "connector_b": "alpha",
+      "strands": [
+        {
+          "a": {
+            "terminal": "zeta",
+            "position": 0
+          },
+          "b": {
+            "terminal": "alpha",
+            "position": 1
+          }
+        },
+        {
+          "a": {
+            "terminal": "zeta",
+            "position": 1
+          },
+          "b": {
+            "terminal": "alpha",
+            "position": 2
+          }
+        },
+        {
+          "a": {
+            "terminal": "zeta",
+            "position": 2
+          },
+          "b": {
+            "terminal": "alpha",
+            "position": 0
+          }
+        },
+        {
+          "a": {
+            "terminal": "zeta",
+            "position": 3
+          },
+          "b": {
+            "terminal": "alpha",
+            "position": 3
+          }
+        },
+        {
+          "a": {
+            "terminal": "zeta",
+            "position": 4
+          },
+          "b": {
+            "terminal": "alpha",
+            "position": 5
+          }
+        },
+        {
+          "a": {
+            "terminal": "zeta",
+            "position": 5
+          },
+          "b": {
+            "terminal": "alpha",
+            "position": 6
+          }
+        },
+        {
+          "a": {
+            "terminal": "zeta",
+            "position": 6
+          },
+          "b": {
+            "terminal": "alpha",
+            "position": 4
+          }
+        },
+        {
+          "a": {
+            "terminal": "zeta",
+            "position": 7
+          },
+          "b": {
+            "terminal": "alpha",
+            "position": 7
+          }
+        }
+      ]
+    }
+  }
+}

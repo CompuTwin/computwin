@@ -1,0 +1,19 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "nvidia_dgx_superpod.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {},
+      "source": {
+        "title": "Configured original structure Plane identity; logical ordinal was not authored",
+        "reference": "examples/reference/nvidia/dgx-h100-superpod/dgx_superpod_h100.structure.yaml",
+        "revision": "sha256:7fd97eb210848ea0f8081f9dffc609e88848f3200ba2ce520756e9e4cbfc4b04"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

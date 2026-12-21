@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/memdev/v1/manifest.schema.json",
+  "title": "Application memdev.json manifest v1",
+  "type": "object",
+  "properties": {
+    "$schema": {"const": "https://computwin.invalid/contracts/memdev/v1/manifest.schema.json"},
+    "version": {"type": "integer", "const": 1},
+    "default_profile": {"$ref": "common.schema.json#/$defs/Identifier"},
+    "profiles": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {"$ref": "common.schema.json#/$defs/Identifier"},
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "machine": {"$ref": "common.schema.json#/$defs/RelativeFilePath"},
+          "roles": {
+            "type": "object",
+            "propertyNames": {"$ref": "common.schema.json#/$defs/Identifier"},
+            "additionalProperties": {"$ref": "https://computwin.invalid/contracts/development/v1/entity-ref.schema.json"}
+          }
+        },
+        "required": ["machine", "roles"],
+        "additionalProperties": false
+      }
+    },
+    "bindings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"$ref": "common.schema.json#/$defs/Identifier"},
+          "source": {
+            "type": "object",
+            "properties": {
+              "file": {"$ref": "common.schema.json#/$defs/RelativeFilePath"},
+              "language": {"$ref": "common.schema.json#/$defs/Identifier"},
+              "symbol": {"$ref": "common.schema.json#/$defs/Identifier"}
+            },
+            "required": ["file"],
+            "dependentRequired": {"symbol": ["language"], "language": ["symbol"]},
+            "additionalProperties": false
+          },
+          "intent": {"$ref": "common.schema.json#/$defs/IntentInput"}
+        },
+        "required": ["id", "source", "intent"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["version", "default_profile", "profiles"],
+  "additionalProperties": false
+}

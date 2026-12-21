@@ -1,0 +1,72 @@
+{
+  "source": "examples/designs/numa/design.v",
+  "snapshot": {
+    "fingerprint": "sha256:1f906f020d52c39822c2c65ba0fc3485300c16048471cbac3b48f2a45354b468"
+  },
+  "domains": [
+    {
+      "domain": "domain_a",
+      "socket": "socket_a",
+      "components": [
+        "cpu_a",
+        "memory_a"
+      ]
+    },
+    {
+      "domain": "domain_b",
+      "socket": "socket_a",
+      "components": [
+        "cpu_b",
+        "memory_b"
+      ]
+    },
+    {
+      "domain": "domain_c",
+      "socket": "socket_a",
+      "components": [
+        "cpu_c",
+        "memory_c"
+      ]
+    },
+    {
+      "domain": "domain_d",
+      "socket": "socket_a",
+      "components": [
+        "cpu_d",
+        "memory_d"
+      ]
+    },
+    {
+      "domain": "domain_e",
+      "socket": "socket_b",
+      "components": [
+        "cpu_e",
+        "memory_e"
+      ]
+    },
+    {
+      "domain": "domain_f",
+      "socket": "socket_b",
+      "components": [
+        "cpu_f",
+        "memory_f"
+      ]
+    },
+    {
+      "domain": "domain_g",
+      "socket": "socket_b",
+      "components": [
+        "cpu_g",
+        "memory_g"
+      ]
+    },
+    {
+      "domain": "domain_h",
+      "socket": "socket_b",
+      "components": [
+        "cpu_h",
+        "memory_h"
+      ]
+    }
+  ]
+}

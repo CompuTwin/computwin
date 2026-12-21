@@ -1,0 +1,157 @@
+{
+ "schema": "computwin.corpus-minimal/v1",
+ "rule": "A design whose structure repeats is never expanded flat at full size (owner, 2026-11-22). The corpus sweep runs every flat comparison of such a design on a minimal copy of the same structure, staged at test time from the original (crates/fabric-verilog/tests/corpus_checks/minimal.rs): each repeated module placed at least twice, so composition is exercised. `parameters` are written over design.json's, `replace` is a list of [old, new] text edits of design.v (each old matches once). The full design runs only the term track (the sweep's term_full check). No design file is duplicated. `external` holds the recipes of designs outside the repository (the esp32_cube copies, read-only, under F1_EXTERNAL_ROOT, default /tmp/f1-x, made with `git -C ~/scm/esp32_cube archive ce063f4 xiao-cluster/computwin nanodc | tar -x -C /tmp/f1-x`): `dir` is the design directory under that root. `drop_lines_containing` removes every line of design.v that contains one of the strings (a generated flat design that lists its placements); `manifest` names the design-*.json that becomes design.json; a recipe with neither is the identity: a design whose full size is already minimal (XIAO: 64 trays, 8 leaf racks and 2 spine racks, every module placed at least twice, a flat build of a few hundred instances).",
+ "variants": {
+  "examples/designs/hyperscale-200mw/design.v": {
+   "parameters": {
+    "ROWS": 2,
+    "RACKS": 3,
+    "LEAF_RACKS": 2,
+    "UPLINKS": 2,
+    "SPINES": 2
+   }
+  },
+  "examples/designs/hyperscale-200mw-structure/design.v": {
+   "parameters": {
+    "ROWS": 2,
+    "RACKS": 3,
+    "LEAF_RACKS": 2,
+    "UPLINKS": 2,
+    "SPINES": 2
+   }
+  },
+  "examples/designs/hyperscale-200mw-planar/design.v": {
+   "parameters": {
+    "ROWS": 2,
+    "RACKS": 3,
+    "LEAF_RACKS": 2,
+    "UPLINKS": 2,
+    "SPINES": 2
+   }
+  },
+  "examples/designs/hyperscale-200mw-planar-structure/design.v": {
+   "parameters": {
+    "ROWS": 2,
+    "RACKS": 3,
+    "LEAF_RACKS": 2,
+    "UPLINKS": 2,
+    "SPINES": 2
+   }
+  },
+  "examples/designs/cm2-hypercube/design.v": {
+   "parameters": {
+    "DIMENSIONS": 3
+   }
+  },
+  "examples/designs/showcase-colossus/design.v": {
+   "replace": [
+    [
+     ".HALLS(17),.LONG_HALLS(14),.ROWS(8),.RACKS(24),",
+     ".HALLS(4),.LONG_HALLS(2),.ROWS(2),.RACKS(4),"
+    ],
+    [
+     ".LONG_LAST(16),.SHORT_LAST(15),.NODES(8),.PLANES(8),",
+     ".LONG_LAST(3),.SHORT_LAST(2),.NODES(2),.PLANES(8),"
+    ],
+    [
+     ".SPINES(46),",
+     ".SPINES(2),"
+    ],
+    [
+     ".CORES(23),",
+     ".CORES(2),"
+    ]
+   ]
+  },
+  "examples/designs/showcase-blue-gene-l/design.v": {
+   "parameters": {
+    "D0": 4,
+    "D1": 4,
+    "D2": 8,
+    "RACKS_PER_ROW": 2
+   }
+  },
+  "examples/designs/showcase-aurora/design.v": {
+   "parameters": {
+    "COMPUTERS": 48,
+    "GROUPS": 3,
+    "SWITCHES": 4
+   }
+  },
+  "examples/designs/showcase-frontier/design.v": {
+   "parameters": {
+    "COMPUTERS": 48,
+    "GROUPS": 3,
+    "SWITCHES": 4
+   }
+  },
+  "examples/designs/showcase-el-capitan/design.v": {
+   "parameters": {
+    "COMPUTERS": 48,
+    "GROUPS": 3,
+    "SWITCHES": 4
+   }
+  },
+  "examples/designs/showcase-jaguar/design.v": {
+   "parameters": {
+    "D0": 4,
+    "D1": 6,
+    "D2": 12,
+    "ENDPOINTS": 260,
+    "RACKS_PER_ROW": 2
+   }
+  },
+  "examples/designs/showcase-fugaku/design.v": {
+   "parameters": {
+    "D0": 8,
+    "D1": 12,
+    "D2": 22,
+    "RACKS_PER_ROW": 2
+   }
+  },
+  "examples/designs/cm-2-subcube/design.v": {
+   "parameters": {
+    "DIMENSIONS": 3
+   }
+  },
+  "examples/designs/space-datacenter-2gw/design.v": {
+   "parameters": {
+    "COLUMNS": 8
+   }
+  },
+  "examples/designs/vera-rubin-nvl72/design.v": {
+   "parameters": {
+    "RACKS": 2
+   }
+  }
+ },
+ "external": {
+  "xiao-v2": {
+   "dir": "xiao-cluster/computwin",
+   "manifest": "design-v2.json"
+  },
+  "xiao-v1-pico": {
+   "dir": "xiao-cluster/computwin",
+   "manifest": "design-v1-pico.json"
+  },
+  "nanodc": {
+   "dir": "nanodc/computwin",
+   "drop_lines_containing": [
+    "sc2_io",
+    "sc3_io",
+    "sc4_io",
+    "sc5_io",
+    "sc6_io",
+    "sc7_io"
+   ]
+  },
+  "mark1-square": {
+   "dir": "mark1/computwin/square",
+   "note": "minimal as is: every repeated module is placed at least twice (m1_bmc 4, m1_cmod 8, m1_leaf 32, m1_node 64, m1_usbc 20), no parameter to shrink (RT-ARCH-1018)"
+  },
+  "mark1-row": {
+   "dir": "mark1/computwin/row",
+   "note": "as mark1-square; m1_bmc_noin and m1_bmc_noout are distinct types placed once each (RT-ARCH-1018)"
+  }
+ }
+}

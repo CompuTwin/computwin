@@ -1,0 +1,17 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "devices.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "specifications.json"
+  ],
+  "resource_budgets": {
+    "elaboration_seconds": 300
+  }
+}

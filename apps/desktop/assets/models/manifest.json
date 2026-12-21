@@ -1,0 +1,316 @@
+{
+  "assets": {
+    "gb200_compute_tray": {
+      "dimensions_m": {
+        "depth": 0.83,
+        "height": 0.04445,
+        "width": 0.4826
+      },
+      "file": "gb200_compute_tray.glb",
+      "illustrative_hardware": true,
+      "modeled_port_count": 8,
+      "placement": {
+        "dimension_basis": "19-inch 1RU; depth and small details illustrative",
+        "dimension_url": "https://www.opencompute.org/products/525/cheval-group-open-rack-v3-nvidia-mgx-rack-for-gb200-nvl72",
+        "elevation_basis": "published_48u_positions",
+        "elevation_url": "https://docs.nvidia.com/mission-control/docs/rack-bring-up-install/2.0.0/config-for-provisioning/manual-addition-gb200-rack-entries.html",
+        "hardware_family": "gb200",
+        "illustrative_hardware": true,
+        "label": "GB200 NVL72",
+        "modeled_port_count": 8,
+        "nvlink_generation": 5,
+        "rack_units": 1,
+        "reference_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html"
+      },
+      "sha256": "b5206ace364c8791d69684850da87b844dfaa108c122804aaac82eac777bd1e6",
+      "triangles": 1140
+    },
+    "gb200_nvlink_tray": {
+      "dimensions_m": {
+        "depth": 0.838,
+        "height": 0.04445,
+        "width": 0.4826
+      },
+      "file": "gb200_nvlink_tray.glb",
+      "illustrative_hardware": true,
+      "placement": {
+        "dimension_basis": "19-inch 1RU; depth and service details illustrative",
+        "dimension_url": "https://www.opencompute.org/products/525/cheval-group-open-rack-v3-nvidia-mgx-rack-for-gb200-nvl72",
+        "elevation_basis": "published_48u_positions",
+        "elevation_url": "https://docs.nvidia.com/mission-control/docs/rack-bring-up-install/2.0.0/config-for-provisioning/manual-addition-gb200-rack-entries.html",
+        "hardware_family": "gb200",
+        "illustrative_hardware": true,
+        "label": "GB200 NVL72",
+        "nvlink_generation": 5,
+        "rack_units": 1,
+        "reference_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html"
+      },
+      "sha256": "f81d3f24a275e2552abf5dadd3e0ed712953c01b1552c32ad5ead636c8daa7a2",
+      "triangles": 384
+    },
+    "gb300_compute_tray": {
+      "dimensions_m": {
+        "depth": 0.83,
+        "height": 0.04445,
+        "width": 0.4826
+      },
+      "file": "gb300_compute_tray.glb",
+      "illustrative_hardware": true,
+      "modeled_port_count": 7,
+      "placement": {
+        "dimension_basis": "19-inch 1RU; depth and small details illustrative",
+        "dimension_url": "https://www.opencompute.org/products/525/cheval-group-open-rack-v3-nvidia-mgx-rack-for-gb200-nvl72",
+        "elevation_basis": "published_48u_positions",
+        "elevation_url": "https://docs.nvidia.com/mission-control/docs/rack-bring-up-install/2.0.0/config-for-provisioning/manual-addition-gb200-rack-entries.html",
+        "hardware_family": "gb300",
+        "illustrative_hardware": true,
+        "label": "GB300 NVL72",
+        "modeled_port_count": 7,
+        "nvlink_generation": 5,
+        "rack_units": 1,
+        "reference_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html"
+      },
+      "sha256": "a00e2f4e09f5d782a0b562ac5fca298f1333b2d8523611c51801522906909ace",
+      "triangles": 1116
+    },
+    "gb300_nvlink_tray": {
+      "dimensions_m": {
+        "depth": 0.838,
+        "height": 0.04445,
+        "width": 0.4826
+      },
+      "file": "gb300_nvlink_tray.glb",
+      "illustrative_hardware": true,
+      "placement": {
+        "dimension_basis": "19-inch 1RU; depth and service details illustrative",
+        "dimension_url": "https://www.opencompute.org/products/525/cheval-group-open-rack-v3-nvidia-mgx-rack-for-gb200-nvl72",
+        "elevation_basis": "published_48u_positions",
+        "elevation_url": "https://docs.nvidia.com/mission-control/docs/rack-bring-up-install/2.0.0/config-for-provisioning/manual-addition-gb200-rack-entries.html",
+        "hardware_family": "gb300",
+        "illustrative_hardware": true,
+        "label": "GB300 NVL72",
+        "nvlink_generation": 5,
+        "rack_units": 1,
+        "reference_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html"
+      },
+      "sha256": "b47ba4af3a744085a091f52045b6b9abe0b1b5e041a10f7bf25812dd0b72052f",
+      "triangles": 132
+    },
+    "gpu_server_4u": {
+      "dimensions_m": {
+        "depth": 0.8,
+        "height": 0.1778,
+        "width": 0.4826
+      },
+      "file": "gpu_server_4u.glb",
+      "illustrative_hardware": true,
+      "placement": {
+        "illustrative_accelerator_indicators": 8,
+        "illustrative_hardware": true,
+        "rack_units": 4
+      },
+      "sha256": "c0a253f8fb42025e283c7a44c5a29d7189a8539e9e667b8749c160ef0a6413e5",
+      "triangles": 5516
+    },
+    "rack_cabinet": {
+      "dimensions_m": {
+        "depth": 1.1,
+        "height": 2.1,
+        "width": 0.6
+      },
+      "file": "rack_cabinet.glb",
+      "illustrative_hardware": true,
+      "placement": {
+        "clear_width_m": 0.45,
+        "device_front_z_m": 0.4705,
+        "first_unit_base_m": 0.155,
+        "illustrative_hardware": true,
+        "open_front": true,
+        "rack_units": 42,
+        "unit_height_m": 0.04445
+      },
+      "sha256": "8f32844a5a0cf5bd39a4ffe83996ecef3c7b0c99e29313055e20cd6c0a0c5977",
+      "triangles": 11712
+    },
+    "rack_gb200_nvl72": {
+      "dimensions_m": {
+        "depth": 1.2,
+        "height": 2.236,
+        "width": 0.6
+      },
+      "file": "rack_gb200_nvl72.glb",
+      "illustrative_hardware": true,
+      "placement": {
+        "dimension_basis": "MGX review envelope; verify the installed OEM enclosure",
+        "dimension_url": "https://www.opencompute.org/products/525/cheval-group-open-rack-v3-nvidia-mgx-rack-for-gb200-nvl72",
+        "elevation_basis": "published_48u_positions",
+        "elevation_url": "https://docs.nvidia.com/mission-control/docs/rack-bring-up-install/2.0.0/config-for-provisioning/manual-addition-gb200-rack-entries.html",
+        "hardware_family": "gb200",
+        "illustrative_hardware": true,
+        "label": "GB200 NVL72",
+        "nvlink_generation": 5,
+        "open_front": true,
+        "rack_units": 48,
+        "reference_compute_trays": 18,
+        "reference_management_switches": 2,
+        "reference_nvlink_trays": 9,
+        "reference_population_only": true,
+        "reference_power_shelves": 8,
+        "reference_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+        "support_population_verified": true
+      },
+      "sha256": "0962e5c3148f2fc0a50b576a916e47c2cf34440482ad6d39440446d34ed97eb1",
+      "triangles": 37136
+    },
+    "rack_gb300_nvl72": {
+      "dimensions_m": {
+        "depth": 1.2,
+        "height": 2.236,
+        "width": 0.6
+      },
+      "file": "rack_gb300_nvl72.glb",
+      "illustrative_hardware": true,
+      "placement": {
+        "dimension_basis": "MGX review envelope; verify the installed OEM enclosure",
+        "dimension_url": "https://www.opencompute.org/products/525/cheval-group-open-rack-v3-nvidia-mgx-rack-for-gb200-nvl72",
+        "elevation_basis": "published_48u_positions",
+        "elevation_url": "https://docs.nvidia.com/mission-control/docs/rack-bring-up-install/2.0.0/config-for-provisioning/manual-addition-gb200-rack-entries.html",
+        "hardware_family": "gb300",
+        "illustrative_hardware": true,
+        "label": "GB300 NVL72",
+        "nvlink_generation": 5,
+        "open_front": true,
+        "rack_units": 48,
+        "reference_compute_trays": 18,
+        "reference_management_switches": 2,
+        "reference_nvlink_trays": 9,
+        "reference_population_only": true,
+        "reference_power_shelves": 8,
+        "reference_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+        "support_population_verified": true
+      },
+      "sha256": "af7cba2db1e321d80e8c66c1686e33c8070fd3df285a4f64dfcc1b705b3d54b2",
+      "triangles": 34436
+    },
+    "rack_vera_rubin_nvl72": {
+      "dimensions_m": {
+        "depth": 1.2,
+        "height": 2.236,
+        "width": 0.6
+      },
+      "file": "rack_vera_rubin_nvl72.glb",
+      "illustrative_hardware": true,
+      "placement": {
+        "dimension_basis": "MGX review envelope; verify the installed OEM enclosure",
+        "dimension_url": "https://www.opencompute.org/products/525/cheval-group-open-rack-v3-nvidia-mgx-rack-for-gb200-nvl72",
+        "elevation_basis": "diagram_proportions_not_verified_ru_positions",
+        "elevation_url": "https://developer.nvidia.com/blog/?p=113993",
+        "hardware_family": "vera_rubin",
+        "illustrative_hardware": true,
+        "label": "Vera Rubin NVL72",
+        "nvlink_generation": 6,
+        "open_front": true,
+        "rack_units": 48,
+        "reference_compute_trays": 18,
+        "reference_management_switches": 2,
+        "reference_nvlink_trays": 9,
+        "reference_population_only": true,
+        "reference_power_shelves": 8,
+        "reference_url": "https://developer.nvidia.com/blog/?p=113993",
+        "support_population_verified": false
+      },
+      "sha256": "7c9bcf26ee86752c452d0f4313a9efb391cce7d6069fd14be8a6118c63ba1758",
+      "triangles": 28292
+    },
+    "server_2u": {
+      "dimensions_m": {
+        "depth": 0.65,
+        "height": 0.0889,
+        "width": 0.4826
+      },
+      "file": "server_2u.glb",
+      "illustrative_hardware": true,
+      "placement": {
+        "illustrative_drive_bays": 16,
+        "illustrative_hardware": true,
+        "rack_units": 2
+      },
+      "sha256": "1d32181ff8eea6f79c4da35cab1db8202e2d01bcf67736b4c7652f0ae98ede32",
+      "triangles": 7964
+    },
+    "switch_1u": {
+      "dimensions_m": {
+        "depth": 0.46,
+        "height": 0.04445,
+        "width": 0.4826
+      },
+      "file": "switch_1u.glb",
+      "illustrative_hardware": true,
+      "modeled_port_count": 32,
+      "placement": {
+        "illustrative_hardware": true,
+        "modeled_port_count": 32,
+        "rack_units": 1
+      },
+      "sha256": "e77811df402e4d115e6b5a7772576f2618fe97cc830e12e9790f8a98b9f7b03e",
+      "triangles": 6888
+    },
+    "vera_rubin_compute_tray": {
+      "dimensions_m": {
+        "depth": 0.83,
+        "height": 0.04445,
+        "width": 0.4826
+      },
+      "file": "vera_rubin_compute_tray.glb",
+      "illustrative_hardware": true,
+      "modeled_port_count": 10,
+      "placement": {
+        "dimension_basis": "19-inch 1RU; depth and small details illustrative",
+        "dimension_url": "https://www.opencompute.org/products/525/cheval-group-open-rack-v3-nvidia-mgx-rack-for-gb200-nvl72",
+        "elevation_basis": "diagram_proportions_not_verified_ru_positions",
+        "elevation_url": "https://developer.nvidia.com/blog/?p=113993",
+        "hardware_family": "vera_rubin",
+        "illustrative_hardware": true,
+        "label": "Vera Rubin NVL72",
+        "modeled_port_count": 10,
+        "nvlink_generation": 6,
+        "rack_units": 1,
+        "reference_url": "https://developer.nvidia.com/blog/?p=113993"
+      },
+      "sha256": "6c631ee5fe60ec13809d42efeadb6bfd5f1cb03367c8b4d97deb851eb436bc6f",
+      "triangles": 960
+    },
+    "vera_rubin_nvlink_tray": {
+      "dimensions_m": {
+        "depth": 0.838,
+        "height": 0.04445,
+        "width": 0.4826
+      },
+      "file": "vera_rubin_nvlink_tray.glb",
+      "illustrative_hardware": true,
+      "placement": {
+        "dimension_basis": "19-inch 1RU; depth and service details illustrative",
+        "dimension_url": "https://www.opencompute.org/products/525/cheval-group-open-rack-v3-nvidia-mgx-rack-for-gb200-nvl72",
+        "elevation_basis": "diagram_proportions_not_verified_ru_positions",
+        "elevation_url": "https://developer.nvidia.com/blog/?p=113993",
+        "hardware_family": "vera_rubin",
+        "illustrative_hardware": true,
+        "label": "Vera Rubin NVL72",
+        "nvlink_generation": 6,
+        "rack_units": 1,
+        "reference_url": "https://developer.nvidia.com/blog/?p=113993"
+      },
+      "sha256": "39f97c12bf75fdf5101b1bb40fc4d156f06bc8da555e233b1d317fa2a85c3730",
+      "triangles": 168
+    }
+  },
+  "blender_version": "5.2.2 LTS",
+  "front_axis": "+Z",
+  "generator_version": 1,
+  "license": "Apache-2.0",
+  "origin": "bottom center",
+  "provenance": "Original geometry and materials generated by graphics/blender/generate_assets.py",
+  "schema_version": 1,
+  "units": "meters",
+  "up_axis": "+Y"
+}

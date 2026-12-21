@@ -1,0 +1,32 @@
+(pcb st-board.dsn
+  (parser (string_quote ") (space_in_quoted_tokens on) (host_cad "KiCad's Pcbnew"))
+  (resolution um 10)
+  (unit um)
+  (structure
+    (layer F.Cu (type signal))
+    (layer B.Cu (type signal))
+  )
+  (placement
+    (component PKG (place U1 1000 -1000 front 0))
+    (component CAP (place C1 6000 -2000 front 0))
+    (component CAGE (place J1 11000 -2000 front 0))
+  )
+  (library
+    (image PKG (pin Rect B2 0 0) (pin Rect B1 0 -2000))
+    (image CAP (pin Rect f0 -500 1000) (pin Rect f1 -500 -1000) (pin Rect b0 500 1000) (pin Rect b1 500 -1000))
+    (image CAGE (pin Rect host_tx 0 1000) (pin Rect host_rx 0 -1000))
+    (padstack Rect (shape (rect F.Cu -250 -300 250 300)) (attach off))
+  )
+  (network
+    (net TX_PKG_CAP (pins U1-B2 C1-f0))
+    (net RX_PKG_CAP (pins U1-B1 C1-f1))
+    (net TX_CAP_CAGE (pins C1-b0 J1-host_tx))
+    (net RX_CAP_CAGE (pins C1-b1 J1-host_rx))
+  )
+  (wiring
+    (wire (path F.Cu 200  1000 -1000  5500 -1000)(net TX_PKG_CAP)(type normal))
+    (wire (path F.Cu 200  1000 -3000  5500 -3000)(net RX_PKG_CAP)(type normal))
+    (wire (path F.Cu 200  6500 -1000  11000 -1000)(net TX_CAP_CAGE)(type normal))
+    (wire (path F.Cu 200  6500 -3000  11000 -3000)(net RX_CAP_CAGE)(type normal))
+  )
+)

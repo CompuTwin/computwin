@@ -1,0 +1,158 @@
+{
+  "schema": "computwin.scale-claims/v1",
+  "ticket": "RT-ARCH-051",
+  "rule": "Rows are maintained by hand; no test reads this catalog. scripts/scale_profile.py --gate reads its contractual rows. A claim is contractual only while it names a versioned profile in docs/performance/profiles/; no current claim does (coordinator-delegated decision 2026-10-19, RT-ARCH-051). promotion_profile names the profile that must pass before an aspirational claim may be promoted; it confers no authority. A fixture-cardinality row binds every standalone number in its quote to an assert_eq! literal of its evidence test, or to a rounded entry whose text is the asserted exact count rounded half-up to its significant figures (RT-ARCH-328). A historical row records a past measurement and carries no evidence.",
+  "claims": [
+    {
+      "file": "docs/VISION.md",
+      "quote": "CompuTwin's checked-in AI-pod fixture models 252 compute trays across 14 racks, or 1,008 GPUs.",
+      "classification": "fixture-cardinality",
+      "evidence": "crates/fabric-engine/tests/public_fixture_cardinality.rs::gb200_ai_pod_960kw_public_cardinality",
+      "literals": [
+        "252",
+        "14",
+        "1_008"
+      ]
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "expands to 1.11 million GPUs and millions of connections",
+      "classification": "fixture-cardinality",
+      "evidence": "crates/fabric-engine/tests/public_fixture_cardinality.rs::named_2gw_public_cardinality",
+      "rounded": [
+        {
+          "text": "1.11 million",
+          "literal": "1_105_920",
+          "significant_figures": 3
+        }
+      ]
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "Its 97,222,656 GraphIR edges were measured on the retired intent pipeline (2026-10)",
+      "classification": "historical"
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "Billion-edge operation remains a future engine target.",
+      "classification": "aspirational",
+      "promotion_profile": "named-2gw-v1"
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "billion-edge and bounded-load targets require profile-specific executable performance evidence",
+      "classification": "aspirational"
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "Response time is measured per frozen graph and query profile; “milliseconds” is not a scale-independent whole-pipeline claim.",
+      "classification": "aspirational"
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "| GB200 NVL72 AI Pod | 252 compute trays, 1,008 GPUs; `960kw` is name-only |",
+      "classification": "fixture-cardinality",
+      "evidence": "crates/fabric-engine/tests/public_fixture_cardinality.rs::gb200_ai_pod_960kw_public_cardinality",
+      "literals": [
+        "252",
+        "1_008"
+      ]
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "| GB200 Aria 800G demo | 144 trays, 576 GPUs |",
+      "classification": "fixture-cardinality",
+      "evidence": "crates/fabric-engine/tests/public_fixture_cardinality.rs::gb200_aria_800g_public_cardinality",
+      "literals": [
+        "144",
+        "576"
+      ]
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "| DGX H100 SuperPOD | 256 GPUs | 15,872 GraphIR edges |",
+      "classification": "fixture-cardinality",
+      "evidence": "crates/fabric-engine/tests/public_fixture_cardinality.rs::dgx_h100_superpod_public_cardinality",
+      "literals": [
+        "256",
+        "15_872"
+      ]
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "| Named 200MW single-hall fixture | 1,408 endpoints, 101,376 GPUs;",
+      "classification": "fixture-cardinality",
+      "evidence": "crates/fabric-engine/tests/public_fixture_cardinality.rs::named_200mw_public_cardinality",
+      "literals": [
+        "1_408",
+        "101_376"
+      ]
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "| Power-capped 200MW sibling | About 11.6K GPUs |",
+      "classification": "fixture-cardinality",
+      "evidence": "crates/fabric-engine/tests/public_fixture_cardinality.rs::power_capped_200mw_public_cardinality",
+      "rounded": [
+        {
+          "text": "11.6K",
+          "literal": "11_584",
+          "significant_figures": 3
+        }
+      ]
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "| Named 2GW-scale synthetic fixture | 1.11M GPUs, 192 halls;",
+      "classification": "fixture-cardinality",
+      "evidence": "crates/fabric-engine/tests/public_fixture_cardinality.rs::named_2gw_public_cardinality",
+      "literals": [
+        "192"
+      ],
+      "rounded": [
+        {
+          "text": "1.11M",
+          "literal": "1_105_920",
+          "significant_figures": 3
+        }
+      ]
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "97,222,656 GraphIR edges measured on the retired intent pipeline (2026-10)",
+      "classification": "historical"
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "The long-term graph-engine target is billion-edge operation with bounded, memory-mapped loading. It is not a current 32 GB/sub-second-regardless-of-size claim.",
+      "classification": "aspirational",
+      "promotion_profile": "named-2gw-v1"
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "The latest retained isolated measurement of the named 2GW-scale synthetic fixture, recorded before the NVLink-incidence correction in [RT-ARCH-051](tickets/051-make-scale-claims-executable.md), took 1,435.109 seconds and about 85.8 GiB maximum RSS on its pinned input and hardware.",
+      "classification": "historical"
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "Millions of design evaluations per hour is a future target, not a current measured claim.",
+      "classification": "aspirational"
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "The number of variants per hour must be measured per frozen profile; sub-second whole-pipeline and thousands-per-hour claims are not established for large designs.",
+      "classification": "aspirational"
+    },
+    {
+      "file": "docs/VISION.md",
+      "quote": "A single GB200 NVL72 rack has 72 GPUs and 9 switch trays containing 18 NVSwitch ASICs",
+      "classification": "fixture-cardinality",
+      "evidence": "crates/fabric-engine/tests/public_fixture_cardinality.rs::single_gb200_nvl72_rack_public_cardinality",
+      "literals": [
+        "72",
+        "9",
+        "18"
+      ]
+    }
+  ]
+}

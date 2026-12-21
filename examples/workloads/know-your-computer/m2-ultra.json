@@ -1,0 +1,33 @@
+{
+  "observed": "2026-12-21T17:10:18+00:00",
+  "os": "26.6.2",
+  "build": "25G83",
+  "model": "Mac14,14",
+  "chip": "Apple M2 Ultra",
+  "gpu_cores": 76,
+  "physicalcpu": 24,
+  "logicalcpu": 24,
+  "memsize": 206158430208,
+  "pagesize": 16384,
+  "cachelinesize": 128,
+  "perflevels": [
+    {
+      "name": "Performance",
+      "physicalcpu": 16,
+      "logicalcpu": 16,
+      "l1icachesize": 196608,
+      "l1dcachesize": 131072,
+      "l2cachesize": 16777216,
+      "cpusperl2": 4
+    },
+    {
+      "name": "Efficiency",
+      "physicalcpu": 8,
+      "logicalcpu": 8,
+      "l1icachesize": 131072,
+      "l1dcachesize": 65536,
+      "l2cachesize": 4194304,
+      "cpusperl2": 4
+    }
+  ]
+}

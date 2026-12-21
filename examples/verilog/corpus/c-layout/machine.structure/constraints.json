@@ -1,0 +1,31 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {},
+  "nodes": {
+    "node_e29fdcc5c034": {},
+    "node_f04f99fcac5e": {},
+    "node_826cef5f417c": {},
+    "node_4dbdb1ce2ab2": {},
+    "node_6c167b68db12": {
+      "position": [
+        0,
+        0,
+        0
+      ]
+    },
+    "node_30ef3e71377b": {
+      "position": [
+        2,
+        0,
+        0
+      ]
+    },
+    "node_6d2cc1d58be6": {
+      "position": [
+        1,
+        0,
+        2
+      ]
+    }
+  }
+}

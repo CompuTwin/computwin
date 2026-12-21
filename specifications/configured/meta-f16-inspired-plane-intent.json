@@ -1,0 +1,23 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.meta_f16.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "parameter": "PLANE_ORDINAL"
+          },
+          "unit": "ordinal"
+        }
+      },
+      "source": {
+        "title": "Configured non-authoritative F16-inspired sketch; not a vendor hardware specification",
+        "reference": "examples/inspired/meta_f16.intent.yaml",
+        "revision": "sha256:1df28037aa4f872aae1c555af20bf3007a248e948fb1833bce18c95bd89d4b60"
+      }
+    }
+  ]
+}

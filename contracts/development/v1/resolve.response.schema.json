@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/resolve.response.schema.json",
+  "title": "computwin_resolve_machine structured result",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "status": {
+          "const": "ok"
+        },
+        "snapshot": {
+          "$ref": "common.schema.json#/$defs/SnapshotRefOutput"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/Source"
+        },
+        "engine": {
+          "$ref": "common.schema.json#/$defs/EngineIdentity"
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "decode": {
+              "const": "passed"
+            },
+            "identities": {
+              "const": "passed"
+            },
+            "full_report": {
+              "const": "not_run"
+            }
+          },
+          "required": [
+            "decode",
+            "identities",
+            "full_report"
+          ],
+          "additionalProperties": true
+        },
+        "authority": {
+          "type": "object",
+          "properties": {
+            "policy": {
+              "const": "diagnostic_review"
+            },
+            "evidence_level": {
+              "const": "diagnostic_only"
+            },
+            "policy_satisfied": {
+              "const": true
+            }
+          },
+          "required": [
+            "policy",
+            "evidence_level"
+          ],
+          "additionalProperties": true
+        },
+        "coverage": {
+          "$ref": "common.schema.json#/$defs/Coverage"
+        },
+        "summary": {
+          "type": "object",
+          "properties": {
+            "devices": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "internal_components": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            }
+          },
+          "required": [
+            "devices",
+            "internal_components"
+          ],
+          "additionalProperties": true
+        },
+        "dependencies": {
+          "type": "object",
+          "properties": {
+            "count": {
+              "$ref": "common.schema.json#/$defs/SafeCount",
+              "minimum": 1
+            },
+            "query_tool": {
+              "const": "computwin_list_dependencies"
+            }
+          },
+          "required": [
+            "count",
+            "query_tool"
+          ],
+          "additionalProperties": true
+        },
+        "error": false
+      },
+      "required": [
+        "contract_version",
+        "status",
+        "snapshot",
+        "source",
+        "engine",
+        "validation",
+        "authority",
+        "coverage",
+        "summary",
+        "dependencies"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "$ref": "common.schema.json#/$defs/ErrorResult"
+    }
+  ]
+}

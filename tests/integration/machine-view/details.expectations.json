@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "group": "Internal components",
+      "entity": {"kind": "internal_component", "owner_path": "rack/servers[0]/host", "component_id": "hardware/sockets[0]/socket/dimms[0]/dimm"},
+      "source_selector": {"collection": "term.internal_topology.instances", "path": "rack/servers[0]/host"},
+      "properties": {"capacity_bytes": {"state": "known", "value": "8589934592"}, "capacity_bytes_per_second": {"state": "unknown", "reason": "not_modeled"}, "component_kind": {"state": "known", "value": "memory_module"}}
+    },
+    {
+      "group": "Internal components",
+      "entity": {"kind": "internal_component", "owner_path": "rack/servers[1]/host", "component_id": "hardware/sockets[0]/socket/dimms[0]/dimm"},
+      "source_selector": {"collection": "term.internal_topology.instances", "path": "rack/servers[1]/host"},
+      "properties": {"capacity_bytes": {"state": "known", "value": "8589934592"}, "capacity_bytes_per_second": {"state": "unknown", "reason": "not_modeled"}, "component_kind": {"state": "known", "value": "memory_module"}}
+    },
+    {
+      "group": "Internal components",
+      "entity": {"kind": "internal_component", "owner_path": "rack/servers[0]/host", "component_id": "hardware/sockets[0]/socket/nic"},
+      "source_selector": {"collection": "term.internal_topology.instances", "path": "rack/servers[0]/host"},
+      "properties": {"capacity_bytes": {"state": "unknown", "reason": "not_modeled"}, "pcie_generation": {"state": "known", "value": 4}, "pcie_lanes": {"state": "known", "value": 8}}
+    },
+    {
+      "group": "Devices",
+      "entity": {"kind": "device", "path": "rack/servers[0]/host"},
+      "source_selector": {"collection": "term.computes", "path": "rack/servers[0]/host"},
+      "properties": {"node_kind": {"state": "known", "value": "compute"}, "rack_id": {"state": "known", "value": "rack"}, "capacity_bytes": {"state": "unknown", "reason": "not_modeled"}}
+    }
+  ]
+}

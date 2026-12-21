@@ -1,0 +1,17 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../../../libraries/devices/nvidia_dgx_superpod.v",
+    "../../../libraries/topologies/nvidia_dgx_superpod_fabric.v"
+  ],
+  "specifications": [
+    "../../../specifications/configured/nvidia-dgx-h100-superpod.json",
+    "../../../specifications/configured/nvidia-dgx-h100-superpod-plane-intent.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {}
+}

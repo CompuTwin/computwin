@@ -1,0 +1,17 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.8",
+  "Category": "Visualization",
+  "Description": "Native CompuTwin viewer for the local model service",
+  "Modules": [
+    { "Name": "CompuTwinViewer", "Type": "Runtime", "LoadingPhase": "Default" }
+  ],
+  "DisableEnginePluginsByDefault": true,
+  "Plugins": [
+    { "Name": "ACLPlugin", "Enabled": true },
+    { "Name": "InterchangeAssets", "Enabled": true },
+    { "Name": "Interchange", "Enabled": true },
+    { "Name": "InterchangeEditor", "Enabled": true, "TargetAllowList": ["Editor"] },
+    { "Name": "PythonScriptPlugin", "Enabled": true, "TargetAllowList": ["Editor"] }
+  ]
+}

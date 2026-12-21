@@ -1,0 +1,41 @@
+{
+  "format": "computwin.inventory.v1",
+  "source": "lab",
+  "hosts": [
+    {
+      "id": "host1",
+      "name": "host1",
+      "provenance": "Synthetic host inventory"
+    },
+    {
+      "id": "host2",
+      "name": "host2",
+      "provenance": "Synthetic host inventory"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "host1-eth0",
+      "host": "host1",
+      "name": "eth0",
+      "protocol": "ethernet",
+      "subnet": "192.0.2.0/24",
+      "supported_bps": [
+        100000000000
+      ],
+      "provenance": "Synthetic NIC capability report"
+    },
+    {
+      "id": "host2-eth0",
+      "host": "host2",
+      "name": "eth0",
+      "protocol": "ethernet",
+      "subnet": "192.0.2.0/24",
+      "supported_bps": [
+        100000000000
+      ],
+      "provenance": "Synthetic NIC capability report"
+    }
+  ],
+  "cables": []
+}

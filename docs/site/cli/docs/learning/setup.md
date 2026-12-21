@@ -1,0 +1,69 @@
+# Set up the CLI
+
+Use the CLI, examples and Python client from one revision. These steps assume
+a [CompuTwin checkout](https://github.com/CompuTwin/computwin) on Linux x86-64
+or macOS arm64. Open a terminal at the repository root. Run the commands in
+the same shell so the tools stay on `PATH`.
+
+## Build the current CLI
+
+The checkout pins Rust in `rust-toolchain.toml`. Use rustup to select it.
+The CLI embeds Yosys and Tcl. The first build needs network access to
+download dependencies and verified sources, plus these local tools.
+
+- A C++20 compiler, Make, Clang and libclang, Z3 development files and `curl`.
+- CMake 3.28+, Ninja, bison 3.6+ and upstream flex 2.6+. On macOS put upstream
+  flex and bison ahead of the system versions. See the
+  [toolchain notes](https://github.com/CompuTwin/computwin/blob/main/tools/verilog/README.md)
+  for tested versions.
+- Python 3.12 or later as `python3` for the example client and tool setup.
+
+```sh
+rustup show active-toolchain
+cargo build --locked -p fabric-cli --bin computwin
+export PATH="${CARGO_TARGET_DIR:-$PWD/target}/debug:$PATH"
+command -v computwin
+computwin target --help
+```
+
+Check that the printed path names the binary you just built. If you already
+have a compatible saved model, you can now [query it with your coding agent](coding-agent.md#use-your-own-target).
+You can leave the hardware design sources and authoring tools on the machine
+that produced the model.
+
+## Run the examples
+
+The CLI can build the starter designs with its embedded tools. Leave
+`COMPUTWIN_YOSYS` unset to use the embedded fallback for Verilog elaboration.
+The examples use the Python client directly from this checkout.
+
+- [Write code with your agent](coding-agent.md) using the connections in a saved target.
+- [Build and inspect a system](getting-started.md) starting with a small fabric.
+
+## Run native development checks
+
+The repository's HDL checks also require a separate pinned toolchain.
+The installer downloads verified sources and compiles Yosys. Use a fresh
+directory or point `PATH` at a matching installation and run only the check.
+
+```sh
+python3 --version
+tools_dir=$(mktemp -d /tmp/computwin-tools.XXXXXX)
+python3 tools/verilog/install.py --output "$tools_dir/hdl"
+export PATH="$tools_dir/hdl/bin:$PATH"
+python3 tools/verilog/check_toolchain.py
+```
+
+The check prints a JSON record with the selected platform, tool directory and
+Yosys version. The temporary installation lasts until that directory is
+removed. In a new terminal, restore both `PATH` entries. If an agent opens its
+own shell, give it the absolute CLI path from `command -v computwin`.
+
+## If the manifest is rejected
+
+An `unsupported design manifest format` error often means the executable and
+design come from different revisions. Check `command -v computwin` and rebuild
+from this checkout. Keep format identifiers intact. For a historical
+[prerelease](https://github.com/CompuTwin/computwin/blob/main/docs/install.md#development-prereleases-from-github-releases),
+use the examples inside its own `share/computwin` directory. Older packages
+can produce a different saved model format.

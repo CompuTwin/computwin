@@ -1,0 +1,443 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "pathways": [],
+    "wiring_domains": [
+      {
+        "leg": "compute-to-leaf",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "hall",
+        "plane_assignment_scope": "hall",
+        "src": "DC/HALL/ROW_*/RACK_*/*.compute",
+        "dst": "DC/HALL/LEAF_ROW_*/LEAF_PLANE_*/LEAF_RACK_*/*.switch",
+        "src_port_range": null,
+        "dst_port_range": [
+          0,
+          0
+        ],
+        "src_mate_key_fn": "stdlib:clos/compute_to_leaf_planar",
+        "dst_mate_key_fn": "stdlib:clos/leaf_downlink_planar_rackdiverse",
+        "planes": 8,
+        "nics_per_plane": null,
+        "nic_to_plane": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": [
+          "pp1",
+          "pp1"
+        ],
+        "patch_length_m": 1.0,
+        "trunk_length_m": 3.0,
+        "cable_length_m": null,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "full"
+      },
+      {
+        "leg": "leaf-to-spine",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "hall",
+        "src": "DC/HALL/LEAF_ROW_*/LEAF_PLANE_*/LEAF_RACK_*/*.switch",
+        "dst": "DC/HALL/PLANE_*/SPINE_ROW/SPINE_RACK_*/*.switch",
+        "src_port_range": [
+          1,
+          1
+        ],
+        "dst_port_range": [
+          0,
+          1
+        ],
+        "src_mate_key_fn": "stdlib:clos/planar_src",
+        "dst_mate_key_fn": "stdlib:clos/planar_dst",
+        "planes": 8,
+        "nics_per_plane": null,
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 6.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "full"
+      }
+    ],
+    "compute_reachability_domains": [
+      {
+        "nic_indices": [
+          0
+        ]
+      },
+      {
+        "nic_indices": [
+          1
+        ]
+      },
+      {
+        "nic_indices": [
+          2
+        ]
+      },
+      {
+        "nic_indices": [
+          3
+        ]
+      },
+      {
+        "nic_indices": [
+          4
+        ]
+      },
+      {
+        "nic_indices": [
+          5
+        ]
+      },
+      {
+        "nic_indices": [
+          6
+        ]
+      },
+      {
+        "nic_indices": [
+          7
+        ]
+      }
+    ]
+  },
+  "nodes": {
+    "node_2a257e8dc458": {},
+    "node_836fcbcce55f": {},
+    "node_e45401d08bfe": {},
+    "node_a89d37ff01d7": {},
+    "node_78cfc16f1643": {},
+    "node_463cc84829d7": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_1aed35268672": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_0b7179c0c08a": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.0,
+        0.0,
+        2.4
+      ]
+    },
+    "node_720cbe118b7f": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_a6d082e88c30": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_bc4dba9e0a11": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_1f59ebf716de": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_4491707b968f": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.6,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_13221f7905a1": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        1.2,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_6d3f8bafb1a2": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        1.7999999999999998,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_b21490fd534f": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_6dd02b557069": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_abe33046b7a9": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.6,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_cb1104da705c": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        1.2,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_2a91ff63381e": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        1.7999999999999998,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_8b2ef674f51c": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_41386c7cccdd": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_e74789dd08ea": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_f51884a4bb0f": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_691cb98280c4": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_fe2f5eb54df1": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_c8e8b2947b7a": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_f7cf12afc3e0": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_5bd374e39af3": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        14.399999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_4e70b2df9d20": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_f8269a201d6e": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        16.799999999999997
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_14e445dc6ba3": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_e1be83a314a9": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        19.2
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_4b367925ef8e": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_9b8efec90de2": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        21.599999999999998
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_a0b01d998cd5": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_547d22133fab": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        24.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    }
+  }
+}

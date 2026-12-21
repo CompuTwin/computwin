@@ -1,0 +1,12 @@
+{
+  "description": "Raw list-components argument bodies (without contract_version and snapshot, which each transport binds) that must decode identically on target one-shot, target session and MCP. Integral spellings of an integer are integers; fractions and duplicate keys are invalid.",
+  "cases": [
+    {"name": "integer", "arguments": "{\"page_size\":2}", "expect": {"status": "ok", "returned_count": 2}},
+    {"name": "integral-decimal", "arguments": "{\"page_size\":2.0}", "expect": {"status": "ok", "returned_count": 2}},
+    {"name": "integral-exponent", "arguments": "{\"page_size\":2e0}", "expect": {"status": "ok", "returned_count": 2}},
+    {"name": "integral-scaled-exponent", "arguments": "{\"page_size\":1e1}", "expect": {"status": "ok", "returned_count": 2}},
+    {"name": "fraction", "arguments": "{\"page_size\":2.5}", "expect": {"status": "error", "code": "INVALID_ARGUMENT"}},
+    {"name": "duplicate-page-size", "arguments": "{\"page_size\":1,\"page_size\":100}", "expect": {"status": "error", "code": "INVALID_ARGUMENT"}},
+    {"name": "duplicate-kinds", "arguments": "{\"kinds\":[\"device\"],\"kinds\":[\"panel\"]}", "expect": {"status": "error", "code": "INVALID_ARGUMENT"}}
+  ]
+}

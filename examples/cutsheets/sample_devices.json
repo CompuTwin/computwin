@@ -1,0 +1,85 @@
+{
+  "format": "computwin.cutsheet-devices/v1",
+  "switch_tiers": [
+    "leaf",
+    "spine"
+  ],
+  "devices": [
+    {
+      "name": "spine-01",
+      "type": "switch",
+      "tier": "spine",
+      "height_u": 1
+    },
+    {
+      "name": "spine-02",
+      "type": "switch",
+      "tier": "spine",
+      "height_u": 1
+    },
+    {
+      "name": "leaf-01",
+      "type": "switch",
+      "tier": "leaf",
+      "height_u": 1
+    },
+    {
+      "name": "leaf-02",
+      "type": "switch",
+      "tier": "leaf",
+      "height_u": 1
+    },
+    {
+      "name": "leaf-03",
+      "type": "switch",
+      "tier": "leaf",
+      "height_u": 1
+    },
+    {
+      "name": "leaf-04",
+      "type": "switch",
+      "tier": "leaf",
+      "height_u": 1
+    },
+    {
+      "name": "node-01",
+      "type": "compute",
+      "height_u": 2
+    },
+    {
+      "name": "node-02",
+      "type": "compute",
+      "height_u": 2
+    },
+    {
+      "name": "node-03",
+      "type": "compute",
+      "height_u": 2
+    },
+    {
+      "name": "node-04",
+      "type": "compute",
+      "height_u": 2
+    },
+    {
+      "name": "node-05",
+      "type": "compute",
+      "height_u": 2
+    },
+    {
+      "name": "node-06",
+      "type": "compute",
+      "height_u": 2
+    },
+    {
+      "name": "node-07",
+      "type": "compute",
+      "height_u": 2
+    },
+    {
+      "name": "node-08",
+      "type": "compute",
+      "height_u": 2
+    }
+  ]
+}

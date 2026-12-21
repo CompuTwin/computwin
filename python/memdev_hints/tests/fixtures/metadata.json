@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "cases": [
+    {"id":"workload-target","form":"workload","arguments":{"target":"worker"},"valid":true,"intent":{"target_role":"worker"}},
+    {"id":"workload-full","form":"workload","arguments":{"target":"worker","access":"sequential","objective":"throughput"},"valid":true,"intent":{"target_role":"worker","access":"sequential","objective":"throughput"}},
+    {"id":"workload-access-only","form":"workload","arguments":{"access":"random"},"valid":true,"intent":{"access":"random"}},
+    {"id":"workload-objective-only","form":"workload","arguments":{"objective":"latency"},"valid":true,"intent":{"objective":"latency"}},
+    {"id":"workload-unspecified","form":"workload","arguments":{"access":"unspecified","objective":"unspecified"},"valid":true,"intent":{"access":"unspecified","objective":"unspecified"}},
+    {"id":"workload-role-verbatim","form":"workload","arguments":{"target":" worker 😀 "},"valid":true,"intent":{"target_role":" worker 😀 "}},
+    {"id":"workload-empty","form":"workload","arguments":{},"valid":false,"error":"ValueError"},
+    {"id":"workload-empty-target","form":"workload","arguments":{"target":""},"valid":false,"error":"ValueError"},
+    {"id":"workload-blank-target","form":"workload","arguments":{"target":" \t\n"},"valid":false,"error":"ValueError"},
+    {"id":"workload-bom-only","form":"workload","arguments":{"target":"\ufeff"},"valid":false,"error":"ValueError"},
+    {"id":"workload-next-line-character","form":"workload","arguments":{"target":"\u0085"},"valid":true,"intent":{"target_role":"\u0085"}},
+    {"id":"workload-null-target","form":"workload","arguments":{"target":null},"valid":false,"error":"TypeError"},
+    {"id":"workload-numeric-target","form":"workload","arguments":{"target":1},"valid":false,"error":"TypeError"},
+    {"id":"workload-unknown-access","form":"workload","arguments":{"access":"Random"},"valid":false,"error":"ValueError"},
+    {"id":"workload-unknown-objective","form":"workload","arguments":{"objective":"energy"},"valid":false,"error":"ValueError"},
+    {"id":"workload-null-access","form":"workload","arguments":{"access":null},"valid":false,"error":"TypeError"},
+    {"id":"workload-boolean-objective","form":"workload","arguments":{"objective":false},"valid":false,"error":"TypeError"},
+    {"id":"workload-unknown-keyword","form":"workload","arguments":{"target":"worker","hard_requirement":true},"valid":false,"error":"TypeError"},
+    {"id":"memory-role","form":"prefer_memory","arguments":{"role":"host_memory"},"valid":true,"intent":{"memory_role":"host_memory"}},
+    {"id":"memory-role-verbatim","form":"prefer_memory","arguments":{"role":" mémoire 😀 "},"valid":true,"intent":{"memory_role":" mémoire 😀 "}},
+    {"id":"memory-control-identifier","form":"prefer_memory","arguments":{"role":"\u001c"},"valid":true,"intent":{"memory_role":"\u001c"}},
+    {"id":"memory-no-role","form":"prefer_memory","arguments":{},"valid":false,"error":"TypeError"},
+    {"id":"memory-empty-role","form":"prefer_memory","arguments":{"role":""},"valid":false,"error":"ValueError"},
+    {"id":"memory-unicode-whitespace","form":"prefer_memory","arguments":{"role":"\u1680\u2000\u2028\u2029\u3000\ufeff"},"valid":false,"error":"ValueError"},
+    {"id":"memory-null-role","form":"prefer_memory","arguments":{"role":null},"valid":false,"error":"TypeError"},
+    {"id":"memory-extra-keyword","form":"prefer_memory","arguments":{"role":"memory","capacity":10},"valid":false,"error":"TypeError"}
+  ],
+  "duplicates": [
+    {"id":"identical-targets","declarations":[{"target":"worker"},{"target":"worker"}],"effective":{"target_role":"worker"},"conflicts":[]},
+    {"id":"conflicting-targets","declarations":[{"target":"cpu","access":"random"},{"target":"gpu","objective":"latency"}],"effective":{"access":"random","objective":"latency"},"conflicts":["target_role"]},
+    {"id":"conflicting-access","declarations":[{"target":"worker","access":"random"},{"access":"sequential"}],"effective":{"target_role":"worker"},"conflicts":["access"]},
+    {"id":"unspecified-is-explicit","declarations":[{"objective":"unspecified"},{"objective":"throughput"}],"effective":{},"conflicts":["objective"]},
+    {"id":"complementary-hints","declarations":[{"target":"worker"},{"access":"sequential"},{"objective":"throughput"}],"effective":{"target_role":"worker","access":"sequential","objective":"throughput"},"conflicts":[]}
+  ]
+}

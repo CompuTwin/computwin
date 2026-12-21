@@ -1,0 +1,15 @@
+{
+  "description": "Hand-counted UTF-8/UTF-16 boundaries for one astral character, a combining mark, accented text and CRLF. SHA-256 independently computed from the fixture bytes with Python hashlib.",
+  "sha256": "sha256:f8796bb6ab4544c6527caf126b8ab8d928b9fc60b8399adb4c89177dbeabe90a",
+  "boundaries": [[0,0],[1,1],[2,2],[6,4],[7,5],[8,6],[10,7],[11,8],[12,9],[13,10],[14,11],[15,12],[16,13],[17,14],[19,15],[20,16],[21,17],[22,18]],
+  "points": [
+    {"offset":0,"utf16":{"row":0,"column":0},"utf8":{"row":0,"column":0}},
+    {"offset":4,"utf16":{"row":0,"column":4},"utf8":{"row":0,"column":6}},
+    {"offset":7,"utf16":{"row":0,"column":7},"utf8":{"row":0,"column":10}},
+    {"offset":8,"utf16":{"row":0,"column":8},"utf8":{"row":0,"column":11}},
+    {"offset":9,"utf16":{"row":1,"column":0},"utf8":{"row":1,"column":0}},
+    {"offset":15,"utf16":{"row":1,"column":6},"utf8":{"row":1,"column":7}},
+    {"offset":17,"utf16":{"row":1,"column":8},"utf8":{"row":1,"column":9}},
+    {"offset":18,"utf16":{"row":2,"column":0},"utf8":{"row":2,"column":0}}
+  ]
+}

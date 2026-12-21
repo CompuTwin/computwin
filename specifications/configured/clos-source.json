@@ -1,0 +1,6251 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.clos.source.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      }
+    },
+    {
+      "id": "configured.clos.source.hall.v1",
+      "revision": "1",
+      "kind": "hall",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      }
+    },
+    {
+      "id": "configured.clos.source.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      }
+    },
+    {
+      "id": "configured.clos.source.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {"logical_plane_ordinal": {"value": {"parameter": "PLANE_ORDINAL"}, "unit": "ordinal"}},
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      }
+    },
+    {
+      "id": "configured.clos.source.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23",
+              "p24",
+              "p25",
+              "p26",
+              "p27",
+              "p28",
+              "p29",
+              "p30",
+              "p31"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 2,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 3,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 4,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 5,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 6,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 7,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 8,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 9,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 10,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 11,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 12,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 13,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 14,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 15,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p16",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 16,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p17",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 17,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p18",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 18,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p19",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 19,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p20",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 20,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p21",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 21,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p22",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 22,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p23",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 23,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p24",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 24,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p25",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 25,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p26",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 26,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p27",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 27,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p28",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 28,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p29",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 29,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p30",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 30,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p31",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 31,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p1",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage2",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p2",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage3",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p3",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage4",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p4",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage5",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p5",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage6",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p6",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage7",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p7",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage8",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p8",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage9",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p9",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage10",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p10",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage11",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p11",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage12",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p12",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage13",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p13",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage14",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p14",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage15",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p15",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage16",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p16",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage17",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p17",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage18",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p18",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage19",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p19",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage20",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p20",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage21",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p21",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage22",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p22",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage23",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p23",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage24",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p24",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage25",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p25",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage26",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p26",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage27",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p27",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage28",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p28",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage29",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p29",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage30",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p30",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage31",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p31",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        }
+      ],
+      "switch_tier": "leaf",
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr2",
+          "partition": "cage2",
+          "port_index": 2,
+          "port_label": "3",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr3",
+          "partition": "cage3",
+          "port_index": 3,
+          "port_label": "4",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr4",
+          "partition": "cage4",
+          "port_index": 4,
+          "port_label": "5",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr5",
+          "partition": "cage5",
+          "port_index": 5,
+          "port_label": "6",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr6",
+          "partition": "cage6",
+          "port_index": 6,
+          "port_label": "7",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr7",
+          "partition": "cage7",
+          "port_index": 7,
+          "port_label": "8",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr8",
+          "partition": "cage8",
+          "port_index": 8,
+          "port_label": "9",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr9",
+          "partition": "cage9",
+          "port_index": 9,
+          "port_label": "10",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr10",
+          "partition": "cage10",
+          "port_index": 10,
+          "port_label": "11",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr11",
+          "partition": "cage11",
+          "port_index": 11,
+          "port_label": "12",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr12",
+          "partition": "cage12",
+          "port_index": 12,
+          "port_label": "13",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr13",
+          "partition": "cage13",
+          "port_index": 13,
+          "port_label": "14",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr14",
+          "partition": "cage14",
+          "port_index": 14,
+          "port_label": "15",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr15",
+          "partition": "cage15",
+          "port_index": 15,
+          "port_label": "16",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr16",
+          "partition": "cage16",
+          "port_index": 16,
+          "port_label": "17",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr17",
+          "partition": "cage17",
+          "port_index": 17,
+          "port_label": "18",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr18",
+          "partition": "cage18",
+          "port_index": 18,
+          "port_label": "19",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr19",
+          "partition": "cage19",
+          "port_index": 19,
+          "port_label": "20",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr20",
+          "partition": "cage20",
+          "port_index": 20,
+          "port_label": "21",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr21",
+          "partition": "cage21",
+          "port_index": 21,
+          "port_label": "22",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr22",
+          "partition": "cage22",
+          "port_index": 22,
+          "port_label": "23",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr23",
+          "partition": "cage23",
+          "port_index": 23,
+          "port_label": "24",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr24",
+          "partition": "cage24",
+          "port_index": 24,
+          "port_label": "25",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr25",
+          "partition": "cage25",
+          "port_index": 25,
+          "port_label": "26",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr26",
+          "partition": "cage26",
+          "port_index": 26,
+          "port_label": "27",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr27",
+          "partition": "cage27",
+          "port_index": 27,
+          "port_label": "28",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr28",
+          "partition": "cage28",
+          "port_index": 28,
+          "port_label": "29",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr29",
+          "partition": "cage29",
+          "port_index": 29,
+          "port_label": "30",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr30",
+          "partition": "cage30",
+          "port_index": 30,
+          "port_label": "31",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr31",
+          "partition": "cage31",
+          "port_index": 31,
+          "port_label": "32",
+          "catalog_ref": "osfp_400g_mpo12"
+        }
+      ]
+    },
+    {
+      "id": "configured.clos.source.spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23",
+              "p24",
+              "p25",
+              "p26",
+              "p27",
+              "p28",
+              "p29",
+              "p30",
+              "p31"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 2,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 3,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 4,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 5,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 6,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 7,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 8,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 9,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 10,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 11,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 12,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 13,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 14,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 15,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p16",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 16,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p17",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 17,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p18",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 18,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p19",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 19,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p20",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 20,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p21",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 21,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p22",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 22,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p23",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 23,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p24",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 24,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p25",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 25,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p26",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 26,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p27",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 27,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p28",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 28,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p29",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 29,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p30",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 30,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p31",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 31,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p1",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage2",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p2",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage3",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p3",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage4",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p4",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage5",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p5",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage6",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p6",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage7",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p7",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage8",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p8",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage9",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p9",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage10",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p10",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage11",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p11",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage12",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p12",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage13",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p13",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage14",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p14",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage15",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p15",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage16",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p16",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage17",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p17",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage18",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p18",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage19",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p19",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage20",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p20",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage21",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p21",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage22",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p22",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage23",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p23",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage24",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p24",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage25",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p25",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage26",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p26",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage27",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p27",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage28",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p28",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage29",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p29",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage30",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p30",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage31",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p31",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        }
+      ],
+      "switch_tier": "spine",
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr2",
+          "partition": "cage2",
+          "port_index": 2,
+          "port_label": "3",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr3",
+          "partition": "cage3",
+          "port_index": 3,
+          "port_label": "4",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr4",
+          "partition": "cage4",
+          "port_index": 4,
+          "port_label": "5",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr5",
+          "partition": "cage5",
+          "port_index": 5,
+          "port_label": "6",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr6",
+          "partition": "cage6",
+          "port_index": 6,
+          "port_label": "7",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr7",
+          "partition": "cage7",
+          "port_index": 7,
+          "port_label": "8",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr8",
+          "partition": "cage8",
+          "port_index": 8,
+          "port_label": "9",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr9",
+          "partition": "cage9",
+          "port_index": 9,
+          "port_label": "10",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr10",
+          "partition": "cage10",
+          "port_index": 10,
+          "port_label": "11",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr11",
+          "partition": "cage11",
+          "port_index": 11,
+          "port_label": "12",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr12",
+          "partition": "cage12",
+          "port_index": 12,
+          "port_label": "13",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr13",
+          "partition": "cage13",
+          "port_index": 13,
+          "port_label": "14",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr14",
+          "partition": "cage14",
+          "port_index": 14,
+          "port_label": "15",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr15",
+          "partition": "cage15",
+          "port_index": 15,
+          "port_label": "16",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr16",
+          "partition": "cage16",
+          "port_index": 16,
+          "port_label": "17",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr17",
+          "partition": "cage17",
+          "port_index": 17,
+          "port_label": "18",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr18",
+          "partition": "cage18",
+          "port_index": 18,
+          "port_label": "19",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr19",
+          "partition": "cage19",
+          "port_index": 19,
+          "port_label": "20",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr20",
+          "partition": "cage20",
+          "port_index": 20,
+          "port_label": "21",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr21",
+          "partition": "cage21",
+          "port_index": 21,
+          "port_label": "22",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr22",
+          "partition": "cage22",
+          "port_index": 22,
+          "port_label": "23",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr23",
+          "partition": "cage23",
+          "port_index": 23,
+          "port_label": "24",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr24",
+          "partition": "cage24",
+          "port_index": 24,
+          "port_label": "25",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr25",
+          "partition": "cage25",
+          "port_index": 25,
+          "port_label": "26",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr26",
+          "partition": "cage26",
+          "port_index": 26,
+          "port_label": "27",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr27",
+          "partition": "cage27",
+          "port_index": 27,
+          "port_label": "28",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr28",
+          "partition": "cage28",
+          "port_index": 28,
+          "port_label": "29",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr29",
+          "partition": "cage29",
+          "port_index": 29,
+          "port_label": "30",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr30",
+          "partition": "cage30",
+          "port_index": 30,
+          "port_label": "31",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr31",
+          "partition": "cage31",
+          "port_index": 31,
+          "port_label": "32",
+          "catalog_ref": "osfp_400g_mpo12"
+        }
+      ]
+    },
+    {
+      "id": "configured.clos.source.computer.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0",
+              "nic1",
+              "nic2",
+              "nic3"
+            ]
+          },
+          "required": true
+        },
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nvlink0",
+              "nvlink1",
+              "nvlink2",
+              "nvlink3",
+              "nvlink4",
+              "nvlink5",
+              "nvlink6",
+              "nvlink7",
+              "nvlink8",
+              "nvlink9",
+              "nvlink10",
+              "nvlink11",
+              "nvlink12",
+              "nvlink13",
+              "nvlink14",
+              "nvlink15",
+              "nvlink16",
+              "nvlink17",
+              "nvlink18",
+              "nvlink19",
+              "nvlink20",
+              "nvlink21",
+              "nvlink22",
+              "nvlink23",
+              "nvlink24",
+              "nvlink25",
+              "nvlink26",
+              "nvlink27",
+              "nvlink28",
+              "nvlink29",
+              "nvlink30",
+              "nvlink31",
+              "nvlink32",
+              "nvlink33",
+              "nvlink34",
+              "nvlink35",
+              "nvlink36",
+              "nvlink37",
+              "nvlink38",
+              "nvlink39",
+              "nvlink40",
+              "nvlink41",
+              "nvlink42",
+              "nvlink43",
+              "nvlink44",
+              "nvlink45",
+              "nvlink46",
+              "nvlink47",
+              "nvlink48",
+              "nvlink49",
+              "nvlink50",
+              "nvlink51",
+              "nvlink52",
+              "nvlink53",
+              "nvlink54",
+              "nvlink55",
+              "nvlink56",
+              "nvlink57",
+              "nvlink58",
+              "nvlink59",
+              "nvlink60",
+              "nvlink61",
+              "nvlink62",
+              "nvlink63"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo12",
+          "topology_direction": "up"
+        },
+        {
+          "id": "nic1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo12",
+          "topology_direction": "up"
+        },
+        {
+          "id": "nic2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 2,
+          "connector": "Mpo12",
+          "topology_direction": "up"
+        },
+        {
+          "id": "nic3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 3,
+          "connector": "Mpo12",
+          "topology_direction": "up"
+        },
+        {
+          "id": "nvlink0",
+          "logical_index": 4,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink1",
+          "logical_index": 5,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink2",
+          "logical_index": 6,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink3",
+          "logical_index": 7,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink4",
+          "logical_index": 8,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink5",
+          "logical_index": 9,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink6",
+          "logical_index": 10,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink7",
+          "logical_index": 11,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink8",
+          "logical_index": 12,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink9",
+          "logical_index": 13,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink10",
+          "logical_index": 14,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink11",
+          "logical_index": 15,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink12",
+          "logical_index": 16,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink13",
+          "logical_index": 17,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink14",
+          "logical_index": 18,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink15",
+          "logical_index": 19,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink16",
+          "logical_index": 20,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink17",
+          "logical_index": 21,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink18",
+          "logical_index": 22,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink19",
+          "logical_index": 23,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink20",
+          "logical_index": 24,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink21",
+          "logical_index": 25,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink22",
+          "logical_index": 26,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink23",
+          "logical_index": 27,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink24",
+          "logical_index": 28,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink25",
+          "logical_index": 29,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink26",
+          "logical_index": 30,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink27",
+          "logical_index": 31,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink28",
+          "logical_index": 32,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink29",
+          "logical_index": 33,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink30",
+          "logical_index": 34,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink31",
+          "logical_index": 35,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink32",
+          "logical_index": 36,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[4]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink33",
+          "logical_index": 37,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[4]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink34",
+          "logical_index": 38,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[4]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink35",
+          "logical_index": 39,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[4]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink36",
+          "logical_index": 40,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[4]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink37",
+          "logical_index": 41,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[4]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink38",
+          "logical_index": 42,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[4]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink39",
+          "logical_index": 43,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[4]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink40",
+          "logical_index": 44,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[5]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink41",
+          "logical_index": 45,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[5]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink42",
+          "logical_index": 46,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[5]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink43",
+          "logical_index": 47,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[5]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink44",
+          "logical_index": 48,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[5]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink45",
+          "logical_index": 49,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[5]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink46",
+          "logical_index": 50,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[5]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink47",
+          "logical_index": 51,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[5]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink48",
+          "logical_index": 52,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[6]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink49",
+          "logical_index": 53,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[6]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink50",
+          "logical_index": 54,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[6]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink51",
+          "logical_index": 55,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[6]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink52",
+          "logical_index": 56,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[6]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink53",
+          "logical_index": 57,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[6]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink54",
+          "logical_index": 58,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[6]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink55",
+          "logical_index": 59,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[6]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink56",
+          "logical_index": 60,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[7]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink57",
+          "logical_index": 61,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[7]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink58",
+          "logical_index": 62,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[7]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink59",
+          "logical_index": 63,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[7]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink60",
+          "logical_index": 64,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[7]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink61",
+          "logical_index": 65,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[7]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink62",
+          "logical_index": 66,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[7]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink63",
+          "logical_index": 67,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpus[7]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        },
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Generic source does not state rate"
+          },
+          "lanes": {
+            "unknown": "Source lanes_per_pair counts logical incidences, not electrical lanes"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        },
+        "gpu_count": {
+          "value": {
+            "literal": 8
+          },
+          "unit": "count"
+        }
+      },
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "nic0",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "nic1",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage2",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "nic2",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage3",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "nic3",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr2",
+          "partition": "cage2",
+          "port_index": 2,
+          "port_label": "3",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr3",
+          "partition": "cage3",
+          "port_index": 3,
+          "port_label": "4",
+          "catalog_ref": "osfp_400g_mpo12"
+        }
+      ]
+    },
+    {
+      "id": "configured.clos.source.gpu.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "n0",
+              "n1",
+              "n2",
+              "n3",
+              "n4",
+              "n5",
+              "n6",
+              "n7"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "n0",
+          "logical_index": 0,
+          "modes": [
+            "nvlink"
+          ]
+        },
+        {
+          "id": "n1",
+          "logical_index": 1,
+          "modes": [
+            "nvlink"
+          ]
+        },
+        {
+          "id": "n2",
+          "logical_index": 2,
+          "modes": [
+            "nvlink"
+          ]
+        },
+        {
+          "id": "n3",
+          "logical_index": 3,
+          "modes": [
+            "nvlink"
+          ]
+        },
+        {
+          "id": "n4",
+          "logical_index": 4,
+          "modes": [
+            "nvlink"
+          ]
+        },
+        {
+          "id": "n5",
+          "logical_index": 5,
+          "modes": [
+            "nvlink"
+          ]
+        },
+        {
+          "id": "n6",
+          "logical_index": 6,
+          "modes": [
+            "nvlink"
+          ]
+        },
+        {
+          "id": "n7",
+          "logical_index": 7,
+          "modes": [
+            "nvlink"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Generic source does not state rate"
+          },
+          "lanes": {
+            "unknown": "Source lanes_per_pair counts logical incidences, not electrical lanes"
+          }
+        }
+      ],
+      "facts": {},
+      "containment": {
+        "allowed_parents": [
+          "computer"
+        ]
+      }
+    },
+    {
+      "id": "configured.clos.source.nvlink_incidence.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a0",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 0
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 1
+        }
+      ],
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Generic source does not state rate"
+          },
+          "lanes": {
+            "unknown": "Source lanes_per_pair counts logical incidences, not electrical lanes"
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 300
+          },
+          "unit": "millimeters"
+        }
+      },
+      "internal_link": {
+        "scope": "rack",
+        "protocol": "nvlink",
+        "mode": "nvlink",
+        "topology": "point_to_point",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "configured.clos.source.nvswitch.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23",
+              "p24",
+              "p25",
+              "p26",
+              "p27",
+              "p28",
+              "p29",
+              "p30",
+              "p31",
+              "p32",
+              "p33",
+              "p34",
+              "p35",
+              "p36",
+              "p37",
+              "p38",
+              "p39",
+              "p40",
+              "p41",
+              "p42",
+              "p43",
+              "p44",
+              "p45",
+              "p46",
+              "p47",
+              "p48",
+              "p49",
+              "p50",
+              "p51",
+              "p52",
+              "p53",
+              "p54",
+              "p55",
+              "p56",
+              "p57",
+              "p58",
+              "p59",
+              "p60",
+              "p61",
+              "p62",
+              "p63"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 0,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 1,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 2,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 3,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 4,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 5,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 6,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 7,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 8,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 9,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 10,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 11,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 12,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 13,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 14,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 15,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p16",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 16,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p17",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 17,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p18",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 18,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p19",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 19,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p20",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 20,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p21",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 21,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p22",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 22,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p23",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 23,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p24",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 24,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p25",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 25,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p26",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 26,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p27",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 27,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p28",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 28,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p29",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 29,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p30",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 30,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p31",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 31,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p32",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 32,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p33",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 33,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p34",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 34,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p35",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 35,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p36",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 36,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p37",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 37,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p38",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 38,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p39",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 39,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p40",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 40,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p41",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 41,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p42",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 42,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p43",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 43,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p44",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 44,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p45",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 45,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p46",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 46,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p47",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 47,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p48",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 48,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p49",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 49,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p50",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 50,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p51",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 51,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p52",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 52,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p53",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 53,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p54",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 54,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p55",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 55,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p56",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 56,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p57",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 57,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p58",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 58,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p59",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 59,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p60",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 60,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p61",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 61,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p62",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 62,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p63",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 63,
+          "topology_direction": "fabric"
+        }
+      ],
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Generic source does not state rate"
+          },
+          "lanes": {
+            "unknown": "Source lanes_per_pair counts logical incidences, not electrical lanes"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "nvlink",
+      "forwarding": "all_ports"
+    },
+    {
+      "id": "configured.clos.source.compute_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.clos.source.spine_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.clos.source.leaf_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.clos.source.panel16.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0",
+              "f1",
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "f7",
+              "f8",
+              "f9",
+              "f10",
+              "f11",
+              "f12",
+              "f13",
+              "f14",
+              "f15"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "b8",
+              "b9",
+              "b10",
+              "b11",
+              "b12",
+              "b13",
+              "b14",
+              "b15"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 2,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 3,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f4",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 4,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f5",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 5,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f6",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 6,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f7",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 7,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f8",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 8,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f9",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 9,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f10",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 10,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f11",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 11,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f12",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 12,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f13",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 13,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f14",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 14,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f15",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 15,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 16,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 17,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 18,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 19,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b4",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 20,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b5",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 21,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b6",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 22,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b7",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 23,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b8",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 24,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b9",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 25,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b10",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 26,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b11",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 27,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b12",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 28,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b13",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 29,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b14",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 30,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b15",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 31,
+          "connector": "Mpo12"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7",
+          "f8",
+          "f9",
+          "f10",
+          "f11",
+          "f12",
+          "f13",
+          "f14",
+          "f15"
+        ],
+        "back": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "b8",
+          "b9",
+          "b10",
+          "b11",
+          "b12",
+          "b13",
+          "b14",
+          "b15"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "row_layout": {
+          "positions_per_row": 24,
+          "row_height_u": 1
+        }
+      }
+    },
+    {
+      "id": "configured.clos.source.panel32.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0",
+              "f1",
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "f7",
+              "f8",
+              "f9",
+              "f10",
+              "f11",
+              "f12",
+              "f13",
+              "f14",
+              "f15",
+              "f16",
+              "f17",
+              "f18",
+              "f19",
+              "f20",
+              "f21",
+              "f22",
+              "f23",
+              "f24",
+              "f25",
+              "f26",
+              "f27",
+              "f28",
+              "f29",
+              "f30",
+              "f31"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "b8",
+              "b9",
+              "b10",
+              "b11",
+              "b12",
+              "b13",
+              "b14",
+              "b15",
+              "b16",
+              "b17",
+              "b18",
+              "b19",
+              "b20",
+              "b21",
+              "b22",
+              "b23",
+              "b24",
+              "b25",
+              "b26",
+              "b27",
+              "b28",
+              "b29",
+              "b30",
+              "b31"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 2,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 3,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f4",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 4,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f5",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 5,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f6",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 6,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f7",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 7,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f8",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 8,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f9",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 9,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f10",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 10,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f11",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 11,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f12",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 12,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f13",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 13,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f14",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 14,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f15",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 15,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f16",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 16,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f17",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 17,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f18",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 18,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f19",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 19,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f20",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 20,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f21",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 21,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f22",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 22,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f23",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 23,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f24",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 24,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f25",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 25,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f26",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 26,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f27",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 27,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f28",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 28,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f29",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 29,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f30",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 30,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "f31",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 31,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 32,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 33,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 34,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 35,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b4",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 36,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b5",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 37,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b6",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 38,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b7",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 39,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b8",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 40,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b9",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 41,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b10",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 42,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b11",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 43,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b12",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 44,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b13",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 45,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b14",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 46,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b15",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 47,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b16",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 48,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b17",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 49,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b18",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 50,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b19",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 51,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b20",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 52,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b21",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 53,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b22",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 54,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b23",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 55,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b24",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 56,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b25",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 57,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b26",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 58,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b27",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 59,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b28",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 60,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b29",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 61,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b30",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 62,
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b31",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 63,
+          "connector": "Mpo12"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7",
+          "f8",
+          "f9",
+          "f10",
+          "f11",
+          "f12",
+          "f13",
+          "f14",
+          "f15",
+          "f16",
+          "f17",
+          "f18",
+          "f19",
+          "f20",
+          "f21",
+          "f22",
+          "f23",
+          "f24",
+          "f25",
+          "f26",
+          "f27",
+          "f28",
+          "f29",
+          "f30",
+          "f31"
+        ],
+        "back": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "b8",
+          "b9",
+          "b10",
+          "b11",
+          "b12",
+          "b13",
+          "b14",
+          "b15",
+          "b16",
+          "b17",
+          "b18",
+          "b19",
+          "b20",
+          "b21",
+          "b22",
+          "b23",
+          "b24",
+          "b25",
+          "b26",
+          "b27",
+          "b28",
+          "b29",
+          "b30",
+          "b31"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "row_layout": {
+          "positions_per_row": 24,
+          "row_height_u": 1
+        }
+      }
+    },
+    {
+      "id": "configured.clos.source.core.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23",
+              "p24",
+              "p25",
+              "p26",
+              "p27",
+              "p28",
+              "p29",
+              "p30",
+              "p31"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 2,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 3,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 4,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 5,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 6,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 7,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 8,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 9,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 10,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 11,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 12,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 13,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 14,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 15,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p16",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 16,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p17",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 17,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p18",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 18,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p19",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 19,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p20",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 20,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p21",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 21,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p22",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 22,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p23",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 23,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p24",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 24,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p25",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 25,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p26",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 26,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p27",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 27,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p28",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 28,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p29",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 29,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p30",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 30,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p31",
+          "modes": [
+            "ethernet"
+          ],
+          "logical_index": 31,
+          "connector": "Mpo12",
+          "topology_direction": "fabric"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p1",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage2",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p2",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage3",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p3",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage4",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p4",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage5",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p5",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage6",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p6",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage7",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p7",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage8",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p8",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage9",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p9",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage10",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p10",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage11",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p11",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage12",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p12",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage13",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p13",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage14",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p14",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage15",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p15",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage16",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p16",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage17",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p17",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage18",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p18",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage19",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p19",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage20",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p20",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage21",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p21",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage22",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p22",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage23",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p23",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage24",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p24",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage25",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p25",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage26",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p26",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage27",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p27",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage28",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p28",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage29",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p29",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage30",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p30",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage31",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "p31",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Configured source does not supply electrical lane mapping"
+        }
+      ],
+      "switch_tier": "core",
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr2",
+          "partition": "cage2",
+          "port_index": 2,
+          "port_label": "3",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr3",
+          "partition": "cage3",
+          "port_index": 3,
+          "port_label": "4",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr4",
+          "partition": "cage4",
+          "port_index": 4,
+          "port_label": "5",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr5",
+          "partition": "cage5",
+          "port_index": 5,
+          "port_label": "6",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr6",
+          "partition": "cage6",
+          "port_index": 6,
+          "port_label": "7",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr7",
+          "partition": "cage7",
+          "port_index": 7,
+          "port_label": "8",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr8",
+          "partition": "cage8",
+          "port_index": 8,
+          "port_label": "9",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr9",
+          "partition": "cage9",
+          "port_index": 9,
+          "port_label": "10",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr10",
+          "partition": "cage10",
+          "port_index": 10,
+          "port_label": "11",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr11",
+          "partition": "cage11",
+          "port_index": 11,
+          "port_label": "12",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr12",
+          "partition": "cage12",
+          "port_index": 12,
+          "port_label": "13",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr13",
+          "partition": "cage13",
+          "port_index": 13,
+          "port_label": "14",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr14",
+          "partition": "cage14",
+          "port_index": 14,
+          "port_label": "15",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr15",
+          "partition": "cage15",
+          "port_index": 15,
+          "port_label": "16",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr16",
+          "partition": "cage16",
+          "port_index": 16,
+          "port_label": "17",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr17",
+          "partition": "cage17",
+          "port_index": 17,
+          "port_label": "18",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr18",
+          "partition": "cage18",
+          "port_index": 18,
+          "port_label": "19",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr19",
+          "partition": "cage19",
+          "port_index": 19,
+          "port_label": "20",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr20",
+          "partition": "cage20",
+          "port_index": 20,
+          "port_label": "21",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr21",
+          "partition": "cage21",
+          "port_index": 21,
+          "port_label": "22",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr22",
+          "partition": "cage22",
+          "port_index": 22,
+          "port_label": "23",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr23",
+          "partition": "cage23",
+          "port_index": 23,
+          "port_label": "24",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr24",
+          "partition": "cage24",
+          "port_index": 24,
+          "port_label": "25",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr25",
+          "partition": "cage25",
+          "port_index": 25,
+          "port_label": "26",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr26",
+          "partition": "cage26",
+          "port_index": 26,
+          "port_label": "27",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr27",
+          "partition": "cage27",
+          "port_index": 27,
+          "port_label": "28",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr28",
+          "partition": "cage28",
+          "port_index": 28,
+          "port_label": "29",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr29",
+          "partition": "cage29",
+          "port_index": 29,
+          "port_label": "30",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr30",
+          "partition": "cage30",
+          "port_index": 30,
+          "port_label": "31",
+          "catalog_ref": "osfp_400g_mpo12"
+        },
+        {
+          "id": "xcvr31",
+          "partition": "cage31",
+          "port_index": 31,
+          "port_label": "32",
+          "catalog_ref": "osfp_400g_mpo12"
+        }
+      ]
+    },
+    {
+      "id": "configured.clos.source.core_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.clos.source.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Exact original CLOS source facts; unprovided hardware remains unknown",
+        "reference": "examples/topologies/clos_design.intent.yaml",
+        "revision": "sha256:7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo12"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo12"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 12},
+        "medium": "fiber",
+        "positions": {
+          "literal": 12
+        }
+      }
+    }
+  ]
+}

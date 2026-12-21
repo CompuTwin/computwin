@@ -1,0 +1,36 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {"id":"example.server.v1","revision":"1","kind":"computer","source":{"title":"Illustrative server","reference":"fixture","revision":"1"},"interfaces":{"uplink":{"direction":"inout","granularity":"link","binding":{"kind":"fixed","terminals":["nic0"]},"required":true}},"terminals":[{"id":"nic0","logical_index":0,"modes":["eth100"],"connector":"LcDuplex"}],"modes":[{"id":"eth100","protocol":"ethernet","rate_bps":{"literal":100000000000},"lanes":{"literal":1}}],"facts":{"rack_units":{"value":{"literal":2},"unit":"rack_units"}}},
+    {"id":"example.fiber0.v1","revision":"1","kind":"cable","source":{"title":"Illustrative cable","reference":"fixture","revision":"1"},"interfaces":{"a":{"direction":"inout","granularity":"link","binding":{"kind":"fixed","terminals":["a"]},"required":true},"b":{"direction":"inout","granularity":"link","binding":{"kind":"fixed","terminals":["b"]},"required":true}},"terminals":[{"id":"a","modes":["eth100"],"connector":"LcDuplex"},{"id":"b","modes":["eth100"],"connector":"LcDuplex"}],"modes":[{"id":"eth100","protocol":"ethernet","rate_bps":{"literal":100000000000},"lanes":{"literal":1}}],"cable":{"fiber_strands":{"literal":2},"medium":"fiber","positions":{"literal":2}},"facts":{"length":{"value":{"literal":8000},"unit":"millimeters"}}},
+    {"id":"example.fiber1.v1","revision":"1","kind":"cable","source":{"title":"Illustrative cable","reference":"fixture","revision":"1"},"interfaces":{"a":{"direction":"inout","granularity":"link","binding":{"kind":"fixed","terminals":["a"]},"required":true},"b":{"direction":"inout","granularity":"link","binding":{"kind":"fixed","terminals":["b"]},"required":true}},"terminals":[{"id":"a","modes":["eth100"],"connector":"LcDuplex"},{"id":"b","modes":["eth100"],"connector":"LcDuplex"}],"modes":[{"id":"eth100","protocol":"ethernet","rate_bps":{"literal":100000000000},"lanes":{"literal":1}}],"cable":{"fiber_strands":{"literal":2},"medium":"fiber","positions":{"literal":2}},"facts":{"length":{"value":{"literal":6000},"unit":"millimeters"}}},
+    {
+      "id": "example.site.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {"title":"Explicit configured geometry","reference":"fixture","revision":"1"},
+      "physical_context": {
+        "facility": {"units":"m","rooms":[{"id":"room","bounds":{"min":[0,0,0],"max":[10,4,10]}}]},
+        "pathways": [{"id":"tray","name":"Tray","room":"room","segments":[
+          {"id":"a0x","from":"l0","to":"ma0","polyline":[[1,2,1],[3,2,1]]},
+          {"id":"a0y","from":"ma0","to":"r0","polyline":[[3,2,1],[5,2,1]]},
+          {"id":"b0x","from":"l0","to":"mb0","polyline":[[1,2,1],[1,2,3]]},
+          {"id":"b0y","from":"mb0","to":"nb0","polyline":[[1,2,3],[5,2,3]]},
+          {"id":"b0z","from":"nb0","to":"r0","polyline":[[5,2,3],[5,2,1]]},
+          {"id":"c0x","from":"l0","to":"mc0","polyline":[[1,2,1],[1,3,1]]},
+          {"id":"c0y","from":"mc0","to":"nc0","polyline":[[1,3,1],[5,3,1]]},
+          {"id":"c0z","from":"nc0","to":"r0","polyline":[[5,3,1],[5,2,1]]},
+          {"id":"a1x","from":"l1","to":"ma1","polyline":[[1,2,5],[3,2,5]]},
+          {"id":"a1y","from":"ma1","to":"r1","polyline":[[3,2,5],[5,2,5]]},
+          {"id":"b1x","from":"l1","to":"mb1","polyline":[[1,2,5],[1,2,7]]},
+          {"id":"b1y","from":"mb1","to":"nb1","polyline":[[1,2,7],[5,2,7]]},
+          {"id":"b1z","from":"nb1","to":"r1","polyline":[[5,2,7],[5,2,5]]},
+          {"id":"c1x","from":"l1","to":"mc1","polyline":[[1,2,5],[1,3,5]]},
+          {"id":"c1y","from":"mc1","to":"nc1","polyline":[[1,3,5],[5,3,5]]},
+          {"id":"c1z","from":"nc1","to":"r1","polyline":[[5,3,5],[5,2,5]]}
+        ]}],
+        "route_policies": [{"id":"fixed","objective":"manual"}]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "gb200.dual_row.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {},
+      "source": {
+        "title": "Configured original structure Plane identity; logical ordinal was not authored",
+        "reference": "examples/reference/nvidia/gb200-nvl72/nvl72_32plane_dual_row.structure.yaml",
+        "revision": "sha256:f86575fdd36c287c83d375a20714335224605e6de6c88b2ce914b6595ab6e7fe"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

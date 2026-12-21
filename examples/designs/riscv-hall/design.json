@@ -1,0 +1,25 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../../../libraries/devices/riscv_datacenter.v",
+    "../../../libraries/devices/riscv_hall.v",
+    "../../../libraries/topologies/riscv_mesh.v",
+    "../../../libraries/topologies/riscv_hall.v"
+  ],
+  "library_dirs": [],
+  "specifications": [
+    "../riscv-datacenter/specifications.json",
+    "specifications.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {},
+  "parameter_domains": {},
+  "objectives": [],
+  "resource_budgets": {
+    "constraint_memory_bytes": 2147483648
+  }
+}

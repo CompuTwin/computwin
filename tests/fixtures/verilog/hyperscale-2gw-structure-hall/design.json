@@ -1,0 +1,30 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "components.v"
+  ],
+  "specifications": [
+    "specifications.json",
+    "plane-structure.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {
+    "HALLS": 1,
+    "FLOORS": 1,
+    "ROWS_PER_HALL": 16,
+    "RACKS_PER_ROW": 16,
+    "FLOOR_SCOPE": 1
+  },
+  "resource_budgets": {
+    "elaboration_seconds": 1800,
+    "elaboration_output_bytes": 2147483648,
+    "constraint_seconds": 600,
+    "constraint_commands": 5000000,
+    "constraint_memory_bytes": 4294967296,
+    "resolution_seconds": 7200
+  }
+}

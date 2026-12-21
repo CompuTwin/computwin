@@ -1,0 +1,233 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "kind": "structure",
+    "version": "2",
+    "name": "memdev-c-demo",
+    "physical_templates": {
+      "racks": {
+        "test_rack": {
+          "slot_pitch_m": 0.04445,
+          "width_m": 0.6
+        }
+      }
+    },
+    "tray_templates": {},
+    "templates": {},
+    "hierarchy": [],
+    "connections": [],
+    "internal_topology": {
+      "templates": {
+        "host": {
+          "components": [
+            {
+              "id": "cpu",
+              "kind": "cpu",
+              "ports": [
+                "memory",
+                "io"
+              ]
+            },
+            {
+              "id": "memory",
+              "kind": "memory",
+              "ports": [
+                "dram"
+              ]
+            },
+            {
+              "id": "nic",
+              "kind": "nic",
+              "ports": [
+                "pcie",
+                "fabric"
+              ],
+              "pcie": {
+                "generation": 4,
+                "lanes": 8
+              }
+            }
+          ],
+          "resources": [
+            {
+              "id": "memory_service",
+              "capacity_bytes_per_second": 800000000
+            },
+            {
+              "id": "nic_service"
+            }
+          ],
+          "links": [
+            {
+              "id": "cpu_memory",
+              "from": {
+                "component": "cpu",
+                "port": "memory"
+              },
+              "to": {
+                "component": "memory",
+                "port": "dram"
+              },
+              "medium": "memory",
+              "bidirectional": true,
+              "resources": [
+                "memory_service"
+              ]
+            },
+            {
+              "id": "cpu_nic",
+              "from": {
+                "component": "cpu",
+                "port": "io"
+              },
+              "to": {
+                "component": "nic",
+                "port": "pcie"
+              },
+              "medium": "pcie",
+              "bidirectional": true,
+              "resources": []
+            },
+            {
+              "id": "nic_forwarding",
+              "from": {
+                "component": "nic",
+                "port": "pcie"
+              },
+              "to": {
+                "component": "nic",
+                "port": "fabric"
+              },
+              "medium": "internal",
+              "bidirectional": true,
+              "resources": [
+                "nic_service"
+              ]
+            }
+          ]
+        }
+      },
+      "instances": [
+        {
+          "owner_path": "Lab.A.machine.host",
+          "template": "host",
+          "bindings": [
+            {
+              "endpoint": {
+                "component": "nic",
+                "port": "fabric"
+              },
+              "fabric_port_path": "Lab.A.machine.host.nic0"
+            }
+          ]
+        },
+        {
+          "owner_path": "Lab.B.machine.host",
+          "template": "host",
+          "bindings": [
+            {
+              "endpoint": {
+                "component": "nic",
+                "port": "fabric"
+              },
+              "fabric_port_path": "Lab.B.machine.host.nic0"
+            }
+          ]
+        }
+      ],
+      "fabric": {
+        "resources": [
+          {
+            "id": "shared_fabric",
+            "capacity_bytes_per_second": 1000000000
+          }
+        ],
+        "transits": [
+          {
+            "id": "leaf_forwarding",
+            "from_port": "Lab.N.leaf.p0",
+            "to_port": "Lab.N.leaf.p1",
+            "bidirectional": true,
+            "resources": [
+              "shared_fabric"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_port": "Lab.A.machine.host.nic0",
+            "to_port": "Lab.N.leaf.p0",
+            "resources": [
+              "shared_fabric"
+            ]
+          },
+          {
+            "from_port": "Lab.B.machine.host.nic0",
+            "to_port": "Lab.N.leaf.p1",
+            "resources": [
+              "shared_fabric"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "nodes": {
+    "node_e29fdcc5c034": {
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_f04f99fcac5e": {
+      "tier": "leaf",
+      "ports": 2,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_826cef5f417c": {
+      "nics": 1,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_4dbdb1ce2ab2": {
+      "_children_present": true,
+      "_template_nulls": []
+    },
+    "node_6c167b68db12": {
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_30ef3e71377b": {
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_6d2cc1d58be6": {
+      "_children_present": false,
+      "_template_nulls": []
+    }
+  },
+  "templates": {
+    "templates/machine_rack": {
+      "rack_type": "test_rack",
+      "rack_units": 4,
+      "_children_present": true
+    },
+    "templates/network_rack": {
+      "rack_type": "test_rack",
+      "rack_units": 4,
+      "_children_present": true
+    },
+    "tray_templates/machine": {
+      "_children_present": true
+    }
+  },
+  "connections": {
+    "connection_0": {
+      "connector_type": "LcDuplex",
+      "medium": "fiber",
+      "cable_length_m": 10
+    }
+  }
+}

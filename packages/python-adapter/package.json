@@ -1,0 +1,22 @@
+{
+  "name": "@memdev/python-adapter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./build/index.js"
+    }
+  },
+  "dependencies": {
+    "@memdev/contracts": "0.1.0",
+    "@memdev/core": "0.1.0",
+    "@vscode/tree-sitter-wasm": "0.3.1"
+  },
+  "license": "MIT OR Apache-2.0"
+}

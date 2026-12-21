@@ -1,0 +1,25 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/showcase-lumi.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {
+    "COMPUTERS": 2978
+  },
+  "resource_budgets": {
+    "elaboration_seconds": 300,
+    "constraint_seconds": 300,
+    "resolution_seconds": 1800
+  }
+}

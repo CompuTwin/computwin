@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/list-dependencies.request.schema.json",
+  "title": "list-dependencies request",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "snapshot": {
+      "$ref": "common.schema.json#/$defs/SnapshotRef"
+    },
+    "cursor": {
+      "$ref": "common.schema.json#/$defs/Identifier"
+    },
+    "page_size": {
+      "$ref": "common.schema.json#/$defs/SafeCount",
+      "minimum": 1
+    },
+    "context": {
+      "$ref": "common.schema.json#/$defs/CallerContext"
+    }
+  },
+  "required": [
+    "contract_version",
+    "snapshot"
+  ],
+  "additionalProperties": false
+}

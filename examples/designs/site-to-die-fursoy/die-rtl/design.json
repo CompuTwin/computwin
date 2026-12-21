@@ -1,0 +1,21 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "../package.v",
+    "../rtl/fs_chip.v",
+    "../rtl/fs_dram.v",
+    "design.v"
+  ],
+  "include_dirs": [],
+  "library_dirs": [],
+  "defines": {},
+  "specifications": [
+    "../fursoy-package.json"
+  ],
+  "constraints": [],
+  "vendor_pin_tables": [],
+  "parameters": {},
+  "parameter_domains": {},
+  "objectives": []
+}

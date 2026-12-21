@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CompuTwin inventory v1",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "computwin.inventory.v1"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+$"
+    },
+    "hosts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "provenance",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "host": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$",
+            "description": "Host ID in this document."
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "subnet": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supported_bps": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9223372036854775807
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Advertised capabilities in bits per second."
+          },
+          "protocol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "connector": {
+            "type": "string",
+            "minLength": 1
+          },
+          "negotiated_bps": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807,
+            "description": "Observed current link rate in bits per second."
+          },
+          "transceiver": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Observed transceiver type."
+          }
+        },
+        "required": [
+          "id",
+          "provenance",
+          "host",
+          "name"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+$"
+          },
+          "provenance": {
+            "type": "string",
+            "minLength": 1
+          },
+          "endpoints": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_.-]+$"
+            },
+            "minItems": 2,
+            "maxItems": 2,
+            "uniqueItems": true,
+            "description": "Two interface IDs in this document. Their order has no significance."
+          },
+          "medium": {
+            "enum": [
+              "fiber",
+              "copper"
+            ]
+          },
+          "connector": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Catalog connector designation shared by both cable ends."
+          },
+          "positions": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807,
+            "description": "Observed populated position count for the connector at each end."
+          },
+          "protocol": {
+            "type": "string",
+            "minLength": 1
+          },
+          "supported_bps": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9223372036854775807
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "description": "Documented cable capabilities in bits per second."
+          },
+          "length_mm": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9223372036854775807,
+            "description": "Measured or documented cable length in millimeters."
+          }
+        },
+        "required": [
+          "id",
+          "provenance",
+          "endpoints"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "format",
+    "source",
+    "hosts",
+    "interfaces",
+    "cables"
+  ],
+  "additionalProperties": false
+}

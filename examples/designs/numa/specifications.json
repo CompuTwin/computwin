@@ -1,0 +1,481 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.numa.cpu-group.v1",
+      "revision": "1",
+      "kind": "cpu",
+      "source": {
+        "title": "Authored two-socket NPS4 configuration and logical NUMA sensitivity model; not OS observation or OEM wiring",
+        "reference": "examples/designs/numa/README.md",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "configured.numa.memory-group.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Authored two-socket NPS4 configuration and logical NUMA sensitivity model; not OS observation or OEM wiring",
+        "reference": "examples/designs/numa/README.md",
+        "revision": "1"
+      },
+      "facts": {
+        "capacity": {
+          "value": {
+            "unknown": "Configured logical memory group capacity is not supplied"
+          },
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "configured.numa.nic.v1",
+      "revision": "1",
+      "kind": "nic",
+      "source": {
+        "title": "Authored two-socket NPS4 configuration and logical NUMA sensitivity model; not OS observation or OEM wiring",
+        "reference": "examples/designs/numa/README.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "fabric": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "fabric"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "fabric",
+          "modes": []
+        }
+      ]
+    },
+    {
+      "id": "configured.numa.contiguous.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Authored two-socket NPS4 configuration and logical NUMA sensitivity model; not OS observation or OEM wiring",
+        "reference": "examples/designs/numa/README.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [],
+          "logical_index": 0,
+          "export": {
+            "instance": [
+              "hardware",
+              "nic"
+            ],
+            "interface": "fabric",
+            "bit": 0
+          },
+          "topology_direction": "up"
+        }
+      ],
+      "numa": {
+        "sockets": [
+          {
+            "id": "socket_a"
+          },
+          {
+            "id": "socket_b"
+          }
+        ],
+        "domains": [
+          {
+            "id": "domain_a",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_a"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_a"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_b",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_b"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_b"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_c",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_c"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_c"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_d",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_d"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_d"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_e",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_e"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_e"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_f",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_f"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_f"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_g",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_g"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_g"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_h",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_h"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_h"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "configured.numa.interleaved.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Authored two-socket NPS4 configuration and logical NUMA sensitivity model; not OS observation or OEM wiring",
+        "reference": "examples/designs/numa/README.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [],
+          "logical_index": 0,
+          "export": {
+            "instance": [
+              "hardware",
+              "nic"
+            ],
+            "interface": "fabric",
+            "bit": 0
+          },
+          "topology_direction": "up"
+        }
+      ],
+      "numa": {
+        "sockets": [
+          {
+            "id": "socket_a"
+          },
+          {
+            "id": "socket_b"
+          }
+        ],
+        "domains": [
+          {
+            "id": "domain_a",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_a"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_a"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_b",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_b"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_b"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_c",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_c"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_c"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_d",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_d"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_d"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_e",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_e"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_e"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_f",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_f"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_f"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_g",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_g"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_g"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_h",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_h"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_h"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "format": "computwin.cutsheet-devices/v1",
+  "switch_tiers": ["leaf", "spine"],
+  "devices": [
+    {"name": "spine-01", "type": "switch", "tier": "spine", "height_u": 1},
+    {"name": "spine-02", "type": "switch", "tier": "spine", "height_u": 1},
+    {"name": "leaf-01", "type": "switch", "tier": "leaf", "height_u": 1},
+    {"name": "leaf-02", "type": "switch", "tier": "leaf", "height_u": 1},
+    {"name": "node-01", "type": "compute", "height_u": 1},
+    {"name": "node-02", "type": "compute", "height_u": 1},
+    {"name": "node-03", "type": "compute", "height_u": 1},
+    {"name": "node-04", "type": "compute", "height_u": 1},
+    {"name": "pp-rack1", "type": "patch_panel", "height_u": 1},
+    {"name": "pp-rack2", "type": "patch_panel", "height_u": 1}
+  ]
+}

@@ -1,0 +1,8075 @@
+{
+ "format": "computwin.specifications.v1",
+ "components": [
+  {
+   "id": "configured.opg256_full.scope.datacenter.v1",
+   "revision": "1",
+   "kind": "datacenter",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   }
+  },
+  {
+   "id": "configured.opg256_full.scope.hall.v1",
+   "revision": "1",
+   "kind": "hall",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   }
+  },
+  {
+   "id": "configured.opg256_full.scope.row.v1",
+   "revision": "1",
+   "kind": "row",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   }
+  },
+  {
+   "id": "configured.opg256_full.scope.plane.v1",
+   "revision": "1",
+   "kind": "plane",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   }
+  },
+  {
+   "id": "configured.opg256_full.computer.v1",
+   "revision": "1",
+   "kind": "computer",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 2
+     },
+     "unit": "rack_units"
+    }
+   },
+   "modes": [
+    {
+     "id": "eth200",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 200000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    },
+    {
+     "id": "eth400",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 400000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    }
+   ],
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "nic0",
+       "nic1",
+       "nic2",
+       "nic3",
+       "nic4",
+       "nic5",
+       "nic6",
+       "nic7",
+       "nic8",
+       "nic9",
+       "nic10",
+       "nic11",
+       "nic12",
+       "nic13",
+       "nic14",
+       "nic15",
+       "nic16",
+       "nic17"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "nic0",
+     "logical_index": 0,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic1",
+     "logical_index": 1,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic2",
+     "logical_index": 2,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic3",
+     "logical_index": 3,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic4",
+     "logical_index": 4,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic5",
+     "logical_index": 5,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic6",
+     "logical_index": 6,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic7",
+     "logical_index": 7,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic8",
+     "logical_index": 8,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic9",
+     "logical_index": 9,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic10",
+     "logical_index": 10,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic11",
+     "logical_index": 11,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic12",
+     "logical_index": 12,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic13",
+     "logical_index": 13,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic14",
+     "logical_index": 14,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic15",
+     "logical_index": 15,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic16",
+     "logical_index": 16,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic17",
+     "logical_index": 17,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8",
+     "topology_direction": "up"
+    }
+   ],
+   "port_capacity_partitions": [
+    {
+     "id": "cage0",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "nic0",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "nic1",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage1",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "nic2",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "nic3",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage2",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "nic4",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "nic5",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage3",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "nic6",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "nic7",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage4",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "nic8",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "nic9",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage5",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "nic10",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "nic11",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage6",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "nic12",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "nic13",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage7",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "nic14",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "nic15",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage8",
+     "form_factor": "QSFP-DD",
+     "capacity_bps": 400000000000,
+     "slices": [
+      {
+       "terminal": "nic16",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "nic17",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    }
+   ],
+   "transceivers": [
+    {
+     "id": "xcvr0",
+     "partition": "cage0",
+     "port_index": 0,
+     "port_label": "1",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr1",
+     "partition": "cage1",
+     "port_index": 1,
+     "port_label": "2",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr2",
+     "partition": "cage2",
+     "port_index": 2,
+     "port_label": "3",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr3",
+     "partition": "cage3",
+     "port_index": 3,
+     "port_label": "4",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr4",
+     "partition": "cage4",
+     "port_index": 4,
+     "port_label": "5",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr5",
+     "partition": "cage5",
+     "port_index": 5,
+     "port_label": "6",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr6",
+     "partition": "cage6",
+     "port_index": 6,
+     "port_label": "7",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr7",
+     "partition": "cage7",
+     "port_index": 7,
+     "port_label": "8",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr8",
+     "partition": "cage8",
+     "port_index": 8,
+     "port_label": "9",
+     "catalog_ref": "bf3_2x200g"
+    }
+   ]
+  },
+  {
+   "id": "configured.opg256_full.leaf.v1",
+   "revision": "1",
+   "kind": "switch",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 2
+     },
+     "unit": "rack_units"
+    }
+   },
+   "modes": [
+    {
+     "id": "eth400",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 400000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    },
+    {
+     "id": "eth800",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 800000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    }
+   ],
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p0",
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6",
+       "p7",
+       "p8",
+       "p9",
+       "p10",
+       "p11",
+       "p12",
+       "p13",
+       "p14",
+       "p15",
+       "p16",
+       "p17",
+       "p18",
+       "p19",
+       "p20",
+       "p21",
+       "p22",
+       "p23",
+       "p24",
+       "p25",
+       "p26",
+       "p27",
+       "p28",
+       "p29",
+       "p30",
+       "p31",
+       "p32",
+       "p33",
+       "p34",
+       "p35",
+       "p36",
+       "p37",
+       "p38",
+       "p39",
+       "p40",
+       "p41",
+       "p42",
+       "p43",
+       "p44",
+       "p45",
+       "p46",
+       "p47",
+       "p48",
+       "p49",
+       "p50",
+       "p51",
+       "p52",
+       "p53",
+       "p54",
+       "p55",
+       "p56",
+       "p57",
+       "p58",
+       "p59",
+       "p60",
+       "p61",
+       "p62",
+       "p63",
+       "p64",
+       "p65",
+       "p66",
+       "p67",
+       "p68",
+       "p69",
+       "p70",
+       "p71",
+       "p72",
+       "p73",
+       "p74",
+       "p75",
+       "p76",
+       "p77",
+       "p78",
+       "p79",
+       "p80",
+       "p81",
+       "p82",
+       "p83",
+       "p84",
+       "p85",
+       "p86",
+       "p87",
+       "p88",
+       "p89",
+       "p90",
+       "p91",
+       "p92",
+       "p93",
+       "p94",
+       "p95"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "p0",
+     "logical_index": 0,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p1",
+     "logical_index": 1,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p2",
+     "logical_index": 2,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p3",
+     "logical_index": 3,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p4",
+     "logical_index": 4,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p5",
+     "logical_index": 5,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p6",
+     "logical_index": 6,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p7",
+     "logical_index": 7,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p8",
+     "logical_index": 8,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p9",
+     "logical_index": 9,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p10",
+     "logical_index": 10,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p11",
+     "logical_index": 11,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p12",
+     "logical_index": 12,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p13",
+     "logical_index": 13,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p14",
+     "logical_index": 14,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p15",
+     "logical_index": 15,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p16",
+     "logical_index": 16,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p17",
+     "logical_index": 17,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p18",
+     "logical_index": 18,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p19",
+     "logical_index": 19,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p20",
+     "logical_index": 20,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p21",
+     "logical_index": 21,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p22",
+     "logical_index": 22,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p23",
+     "logical_index": 23,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p24",
+     "logical_index": 24,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p25",
+     "logical_index": 25,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p26",
+     "logical_index": 26,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p27",
+     "logical_index": 27,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p28",
+     "logical_index": 28,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p29",
+     "logical_index": 29,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p30",
+     "logical_index": 30,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p31",
+     "logical_index": 31,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p32",
+     "logical_index": 32,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p33",
+     "logical_index": 33,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p34",
+     "logical_index": 34,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p35",
+     "logical_index": 35,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p36",
+     "logical_index": 36,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p37",
+     "logical_index": 37,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p38",
+     "logical_index": 38,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p39",
+     "logical_index": 39,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p40",
+     "logical_index": 40,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p41",
+     "logical_index": 41,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p42",
+     "logical_index": 42,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p43",
+     "logical_index": 43,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p44",
+     "logical_index": 44,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p45",
+     "logical_index": 45,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p46",
+     "logical_index": 46,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p47",
+     "logical_index": 47,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p48",
+     "logical_index": 48,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p49",
+     "logical_index": 49,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p50",
+     "logical_index": 50,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p51",
+     "logical_index": 51,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p52",
+     "logical_index": 52,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p53",
+     "logical_index": 53,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p54",
+     "logical_index": 54,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p55",
+     "logical_index": 55,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p56",
+     "logical_index": 56,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p57",
+     "logical_index": 57,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p58",
+     "logical_index": 58,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p59",
+     "logical_index": 59,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p60",
+     "logical_index": 60,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p61",
+     "logical_index": 61,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p62",
+     "logical_index": 62,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p63",
+     "logical_index": 63,
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p64",
+     "logical_index": 64,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p65",
+     "logical_index": 65,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p66",
+     "logical_index": 66,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p67",
+     "logical_index": 67,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p68",
+     "logical_index": 68,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p69",
+     "logical_index": 69,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p70",
+     "logical_index": 70,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p71",
+     "logical_index": 71,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p72",
+     "logical_index": 72,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p73",
+     "logical_index": 73,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p74",
+     "logical_index": 74,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p75",
+     "logical_index": 75,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p76",
+     "logical_index": 76,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p77",
+     "logical_index": 77,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p78",
+     "logical_index": 78,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p79",
+     "logical_index": 79,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p80",
+     "logical_index": 80,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p81",
+     "logical_index": 81,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p82",
+     "logical_index": 82,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p83",
+     "logical_index": 83,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p84",
+     "logical_index": 84,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p85",
+     "logical_index": 85,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p86",
+     "logical_index": 86,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p87",
+     "logical_index": 87,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p88",
+     "logical_index": 88,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p89",
+     "logical_index": 89,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p90",
+     "logical_index": 90,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p91",
+     "logical_index": 91,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p92",
+     "logical_index": 92,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p93",
+     "logical_index": 93,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p94",
+     "logical_index": 94,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p95",
+     "logical_index": 95,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    }
+   ],
+   "port_capacity_partitions": [
+    {
+     "id": "cage0",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p0",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p1",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage1",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p2",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p3",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage2",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p4",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p5",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage3",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p6",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p7",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage4",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p8",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p9",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage5",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p10",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p11",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage6",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p12",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p13",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage7",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p14",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p15",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage8",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p16",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p17",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage9",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p18",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p19",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage10",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p20",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p21",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage11",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p22",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p23",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage12",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p24",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p25",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage13",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p26",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p27",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage14",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p28",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p29",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage15",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p30",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p31",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage16",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p32",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p33",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage17",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p34",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p35",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage18",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p36",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p37",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage19",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p38",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p39",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage20",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p40",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p41",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage21",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p42",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p43",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage22",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p44",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p45",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage23",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p46",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p47",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage24",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p48",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p49",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage25",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p50",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p51",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage26",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p52",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p53",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage27",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p54",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p55",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage28",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p56",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p57",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage29",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p58",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p59",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage30",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p60",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p61",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage31",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p62",
+       "capacity_bps": 400000000000
+      },
+      {
+       "terminal": "p63",
+       "capacity_bps": 400000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage32",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p64",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage33",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p65",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage34",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p66",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage35",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p67",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage36",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p68",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage37",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p69",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage38",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p70",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage39",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p71",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage40",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p72",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage41",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p73",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage42",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p74",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage43",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p75",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage44",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p76",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage45",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p77",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage46",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p78",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage47",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p79",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage48",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p80",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage49",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p81",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage50",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p82",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage51",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p83",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage52",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p84",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage53",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p85",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage54",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p86",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage55",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p87",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage56",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p88",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage57",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p89",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage58",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p90",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage59",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p91",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage60",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p92",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage61",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p93",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage62",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p94",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage63",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p95",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    }
+   ],
+   "transceivers": [
+    {
+     "id": "xcvr0",
+     "partition": "cage0",
+     "port_index": 0,
+     "port_label": "1",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr1",
+     "partition": "cage1",
+     "port_index": 1,
+     "port_label": "2",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr2",
+     "partition": "cage2",
+     "port_index": 2,
+     "port_label": "3",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr3",
+     "partition": "cage3",
+     "port_index": 3,
+     "port_label": "4",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr4",
+     "partition": "cage4",
+     "port_index": 4,
+     "port_label": "5",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr5",
+     "partition": "cage5",
+     "port_index": 5,
+     "port_label": "6",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr6",
+     "partition": "cage6",
+     "port_index": 6,
+     "port_label": "7",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr7",
+     "partition": "cage7",
+     "port_index": 7,
+     "port_label": "8",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr8",
+     "partition": "cage8",
+     "port_index": 8,
+     "port_label": "9",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr9",
+     "partition": "cage9",
+     "port_index": 9,
+     "port_label": "10",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr10",
+     "partition": "cage10",
+     "port_index": 10,
+     "port_label": "11",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr11",
+     "partition": "cage11",
+     "port_index": 11,
+     "port_label": "12",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr12",
+     "partition": "cage12",
+     "port_index": 12,
+     "port_label": "13",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr13",
+     "partition": "cage13",
+     "port_index": 13,
+     "port_label": "14",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr14",
+     "partition": "cage14",
+     "port_index": 14,
+     "port_label": "15",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr15",
+     "partition": "cage15",
+     "port_index": 15,
+     "port_label": "16",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr16",
+     "partition": "cage16",
+     "port_index": 16,
+     "port_label": "17",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr17",
+     "partition": "cage17",
+     "port_index": 17,
+     "port_label": "18",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr18",
+     "partition": "cage18",
+     "port_index": 18,
+     "port_label": "19",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr19",
+     "partition": "cage19",
+     "port_index": 19,
+     "port_label": "20",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr20",
+     "partition": "cage20",
+     "port_index": 20,
+     "port_label": "21",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr21",
+     "partition": "cage21",
+     "port_index": 21,
+     "port_label": "22",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr22",
+     "partition": "cage22",
+     "port_index": 22,
+     "port_label": "23",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr23",
+     "partition": "cage23",
+     "port_index": 23,
+     "port_label": "24",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr24",
+     "partition": "cage24",
+     "port_index": 24,
+     "port_label": "25",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr25",
+     "partition": "cage25",
+     "port_index": 25,
+     "port_label": "26",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr26",
+     "partition": "cage26",
+     "port_index": 26,
+     "port_label": "27",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr27",
+     "partition": "cage27",
+     "port_index": 27,
+     "port_label": "28",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr28",
+     "partition": "cage28",
+     "port_index": 28,
+     "port_label": "29",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr29",
+     "partition": "cage29",
+     "port_index": 29,
+     "port_label": "30",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr30",
+     "partition": "cage30",
+     "port_index": 30,
+     "port_label": "31",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr31",
+     "partition": "cage31",
+     "port_index": 31,
+     "port_label": "32",
+     "catalog_ref": "cx8_2x400g"
+    },
+    {
+     "id": "xcvr32",
+     "partition": "cage32",
+     "port_index": 32,
+     "port_label": "33",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr33",
+     "partition": "cage33",
+     "port_index": 33,
+     "port_label": "34",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr34",
+     "partition": "cage34",
+     "port_index": 34,
+     "port_label": "35",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr35",
+     "partition": "cage35",
+     "port_index": 35,
+     "port_label": "36",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr36",
+     "partition": "cage36",
+     "port_index": 36,
+     "port_label": "37",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr37",
+     "partition": "cage37",
+     "port_index": 37,
+     "port_label": "38",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr38",
+     "partition": "cage38",
+     "port_index": 38,
+     "port_label": "39",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr39",
+     "partition": "cage39",
+     "port_index": 39,
+     "port_label": "40",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr40",
+     "partition": "cage40",
+     "port_index": 40,
+     "port_label": "41",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr41",
+     "partition": "cage41",
+     "port_index": 41,
+     "port_label": "42",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr42",
+     "partition": "cage42",
+     "port_index": 42,
+     "port_label": "43",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr43",
+     "partition": "cage43",
+     "port_index": 43,
+     "port_label": "44",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr44",
+     "partition": "cage44",
+     "port_index": 44,
+     "port_label": "45",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr45",
+     "partition": "cage45",
+     "port_index": 45,
+     "port_label": "46",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr46",
+     "partition": "cage46",
+     "port_index": 46,
+     "port_label": "47",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr47",
+     "partition": "cage47",
+     "port_index": 47,
+     "port_label": "48",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr48",
+     "partition": "cage48",
+     "port_index": 48,
+     "port_label": "49",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr49",
+     "partition": "cage49",
+     "port_index": 49,
+     "port_label": "50",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr50",
+     "partition": "cage50",
+     "port_index": 50,
+     "port_label": "51",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr51",
+     "partition": "cage51",
+     "port_index": 51,
+     "port_label": "52",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr52",
+     "partition": "cage52",
+     "port_index": 52,
+     "port_label": "53",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr53",
+     "partition": "cage53",
+     "port_index": 53,
+     "port_label": "54",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr54",
+     "partition": "cage54",
+     "port_index": 54,
+     "port_label": "55",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr55",
+     "partition": "cage55",
+     "port_index": 55,
+     "port_label": "56",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr56",
+     "partition": "cage56",
+     "port_index": 56,
+     "port_label": "57",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr57",
+     "partition": "cage57",
+     "port_index": 57,
+     "port_label": "58",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr58",
+     "partition": "cage58",
+     "port_index": 58,
+     "port_label": "59",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr59",
+     "partition": "cage59",
+     "port_index": 59,
+     "port_label": "60",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr60",
+     "partition": "cage60",
+     "port_index": 60,
+     "port_label": "61",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr61",
+     "partition": "cage61",
+     "port_index": 61,
+     "port_label": "62",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr62",
+     "partition": "cage62",
+     "port_index": 62,
+     "port_label": "63",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr63",
+     "partition": "cage63",
+     "port_index": 63,
+     "port_label": "64",
+     "catalog_ref": "ocp_1x800g"
+    }
+   ],
+   "switch_tier": "leaf"
+  },
+  {
+   "id": "configured.opg256_full.spine.v1",
+   "revision": "1",
+   "kind": "switch",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 2
+     },
+     "unit": "rack_units"
+    }
+   },
+   "modes": [
+    {
+     "id": "eth800",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 800000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    }
+   ],
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p0",
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6",
+       "p7",
+       "p8",
+       "p9",
+       "p10",
+       "p11",
+       "p12",
+       "p13",
+       "p14",
+       "p15",
+       "p16",
+       "p17",
+       "p18",
+       "p19",
+       "p20",
+       "p21",
+       "p22",
+       "p23",
+       "p24",
+       "p25",
+       "p26",
+       "p27",
+       "p28",
+       "p29",
+       "p30",
+       "p31",
+       "p32",
+       "p33",
+       "p34",
+       "p35",
+       "p36",
+       "p37",
+       "p38",
+       "p39",
+       "p40",
+       "p41",
+       "p42",
+       "p43",
+       "p44",
+       "p45",
+       "p46",
+       "p47",
+       "p48",
+       "p49",
+       "p50",
+       "p51",
+       "p52",
+       "p53",
+       "p54",
+       "p55",
+       "p56",
+       "p57",
+       "p58",
+       "p59",
+       "p60",
+       "p61",
+       "p62",
+       "p63"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "p0",
+     "logical_index": 0,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p1",
+     "logical_index": 1,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p2",
+     "logical_index": 2,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p3",
+     "logical_index": 3,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p4",
+     "logical_index": 4,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p5",
+     "logical_index": 5,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p6",
+     "logical_index": 6,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p7",
+     "logical_index": 7,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p8",
+     "logical_index": 8,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p9",
+     "logical_index": 9,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p10",
+     "logical_index": 10,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p11",
+     "logical_index": 11,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p12",
+     "logical_index": 12,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p13",
+     "logical_index": 13,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p14",
+     "logical_index": 14,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p15",
+     "logical_index": 15,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p16",
+     "logical_index": 16,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p17",
+     "logical_index": 17,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p18",
+     "logical_index": 18,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p19",
+     "logical_index": 19,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p20",
+     "logical_index": 20,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p21",
+     "logical_index": 21,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p22",
+     "logical_index": 22,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p23",
+     "logical_index": 23,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p24",
+     "logical_index": 24,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p25",
+     "logical_index": 25,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p26",
+     "logical_index": 26,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p27",
+     "logical_index": 27,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p28",
+     "logical_index": 28,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p29",
+     "logical_index": 29,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p30",
+     "logical_index": 30,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p31",
+     "logical_index": 31,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p32",
+     "logical_index": 32,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p33",
+     "logical_index": 33,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p34",
+     "logical_index": 34,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p35",
+     "logical_index": 35,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p36",
+     "logical_index": 36,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p37",
+     "logical_index": 37,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p38",
+     "logical_index": 38,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p39",
+     "logical_index": 39,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p40",
+     "logical_index": 40,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p41",
+     "logical_index": 41,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p42",
+     "logical_index": 42,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p43",
+     "logical_index": 43,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p44",
+     "logical_index": 44,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p45",
+     "logical_index": 45,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p46",
+     "logical_index": 46,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p47",
+     "logical_index": 47,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p48",
+     "logical_index": 48,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p49",
+     "logical_index": 49,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p50",
+     "logical_index": 50,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p51",
+     "logical_index": 51,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p52",
+     "logical_index": 52,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p53",
+     "logical_index": 53,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p54",
+     "logical_index": 54,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p55",
+     "logical_index": 55,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p56",
+     "logical_index": 56,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p57",
+     "logical_index": 57,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p58",
+     "logical_index": 58,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p59",
+     "logical_index": 59,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p60",
+     "logical_index": 60,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p61",
+     "logical_index": 61,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p62",
+     "logical_index": 62,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p63",
+     "logical_index": 63,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    }
+   ],
+   "port_capacity_partitions": [
+    {
+     "id": "cage0",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p0",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage1",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p1",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage2",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p2",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage3",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p3",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage4",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p4",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage5",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p5",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage6",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p6",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage7",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p7",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage8",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p8",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage9",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p9",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage10",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p10",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage11",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p11",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage12",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p12",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage13",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p13",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage14",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p14",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage15",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p15",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage16",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p16",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage17",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p17",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage18",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p18",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage19",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p19",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage20",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p20",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage21",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p21",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage22",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p22",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage23",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p23",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage24",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p24",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage25",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p25",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage26",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p26",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage27",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p27",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage28",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p28",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage29",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p29",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage30",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p30",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage31",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p31",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage32",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p32",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage33",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p33",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage34",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p34",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage35",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p35",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage36",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p36",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage37",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p37",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage38",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p38",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage39",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p39",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage40",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p40",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage41",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p41",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage42",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p42",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage43",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p43",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage44",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p44",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage45",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p45",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage46",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p46",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage47",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p47",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage48",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p48",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage49",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p49",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage50",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p50",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage51",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p51",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage52",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p52",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage53",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p53",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage54",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p54",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage55",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p55",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage56",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p56",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage57",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p57",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage58",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p58",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage59",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p59",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage60",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p60",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage61",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p61",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage62",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p62",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage63",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p63",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    }
+   ],
+   "transceivers": [
+    {
+     "id": "xcvr0",
+     "partition": "cage0",
+     "port_index": 0,
+     "port_label": "1",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr1",
+     "partition": "cage1",
+     "port_index": 1,
+     "port_label": "2",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr2",
+     "partition": "cage2",
+     "port_index": 2,
+     "port_label": "3",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr3",
+     "partition": "cage3",
+     "port_index": 3,
+     "port_label": "4",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr4",
+     "partition": "cage4",
+     "port_index": 4,
+     "port_label": "5",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr5",
+     "partition": "cage5",
+     "port_index": 5,
+     "port_label": "6",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr6",
+     "partition": "cage6",
+     "port_index": 6,
+     "port_label": "7",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr7",
+     "partition": "cage7",
+     "port_index": 7,
+     "port_label": "8",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr8",
+     "partition": "cage8",
+     "port_index": 8,
+     "port_label": "9",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr9",
+     "partition": "cage9",
+     "port_index": 9,
+     "port_label": "10",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr10",
+     "partition": "cage10",
+     "port_index": 10,
+     "port_label": "11",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr11",
+     "partition": "cage11",
+     "port_index": 11,
+     "port_label": "12",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr12",
+     "partition": "cage12",
+     "port_index": 12,
+     "port_label": "13",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr13",
+     "partition": "cage13",
+     "port_index": 13,
+     "port_label": "14",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr14",
+     "partition": "cage14",
+     "port_index": 14,
+     "port_label": "15",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr15",
+     "partition": "cage15",
+     "port_index": 15,
+     "port_label": "16",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr16",
+     "partition": "cage16",
+     "port_index": 16,
+     "port_label": "17",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr17",
+     "partition": "cage17",
+     "port_index": 17,
+     "port_label": "18",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr18",
+     "partition": "cage18",
+     "port_index": 18,
+     "port_label": "19",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr19",
+     "partition": "cage19",
+     "port_index": 19,
+     "port_label": "20",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr20",
+     "partition": "cage20",
+     "port_index": 20,
+     "port_label": "21",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr21",
+     "partition": "cage21",
+     "port_index": 21,
+     "port_label": "22",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr22",
+     "partition": "cage22",
+     "port_index": 22,
+     "port_label": "23",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr23",
+     "partition": "cage23",
+     "port_index": 23,
+     "port_label": "24",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr24",
+     "partition": "cage24",
+     "port_index": 24,
+     "port_label": "25",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr25",
+     "partition": "cage25",
+     "port_index": 25,
+     "port_label": "26",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr26",
+     "partition": "cage26",
+     "port_index": 26,
+     "port_label": "27",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr27",
+     "partition": "cage27",
+     "port_index": 27,
+     "port_label": "28",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr28",
+     "partition": "cage28",
+     "port_index": 28,
+     "port_label": "29",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr29",
+     "partition": "cage29",
+     "port_index": 29,
+     "port_label": "30",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr30",
+     "partition": "cage30",
+     "port_index": 30,
+     "port_label": "31",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr31",
+     "partition": "cage31",
+     "port_index": 31,
+     "port_label": "32",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr32",
+     "partition": "cage32",
+     "port_index": 32,
+     "port_label": "33",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr33",
+     "partition": "cage33",
+     "port_index": 33,
+     "port_label": "34",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr34",
+     "partition": "cage34",
+     "port_index": 34,
+     "port_label": "35",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr35",
+     "partition": "cage35",
+     "port_index": 35,
+     "port_label": "36",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr36",
+     "partition": "cage36",
+     "port_index": 36,
+     "port_label": "37",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr37",
+     "partition": "cage37",
+     "port_index": 37,
+     "port_label": "38",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr38",
+     "partition": "cage38",
+     "port_index": 38,
+     "port_label": "39",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr39",
+     "partition": "cage39",
+     "port_index": 39,
+     "port_label": "40",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr40",
+     "partition": "cage40",
+     "port_index": 40,
+     "port_label": "41",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr41",
+     "partition": "cage41",
+     "port_index": 41,
+     "port_label": "42",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr42",
+     "partition": "cage42",
+     "port_index": 42,
+     "port_label": "43",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr43",
+     "partition": "cage43",
+     "port_index": 43,
+     "port_label": "44",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr44",
+     "partition": "cage44",
+     "port_index": 44,
+     "port_label": "45",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr45",
+     "partition": "cage45",
+     "port_index": 45,
+     "port_label": "46",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr46",
+     "partition": "cage46",
+     "port_index": 46,
+     "port_label": "47",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr47",
+     "partition": "cage47",
+     "port_index": 47,
+     "port_label": "48",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr48",
+     "partition": "cage48",
+     "port_index": 48,
+     "port_label": "49",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr49",
+     "partition": "cage49",
+     "port_index": 49,
+     "port_label": "50",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr50",
+     "partition": "cage50",
+     "port_index": 50,
+     "port_label": "51",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr51",
+     "partition": "cage51",
+     "port_index": 51,
+     "port_label": "52",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr52",
+     "partition": "cage52",
+     "port_index": 52,
+     "port_label": "53",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr53",
+     "partition": "cage53",
+     "port_index": 53,
+     "port_label": "54",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr54",
+     "partition": "cage54",
+     "port_index": 54,
+     "port_label": "55",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr55",
+     "partition": "cage55",
+     "port_index": 55,
+     "port_label": "56",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr56",
+     "partition": "cage56",
+     "port_index": 56,
+     "port_label": "57",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr57",
+     "partition": "cage57",
+     "port_index": 57,
+     "port_label": "58",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr58",
+     "partition": "cage58",
+     "port_index": 58,
+     "port_label": "59",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr59",
+     "partition": "cage59",
+     "port_index": 59,
+     "port_label": "60",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr60",
+     "partition": "cage60",
+     "port_index": 60,
+     "port_label": "61",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr61",
+     "partition": "cage61",
+     "port_index": 61,
+     "port_label": "62",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr62",
+     "partition": "cage62",
+     "port_index": 62,
+     "port_label": "63",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr63",
+     "partition": "cage63",
+     "port_index": 63,
+     "port_label": "64",
+     "catalog_ref": "ocp_1x800g"
+    }
+   ],
+   "switch_tier": "spine"
+  },
+  {
+   "id": "configured.opg256_full.fe_leaf.v1",
+   "revision": "1",
+   "kind": "switch",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 2
+     },
+     "unit": "rack_units"
+    }
+   },
+   "modes": [
+    {
+     "id": "eth200",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 200000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    },
+    {
+     "id": "eth800",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 800000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    }
+   ],
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p0",
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6",
+       "p7",
+       "p8",
+       "p9",
+       "p10",
+       "p11",
+       "p12",
+       "p13",
+       "p14",
+       "p15",
+       "p16",
+       "p17",
+       "p18",
+       "p19",
+       "p20",
+       "p21",
+       "p22",
+       "p23",
+       "p24",
+       "p25",
+       "p26",
+       "p27",
+       "p28",
+       "p29",
+       "p30",
+       "p31",
+       "p32",
+       "p33",
+       "p34",
+       "p35",
+       "p36",
+       "p37",
+       "p38",
+       "p39",
+       "p40",
+       "p41",
+       "p42",
+       "p43",
+       "p44",
+       "p45",
+       "p46",
+       "p47",
+       "p48",
+       "p49",
+       "p50",
+       "p51",
+       "p52",
+       "p53",
+       "p54",
+       "p55",
+       "p56",
+       "p57",
+       "p58",
+       "p59",
+       "p60",
+       "p61",
+       "p62",
+       "p63",
+       "p64",
+       "p65",
+       "p66",
+       "p67",
+       "p68",
+       "p69",
+       "p70",
+       "p71",
+       "p72",
+       "p73",
+       "p74",
+       "p75",
+       "p76",
+       "p77",
+       "p78",
+       "p79",
+       "p80",
+       "p81",
+       "p82",
+       "p83",
+       "p84",
+       "p85",
+       "p86",
+       "p87",
+       "p88",
+       "p89",
+       "p90",
+       "p91",
+       "p92",
+       "p93",
+       "p94",
+       "p95",
+       "p96",
+       "p97",
+       "p98",
+       "p99",
+       "p100",
+       "p101",
+       "p102",
+       "p103",
+       "p104",
+       "p105",
+       "p106",
+       "p107",
+       "p108",
+       "p109",
+       "p110",
+       "p111",
+       "p112",
+       "p113",
+       "p114",
+       "p115",
+       "p116",
+       "p117",
+       "p118",
+       "p119",
+       "p120",
+       "p121",
+       "p122",
+       "p123",
+       "p124",
+       "p125",
+       "p126",
+       "p127",
+       "p128",
+       "p129",
+       "p130",
+       "p131",
+       "p132",
+       "p133",
+       "p134",
+       "p135",
+       "p136",
+       "p137",
+       "p138",
+       "p139",
+       "p140",
+       "p141",
+       "p142",
+       "p143",
+       "p144",
+       "p145",
+       "p146",
+       "p147",
+       "p148",
+       "p149",
+       "p150",
+       "p151",
+       "p152",
+       "p153",
+       "p154",
+       "p155",
+       "p156",
+       "p157",
+       "p158",
+       "p159"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "p0",
+     "logical_index": 0,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p1",
+     "logical_index": 1,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p2",
+     "logical_index": 2,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p3",
+     "logical_index": 3,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p4",
+     "logical_index": 4,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p5",
+     "logical_index": 5,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p6",
+     "logical_index": 6,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p7",
+     "logical_index": 7,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p8",
+     "logical_index": 8,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p9",
+     "logical_index": 9,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p10",
+     "logical_index": 10,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p11",
+     "logical_index": 11,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p12",
+     "logical_index": 12,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p13",
+     "logical_index": 13,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p14",
+     "logical_index": 14,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p15",
+     "logical_index": 15,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p16",
+     "logical_index": 16,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p17",
+     "logical_index": 17,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p18",
+     "logical_index": 18,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p19",
+     "logical_index": 19,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p20",
+     "logical_index": 20,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p21",
+     "logical_index": 21,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p22",
+     "logical_index": 22,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p23",
+     "logical_index": 23,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p24",
+     "logical_index": 24,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p25",
+     "logical_index": 25,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p26",
+     "logical_index": 26,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p27",
+     "logical_index": 27,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p28",
+     "logical_index": 28,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p29",
+     "logical_index": 29,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p30",
+     "logical_index": 30,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p31",
+     "logical_index": 31,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p32",
+     "logical_index": 32,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p33",
+     "logical_index": 33,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p34",
+     "logical_index": 34,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p35",
+     "logical_index": 35,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p36",
+     "logical_index": 36,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p37",
+     "logical_index": 37,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p38",
+     "logical_index": 38,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p39",
+     "logical_index": 39,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p40",
+     "logical_index": 40,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p41",
+     "logical_index": 41,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p42",
+     "logical_index": 42,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p43",
+     "logical_index": 43,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p44",
+     "logical_index": 44,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p45",
+     "logical_index": 45,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p46",
+     "logical_index": 46,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p47",
+     "logical_index": 47,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p48",
+     "logical_index": 48,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p49",
+     "logical_index": 49,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p50",
+     "logical_index": 50,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p51",
+     "logical_index": 51,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p52",
+     "logical_index": 52,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p53",
+     "logical_index": 53,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p54",
+     "logical_index": 54,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p55",
+     "logical_index": 55,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p56",
+     "logical_index": 56,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p57",
+     "logical_index": 57,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p58",
+     "logical_index": 58,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p59",
+     "logical_index": 59,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p60",
+     "logical_index": 60,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p61",
+     "logical_index": 61,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p62",
+     "logical_index": 62,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p63",
+     "logical_index": 63,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p64",
+     "logical_index": 64,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p65",
+     "logical_index": 65,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p66",
+     "logical_index": 66,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p67",
+     "logical_index": 67,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p68",
+     "logical_index": 68,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p69",
+     "logical_index": 69,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p70",
+     "logical_index": 70,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p71",
+     "logical_index": 71,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p72",
+     "logical_index": 72,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p73",
+     "logical_index": 73,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p74",
+     "logical_index": 74,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p75",
+     "logical_index": 75,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p76",
+     "logical_index": 76,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p77",
+     "logical_index": 77,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p78",
+     "logical_index": 78,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p79",
+     "logical_index": 79,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p80",
+     "logical_index": 80,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p81",
+     "logical_index": 81,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p82",
+     "logical_index": 82,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p83",
+     "logical_index": 83,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p84",
+     "logical_index": 84,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p85",
+     "logical_index": 85,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p86",
+     "logical_index": 86,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p87",
+     "logical_index": 87,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p88",
+     "logical_index": 88,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p89",
+     "logical_index": 89,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p90",
+     "logical_index": 90,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p91",
+     "logical_index": 91,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p92",
+     "logical_index": 92,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p93",
+     "logical_index": 93,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p94",
+     "logical_index": 94,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p95",
+     "logical_index": 95,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p96",
+     "logical_index": 96,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p97",
+     "logical_index": 97,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p98",
+     "logical_index": 98,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p99",
+     "logical_index": 99,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p100",
+     "logical_index": 100,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p101",
+     "logical_index": 101,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p102",
+     "logical_index": 102,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p103",
+     "logical_index": 103,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p104",
+     "logical_index": 104,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p105",
+     "logical_index": 105,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p106",
+     "logical_index": 106,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p107",
+     "logical_index": 107,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p108",
+     "logical_index": 108,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p109",
+     "logical_index": 109,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p110",
+     "logical_index": 110,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p111",
+     "logical_index": 111,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p112",
+     "logical_index": 112,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p113",
+     "logical_index": 113,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p114",
+     "logical_index": 114,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p115",
+     "logical_index": 115,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p116",
+     "logical_index": 116,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p117",
+     "logical_index": 117,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p118",
+     "logical_index": 118,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p119",
+     "logical_index": 119,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p120",
+     "logical_index": 120,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p121",
+     "logical_index": 121,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p122",
+     "logical_index": 122,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p123",
+     "logical_index": 123,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p124",
+     "logical_index": 124,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p125",
+     "logical_index": 125,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p126",
+     "logical_index": 126,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p127",
+     "logical_index": 127,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p128",
+     "logical_index": 128,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p129",
+     "logical_index": 129,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p130",
+     "logical_index": 130,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p131",
+     "logical_index": 131,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p132",
+     "logical_index": 132,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p133",
+     "logical_index": 133,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p134",
+     "logical_index": 134,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p135",
+     "logical_index": 135,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p136",
+     "logical_index": 136,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p137",
+     "logical_index": 137,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p138",
+     "logical_index": 138,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p139",
+     "logical_index": 139,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p140",
+     "logical_index": 140,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p141",
+     "logical_index": 141,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p142",
+     "logical_index": 142,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p143",
+     "logical_index": 143,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p144",
+     "logical_index": 144,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p145",
+     "logical_index": 145,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p146",
+     "logical_index": 146,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p147",
+     "logical_index": 147,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p148",
+     "logical_index": 148,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p149",
+     "logical_index": 149,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p150",
+     "logical_index": 150,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p151",
+     "logical_index": 151,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p152",
+     "logical_index": 152,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p153",
+     "logical_index": 153,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p154",
+     "logical_index": 154,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "p155",
+     "logical_index": 155,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p156",
+     "logical_index": 156,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p157",
+     "logical_index": 157,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p158",
+     "logical_index": 158,
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p159",
+     "logical_index": 159,
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    }
+   ],
+   "port_capacity_partitions": [
+    {
+     "id": "cage0",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p0",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p1",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p2",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p3",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage1",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p4",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage2",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p5",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p6",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p7",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p8",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage3",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p9",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage4",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p10",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p11",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p12",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p13",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage5",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p14",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage6",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p15",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p16",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p17",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p18",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage7",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p19",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage8",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p20",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p21",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p22",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p23",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage9",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p24",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage10",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p25",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p26",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p27",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p28",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage11",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p29",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage12",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p30",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p31",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p32",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p33",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage13",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p34",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage14",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p35",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p36",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p37",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p38",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage15",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p39",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage16",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p40",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p41",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p42",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p43",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage17",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p44",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage18",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p45",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p46",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p47",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p48",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage19",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p49",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage20",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p50",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p51",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p52",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p53",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage21",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p54",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage22",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p55",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p56",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p57",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p58",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage23",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p59",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage24",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p60",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p61",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p62",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p63",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage25",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p64",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage26",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p65",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p66",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p67",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p68",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage27",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p69",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage28",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p70",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p71",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p72",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p73",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage29",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p74",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage30",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p75",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p76",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p77",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p78",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage31",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p79",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage32",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p80",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p81",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p82",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p83",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage33",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p84",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage34",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p85",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p86",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p87",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p88",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage35",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p89",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage36",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p90",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p91",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p92",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p93",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage37",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p94",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage38",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p95",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p96",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p97",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p98",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage39",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p99",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage40",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p100",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p101",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p102",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p103",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage41",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p104",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage42",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p105",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p106",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p107",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p108",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage43",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p109",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage44",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p110",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p111",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p112",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p113",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage45",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p114",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage46",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p115",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p116",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p117",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p118",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage47",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p119",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage48",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p120",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p121",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p122",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p123",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage49",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p124",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage50",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p125",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p126",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p127",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p128",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage51",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p129",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage52",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p130",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p131",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p132",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p133",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage53",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p134",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage54",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p135",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p136",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p137",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p138",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage55",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p139",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage56",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p140",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p141",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p142",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p143",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage57",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p144",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage58",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p145",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p146",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p147",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p148",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage59",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p149",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage60",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p150",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p151",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p152",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p153",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage61",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p154",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage62",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p155",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p156",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p157",
+       "capacity_bps": 200000000000
+      },
+      {
+       "terminal": "p158",
+       "capacity_bps": 200000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    },
+    {
+     "id": "cage63",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "p159",
+       "capacity_bps": 800000000000
+      }
+     ],
+     "lane_mapping_unknown": "Authored face capacity only; electrical lane mapping is unknown"
+    }
+   ],
+   "transceivers": [
+    {
+     "id": "xcvr0",
+     "partition": "cage0",
+     "port_index": 0,
+     "port_label": "1",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr1",
+     "partition": "cage1",
+     "port_index": 1,
+     "port_label": "2",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr2",
+     "partition": "cage2",
+     "port_index": 2,
+     "port_label": "3",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr3",
+     "partition": "cage3",
+     "port_index": 3,
+     "port_label": "4",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr4",
+     "partition": "cage4",
+     "port_index": 4,
+     "port_label": "5",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr5",
+     "partition": "cage5",
+     "port_index": 5,
+     "port_label": "6",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr6",
+     "partition": "cage6",
+     "port_index": 6,
+     "port_label": "7",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr7",
+     "partition": "cage7",
+     "port_index": 7,
+     "port_label": "8",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr8",
+     "partition": "cage8",
+     "port_index": 8,
+     "port_label": "9",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr9",
+     "partition": "cage9",
+     "port_index": 9,
+     "port_label": "10",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr10",
+     "partition": "cage10",
+     "port_index": 10,
+     "port_label": "11",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr11",
+     "partition": "cage11",
+     "port_index": 11,
+     "port_label": "12",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr12",
+     "partition": "cage12",
+     "port_index": 12,
+     "port_label": "13",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr13",
+     "partition": "cage13",
+     "port_index": 13,
+     "port_label": "14",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr14",
+     "partition": "cage14",
+     "port_index": 14,
+     "port_label": "15",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr15",
+     "partition": "cage15",
+     "port_index": 15,
+     "port_label": "16",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr16",
+     "partition": "cage16",
+     "port_index": 16,
+     "port_label": "17",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr17",
+     "partition": "cage17",
+     "port_index": 17,
+     "port_label": "18",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr18",
+     "partition": "cage18",
+     "port_index": 18,
+     "port_label": "19",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr19",
+     "partition": "cage19",
+     "port_index": 19,
+     "port_label": "20",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr20",
+     "partition": "cage20",
+     "port_index": 20,
+     "port_label": "21",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr21",
+     "partition": "cage21",
+     "port_index": 21,
+     "port_label": "22",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr22",
+     "partition": "cage22",
+     "port_index": 22,
+     "port_label": "23",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr23",
+     "partition": "cage23",
+     "port_index": 23,
+     "port_label": "24",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr24",
+     "partition": "cage24",
+     "port_index": 24,
+     "port_label": "25",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr25",
+     "partition": "cage25",
+     "port_index": 25,
+     "port_label": "26",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr26",
+     "partition": "cage26",
+     "port_index": 26,
+     "port_label": "27",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr27",
+     "partition": "cage27",
+     "port_index": 27,
+     "port_label": "28",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr28",
+     "partition": "cage28",
+     "port_index": 28,
+     "port_label": "29",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr29",
+     "partition": "cage29",
+     "port_index": 29,
+     "port_label": "30",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr30",
+     "partition": "cage30",
+     "port_index": 30,
+     "port_label": "31",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr31",
+     "partition": "cage31",
+     "port_index": 31,
+     "port_label": "32",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr32",
+     "partition": "cage32",
+     "port_index": 32,
+     "port_label": "33",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr33",
+     "partition": "cage33",
+     "port_index": 33,
+     "port_label": "34",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr34",
+     "partition": "cage34",
+     "port_index": 34,
+     "port_label": "35",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr35",
+     "partition": "cage35",
+     "port_index": 35,
+     "port_label": "36",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr36",
+     "partition": "cage36",
+     "port_index": 36,
+     "port_label": "37",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr37",
+     "partition": "cage37",
+     "port_index": 37,
+     "port_label": "38",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr38",
+     "partition": "cage38",
+     "port_index": 38,
+     "port_label": "39",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr39",
+     "partition": "cage39",
+     "port_index": 39,
+     "port_label": "40",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr40",
+     "partition": "cage40",
+     "port_index": 40,
+     "port_label": "41",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr41",
+     "partition": "cage41",
+     "port_index": 41,
+     "port_label": "42",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr42",
+     "partition": "cage42",
+     "port_index": 42,
+     "port_label": "43",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr43",
+     "partition": "cage43",
+     "port_index": 43,
+     "port_label": "44",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr44",
+     "partition": "cage44",
+     "port_index": 44,
+     "port_label": "45",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr45",
+     "partition": "cage45",
+     "port_index": 45,
+     "port_label": "46",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr46",
+     "partition": "cage46",
+     "port_index": 46,
+     "port_label": "47",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr47",
+     "partition": "cage47",
+     "port_index": 47,
+     "port_label": "48",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr48",
+     "partition": "cage48",
+     "port_index": 48,
+     "port_label": "49",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr49",
+     "partition": "cage49",
+     "port_index": 49,
+     "port_label": "50",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr50",
+     "partition": "cage50",
+     "port_index": 50,
+     "port_label": "51",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr51",
+     "partition": "cage51",
+     "port_index": 51,
+     "port_label": "52",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr52",
+     "partition": "cage52",
+     "port_index": 52,
+     "port_label": "53",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr53",
+     "partition": "cage53",
+     "port_index": 53,
+     "port_label": "54",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr54",
+     "partition": "cage54",
+     "port_index": 54,
+     "port_label": "55",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr55",
+     "partition": "cage55",
+     "port_index": 55,
+     "port_label": "56",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr56",
+     "partition": "cage56",
+     "port_index": 56,
+     "port_label": "57",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr57",
+     "partition": "cage57",
+     "port_index": 57,
+     "port_label": "58",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr58",
+     "partition": "cage58",
+     "port_index": 58,
+     "port_label": "59",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr59",
+     "partition": "cage59",
+     "port_index": 59,
+     "port_label": "60",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr60",
+     "partition": "cage60",
+     "port_index": 60,
+     "port_label": "61",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr61",
+     "partition": "cage61",
+     "port_index": 61,
+     "port_label": "62",
+     "catalog_ref": "ocp_1x800g"
+    },
+    {
+     "id": "xcvr62",
+     "partition": "cage62",
+     "port_index": 62,
+     "port_label": "63",
+     "catalog_ref": "fe_4x200g"
+    },
+    {
+     "id": "xcvr63",
+     "partition": "cage63",
+     "port_index": 63,
+     "port_label": "64",
+     "catalog_ref": "ocp_1x800g"
+    }
+   ],
+   "switch_tier": "leaf"
+  },
+  {
+   "id": "configured.opg256_full.compute_rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 42
+     },
+     "unit": "rack_units"
+    }
+   },
+   "modes": [
+    {
+     "id": "eth200",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 200000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    },
+    {
+     "id": "eth400",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 400000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    }
+   ]
+  },
+  {
+   "id": "configured.opg256_full.leaf_rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 42
+     },
+     "unit": "rack_units"
+    }
+   },
+   "modes": [
+    {
+     "id": "eth400",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 400000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    },
+    {
+     "id": "eth800",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 800000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    }
+   ]
+  },
+  {
+   "id": "configured.opg256_full.fe_leaf_rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 42
+     },
+     "unit": "rack_units"
+    }
+   },
+   "modes": [
+    {
+     "id": "eth200",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 200000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    },
+    {
+     "id": "eth800",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 800000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    }
+   ]
+  },
+  {
+   "id": "configured.opg256_full.spine_rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 42
+     },
+     "unit": "rack_units"
+    }
+   },
+   "modes": [
+    {
+     "id": "eth800",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 800000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    }
+   ]
+  },
+  {
+   "id": "configured.opg256_full.fiber8.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   },
+   "modes": [
+    {
+     "id": "eth200",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 200000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    }
+   ],
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "b",
+     "modes": [
+      "eth200"
+     ],
+     "connector": "Mpo8"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 8},
+    "medium": "fiber",
+    "positions": {
+     "literal": 8
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "parameter": "LENGTH_MM"
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "configured.opg256_full.fiber12.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   },
+   "modes": [
+    {
+     "id": "eth400",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 400000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    }
+   ],
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "b",
+     "modes": [
+      "eth400"
+     ],
+     "connector": "Mpo12"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 12},
+    "medium": "fiber",
+    "positions": {
+     "literal": 12
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "parameter": "LENGTH_MM"
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "configured.opg256_full.fiber16.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Configured OCP OPG256 dual-plane full structure; connector shells, rack geometry and 30 m lengths are authored source assumptions, not vendor qualification",
+    "reference": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+    "revision": "sha256:1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893"
+   },
+   "modes": [
+    {
+     "id": "eth800",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 800000000000
+     },
+     "lanes": {
+      "unknown": "Source capacity partition does not specify electrical lane mapping"
+     }
+    }
+   ],
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    },
+    {
+     "id": "b",
+     "modes": [
+      "eth800"
+     ],
+     "connector": "Mpo16"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 16},
+    "medium": "fiber",
+    "positions": {
+     "literal": 16
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "parameter": "LENGTH_MM"
+     },
+     "unit": "millimeters"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+# name  design-dir  [PARAM=VALUE ...]   (RT-ARCH-815; read by job.sh)
+# Only population parameters are overridden; everything else is the authored design.
+smoke        tests/fixtures/verilog/hyperscale-2gw HALLS=2 FLOORS=1 SPINE_HALLS=1 ROWS_PER_HALL=2 RACKS_PER_ROW=2
+200mw        examples/designs/hyperscale-200mw
+2gw-1hall    tests/fixtures/verilog/hyperscale-2gw HALLS=1 FLOORS=1 SPINE_HALLS=1
+2gw-2halls   tests/fixtures/verilog/hyperscale-2gw HALLS=2 FLOORS=1 SPINE_HALLS=1 BUDGET_SCALE=2
+2gw-4halls   tests/fixtures/verilog/hyperscale-2gw HALLS=4 FLOORS=1 SPINE_HALLS=1 BUDGET_SCALE=4
+2gw-8halls   tests/fixtures/verilog/hyperscale-2gw HALLS=8 FLOORS=1 SPINE_HALLS=1 BUDGET_SCALE=8
+# The authored design: 192 halls on 12 floors, 4 spine halls on floors 4 to 7 (term track only; it is never built flat).
+2gw-full     tests/fixtures/verilog/hyperscale-2gw

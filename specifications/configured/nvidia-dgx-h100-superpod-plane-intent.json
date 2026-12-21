@@ -1,0 +1,26 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "nvidia_dgx_superpod.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "parameter": "PLANE_ORDINAL"
+          },
+          "unit": "ordinal"
+        }
+      },
+      "source": {
+        "title": "Configured translation of the reference-derived DGX H100 SuperPOD intent and its regenerated structure; RackTwin draft panel assembly and lengths, not an NVIDIA-certified deployment",
+        "reference": "examples/reference/nvidia/dgx-h100-superpod/dgx_superpod_h100.intent.yaml",
+        "revision": "sha256:374cd01dea8286549bfb8707d40d1be98dffaa5eb5b8439e76de893f83e1468a"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

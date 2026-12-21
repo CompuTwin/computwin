@@ -1,0 +1,19 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "gb200.merged_core.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {},
+      "source": {
+        "title": "Configured original structure Plane identity; logical ordinal was not authored",
+        "reference": "examples/reference/nvidia/gb200-nvl72/nvl72_16plane_merged_core.structure.yaml",
+        "revision": "sha256:b6e6e68aee5b144c3a32f0f495cfb9f5f8a1ae1058f46d7ed97a5a3f0c3e5520"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

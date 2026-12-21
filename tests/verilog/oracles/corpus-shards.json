@@ -1,0 +1,318 @@
+{
+ "schema": "computwin.corpus-shards/v1",
+ "basis": "Refreshed by deploy/diag/gate_shards.py from the logs of the gates 8ed94f5d, c4712aea, e4b743ef, 325b9e97, 4c84b902, b9487f3a. peak_gb: the larger of group_rss_gb and lane_anon_gb of the shard's `corpus shard peak:` line, rounded up to a whole GB, never below a measured peak and never lowered by a refresh (a shard with an overlapped_peak_gb has its pod sized from that figure alone and its peak_gb is no longer measured). seconds, node: the lane's `k8s-tests started` to `finished` lines of the newest log and the node its pod ran on; the planner (gate_plan.py) adds 24 s of pod start and teardown and scales to the other node with the lane's own node_slowness where it has one (a pair of gates with the same code), else the table's. RT-ARCH-891: the shards that held a repeating design at full size (200mw x4, colossus, blue-gene, aurora, frontier, machines) now run their flat comparisons on minimal copies (corpus-minimal.json); their figures are those of a xeon run of 53f89d1d, see each shard's basis.",
+ "node_slowness": {
+  "tinkara": 1.0,
+  "epyc": 1.8
+ },
+ "node_slowness_basis": "A lane takes this many times as long on a node as on a node of factor 1. Evidence (RT-ARCH-913): in the gates of ac0fb60c and 772a8a5c, with the same product code, five shards ran on both nodes (epyc seconds / tinkara seconds): 200mw 628/339 = 1.85, frontier 553/327 = 1.69, blue-gene 591/368 = 1.61, small 446/207 = 2.15, mid 238/120 = 1.98. 1.8 lies between the median 1.85 and the three largest shards' 1.72; earlier evidence (RT-ARCH-911) gave 1.46 to 1.63. A node with no factor counts as the slowest known.",
+ "lanes": {
+  "corpus-build": {
+   "seconds": 124,
+   "node": "epyc"
+  },
+  "main": {
+   "seconds": 1116,
+   "node": "tinkara"
+  },
+  "small": {
+   "seconds": 741,
+   "node": "tinkara"
+  },
+  "xl": {
+   "seconds": 832,
+   "node": "epyc"
+  }
+ },
+ "shards": [
+  {
+   "name": "colossus",
+   "cpus": 48,
+   "peak_gb": 8,
+   "seconds": 36,
+   "designs": [
+    "examples/designs/showcase-colossus/design.v"
+   ],
+   "side_by_side_peak_gb": 8,
+   "node": "epyc",
+   "basis": "RT-ARCH-891 (T891, 2026-11-22): measured on xeon, release, commit 53f89d1d, a 64Gi pod: the sweep of the minimal copies took 26 s (the sweep's own peak sample is at most 4.4 GB; a run under 30 s has no sample); peak_gb 8 is about twice the largest sample (4.4 GB, a 22Gi pod ran every shard; 200mw-structure with the overlapped schedule forced: 32 s, 4.1 GB) until a gate measures it. xeon has no node factor; the node is recorded as epyc, a slower-than-recorded reading of xeon being unknown, which is conservative for tinkara and what the planner assumes for epyc."
+  },
+  {
+   "name": "200mw",
+   "cpus": 16,
+   "peak_gb": 8,
+   "seconds": 70,
+   "designs": [
+    "examples/designs/hyperscale-200mw/design.v"
+   ],
+   "side_by_side_peak_gb": 8,
+   "node": "epyc",
+   "overlapped_peak_gb": 8,
+   "basis": "RT-ARCH-891 (T891, 2026-11-22): measured on xeon, release, commit 53f89d1d, a 64Gi pod: the sweep of the minimal copies took 60 s (the sweep's own peak sample is at most 4.4 GB; a run under 30 s has no sample); peak_gb 8 is about twice the largest sample (4.4 GB, a 22Gi pod ran every shard; 200mw-structure with the overlapped schedule forced: 32 s, 4.1 GB) until a gate measures it. xeon has no node factor; the node is recorded as epyc, a slower-than-recorded reading of xeon being unknown, which is conservative for tinkara and what the planner assumes for epyc."
+  },
+  {
+   "name": "200mw-planar",
+   "cpus": 16,
+   "peak_gb": 8,
+   "seconds": 69,
+   "designs": [
+    "examples/designs/hyperscale-200mw-planar/design.v"
+   ],
+   "side_by_side_peak_gb": 8,
+   "node": "epyc",
+   "overlapped_peak_gb": 8,
+   "basis": "RT-ARCH-891 (T891, 2026-11-22): measured on xeon, release, commit 53f89d1d, a 64Gi pod: the sweep of the minimal copies took 59 s (the sweep's own peak sample is at most 4.4 GB; a run under 30 s has no sample); peak_gb 8 is about twice the largest sample (4.4 GB, a 22Gi pod ran every shard; 200mw-structure with the overlapped schedule forced: 32 s, 4.1 GB) until a gate measures it. xeon has no node factor; the node is recorded as epyc, a slower-than-recorded reading of xeon being unknown, which is conservative for tinkara and what the planner assumes for epyc."
+  },
+  {
+   "name": "200mw-structure",
+   "cpus": 16,
+   "peak_gb": 8,
+   "seconds": 80,
+   "designs": [
+    "examples/designs/hyperscale-200mw-structure/design.v"
+   ],
+   "side_by_side_peak_gb": 8,
+   "node": "epyc",
+   "overlapped_peak_gb": 8,
+   "basis": "RT-ARCH-891 (T891, 2026-11-22): measured on xeon, release, commit 53f89d1d, a 64Gi pod: the sweep of the minimal copies took 70 s (the sweep's own peak sample is at most 4.4 GB; a run under 30 s has no sample); peak_gb 8 is about twice the largest sample (4.4 GB, a 22Gi pod ran every shard; 200mw-structure with the overlapped schedule forced: 32 s, 4.1 GB) until a gate measures it. xeon has no node factor; the node is recorded as epyc, a slower-than-recorded reading of xeon being unknown, which is conservative for tinkara and what the planner assumes for epyc."
+  },
+  {
+   "name": "200mw-planar-structure",
+   "cpus": 16,
+   "peak_gb": 8,
+   "seconds": 63,
+   "designs": [
+    "examples/designs/hyperscale-200mw-planar-structure/design.v"
+   ],
+   "side_by_side_peak_gb": 8,
+   "node": "epyc",
+   "overlapped_peak_gb": 8,
+   "basis": "RT-ARCH-891 (T891, 2026-11-22): measured on xeon, release, commit 53f89d1d, a 64Gi pod: the sweep of the minimal copies took 53 s (the sweep's own peak sample is at most 4.4 GB; a run under 30 s has no sample); peak_gb 8 is about twice the largest sample (4.4 GB, a 22Gi pod ran every shard; 200mw-structure with the overlapped schedule forced: 32 s, 4.1 GB) until a gate measures it. xeon has no node factor; the node is recorded as epyc, a slower-than-recorded reading of xeon being unknown, which is conservative for tinkara and what the planner assumes for epyc."
+  },
+  {
+   "name": "blue-gene",
+   "cpus": 16,
+   "peak_gb": 8,
+   "seconds": 54,
+   "designs": [
+    "examples/designs/showcase-blue-gene-l/design.v"
+   ],
+   "side_by_side_peak_gb": 8,
+   "node": "epyc",
+   "basis": "RT-ARCH-891 (T891, 2026-11-22): measured on xeon, release, commit 53f89d1d, a 64Gi pod: the sweep of the minimal copies took 44 s (the sweep's own peak sample is at most 4.4 GB; a run under 30 s has no sample); peak_gb 8 is about twice the largest sample (4.4 GB, a 22Gi pod ran every shard; 200mw-structure with the overlapped schedule forced: 32 s, 4.1 GB) until a gate measures it. xeon has no node factor; the node is recorded as epyc, a slower-than-recorded reading of xeon being unknown, which is conservative for tinkara and what the planner assumes for epyc."
+  },
+  {
+   "name": "aurora",
+   "cpus": 16,
+   "peak_gb": 8,
+   "seconds": 26,
+   "designs": [
+    "examples/designs/showcase-aurora/design.v"
+   ],
+   "side_by_side_peak_gb": 8,
+   "node": "epyc",
+   "basis": "RT-ARCH-891 (T891, 2026-11-22): measured on xeon, release, commit 53f89d1d, a 64Gi pod: the sweep of the minimal copies took 16 s (the sweep's own peak sample is at most 4.4 GB; a run under 30 s has no sample); peak_gb 8 is about twice the largest sample (4.4 GB, a 22Gi pod ran every shard; 200mw-structure with the overlapped schedule forced: 32 s, 4.1 GB) until a gate measures it. xeon has no node factor; the node is recorded as epyc, a slower-than-recorded reading of xeon being unknown, which is conservative for tinkara and what the planner assumes for epyc."
+  },
+  {
+   "name": "frontier",
+   "cpus": 16,
+   "peak_gb": 8,
+   "seconds": 22,
+   "designs": [
+    "examples/designs/showcase-frontier/design.v"
+   ],
+   "node": "epyc",
+   "side_by_side_peak_gb": 8,
+   "basis": "RT-ARCH-891 (T891, 2026-11-22): measured on xeon, release, commit 53f89d1d, a 64Gi pod: the sweep of the minimal copies took 12 s (the sweep's own peak sample is at most 4.4 GB; a run under 30 s has no sample); peak_gb 8 is about twice the largest sample (4.4 GB, a 22Gi pod ran every shard; 200mw-structure with the overlapped schedule forced: 32 s, 4.1 GB) until a gate measures it. xeon has no node factor; the node is recorded as epyc, a slower-than-recorded reading of xeon being unknown, which is conservative for tinkara and what the planner assumes for epyc."
+  },
+  {
+   "name": "machines",
+   "cpus": 32,
+   "peak_gb": 8,
+   "seconds": 46,
+   "designs": [
+    "examples/designs/showcase-jaguar/design.v",
+    "examples/designs/showcase-fugaku/design.v",
+    "examples/designs/showcase-el-capitan/design.v"
+   ],
+   "side_by_side_peak_gb": 8,
+   "node": "epyc",
+   "basis": "RT-ARCH-891 (T891, 2026-11-22): measured on xeon, release, commit 53f89d1d, a 64Gi pod: the sweep of the minimal copies took 36 s (the sweep's own peak sample is at most 4.4 GB; a run under 30 s has no sample); peak_gb 8 is about twice the largest sample (4.4 GB, a 22Gi pod ran every shard; 200mw-structure with the overlapped schedule forced: 32 s, 4.1 GB) until a gate measures it. xeon has no node factor; the node is recorded as epyc, a slower-than-recorded reading of xeon being unknown, which is conservative for tinkara and what the planner assumes for epyc."
+  },
+  {
+   "name": "mid",
+   "cpus": 32,
+   "design_workers": 3,
+   "peak_gb": 33,
+   "seconds": 104,
+   "designs": [
+    "examples/designs/cm2-hypercube/design.v",
+    "examples/designs/gb200-single-hall-leaf/design.v",
+    "examples/designs/riscv-hall/design.v",
+    "examples/designs/showcase-alps/design.v",
+    "examples/designs/showcase-lumi/design.v",
+    "examples/designs/showcase-summit/design.v",
+    "examples/designs/showcase-cm-2/design.v",
+    "examples/designs/meta-f16-structure/design.v",
+    "examples/designs/meta-f16-inspired/design.v"
+   ],
+   "node": "tinkara",
+   "node_slowness": {
+    "tinkara": 1.0,
+    "epyc": 2.02
+   },
+   "node_slowness_gates": [
+    "c4712aea",
+    "325b9e97"
+   ]
+  },
+  {
+   "name": "small",
+   "cpus": 24,
+   "peak_gb": 25,
+   "seconds": 501,
+   "designs": [
+    "examples/designs/a100-brownfield-fixed-racks/design.v",
+    "examples/designs/a100-brownfield-gpu-target/design.v",
+    "examples/designs/a100-brownfield-power-bound/design.v",
+    "examples/designs/aws-efa-inspired/design.v",
+    "examples/designs/azure-ai-inspired/design.v",
+    "examples/designs/binary-cable-shuffle/design.v",
+    "examples/designs/blue-gene-l-midplane/design.v",
+    "examples/designs/board-pads/design.v",
+    "examples/designs/c-layout-machine/design.v",
+    "examples/designs/clos-source/design.v",
+    "examples/designs/clos/design.v",
+    "examples/designs/cloud-accelerator-nodes/design.v",
+    "examples/designs/cm-2-subcube/design.v",
+    "examples/designs/cray-1-vector/design.v",
+    "examples/designs/cray-ex-cabinets/design.v",
+    "examples/designs/cray-t3e-torus/design.v",
+    "examples/designs/custom-pairing/design.v",
+    "examples/designs/cutsheet-co-constraints/design.v",
+    "examples/designs/cutsheet-sample-infer/design.v",
+    "examples/designs/datacenter/design.v",
+    "examples/designs/dedicated-spine-hall/design.v",
+    "examples/designs/designer-shuffle/design.v",
+    "examples/designs/dragonfly-source-structure/design.v",
+    "examples/designs/dragonfly-source/design.v",
+    "examples/designs/dragonfly/design.v",
+    "examples/designs/dual-rail-clos/design.v",
+    "examples/designs/dual-row-leaf/design.v",
+    "examples/designs/edge-modular-90kw/design.v",
+    "examples/designs/edge-modular-structure/design.v",
+    "examples/designs/enterprise-240kw/design.v",
+    "examples/designs/enterprise-structure/design.v",
+    "examples/designs/facility-constraints/design.v",
+    "examples/designs/facility-evolution-01_ideal/design.v",
+    "examples/designs/facility-evolution-02_column_introduced/design.v",
+    "examples/designs/facility-evolution-03_column_bypass/design.v",
+    "examples/designs/facility-evolution-04_weighted_trunks/design.v",
+    "examples/designs/facility-evolution-05_segment_limited_split/design.v",
+    "examples/designs/facility-evolution-ideal-weighted/design.v",
+    "examples/designs/failure-demo/design.v",
+    "examples/designs/fat-tree-k4/design.v",
+    "examples/designs/fill-in-cpu-node/design.v",
+    "examples/designs/fill-in-gpu-node/design.v",
+    "examples/designs/fugaku-tofu/design.v",
+    "examples/designs/gb200-16rack/design.v",
+    "examples/designs/gb200-4plane-breakout/design.v",
+    "examples/designs/gb200-ai-pod-960kw-structure/design.v",
+    "examples/designs/gb200-ai-pod-960kw/design.v",
+    "examples/designs/gb200-ai-pod-liquid/design.v",
+    "examples/designs/gb200-aria-800g-structure/design.v",
+    "examples/designs/gb200-aria-800g/design.v",
+    "examples/designs/gb200-dual-row-structure/design.v",
+    "examples/designs/gb200-dual-row/design.v",
+    "examples/designs/gb200-merged-core-structure/design.v",
+    "examples/designs/gb200-merged-core/design.v",
+    "examples/designs/gb200-nvl72-aria-800g-pod/design.v",
+    "examples/designs/gb200-nvl72-pod/design.v",
+    "examples/designs/hardware-arista-7060x6-64pe/design.v",
+    "examples/designs/hardware-cisco-n9364e-sg2-o/design.v",
+    "examples/designs/hardware-nvidia-qm9700/design.v",
+    "examples/designs/hardware-nvidia-sn5600/design.v",
+    "examples/designs/hdd-stream/design.v",
+    "examples/designs/hpc-node-comparison/design.v",
+    "examples/designs/hypercube/design.v",
+    "examples/designs/ib-cluster-256/design.v",
+    "examples/designs/ib-cluster-64/design.v",
+    "examples/designs/ib-fat-tree-128/design.v",
+    "examples/designs/ib-nonblocking-64/design.v",
+    "examples/designs/ironwood-tpu7x/design.v",
+    "examples/designs/jupiter-source/design.v",
+    "examples/designs/lane-diversity-800g-1xmpo16/design.v",
+    "examples/designs/lane-diversity-800g-2xmpo8-two-leaf-rows/design.v",
+    "examples/designs/lane-diversity-800g-2xmpo8/design.v",
+    "examples/designs/lane-diversity-800g-8xlc/design.v",
+    "examples/designs/lane-diversity-breakout-2xmpo8/design.v",
+    "examples/designs/lane-diversity-cross-row-diversity/design.v",
+    "examples/designs/lane-diversity-lane-per-connector/design.v",
+    "examples/designs/lane-diversity-single-trunk/design.v",
+    "examples/designs/lane-shuffle-800g/design.v",
+    "examples/designs/lane-shuffle-two-stage/design.v",
+    "examples/designs/lumi-g-group/design.v",
+    "examples/designs/mesh/design.v",
+    "examples/designs/meta-dsf-inspired/design.v",
+    "examples/designs/meta-prometheus-bag/design.v",
+    "examples/designs/minimal-leaf-spine/design.v",
+    "examples/designs/minimal-structured-cabling/design.v",
+    "examples/designs/mixed-height-ai/design.v",
+    "examples/designs/mixed-height-enterprise/design.v",
+    "examples/designs/nanodc-mixed-media/design.v",
+    "examples/designs/mpo8-direct/design.v",
+    "examples/designs/numa-interleaved/design.v",
+    "examples/designs/numa/design.v",
+    "examples/designs/nvidia-dgx-b200-superpod/design.v",
+    "examples/designs/nvidia-dgx-h100-superpod-structure/design.v",
+    "examples/designs/nvidia-dgx-h100-superpod/design.v",
+    "examples/designs/nvidia-gb300-ai-factory-2su/design.v",
+    "examples/designs/nvidia-gb300-ai-factory-4su/design.v",
+    "examples/designs/nvidia-gb300-ai-factory-8su/design.v",
+    "examples/designs/nvl72-gb200/design.v",
+    "examples/designs/nvl72-gb300-two-racks/design.v",
+    "examples/designs/nvl72-greenfield-fill/design.v",
+    "examples/designs/nvl72-one-rack/design.v",
+    "examples/designs/nvl72-two-racks/design.v",
+    "examples/designs/onboarding-ai-cluster-128/design.v",
+    "examples/designs/onboarding-ai-training/design.v",
+    "examples/designs/onboarding-checked-resolved/design.v",
+    "examples/designs/onboarding-four-planes/design.v",
+    "examples/designs/onboarding-leaf-spine/design.v",
+    "examples/designs/onboarding-rack-elevation/design.v",
+    "examples/designs/onboarding-structured-cabling/design.v",
+    "examples/designs/opg256-backend/design.v",
+    "examples/designs/opg256-full/design.v",
+    "examples/designs/opg256-shared-nics/design.v",
+    "examples/designs/oriented-frames/design.v",
+    "examples/designs/permuted-breakout/design.v",
+    "examples/designs/procurement-fabric/design.v",
+    "examples/designs/rack-to-chip-illustrative-gpu/design.v",
+    "examples/designs/rack-to-chip-ranked/design.v",
+    "examples/designs/rack-to-chip/design.v",
+    "examples/designs/riscv-datacenter/design.v",
+    "examples/designs/showcase-cm-5/design.v",
+    "examples/designs/showcase-cray-t3e/design.v",
+    "examples/designs/site-to-die-fursoy/design.v",
+    "examples/designs/site-to-die/design.v",
+    "examples/designs/space-datacenter-2gw/design.v",
+    "examples/designs/striped-planes/design.v",
+    "examples/designs/striped-row-800g/design.v",
+    "examples/designs/top-tier-oversub/design.v",
+    "examples/designs/torus/design.v",
+    "examples/designs/trainium3-ultraserver/design.v",
+    "examples/designs/vera-rubin-nvl72/design.v",
+    "examples/designs/xiao-uart-cluster/design.v"
+   ],
+   "node": "epyc",
+   "node_slowness": {
+    "tinkara": 1.0,
+    "epyc": 2.26
+   },
+   "node_slowness_gates": [
+    "e4b743ef",
+    "325b9e97"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7169 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "datacenter.gpu.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "n0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "n0",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 0
+        }
+      ],
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Generic source does not state rate"
+          },
+          "lanes": {
+            "unknown": "Source lanes_per_pair counts logical incidences, not electrical lanes"
+          }
+        }
+      ],
+      "facts": {},
+      "containment": {
+        "allowed_parents": [
+          "computer"
+        ]
+      }
+    },
+    {
+      "id": "datacenter.computer.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0",
+              "nic1"
+            ]
+          },
+          "required": true
+        },
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nvlink0",
+              "nvlink1",
+              "nvlink2",
+              "nvlink3",
+              "nvlink4",
+              "nvlink5",
+              "nvlink6",
+              "nvlink7"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo8",
+          "topology_direction": "up"
+        },
+        {
+          "id": "nic1",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo8",
+          "topology_direction": "up"
+        },
+        {
+          "id": "nvlink0",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 2,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          },
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink1",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 3,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          },
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink2",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 4,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          },
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink3",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 5,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          },
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink4",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 6,
+          "export": {
+            "instance": [
+              "gpus[4]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          },
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink5",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 7,
+          "export": {
+            "instance": [
+              "gpus[5]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          },
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink6",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 8,
+          "export": {
+            "instance": [
+              "gpus[6]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          },
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink7",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 9,
+          "export": {
+            "instance": [
+              "gpus[7]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          },
+          "topology_direction": "fabric"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth400",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        },
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Generic source does not state rate"
+          },
+          "lanes": {
+            "unknown": "Source lanes_per_pair counts logical incidences, not electrical lanes"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        },
+        "gpu_count": {
+          "value": {
+            "literal": 8
+          },
+          "unit": "count"
+        }
+      },
+      "port_capacity_partitions": [
+        {
+          "id": "osfp0",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "nic0",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies MPO8 face and rate, no product-specific lane map"
+        },
+        {
+          "id": "osfp1",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "nic1",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies MPO8 face and rate, no product-specific lane map"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "osfp0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "osfp_400g_mpo8"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "osfp1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "osfp_400g_mpo8"
+        }
+      ]
+    },
+    {
+      "id": "datacenter.nvswitch_tray.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nvlink0",
+              "nvlink1",
+              "nvlink2",
+              "nvlink3",
+              "nvlink4",
+              "nvlink5",
+              "nvlink6",
+              "nvlink7",
+              "nvlink8",
+              "nvlink9",
+              "nvlink10",
+              "nvlink11",
+              "nvlink12",
+              "nvlink13",
+              "nvlink14",
+              "nvlink15",
+              "nvlink16",
+              "nvlink17",
+              "nvlink18",
+              "nvlink19",
+              "nvlink20",
+              "nvlink21",
+              "nvlink22",
+              "nvlink23",
+              "nvlink24",
+              "nvlink25",
+              "nvlink26",
+              "nvlink27",
+              "nvlink28",
+              "nvlink29",
+              "nvlink30",
+              "nvlink31",
+              "nvlink32",
+              "nvlink33",
+              "nvlink34",
+              "nvlink35",
+              "nvlink36",
+              "nvlink37",
+              "nvlink38",
+              "nvlink39",
+              "nvlink40",
+              "nvlink41",
+              "nvlink42",
+              "nvlink43",
+              "nvlink44",
+              "nvlink45",
+              "nvlink46",
+              "nvlink47",
+              "nvlink48",
+              "nvlink49",
+              "nvlink50",
+              "nvlink51",
+              "nvlink52",
+              "nvlink53",
+              "nvlink54",
+              "nvlink55",
+              "nvlink56",
+              "nvlink57",
+              "nvlink58",
+              "nvlink59",
+              "nvlink60",
+              "nvlink61",
+              "nvlink62",
+              "nvlink63"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "nvlink0",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 0,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink1",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 1,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink2",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 2,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink3",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 3,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink4",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 4,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink5",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 5,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink6",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 6,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink7",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 7,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink8",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 8,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink9",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 9,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink10",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 10,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink11",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 11,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink12",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 12,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink13",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 13,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink14",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 14,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink15",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 15,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink16",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 16,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink17",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 17,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink18",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 18,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink19",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 19,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink20",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 20,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink21",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 21,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink22",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 22,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink23",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 23,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink24",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 24,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink25",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 25,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink26",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 26,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink27",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 27,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink28",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 28,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink29",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 29,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink30",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 30,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink31",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 31,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink32",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 32,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink33",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 33,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink34",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 34,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink35",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 35,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink36",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 36,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink37",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 37,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink38",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 38,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink39",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 39,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink40",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 40,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink41",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 41,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink42",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 42,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink43",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 43,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink44",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 44,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink45",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 45,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink46",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 46,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink47",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 47,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink48",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 48,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink49",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 49,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink50",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 50,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink51",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 51,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink52",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 52,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink53",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 53,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink54",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 54,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink55",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 55,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink56",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 56,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink57",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 57,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink58",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 58,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink59",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 59,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink60",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 60,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink61",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 61,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink62",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 62,
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "nvlink63",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 63,
+          "topology_direction": "fabric"
+        }
+      ],
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Generic source does not state rate"
+          },
+          "lanes": {
+            "unknown": "Source lanes_per_pair counts logical incidences, not electrical lanes"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "nvlink",
+      "forwarding": "all_ports"
+    },
+    {
+      "id": "datacenter.nvlink_incidence.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a0",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 0
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "nvlink"
+          ],
+          "logical_index": 1
+        }
+      ],
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Generic source does not state rate"
+          },
+          "lanes": {
+            "unknown": "Source lanes_per_pair counts logical incidences, not electrical lanes"
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "internal_link": {
+        "scope": "rack",
+        "protocol": "nvlink",
+        "mode": "nvlink",
+        "topology": "point_to_point",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "datacenter.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a0",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo8"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth400",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 8},
+        "medium": "fiber",
+        "positions": {
+          "literal": 8
+        }
+      }
+    },
+    {
+      "id": "datacenter.panel16.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0",
+              "f1",
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "f7",
+              "f8",
+              "f9",
+              "f10",
+              "f11",
+              "f12",
+              "f13",
+              "f14",
+              "f15"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "b8",
+              "b9",
+              "b10",
+              "b11",
+              "b12",
+              "b13",
+              "b14",
+              "b15"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f1",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f2",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 2,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f3",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 3,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f4",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 4,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f5",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 5,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f6",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 6,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f7",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 7,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f8",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 8,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f9",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 9,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f10",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 10,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f11",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 11,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f12",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 12,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f13",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 13,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f14",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 14,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f15",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 15,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 16,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b1",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 17,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b2",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 18,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b3",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 19,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b4",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 20,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b5",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 21,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b6",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 22,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b7",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 23,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b8",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 24,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b9",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 25,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b10",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 26,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b11",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 27,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b12",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 28,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b13",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 29,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b14",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 30,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b15",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 31,
+          "connector": "Mpo8"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth400",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7",
+          "f8",
+          "f9",
+          "f10",
+          "f11",
+          "f12",
+          "f13",
+          "f14",
+          "f15"
+        ],
+        "back": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "b8",
+          "b9",
+          "b10",
+          "b11",
+          "b12",
+          "b13",
+          "b14",
+          "b15"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "row_layout": {
+          "positions_per_row": 24,
+          "row_height_u": 1
+        }
+      }
+    },
+    {
+      "id": "datacenter.panel64.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0",
+              "f1",
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "f7",
+              "f8",
+              "f9",
+              "f10",
+              "f11",
+              "f12",
+              "f13",
+              "f14",
+              "f15",
+              "f16",
+              "f17",
+              "f18",
+              "f19",
+              "f20",
+              "f21",
+              "f22",
+              "f23",
+              "f24",
+              "f25",
+              "f26",
+              "f27",
+              "f28",
+              "f29",
+              "f30",
+              "f31",
+              "f32",
+              "f33",
+              "f34",
+              "f35",
+              "f36",
+              "f37",
+              "f38",
+              "f39",
+              "f40",
+              "f41",
+              "f42",
+              "f43",
+              "f44",
+              "f45",
+              "f46",
+              "f47",
+              "f48",
+              "f49",
+              "f50",
+              "f51",
+              "f52",
+              "f53",
+              "f54",
+              "f55",
+              "f56",
+              "f57",
+              "f58",
+              "f59",
+              "f60",
+              "f61",
+              "f62",
+              "f63"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "b8",
+              "b9",
+              "b10",
+              "b11",
+              "b12",
+              "b13",
+              "b14",
+              "b15",
+              "b16",
+              "b17",
+              "b18",
+              "b19",
+              "b20",
+              "b21",
+              "b22",
+              "b23",
+              "b24",
+              "b25",
+              "b26",
+              "b27",
+              "b28",
+              "b29",
+              "b30",
+              "b31",
+              "b32",
+              "b33",
+              "b34",
+              "b35",
+              "b36",
+              "b37",
+              "b38",
+              "b39",
+              "b40",
+              "b41",
+              "b42",
+              "b43",
+              "b44",
+              "b45",
+              "b46",
+              "b47",
+              "b48",
+              "b49",
+              "b50",
+              "b51",
+              "b52",
+              "b53",
+              "b54",
+              "b55",
+              "b56",
+              "b57",
+              "b58",
+              "b59",
+              "b60",
+              "b61",
+              "b62",
+              "b63"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f1",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f2",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 2,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f3",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 3,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f4",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 4,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f5",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 5,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f6",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 6,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f7",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 7,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f8",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 8,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f9",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 9,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f10",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 10,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f11",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 11,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f12",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 12,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f13",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 13,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f14",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 14,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f15",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 15,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f16",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 16,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f17",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 17,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f18",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 18,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f19",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 19,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f20",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 20,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f21",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 21,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f22",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 22,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f23",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 23,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f24",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 24,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f25",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 25,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f26",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 26,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f27",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 27,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f28",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 28,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f29",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 29,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f30",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 30,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f31",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 31,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f32",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 32,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f33",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 33,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f34",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 34,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f35",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 35,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f36",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 36,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f37",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 37,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f38",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 38,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f39",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 39,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f40",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 40,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f41",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 41,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f42",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 42,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f43",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 43,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f44",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 44,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f45",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 45,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f46",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 46,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f47",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 47,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f48",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 48,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f49",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 49,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f50",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 50,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f51",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 51,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f52",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 52,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f53",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 53,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f54",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 54,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f55",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 55,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f56",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 56,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f57",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 57,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f58",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 58,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f59",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 59,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f60",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 60,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f61",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 61,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f62",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 62,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "f63",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 63,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b0",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 64,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b1",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 65,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b2",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 66,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b3",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 67,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b4",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 68,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b5",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 69,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b6",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 70,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b7",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 71,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b8",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 72,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b9",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 73,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b10",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 74,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b11",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 75,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b12",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 76,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b13",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 77,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b14",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 78,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b15",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 79,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b16",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 80,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b17",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 81,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b18",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 82,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b19",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 83,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b20",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 84,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b21",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 85,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b22",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 86,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b23",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 87,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b24",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 88,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b25",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 89,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b26",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 90,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b27",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 91,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b28",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 92,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b29",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 93,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b30",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 94,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b31",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 95,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b32",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 96,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b33",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 97,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b34",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 98,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b35",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 99,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b36",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 100,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b37",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 101,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b38",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 102,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b39",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 103,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b40",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 104,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b41",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 105,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b42",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 106,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b43",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 107,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b44",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 108,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b45",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 109,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b46",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 110,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b47",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 111,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b48",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 112,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b49",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 113,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b50",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 114,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b51",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 115,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b52",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 116,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b53",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 117,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b54",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 118,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b55",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 119,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b56",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 120,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b57",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 121,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b58",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 122,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b59",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 123,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b60",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 124,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b61",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 125,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b62",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 126,
+          "connector": "Mpo8"
+        },
+        {
+          "id": "b63",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 127,
+          "connector": "Mpo8"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth400",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 3
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7",
+          "f8",
+          "f9",
+          "f10",
+          "f11",
+          "f12",
+          "f13",
+          "f14",
+          "f15",
+          "f16",
+          "f17",
+          "f18",
+          "f19",
+          "f20",
+          "f21",
+          "f22",
+          "f23",
+          "f24",
+          "f25",
+          "f26",
+          "f27",
+          "f28",
+          "f29",
+          "f30",
+          "f31",
+          "f32",
+          "f33",
+          "f34",
+          "f35",
+          "f36",
+          "f37",
+          "f38",
+          "f39",
+          "f40",
+          "f41",
+          "f42",
+          "f43",
+          "f44",
+          "f45",
+          "f46",
+          "f47",
+          "f48",
+          "f49",
+          "f50",
+          "f51",
+          "f52",
+          "f53",
+          "f54",
+          "f55",
+          "f56",
+          "f57",
+          "f58",
+          "f59",
+          "f60",
+          "f61",
+          "f62",
+          "f63"
+        ],
+        "back": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "b8",
+          "b9",
+          "b10",
+          "b11",
+          "b12",
+          "b13",
+          "b14",
+          "b15",
+          "b16",
+          "b17",
+          "b18",
+          "b19",
+          "b20",
+          "b21",
+          "b22",
+          "b23",
+          "b24",
+          "b25",
+          "b26",
+          "b27",
+          "b28",
+          "b29",
+          "b30",
+          "b31",
+          "b32",
+          "b33",
+          "b34",
+          "b35",
+          "b36",
+          "b37",
+          "b38",
+          "b39",
+          "b40",
+          "b41",
+          "b42",
+          "b43",
+          "b44",
+          "b45",
+          "b46",
+          "b47",
+          "b48",
+          "b49",
+          "b50",
+          "b51",
+          "b52",
+          "b53",
+          "b54",
+          "b55",
+          "b56",
+          "b57",
+          "b58",
+          "b59",
+          "b60",
+          "b61",
+          "b62",
+          "b63"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "row_layout": {
+          "positions_per_row": 24,
+          "row_height_u": 1
+        }
+      }
+    },
+    {
+      "id": "datacenter.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23",
+              "p24",
+              "p25",
+              "p26",
+              "p27",
+              "p28",
+              "p29",
+              "p30",
+              "p31",
+              "p32",
+              "p33",
+              "p34",
+              "p35",
+              "p36",
+              "p37",
+              "p38",
+              "p39",
+              "p40",
+              "p41",
+              "p42",
+              "p43",
+              "p44",
+              "p45",
+              "p46",
+              "p47",
+              "p48",
+              "p49",
+              "p50",
+              "p51",
+              "p52",
+              "p53",
+              "p54",
+              "p55",
+              "p56",
+              "p57",
+              "p58",
+              "p59",
+              "p60",
+              "p61",
+              "p62",
+              "p63",
+              "p64",
+              "p65",
+              "p66",
+              "p67",
+              "p68",
+              "p69",
+              "p70",
+              "p71",
+              "p72",
+              "p73",
+              "p74",
+              "p75",
+              "p76",
+              "p77",
+              "p78",
+              "p79",
+              "p80",
+              "p81",
+              "p82",
+              "p83",
+              "p84",
+              "p85",
+              "p86",
+              "p87",
+              "p88",
+              "p89",
+              "p90",
+              "p91",
+              "p92",
+              "p93",
+              "p94",
+              "p95",
+              "p96",
+              "p97",
+              "p98",
+              "p99",
+              "p100",
+              "p101",
+              "p102",
+              "p103",
+              "p104",
+              "p105",
+              "p106",
+              "p107",
+              "p108",
+              "p109",
+              "p110",
+              "p111",
+              "p112",
+              "p113",
+              "p114",
+              "p115",
+              "p116",
+              "p117",
+              "p118",
+              "p119",
+              "p120",
+              "p121",
+              "p122",
+              "p123",
+              "p124",
+              "p125",
+              "p126",
+              "p127"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 2,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 3,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 4,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 5,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 6,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 7,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 8,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 9,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 10,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 11,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 12,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 13,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 14,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 15,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p16",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 16,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p17",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 17,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p18",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 18,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p19",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 19,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p20",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 20,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p21",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 21,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p22",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 22,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p23",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 23,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p24",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 24,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p25",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 25,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p26",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 26,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p27",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 27,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p28",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 28,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p29",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 29,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p30",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 30,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p31",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 31,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p32",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 32,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p33",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 33,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p34",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 34,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p35",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 35,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p36",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 36,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p37",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 37,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p38",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 38,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p39",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 39,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p40",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 40,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p41",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 41,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p42",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 42,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p43",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 43,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p44",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 44,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p45",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 45,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p46",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 46,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p47",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 47,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p48",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 48,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p49",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 49,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p50",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 50,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p51",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 51,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p52",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 52,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p53",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 53,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p54",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 54,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p55",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 55,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p56",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 56,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p57",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 57,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p58",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 58,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p59",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 59,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p60",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 60,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p61",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 61,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p62",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 62,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p63",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 63,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p64",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 64,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p65",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 65,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p66",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 66,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p67",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 67,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p68",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 68,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p69",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 69,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p70",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 70,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p71",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 71,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p72",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 72,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p73",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 73,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p74",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 74,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p75",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 75,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p76",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 76,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p77",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 77,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p78",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 78,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p79",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 79,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p80",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 80,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p81",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 81,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p82",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 82,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p83",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 83,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p84",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 84,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p85",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 85,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p86",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 86,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p87",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 87,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p88",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 88,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p89",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 89,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p90",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 90,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p91",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 91,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p92",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 92,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p93",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 93,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p94",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 94,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p95",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 95,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p96",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 96,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p97",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 97,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p98",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 98,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p99",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 99,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p100",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 100,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p101",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 101,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p102",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 102,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p103",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 103,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p104",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 104,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p105",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 105,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p106",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 106,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p107",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 107,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p108",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 108,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p109",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 109,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p110",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 110,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p111",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 111,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p112",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 112,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p113",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 113,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p114",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 114,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p115",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 115,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p116",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 116,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p117",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 117,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p118",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 118,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p119",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 119,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p120",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 120,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p121",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 121,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p122",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 122,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p123",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 123,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p124",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 124,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p125",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 125,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p126",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 126,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p127",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 127,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth400",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "leaf",
+      "port_capacity_partitions": [
+        {
+          "id": "osfp0",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p1",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp1",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p2",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p3",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp2",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p4",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p5",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp3",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p6",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p7",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp4",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p8",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p9",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp5",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p10",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p11",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp6",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p12",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p13",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp7",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p14",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p15",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp8",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p16",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p17",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp9",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p18",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p19",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp10",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p20",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p21",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp11",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p22",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p23",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp12",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p24",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p25",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp13",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p26",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p27",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp14",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p28",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p29",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp15",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p30",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p31",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp16",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p32",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p33",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp17",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p34",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p35",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp18",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p36",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p37",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp19",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p38",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p39",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp20",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p40",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p41",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp21",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p42",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p43",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp22",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p44",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p45",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp23",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p46",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p47",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp24",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p48",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p49",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp25",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p50",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p51",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp26",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p52",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p53",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp27",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p54",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p55",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp28",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p56",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p57",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp29",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p58",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p59",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp30",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p60",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p61",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp31",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p62",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p63",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp32",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p64",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p65",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp33",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p66",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p67",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp34",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p68",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p69",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp35",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p70",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p71",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp36",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p72",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p73",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp37",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p74",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p75",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp38",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p76",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p77",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp39",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p78",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p79",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp40",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p80",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p81",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp41",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p82",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p83",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp42",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p84",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p85",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp43",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p86",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p87",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp44",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p88",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p89",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp45",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p90",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p91",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp46",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p92",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p93",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp47",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p94",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p95",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp48",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p96",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p97",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp49",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p98",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p99",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp50",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p100",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p101",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp51",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p102",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p103",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp52",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p104",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p105",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp53",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p106",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p107",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp54",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p108",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p109",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp55",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p110",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p111",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp56",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p112",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p113",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp57",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p114",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p115",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp58",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p116",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p117",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp59",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p118",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p119",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp60",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p120",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p121",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp61",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p122",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p123",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp62",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p124",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p125",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp63",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p126",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p127",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "osfp0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "osfp1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr2",
+          "partition": "osfp2",
+          "port_index": 2,
+          "port_label": "3",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr3",
+          "partition": "osfp3",
+          "port_index": 3,
+          "port_label": "4",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr4",
+          "partition": "osfp4",
+          "port_index": 4,
+          "port_label": "5",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr5",
+          "partition": "osfp5",
+          "port_index": 5,
+          "port_label": "6",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr6",
+          "partition": "osfp6",
+          "port_index": 6,
+          "port_label": "7",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr7",
+          "partition": "osfp7",
+          "port_index": 7,
+          "port_label": "8",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr8",
+          "partition": "osfp8",
+          "port_index": 8,
+          "port_label": "9",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr9",
+          "partition": "osfp9",
+          "port_index": 9,
+          "port_label": "10",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr10",
+          "partition": "osfp10",
+          "port_index": 10,
+          "port_label": "11",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr11",
+          "partition": "osfp11",
+          "port_index": 11,
+          "port_label": "12",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr12",
+          "partition": "osfp12",
+          "port_index": 12,
+          "port_label": "13",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr13",
+          "partition": "osfp13",
+          "port_index": 13,
+          "port_label": "14",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr14",
+          "partition": "osfp14",
+          "port_index": 14,
+          "port_label": "15",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr15",
+          "partition": "osfp15",
+          "port_index": 15,
+          "port_label": "16",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr16",
+          "partition": "osfp16",
+          "port_index": 16,
+          "port_label": "17",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr17",
+          "partition": "osfp17",
+          "port_index": 17,
+          "port_label": "18",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr18",
+          "partition": "osfp18",
+          "port_index": 18,
+          "port_label": "19",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr19",
+          "partition": "osfp19",
+          "port_index": 19,
+          "port_label": "20",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr20",
+          "partition": "osfp20",
+          "port_index": 20,
+          "port_label": "21",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr21",
+          "partition": "osfp21",
+          "port_index": 21,
+          "port_label": "22",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr22",
+          "partition": "osfp22",
+          "port_index": 22,
+          "port_label": "23",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr23",
+          "partition": "osfp23",
+          "port_index": 23,
+          "port_label": "24",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr24",
+          "partition": "osfp24",
+          "port_index": 24,
+          "port_label": "25",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr25",
+          "partition": "osfp25",
+          "port_index": 25,
+          "port_label": "26",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr26",
+          "partition": "osfp26",
+          "port_index": 26,
+          "port_label": "27",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr27",
+          "partition": "osfp27",
+          "port_index": 27,
+          "port_label": "28",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr28",
+          "partition": "osfp28",
+          "port_index": 28,
+          "port_label": "29",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr29",
+          "partition": "osfp29",
+          "port_index": 29,
+          "port_label": "30",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr30",
+          "partition": "osfp30",
+          "port_index": 30,
+          "port_label": "31",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr31",
+          "partition": "osfp31",
+          "port_index": 31,
+          "port_label": "32",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr32",
+          "partition": "osfp32",
+          "port_index": 32,
+          "port_label": "33",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr33",
+          "partition": "osfp33",
+          "port_index": 33,
+          "port_label": "34",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr34",
+          "partition": "osfp34",
+          "port_index": 34,
+          "port_label": "35",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr35",
+          "partition": "osfp35",
+          "port_index": 35,
+          "port_label": "36",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr36",
+          "partition": "osfp36",
+          "port_index": 36,
+          "port_label": "37",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr37",
+          "partition": "osfp37",
+          "port_index": 37,
+          "port_label": "38",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr38",
+          "partition": "osfp38",
+          "port_index": 38,
+          "port_label": "39",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr39",
+          "partition": "osfp39",
+          "port_index": 39,
+          "port_label": "40",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr40",
+          "partition": "osfp40",
+          "port_index": 40,
+          "port_label": "41",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr41",
+          "partition": "osfp41",
+          "port_index": 41,
+          "port_label": "42",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr42",
+          "partition": "osfp42",
+          "port_index": 42,
+          "port_label": "43",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr43",
+          "partition": "osfp43",
+          "port_index": 43,
+          "port_label": "44",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr44",
+          "partition": "osfp44",
+          "port_index": 44,
+          "port_label": "45",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr45",
+          "partition": "osfp45",
+          "port_index": 45,
+          "port_label": "46",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr46",
+          "partition": "osfp46",
+          "port_index": 46,
+          "port_label": "47",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr47",
+          "partition": "osfp47",
+          "port_index": 47,
+          "port_label": "48",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr48",
+          "partition": "osfp48",
+          "port_index": 48,
+          "port_label": "49",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr49",
+          "partition": "osfp49",
+          "port_index": 49,
+          "port_label": "50",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr50",
+          "partition": "osfp50",
+          "port_index": 50,
+          "port_label": "51",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr51",
+          "partition": "osfp51",
+          "port_index": 51,
+          "port_label": "52",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr52",
+          "partition": "osfp52",
+          "port_index": 52,
+          "port_label": "53",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr53",
+          "partition": "osfp53",
+          "port_index": 53,
+          "port_label": "54",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr54",
+          "partition": "osfp54",
+          "port_index": 54,
+          "port_label": "55",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr55",
+          "partition": "osfp55",
+          "port_index": 55,
+          "port_label": "56",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr56",
+          "partition": "osfp56",
+          "port_index": 56,
+          "port_label": "57",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr57",
+          "partition": "osfp57",
+          "port_index": 57,
+          "port_label": "58",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr58",
+          "partition": "osfp58",
+          "port_index": 58,
+          "port_label": "59",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr59",
+          "partition": "osfp59",
+          "port_index": 59,
+          "port_label": "60",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr60",
+          "partition": "osfp60",
+          "port_index": 60,
+          "port_label": "61",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr61",
+          "partition": "osfp61",
+          "port_index": 61,
+          "port_label": "62",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr62",
+          "partition": "osfp62",
+          "port_index": 62,
+          "port_label": "63",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr63",
+          "partition": "osfp63",
+          "port_index": 63,
+          "port_label": "64",
+          "catalog_ref": "osfp_800g"
+        }
+      ]
+    },
+    {
+      "id": "datacenter.spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23",
+              "p24",
+              "p25",
+              "p26",
+              "p27",
+              "p28",
+              "p29",
+              "p30",
+              "p31",
+              "p32",
+              "p33",
+              "p34",
+              "p35",
+              "p36",
+              "p37",
+              "p38",
+              "p39",
+              "p40",
+              "p41",
+              "p42",
+              "p43",
+              "p44",
+              "p45",
+              "p46",
+              "p47",
+              "p48",
+              "p49",
+              "p50",
+              "p51",
+              "p52",
+              "p53",
+              "p54",
+              "p55",
+              "p56",
+              "p57",
+              "p58",
+              "p59",
+              "p60",
+              "p61",
+              "p62",
+              "p63"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 0,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 1,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 2,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 3,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 4,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 5,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 6,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 7,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 8,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 9,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 10,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 11,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 12,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 13,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 14,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 15,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p16",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 16,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p17",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 17,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p18",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 18,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p19",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 19,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p20",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 20,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p21",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 21,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p22",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 22,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p23",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 23,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p24",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 24,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p25",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 25,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p26",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 26,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p27",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 27,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p28",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 28,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p29",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 29,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p30",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 30,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p31",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 31,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p32",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 32,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p33",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 33,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p34",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 34,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p35",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 35,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p36",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 36,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p37",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 37,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p38",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 38,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p39",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 39,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p40",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 40,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p41",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 41,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p42",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 42,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p43",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 43,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p44",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 44,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p45",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 45,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p46",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 46,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p47",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 47,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p48",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 48,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p49",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 49,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p50",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 50,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p51",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 51,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p52",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 52,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p53",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 53,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p54",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 54,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p55",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 55,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p56",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 56,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p57",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 57,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p58",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 58,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p59",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 59,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p60",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 60,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p61",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 61,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p62",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 62,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        },
+        {
+          "id": "p63",
+          "modes": [
+            "eth400"
+          ],
+          "logical_index": 63,
+          "connector": "Mpo8",
+          "topology_direction": "fabric"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth400",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "spine",
+      "port_capacity_partitions": [
+        {
+          "id": "osfp0",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p1",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp1",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p2",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p3",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp2",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p4",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p5",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp3",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p6",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p7",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp4",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p8",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p9",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp5",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p10",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p11",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp6",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p12",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p13",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp7",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p14",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p15",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp8",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p16",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p17",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp9",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p18",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p19",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp10",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p20",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p21",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp11",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p22",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p23",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp12",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p24",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p25",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp13",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p26",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p27",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp14",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p28",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p29",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp15",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p30",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p31",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp16",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p32",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p33",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp17",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p34",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p35",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp18",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p36",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p37",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp19",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p38",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p39",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp20",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p40",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p41",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp21",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p42",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p43",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp22",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p44",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p45",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp23",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p46",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p47",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp24",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p48",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p49",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp25",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p50",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p51",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp26",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p52",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p53",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp27",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p54",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p55",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp28",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p56",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p57",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp29",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p58",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p59",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp30",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p60",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p61",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        },
+        {
+          "id": "osfp31",
+          "form_factor": "OSFP-XD",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "p62",
+              "capacity_bps": 400000000000
+            },
+            {
+              "terminal": "p63",
+              "capacity_bps": 400000000000
+            }
+          ],
+          "lane_mapping_unknown": "Generic source supplies two MPO8 faces and aggregate rate, no product-specific lane/polarity map"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "osfp0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "osfp1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr2",
+          "partition": "osfp2",
+          "port_index": 2,
+          "port_label": "3",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr3",
+          "partition": "osfp3",
+          "port_index": 3,
+          "port_label": "4",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr4",
+          "partition": "osfp4",
+          "port_index": 4,
+          "port_label": "5",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr5",
+          "partition": "osfp5",
+          "port_index": 5,
+          "port_label": "6",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr6",
+          "partition": "osfp6",
+          "port_index": 6,
+          "port_label": "7",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr7",
+          "partition": "osfp7",
+          "port_index": 7,
+          "port_label": "8",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr8",
+          "partition": "osfp8",
+          "port_index": 8,
+          "port_label": "9",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr9",
+          "partition": "osfp9",
+          "port_index": 9,
+          "port_label": "10",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr10",
+          "partition": "osfp10",
+          "port_index": 10,
+          "port_label": "11",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr11",
+          "partition": "osfp11",
+          "port_index": 11,
+          "port_label": "12",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr12",
+          "partition": "osfp12",
+          "port_index": 12,
+          "port_label": "13",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr13",
+          "partition": "osfp13",
+          "port_index": 13,
+          "port_label": "14",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr14",
+          "partition": "osfp14",
+          "port_index": 14,
+          "port_label": "15",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr15",
+          "partition": "osfp15",
+          "port_index": 15,
+          "port_label": "16",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr16",
+          "partition": "osfp16",
+          "port_index": 16,
+          "port_label": "17",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr17",
+          "partition": "osfp17",
+          "port_index": 17,
+          "port_label": "18",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr18",
+          "partition": "osfp18",
+          "port_index": 18,
+          "port_label": "19",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr19",
+          "partition": "osfp19",
+          "port_index": 19,
+          "port_label": "20",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr20",
+          "partition": "osfp20",
+          "port_index": 20,
+          "port_label": "21",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr21",
+          "partition": "osfp21",
+          "port_index": 21,
+          "port_label": "22",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr22",
+          "partition": "osfp22",
+          "port_index": 22,
+          "port_label": "23",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr23",
+          "partition": "osfp23",
+          "port_index": 23,
+          "port_label": "24",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr24",
+          "partition": "osfp24",
+          "port_index": 24,
+          "port_label": "25",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr25",
+          "partition": "osfp25",
+          "port_index": 25,
+          "port_label": "26",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr26",
+          "partition": "osfp26",
+          "port_index": 26,
+          "port_label": "27",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr27",
+          "partition": "osfp27",
+          "port_index": 27,
+          "port_label": "28",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr28",
+          "partition": "osfp28",
+          "port_index": 28,
+          "port_label": "29",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr29",
+          "partition": "osfp29",
+          "port_index": 29,
+          "port_label": "30",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr30",
+          "partition": "osfp30",
+          "port_index": 30,
+          "port_label": "31",
+          "catalog_ref": "osfp_800g"
+        },
+        {
+          "id": "xcvr31",
+          "partition": "osfp31",
+          "port_index": 31,
+          "port_label": "32",
+          "catalog_ref": "osfp_800g"
+        }
+      ]
+    },
+    {
+      "id": "datacenter.compute_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "modes": [
+        {
+          "id": "eth400",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        },
+        "power": {
+          "value": {
+            "literal": 1100000000
+          },
+          "unit": "milliwatts"
+        },
+        "power_basis": "configured"
+      }
+    },
+    {
+      "id": "datacenter.leaf_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "modes": [
+        {
+          "id": "eth400",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "datacenter.spine_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      },
+      "modes": [
+        {
+          "id": "eth400",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 400000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "datacenter.scope.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      }
+    },
+    {
+      "id": "datacenter.scope.hall.v1",
+      "revision": "1",
+      "kind": "hall",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      }
+    },
+    {
+      "id": "datacenter.scope.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      }
+    },
+    {
+      "id": "datacenter.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {"logical_plane_ordinal": {"value": {"parameter": "PLANE_ORDINAL"}, "unit": "ordinal"}},
+      "source": {
+        "title": "Authored power-capped datacenter model; generic hardware, no vendor realization",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+        "revision": "sha256:7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b"
+      }
+    }
+  ]
+}

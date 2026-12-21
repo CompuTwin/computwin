@@ -1,0 +1,374 @@
+{
+  "format": "computwin.specifications.v1",
+  "connectors": [
+    {
+      "id": "Jst3",
+      "kind": "electrical",
+      "positions": 3,
+      "mates_with": [
+        "Jst3"
+      ],
+      "active_pairs": [
+        {
+          "tx_position": 0,
+          "rx_position": 1
+        }
+      ],
+      "contacts": [
+        {
+          "position": 0,
+          "function": "tx"
+        },
+        {
+          "position": 1,
+          "function": "rx"
+        },
+        {
+          "position": 2,
+          "function": "ground"
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "composite.host.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Illustrative host",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "nic": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic",
+          "logical_index": 0,
+          "modes": [
+            "uart"
+          ],
+          "connector": "Jst3",
+          "topology_direction": "up"
+        }
+      ],
+      "modes": [
+        {
+          "id": "uart",
+          "protocol": "uart",
+          "lanes": {
+            "literal": 1
+          },
+          "rate_bps": {
+            "literal": 5000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "composite.lead.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Illustrative lead",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          }
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "uart"
+          ],
+          "connector": "Jst3"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "uart"
+          ],
+          "connector": "Jst3"
+        }
+      ],
+      "modes": [
+        {
+          "id": "uart",
+          "protocol": "uart",
+          "lanes": {
+            "literal": 1
+          },
+          "rate_bps": {
+            "literal": 5000000
+          }
+        }
+      ],
+      "cable": {
+        "medium": "copper",
+        "positions": {
+          "literal": 3
+        }
+      },
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 200
+          },
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "composite.chip.v1",
+      "revision": "1",
+      "kind": "network_asic",
+      "source": {
+        "title": "Illustrative switch chip",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "port": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "port"
+            ]
+          }
+        },
+        "peer": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "link"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "port",
+          "modes": [
+            "uart"
+          ],
+          "logical_index": 0
+        },
+        {
+          "id": "link",
+          "modes": [
+            "link"
+          ],
+          "logical_index": 1
+        }
+      ],
+      "modes": [
+        {
+          "id": "uart",
+          "protocol": "uart",
+          "lanes": {
+            "literal": 1
+          },
+          "rate_bps": {
+            "literal": 5000000
+          }
+        },
+        {
+          "id": "link",
+          "protocol": "electrical",
+          "lanes": {
+            "literal": 1
+          },
+          "rate_bps": {
+            "literal": 40000000
+          }
+        }
+      ],
+      "facts": {}
+    },
+    {
+      "id": "composite.link.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {
+        "title": "Illustrative link between the two chips",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          }
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "link"
+          ]
+        },
+        {
+          "id": "b",
+          "modes": [
+            "link"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "link",
+          "protocol": "electrical",
+          "lanes": {
+            "literal": 1
+          },
+          "rate_bps": {
+            "literal": 40000000
+          }
+        }
+      ],
+      "internal_link": {
+        "protocol": "electrical",
+        "mode": "link",
+        "topology": "point_to_point",
+        "bidirectional": true
+      },
+      "facts": {}
+    },
+    {
+      "id": "composite.tray.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Illustrative composite switch tray: two chips and the link between them",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "port": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "uart"
+          ],
+          "logical_index": 0,
+          "connector": "Jst3",
+          "export": {
+            "instance": [
+              "h0"
+            ],
+            "interface": "port",
+            "bit": 0
+          }
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "uart"
+          ],
+          "logical_index": 1,
+          "connector": "Jst3",
+          "export": {
+            "instance": [
+              "h1"
+            ],
+            "interface": "port",
+            "bit": 0
+          }
+        }
+      ],
+      "modes": [
+        {
+          "id": "uart",
+          "protocol": "uart",
+          "lanes": {
+            "literal": 1
+          },
+          "rate_bps": {
+            "literal": 5000000
+          }
+        }
+      ],
+      "switch_tier": "leaf",
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      }
+    }
+  ]
+}

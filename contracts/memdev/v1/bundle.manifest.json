@@ -1,0 +1,19 @@
+{
+  "bundle_version": 1,
+  "contract_version": 1,
+  "stage": "partial",
+  "upstream_bundle_sha256": "sha256:1d7c2ea897d67611559080494f188bc85475ac78d1aede691f291fa5eed9f879",
+  "files": {
+    "README.md": "sha256:7ad619ceadd7a63fde573d0eb27014da76f9a1d2f23135f6fb4b29157fe82fd1",
+    "code-context.request.schema.json": "sha256:64af153f703591ca816b7cef409790408b8908094e2580778eba8254519108da",
+    "code-context.response.schema.json": "sha256:0eecd70278bab49b7c45d2caca23b50c8b90b743ee305eb8e1d0f2c3b8eddd73",
+    "common.schema.json": "sha256:cb6eccc1ebe1238bbee89a9b4149f79063249777af6ca985df40367b3accbbbd",
+    "defaults.json": "sha256:f0f024a918c90a628e692fecd8366d27ae7dd134884197d6893a0734f018407c",
+    "fixtures/cases.json": "sha256:16233ae2854e687545e790883cfabaaf8bc6ff337db65a640fddfe67699d519d",
+    "intent.schema.json": "sha256:622a359d8f0260dc91a75ba0b64fcdcad996660d5cc181d1c801234d61aac31b",
+    "manifest.schema.json": "sha256:a323cc2daa38062d62c73dc6a563dc96ac4d69b7b67d8d3034646e5e03d95c5d",
+    "semantics.md": "sha256:a02533a9cd09b799dd60a0f382b2a17b84ac732125a551ba42421adccc72f78f",
+    "tools.json": "sha256:a40e630de72cb73575b550c567fa2a6ce1b37264559da182decc908755f585ee"
+  },
+  "bundle_sha256": "sha256:8fe0c42405b153d353c1ebc451ed9f0919ba48e33d7b86062a9131ba4ccbd12a"
+}

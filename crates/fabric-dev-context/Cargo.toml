@@ -1,0 +1,57 @@
+[package]
+name = "fabric-dev-context"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[[test]]
+name = "input_freshness_memory"
+path = "tests/input_freshness_memory.rs"
+
+[dependencies]
+fabric-model = { path = "../fabric-model", version = "0.1.0" }
+fabric-design = { path = "../fabric-design", version = "0.1.0" }
+fabric-artifacts = { path = "../fabric-artifacts", version = "0.1.0" }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+regress = "=0.12.0"
+rusqlite = { workspace = true, features = ["collation"] }
+jsonschema = { version = "=0.58.5", default-features = false }
+num-bigint = "=0.4.8"
+# The `verilog` feature carries the sealed term model reader (`model_store`, RT-ARCH-833 R4a); no
+# HDL tool is invoked when reading a saved model.
+fabric-engine = { path = "../fabric-engine", version = "0.1.0", default-features = false, features = ["verilog"] }
+fabric-analysis = { path = "../fabric-analysis", version = "0.1.0" }
+fabric-graph = { path = "../fabric-graph", version = "0.1.0" }
+fabric-trust = { path = "../fabric-trust", version = "0.1.0" }
+fabric-validate = { path = "../fabric-validate", version = "0.1.0", default-features = false, features = ["graph"] }
+fabric-verify = { path = "../fabric-verify", version = "0.1.0" }
+anyhow.workspace = true
+cap-std = "=4.0.3"
+sha2 = "=0.10.9"
+hmac = "=0.12.1"
+rand = "=0.8.5"
+url = "=2.5.8"
+tempfile.workspace = true
+tokio-util = { version = "=0.7.18", default-features = false }
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+# Every resident read re-verifies captured inputs and the scratch artifact by
+# SHA-256 (V1-013), and the CLI hashes models, seals and timeline blobs.
+# sha2 0.10 uses the ARMv8 SHA-256 instructions only with `asm`; without it
+# aarch64 hosts hash in software (about 6x slower). x86 already selects SHA-NI
+# at runtime. Digests are identical either way. The CLI links this crate, so
+# feature unification enables `asm` for sha2 in the product (RT-ARCH-761).
+[target.'cfg(target_arch = "aarch64")'.dependencies]
+sha2 = { version = "=0.10.9", features = ["asm"] }

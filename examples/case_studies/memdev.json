@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "default_profile": "numa",
+  "profiles": {
+    "numa": {
+      "machine": "machines/numa.graph/model.sqlite",
+      "roles": {
+        "worker": {
+          "kind": "device",
+          "path": "host"
+        },
+        "memory": {
+          "kind": "internal_component",
+          "owner_path": "host",
+          "component_id": "hardware/memory_a"
+        }
+      }
+    },
+    "nvl72": {
+      "machine": "machines/nvl72.graph/model.sqlite",
+      "roles": {
+        "worker": {
+          "kind": "device",
+          "path": "DC/HALL/ROW_0/RACK_0/gb200_tray_s0_0"
+        }
+      }
+    },
+    "datacenter": {
+      "machine": "machines/datacenter.graph/model.sqlite",
+      "roles": {
+        "worker": {
+          "kind": "device",
+          "path": "DC/HALL/compute_budget/rows[0]/row/computes[0]/unit/computers[0]/unit"
+        },
+        "kv_peer": {
+          "kind": "device",
+          "path": "DC/HALL/compute_budget/rows[0]/row/computes[0]/unit/computers[1]/unit"
+        }
+      }
+    }
+  },
+  "bindings": [
+    {
+      "id": "case-0",
+      "source": {
+        "file": "hpcg_placement.py"
+      },
+      "intent": {
+        "target_role": "worker",
+        "access": "sequential",
+        "objective": "throughput"
+      }
+    },
+    {
+      "id": "case-1",
+      "source": {
+        "file": "fused_norm.py"
+      },
+      "intent": {
+        "target_role": "worker",
+        "access": "sequential",
+        "objective": "throughput"
+      }
+    },
+    {
+      "id": "case-2",
+      "source": {
+        "file": "kernels/fused_norm.cpp"
+      },
+      "intent": {
+        "target_role": "worker",
+        "access": "sequential",
+        "objective": "throughput"
+      }
+    },
+    {
+      "id": "case-3",
+      "source": {
+        "file": "ring_reduce.py"
+      },
+      "intent": {
+        "target_role": "worker",
+        "access": "sequential",
+        "objective": "throughput"
+      }
+    },
+    {
+      "id": "case-4",
+      "source": {
+        "file": "ring_runtime.py"
+      },
+      "intent": {
+        "target_role": "worker",
+        "access": "sequential",
+        "objective": "throughput"
+      }
+    },
+    {
+      "id": "case-5",
+      "source": {
+        "file": "cached_inference.py"
+      },
+      "intent": {
+        "target_role": "worker",
+        "access": "sequential",
+        "objective": "latency"
+      }
+    },
+    {
+      "id": "case-6",
+      "source": {
+        "file": "rack_aggregation.py"
+      },
+      "intent": {
+        "target_role": "worker",
+        "access": "sequential",
+        "objective": "throughput"
+      }
+    },
+    {
+      "id": "case-7",
+      "source": {
+        "file": "transpose.py"
+      },
+      "intent": {
+        "target_role": "worker",
+        "access": "sequential",
+        "objective": "throughput"
+      }
+    },
+    {
+      "id": "case-8",
+      "source": {
+        "file": "block_spmv.py"
+      },
+      "intent": {
+        "target_role": "worker",
+        "access": "sequential",
+        "objective": "throughput"
+      }
+    },
+    {
+      "id": "case-9",
+      "source": {
+        "file": "kernels/block_spmv.cpp"
+      },
+      "intent": {
+        "target_role": "worker",
+        "access": "sequential",
+        "objective": "throughput"
+      }
+    }
+  ]
+}

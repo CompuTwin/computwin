@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "racktwin_dev": {
+      "type": "stdio",
+      "command": "/REPLACE_WITH_COMPUTWIN_MCP_BINARY",
+      "args": ["REPLACE_WITH_R07_ARGUMENTS_INCLUDING_ALLOWED_ROOTS"]
+    }
+  }
+}

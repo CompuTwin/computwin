@@ -1,0 +1,221 @@
+{
+  "schema": "racktwin.progression-blueprint/v2",
+  "stage": "C04",
+  "source": "tests/fixtures/progression/C04-rack-nvlink-panels.intent.yaml",
+  "source_sha256": "ad8094317d4c24c91c8b876887aa04dd0ff6bfc327e6b784aa20bbe86f9eb5af",
+  "origin": "independently_human_counted",
+  "counting_boundary": "materialized_physical_view",
+  "counting_model": {
+    "symbols": {
+      "compute_racks": 2,
+      "computes_per_rack": 4,
+      "gpus_per_compute": 8,
+      "nvswitches_per_rack": 1,
+      "nics_per_compute": 4,
+      "planes": 4,
+      "switch_ports": 16
+    },
+    "equations": {
+      "network_cables": "8 computes * 4 NICs * 3 structured segments + 32 direct tier links = 128",
+      "nvlink_cables": "2 racks * 4 computes * 8 GPU ports * 1 lane = 64",
+      "binary_cables": "128 network segments + 64 NVLink segments = 192"
+    }
+  },
+  "expected_inventory": {
+    "racks": {
+      "value": 10,
+      "derivation": "2 authored GPU racks + 4 dedicated leaf racks + 4 plane-specific spine racks"
+    },
+    "panels": {
+      "value": 6,
+      "derivation": "1 authored panel in each of 2 GPU racks + 1 panel in each of 4 leaf racks"
+    },
+    "devices": {
+      "value": 18,
+      "derivation": "8 computes + 2 NVSwitch trays + 4 leaves + 4 spines"
+    },
+    "switches": {
+      "value": 10,
+      "derivation": "8 fabric switches + 2 NVSwitch trays represented with device_type=switch"
+    },
+    "computes": {
+      "value": 8,
+      "derivation": "2 racks * 4 authored gpu_node components"
+    },
+    "leaf_switches": {
+      "value": 4,
+      "derivation": "4 planes * 1 leaf switch per plane"
+    },
+    "spine_switches": {
+      "value": 4,
+      "derivation": "4 planes * 1 spine switch per plane"
+    },
+    "ports": {
+      "value": 224,
+      "derivation": "8 * 4 compute NIC ports + 8 * 16 fabric-switch ports + 2 * 32 NVSwitch ports"
+    },
+    "nvlink_ports": {
+      "value": 64,
+      "derivation": "8 computes * 8 authored GPU-side NVLink ports"
+    },
+    "transceivers": {
+      "value": 160,
+      "derivation": "32 endpoint network cages + 8 * 16 fabric-switch cages; NVLink is not optical"
+    },
+    "connectors": {
+      "value": 384,
+      "derivation": "2 real cable-end connectors * 192 binary cable segments"
+    },
+    "connector_positions": {
+      "value": 640,
+      "derivation": "128 network cables * 2 ends * 2 positions + 64 NVLink cables * 2 ends * 1 position"
+    },
+    "cables": {
+      "value": 192,
+      "derivation": "96 structured endpoint + 32 direct tier + 64 in-rack NVLink cables"
+    },
+    "cable_strand_positions": {
+      "value": 320,
+      "derivation": "128 network cables * 2 positions + 64 NVLink cables * 1 position"
+    },
+    "mate_keys": {
+      "value": 192,
+      "derivation": "exactly 1 unique binary mate key per physical cable segment"
+    }
+  },
+  "expected_transceiver_stock": [
+    {
+      "owner_role": "compute",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 32,
+      "derivation": "8 computes * 4 installed SFP cages"
+    },
+    {
+      "owner_role": "leaf",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 64,
+      "derivation": "4 leaves * 16 provisioned SFP cages"
+    },
+    {
+      "owner_role": "spine",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 64,
+      "derivation": "4 spines * 16 provisioned SFP cages"
+    }
+  ],
+  "expected_connector_types": {
+    "LcDuplex": {
+      "value": 256,
+      "derivation": "128 binary network segments * 2 LC-duplex ends"
+    },
+    "Simplex": {
+      "value": 128,
+      "derivation": "64 binary NVLink segments * 2 simplex ends"
+    }
+  },
+  "expected_cable_stock": [
+    {
+      "segment_role": "source_patch",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 1.0,
+      "count": 32,
+      "derivation": "32 independently counted source patches"
+    },
+    {
+      "segment_role": "destination_drop",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 1.0,
+      "count": 32,
+      "derivation": "32 independently counted destination drops"
+    },
+    {
+      "segment_role": "trunk",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 12.0,
+      "count": 32,
+      "derivation": "32 independently counted structured trunks"
+    },
+    {
+      "segment_role": "tier",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 12.0,
+      "count": 32,
+      "derivation": "32 independently counted direct leaf-to-spine assemblies"
+    },
+    {
+      "segment_role": "nvlink",
+      "connector_types": [
+        "Simplex",
+        "Simplex"
+      ],
+      "medium": "copper_nvlink",
+      "length_m": 0.5,
+      "count": 64,
+      "derivation": "2 racks * 4 computes * 8 authored GPU-to-NVSwitch links"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C04.construction_stock",
+      "kind": "exact_construction_stock",
+      "assertion": "Every network and NVLink segment has its independently authored role, connector pair, medium, and stock length."
+    },
+    {
+      "id": "C04.rack_elevation",
+      "kind": "exact_elevation",
+      "assertion": "Each 42U GPU rack contains four 1U computes at U1-U4, one 1U NVSwitch at U5, and one 1U panel at U6, with no overlap or out-of-bounds interval."
+    },
+    {
+      "id": "C04.network_projection",
+      "kind": "exact_parent_projection",
+      "assertion": "The four-plane LC network and every projected structured route are identical to C03 after replacing implicit compute placement with the authored elevation."
+    },
+    {
+      "id": "C04.nvlink_full_bipartite",
+      "kind": "exact_subfabric",
+      "assertion": "In each rack, 4 computes * 8 GPU-side ports connect one-to-one to the 32 NVSwitch ports, yielding 32 binary 0.5 m links per rack."
+    },
+    {
+      "id": "C04.binary_cable_bijection",
+      "kind": "exact_binary_mate_key_bijection",
+      "assertion": "Each of 192 network or NVLink cable segments has one unique mate key naming exactly two distinct real connectors."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+[package]
+name = "fabric-sim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Discrete-time network simulation with pluggable state machines for datacenter fabrics"
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[[test]]
+name = "sim_tests"
+path = "tests/sim_tests.rs"
+
+[[test]]
+name = "simulation_refinement"
+path = "tests/simulation_refinement.rs"
+
+[features]
+default = []
+viewer = ["tokio", "axum", "serde_json"]
+
+[dependencies]
+fabric-model = { path = "../fabric-model", version = "0.1.0" }
+fabric-graph = { path = "../fabric-graph", version = "0.1.0" }
+fabric-analysis = { path = "../fabric-analysis", version = "0.1.0" }
+fabric-trust = { path = "../fabric-trust", version = "0.1.0" }
+
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+bytemuck.workspace = true
+memmap2.workspace = true
+rayon.workspace = true
+roaring.workspace = true
+rustc-hash.workspace = true
+crossbeam.workspace = true
+tracing.workspace = true
+
+# Optional viewer dependencies
+tokio = { workspace = true, optional = true }
+axum = { workspace = true, optional = true }
+serde_json = { workspace = true, optional = true }
+
+[dev-dependencies]
+serde_json.workspace = true
+fabric-engine = { path = "../fabric-engine", version = "0.1.0", default-features = false, features = ["graph-lowering", "verilog"] }
+tempfile.workspace = true
+rand.workspace = true

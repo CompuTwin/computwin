@@ -1,0 +1,236 @@
+{
+  "schema": "racktwin.progression-blueprint/v2",
+  "stage": "C05",
+  "source": "tests/fixtures/progression/C05-rack-nvlink-mpo16-lanes.intent.yaml",
+  "source_sha256": "c88a003180626af738886489453c6787c14ea11ce6616462d447b0421df5c177",
+  "origin": "independently_human_counted",
+  "counting_boundary": "materialized_physical_view",
+  "counting_model": {
+    "symbols": {
+      "computes": 8,
+      "compute_racks": 2,
+      "transceiver_capacity_gbps": 800,
+      "breakout_faces_per_transceiver": 1,
+      "active_pairs_per_face": 8,
+      "planes": 8,
+      "switch_ports": 16
+    },
+    "equations": {
+      "lane_rate_gbps": "800 / (1 MPO16 face * 8 active Tx/Rx pairs) = 100",
+      "endpoint_lane_relations": "8 computes * 8 active pairs = 64",
+      "endpoint_cables": "8 MPO16 source patches + 64 LC trunks + 64 LC destination drops = 136",
+      "binary_cables": "136 endpoint + 64 direct tier + 64 NVLink = 264"
+    }
+  },
+  "expected_inventory": {
+    "racks": {
+      "value": 18,
+      "derivation": "2 authored GPU racks + 8 dedicated leaf racks + 8 plane-specific spine racks"
+    },
+    "panels": {
+      "value": 10,
+      "derivation": "1 two-row endpoint panel in each of 2 GPU racks + 1 panel in each of 8 leaf racks"
+    },
+    "devices": {
+      "value": 26,
+      "derivation": "8 computes + 2 NVSwitch trays + 8 leaves + 8 spines"
+    },
+    "switches": {
+      "value": 18,
+      "derivation": "16 fabric switches + 2 NVSwitch trays represented with device_type=switch"
+    },
+    "computes": {
+      "value": 8,
+      "derivation": "2 racks * 4 authored gpu_node components"
+    },
+    "leaf_switches": {
+      "value": 8,
+      "derivation": "8 planes * 1 leaf switch per plane"
+    },
+    "spine_switches": {
+      "value": 8,
+      "derivation": "8 planes * 1 spine switch per plane"
+    },
+    "ports": {
+      "value": 384,
+      "derivation": "8 * 8 logical lane ports + 16 * 16 fabric-switch ports + 2 * 32 NVSwitch ports"
+    },
+    "nvlink_ports": {
+      "value": 64,
+      "derivation": "8 computes * 8 authored GPU-side NVLink ports"
+    },
+    "transceivers": {
+      "value": 264,
+      "derivation": "8 endpoint OSFP cages + 16 * 16 fabric-switch cages"
+    },
+    "connectors": {
+      "value": 528,
+      "derivation": "2 real cable-end connectors * 264 binary cable segments"
+    },
+    "connector_positions": {
+      "value": 1152,
+      "derivation": "2 cable ends * 576 independently counted cable strand positions"
+    },
+    "cables": {
+      "value": 264,
+      "derivation": "8 MPO16 patches + 64 trunks + 64 LC drops + 64 tier cables + 64 NVLink cables"
+    },
+    "cable_strand_positions": {
+      "value": 576,
+      "derivation": "8 * 16 MPO positions + (64 + 64 + 64) * 2 LC positions + 64 * 1 NVLink position"
+    },
+    "mate_keys": {
+      "value": 264,
+      "derivation": "exactly 1 unique binary mate key per physical cable segment"
+    }
+  },
+  "expected_transceiver_stock": [
+    {
+      "owner_role": "compute",
+      "capacity_gbps": 800,
+      "connector_types": [
+        "Mpo16"
+      ],
+      "active_pairs_per_face": [
+        8
+      ],
+      "endpoint_unit": "lane",
+      "count": 8,
+      "derivation": "8 computes * 1 installed 800G OSFP cage"
+    },
+    {
+      "owner_role": "leaf",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "lane",
+      "count": 128,
+      "derivation": "8 leaves * 16 provisioned SFP cages in lane-endpoint fabric mode"
+    },
+    {
+      "owner_role": "spine",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "lane",
+      "count": 128,
+      "derivation": "8 spines * 16 provisioned SFP cages in lane-endpoint fabric mode"
+    }
+  ],
+  "expected_connector_types": {
+    "LcDuplex": {
+      "value": 384,
+      "derivation": "192 binary LC-duplex trunk, drop, and tier assemblies * 2 ends"
+    },
+    "Mpo16": {
+      "value": 16,
+      "derivation": "8 binary endpoint patch assemblies * 2 MPO16 ends"
+    },
+    "Simplex": {
+      "value": 128,
+      "derivation": "64 binary NVLink segments * 2 simplex ends"
+    }
+  },
+  "expected_cable_stock": [
+    {
+      "segment_role": "source_patch",
+      "connector_types": [
+        "Mpo16",
+        "Mpo16"
+      ],
+      "medium": "fiber",
+      "length_m": 1.0,
+      "count": 8,
+      "derivation": "8 computes * 1 authored MPO16 source patch"
+    },
+    {
+      "segment_role": "destination_drop",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 1.0,
+      "count": 64,
+      "derivation": "8 computes * 8 LC-duplex destination drops"
+    },
+    {
+      "segment_role": "trunk",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 24.0,
+      "count": 64,
+      "derivation": "8 computes * 8 independently counted LC-duplex trunks"
+    },
+    {
+      "segment_role": "tier",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 30.0,
+      "count": 64,
+      "derivation": "64 independently counted direct leaf-to-spine assemblies"
+    },
+    {
+      "segment_role": "nvlink",
+      "connector_types": [
+        "Simplex",
+        "Simplex"
+      ],
+      "medium": "copper_nvlink",
+      "length_m": 0.5,
+      "count": 64,
+      "derivation": "2 racks * 4 computes * 8 authored GPU-to-NVSwitch links"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C05.construction_stock",
+      "kind": "exact_construction_stock",
+      "assertion": "MPO16 patches, LC drops/trunks/tier links, and simplex NVLink segments exactly match the role-bound stock oracle."
+    },
+    {
+      "id": "C05.mpo16_geometry",
+      "kind": "exact_typed_connector_geometry",
+      "assertion": "Each endpoint transceiver has exactly one MPO16 face with 16 ordered positions forming 8 active Tx/Rx pairs."
+    },
+    {
+      "id": "C05.lane_rate",
+      "kind": "exact_rate_derivation",
+      "assertion": "Every endpoint lane is exactly 800 Gbps / (1 face * 8 active pairs) = 100 Gbps; the value is derived, not guessed."
+    },
+    {
+      "id": "C05.lane_plane_bijection",
+      "kind": "exact_plane_assignment",
+      "assertion": "For each compute, ordered pair indexes 0..7 map bijectively to planes 0..7, giving exactly 64 endpoint lane relations."
+    },
+    {
+      "id": "C05.panel_capacity",
+      "kind": "exact_capacity",
+      "assertion": "Each compute rack needs ceil((4 computes * 8 lanes) / 24 positions) = 2 panel rows, and no panel position is reused."
+    },
+    {
+      "id": "C05.preserved_subsystems",
+      "kind": "parent_delta",
+      "assertion": "C04's authored elevation, in-rack NVLink graph, and structured route shape remain; the endpoint connector grouping and plane count are explicitly replaced."
+    },
+    {
+      "id": "C05.binary_cable_bijection",
+      "kind": "exact_binary_mate_key_bijection",
+      "assertion": "Each of 264 physical cable segments has one unique mate key naming exactly two distinct real connectors."
+    }
+  ]
+}

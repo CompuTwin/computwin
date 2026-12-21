@@ -1,0 +1,496 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "prometheus.building.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Configured two-building backend experiment. Switch port counts, packing, connectors and stock are illustrative.",
+        "reference": "examples/designs/meta-prometheus-bag/README.md",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "prometheus.ariel_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured two-building backend experiment. Switch port counts, packing, connectors and stock are illustrative.",
+        "reference": "examples/designs/meta-prometheus-bag/README.md",
+        "revision": "1"
+      },
+      "facts": {
+        "power": {
+          "value": {"literal": 60000000},
+          "unit": "milliwatts"
+        },
+        "power_basis": "configured"
+      }
+    },
+    {
+      "id": "prometheus.ariel_group.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Meta, Inside Prometheus, Catalina and Clemente platforms. Decimal capacities per GPU.",
+        "reference": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
+        "revision": "2026-10-19 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 1},
+          "unit": "count"
+        }
+      },
+      "stand_ins": [
+        {
+          "fact": "",
+          "actual": "Group of accelerators sharing a CPU",
+          "reason": "Logical endpoint at the published GPU-to-CPU ratio. Host boundaries and connectors are configured."
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "p"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "p",
+          "ports": {"literal": 2},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 400000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ]
+    },
+    {
+      "id": "prometheus.clemente_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured two-building backend experiment. Switch port counts, packing, connectors and stock are illustrative.",
+        "reference": "examples/designs/meta-prometheus-bag/README.md",
+        "revision": "1"
+      },
+      "facts": {
+        "power": {
+          "value": {"literal": 135000000},
+          "unit": "milliwatts"
+        },
+        "power_basis": "configured"
+      }
+    },
+    {
+      "id": "prometheus.clemente_group.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Meta, Inside Prometheus, Catalina and Clemente platforms. Decimal capacities per GPU.",
+        "reference": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
+        "revision": "2026-10-19 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 2},
+          "unit": "count"
+        }
+      },
+      "stand_ins": [
+        {
+          "fact": "",
+          "actual": "Group of accelerators sharing a CPU",
+          "reason": "Logical endpoint at the published GPU-to-CPU ratio. Host boundaries and connectors are configured."
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "p"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "p",
+          "ports": {"literal": 2},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ]
+    },
+    {
+      "id": "prometheus.grace.v1",
+      "revision": "1",
+      "kind": "cpu_package",
+      "source": {
+        "title": "Meta, Inside Prometheus, Catalina and Clemente platforms. Decimal capacities per GPU.",
+        "reference": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
+        "revision": "2026-10-19 (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "prometheus.blackwell.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Meta, Inside Prometheus, Catalina and Clemente platforms. Decimal capacities per GPU.",
+        "reference": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
+        "revision": "2026-10-19 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 192000000000},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "prometheus.ultra.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Meta, Inside Prometheus, Catalina and Clemente platforms. Decimal capacities per GPU.",
+        "reference": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
+        "revision": "2026-10-19 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 288000000000},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "prometheus.cx7.v1",
+      "revision": "1",
+      "kind": "nic_controller",
+      "source": {
+        "title": "Meta, Inside Prometheus, Catalina and Clemente platforms. Decimal capacities per GPU.",
+        "reference": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
+        "revision": "2026-10-19 (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "prometheus.cx8.v1",
+      "revision": "1",
+      "kind": "nic_controller",
+      "source": {
+        "title": "Meta, Inside Prometheus, Catalina and Clemente platforms. Decimal capacities per GPU.",
+        "reference": "https://engineering.fb.com/2026/10/19/data-center-engineering/inside-prometheus-meta-gigawatt-scale-supercluster/",
+        "revision": "2026-10-19 (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "prometheus.leaf_400.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured two-building backend experiment. Switch port counts, packing, connectors and stock are illustrative.",
+        "reference": "examples/designs/meta-prometheus-bag/README.md",
+        "revision": "1"
+      },
+      "switch_tier": "leaf",
+      "interfaces": {
+        "host": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "host"},
+          "required": false
+        },
+        "up": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "up"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "host",
+          "ports": {"literal": 36},
+          "modes": ["eth400"],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "up",
+          "ports": {"literal": 18},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        },
+        {
+          "id": "eth400",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 400000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ]
+    },
+    {
+      "id": "prometheus.leaf_800.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured two-building backend experiment. Switch port counts, packing, connectors and stock are illustrative.",
+        "reference": "examples/designs/meta-prometheus-bag/README.md",
+        "revision": "1"
+      },
+      "switch_tier": "leaf",
+      "interfaces": {
+        "host": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "host"},
+          "required": false
+        },
+        "up": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "up"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "host",
+          "ports": {"literal": 18},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "up",
+          "ports": {"literal": 18},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ]
+    },
+    {
+      "id": "prometheus.spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured two-building backend experiment. Switch port counts, packing, connectors and stock are illustrative.",
+        "reference": "examples/designs/meta-prometheus-bag/README.md",
+        "revision": "1"
+      },
+      "switch_tier": "spine",
+      "interfaces": {
+        "leaf": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "leaf"},
+          "required": false
+        },
+        "bag": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "bag"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "leaf",
+          "ports": {"literal": 36},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "bag",
+          "ports": {"literal": 8},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ]
+    },
+    {
+      "id": "prometheus.bag.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured two-building backend experiment. Switch port counts, packing, connectors and stock are illustrative.",
+        "reference": "examples/designs/meta-prometheus-bag/README.md",
+        "revision": "1"
+      },
+      "switch_tier": "core",
+      "interfaces": {
+        "local_side": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "local_side"},
+          "required": false
+        },
+        "remote_side": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "remote_side"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "local_side",
+          "ports": {"literal": 4},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "remote_side",
+          "ports": {"literal": 4},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ]
+    },
+    {
+      "id": "prometheus.400g.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured two-building backend experiment. Switch port counts, packing, connectors and stock are illustrative.",
+        "reference": "examples/designs/meta-prometheus-bag/README.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["a"]},
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["b"]},
+          "required": true
+        }
+      },
+      "terminals": [
+        {"id": "a", "modes": ["ethernet"], "connector": "LcDuplex"},
+        {"id": "b", "modes": ["ethernet"], "connector": "LcDuplex"}
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 400000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "cable": {
+        "fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {"literal": 2}
+      },
+      "facts": {
+        "length": {
+          "value": {"parameter": "LENGTH_MM"},
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "prometheus.800g.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured two-building backend experiment. Switch port counts, packing, connectors and stock are illustrative.",
+        "reference": "examples/designs/meta-prometheus-bag/README.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["a"]},
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["b"]},
+          "required": true
+        }
+      },
+      "terminals": [
+        {"id": "a", "modes": ["ethernet"], "connector": "LcDuplex"},
+        {"id": "b", "modes": ["ethernet"], "connector": "LcDuplex"}
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "cable": {
+        "fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {"literal": 2}
+      },
+      "facts": {
+        "length": {
+          "value": {"parameter": "LENGTH_MM"},
+          "unit": "millimeters"
+        }
+      }
+    }
+  ]
+}

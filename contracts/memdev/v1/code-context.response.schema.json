@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/memdev/v1/code-context.response.schema.json",
+  "title": "memdev_get_code_context result",
+  "oneOf": [{"$ref": "#/$defs/Success"}, {"$ref": "#/$defs/Error"}],
+  "$defs": {
+    "Adapter": {
+      "type": "object",
+      "properties": {
+        "name": {"$ref": "common.schema.json#/$defs/Identifier"},
+        "version": {"$ref": "common.schema.json#/$defs/Identifier"}
+      },
+      "required": ["name", "version"],
+      "additionalProperties": true
+    },
+    "Extraction": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {"state": {"const": "supported"}, "adapter": {"$ref": "#/$defs/Adapter"}},
+          "required": ["state", "adapter"],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {"state": {"const": "parse_error"}, "adapter": {"$ref": "#/$defs/Adapter"}},
+          "required": ["state", "adapter"],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {"state": {"const": "unavailable"}, "reason": {"$ref": "common.schema.json#/$defs/Identifier"}},
+          "required": ["state", "reason"],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "Context": {
+      "type": "object",
+      "properties": {
+        "workspace_uri": {"$ref": "common.schema.json#/$defs/FileUri"},
+        "manifest": {"$ref": "common.schema.json#/$defs/Revision"},
+        "profile": {"$ref": "common.schema.json#/$defs/Identifier"},
+        "snapshot": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/SnapshotRefOutput"},
+        "machine_source": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/Source"},
+        "authority": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/Authority"},
+        "coverage": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/Coverage"},
+        "source": {"$ref": "common.schema.json#/$defs/Document"},
+        "generation": {"$ref": "common.schema.json#/$defs/SafeCount"},
+        "range": {"oneOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/Span"}]},
+        "extraction": {"$ref": "#/$defs/Extraction"},
+        "file_context": {"$ref": "intent.schema.json"},
+        "scopes": {"type": "array", "items": {"$ref": "intent.schema.json"}},
+        "diagnostics": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/Diagnostic"}}
+      },
+      "required": ["workspace_uri", "manifest", "profile", "snapshot", "machine_source", "authority", "coverage", "source", "generation", "range", "extraction", "file_context", "scopes", "diagnostics"],
+      "additionalProperties": true
+    },
+    "Page": {
+      "type": "object",
+      "properties": {
+        "returned_count": {"$ref": "common.schema.json#/$defs/SafeCount"},
+        "total_count": {"$ref": "common.schema.json#/$defs/SafeCount"},
+        "next_cursor": {"oneOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/Identifier"}]}
+      },
+      "required": ["returned_count", "total_count", "next_cursor"],
+      "additionalProperties": true
+    },
+    "Success": {
+      "type": "object",
+      "properties": {
+        "contract_version": {"type": "integer", "const": 1},
+        "status": {"const": "ok"},
+        "context": {"$ref": "#/$defs/Context"},
+        "page": {"$ref": "#/$defs/Page"},
+        "limits": {"$ref": "common.schema.json#/$defs/Limits"}
+      },
+      "required": ["contract_version", "status", "context", "page", "limits"],
+      "not": {"required": ["error"]},
+      "additionalProperties": true
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "contract_version": {"type": "integer", "const": 1},
+        "status": {"const": "error"},
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {"enum": ["INVALID_ARGUMENT", "WORKSPACE_NOT_FOUND", "MANIFEST_INVALID", "PROFILE_NOT_FOUND", "SOURCE_NOT_FOUND", "SOURCE_CHANGED", "MACHINE_UNAVAILABLE", "STALE_SNAPSHOT", "SNAPSHOT_EXPIRED", "INVALID_CURSOR", "RESULT_TOO_LARGE", "CANCELLED", "TIMEOUT", "CONTRACT_UNSUPPORTED"]},
+            "message": {"$ref": "common.schema.json#/$defs/Identifier"},
+            "retryable": {"type": "boolean"},
+            "diagnostics": {"type": "array", "items": {"$ref": "common.schema.json#/$defs/Diagnostic"}},
+            "source_uri": {"$ref": "common.schema.json#/$defs/FileUri"},
+            "profile": {"$ref": "common.schema.json#/$defs/Identifier"},
+            "suggestion": {"$ref": "common.schema.json#/$defs/Identifier"}
+          },
+          "required": ["code", "message", "retryable", "diagnostics"],
+          "additionalProperties": true,
+          "if": {"properties": {"code": {"const": "RESULT_TOO_LARGE"}}},
+          "then": {"required": ["suggestion"]}
+        }
+      },
+      "required": ["contract_version", "status", "error"],
+      "not": {"anyOf": [{"required": ["context"]}, {"required": ["snapshot"]}, {"required": ["page"]}]},
+      "additionalProperties": true
+    }
+  }
+}

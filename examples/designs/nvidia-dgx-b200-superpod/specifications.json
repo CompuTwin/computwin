@@ -1,0 +1,551 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "nvidia.dgx_b200.system.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "NVIDIA DGX B200 User Guide, System Specifications and Network Modules. Configured rail order, decimal capacities and MPO12 faces.",
+        "reference": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+        "revision": "DGX B200 User Guide, 2026-10-17 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 8},
+          "unit": "count"
+        },
+        "rack_units": {
+          "value": {"literal": 10},
+          "unit": "rack_units"
+        },
+        "power": {
+          "value": {"literal": 14300000},
+          "unit": "milliwatts"
+        },
+        "power_basis": "rated"
+      },
+      "modes": [
+        {
+          "id": "infiniband",
+          "protocol": "infiniband",
+          "rate_bps": {"literal": 400000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["nic0", "nic1", "nic2", "nic3", "nic4", "nic5", "nic6", "nic7"]},
+          "required": false
+        }
+      },
+      "terminals": [
+        {"id": "nic0", "modes": ["infiniband"], "connector": "Mpo12", "logical_index": 0},
+        {"id": "nic1", "modes": ["infiniband"], "connector": "Mpo12", "logical_index": 1},
+        {"id": "nic2", "modes": ["infiniband"], "connector": "Mpo12", "logical_index": 2},
+        {"id": "nic3", "modes": ["infiniband"], "connector": "Mpo12", "logical_index": 3},
+        {"id": "nic4", "modes": ["infiniband"], "connector": "Mpo12", "logical_index": 4},
+        {"id": "nic5", "modes": ["infiniband"], "connector": "Mpo12", "logical_index": 5},
+        {"id": "nic6", "modes": ["infiniband"], "connector": "Mpo12", "logical_index": 6},
+        {"id": "nic7", "modes": ["infiniband"], "connector": "Mpo12", "logical_index": 7}
+      ],
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "OSFP",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {"terminal": "nic7", "capacity_bps": 400000000000},
+            {"terminal": "nic4", "capacity_bps": 400000000000}
+          ],
+          "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."
+        },
+        {
+          "id": "cage1",
+          "form_factor": "OSFP",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {"terminal": "nic6", "capacity_bps": 400000000000},
+            {"terminal": "nic5", "capacity_bps": 400000000000}
+          ],
+          "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."
+        },
+        {
+          "id": "cage2",
+          "form_factor": "OSFP",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {"terminal": "nic2", "capacity_bps": 400000000000},
+            {"terminal": "nic1", "capacity_bps": 400000000000}
+          ],
+          "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."
+        },
+        {
+          "id": "cage3",
+          "form_factor": "OSFP",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {"terminal": "nic3", "capacity_bps": 400000000000},
+            {"terminal": "nic0", "capacity_bps": 400000000000}
+          ],
+          "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."
+        }
+      ],
+      "transceivers": [
+        {"id": "xcvr0", "partition": "cage0", "port_index": 0, "port_label": "1", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr1", "partition": "cage1", "port_index": 1, "port_label": "2", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr2", "partition": "cage2", "port_index": 2, "port_label": "3", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr3", "partition": "cage3", "port_index": 3, "port_label": "4", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"}
+      ],
+      "omissions": [
+        {"part": "3.3 kW power supply", "quantity": 6, "reason": "System input maximum is budgeted once. No feed wiring modeled."}
+      ],
+      "faceplate_numbering": [
+        {
+          "source": {
+            "title": "NVIDIA DGX B200 User Guide, System Specifications and Network Modules. Configured rail order, decimal capacities and MPO12 faces.",
+            "reference": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+            "revision": "DGX B200 User Guide, 2026-10-17 (retrieved 2026-12-13)"
+          },
+          "terminals": ["nic7", "nic4", "nic6", "nic5", "nic2", "nic1", "nic3", "nic0"],
+          "first": 1,
+          "lanes_per_port": 2,
+          "lane_first": 1,
+          "label": "OSFP{n}P{lane}"
+        }
+      ]
+    },
+    {
+      "id": "nvidia.dgx_b200.xeon8570.v1",
+      "revision": "1",
+      "kind": "cpu_package",
+      "source": {
+        "title": "NVIDIA DGX B200 User Guide, System Specifications and Network Modules. Configured rail order, decimal capacities and MPO12 faces.",
+        "reference": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+        "revision": "DGX B200 User Guide, 2026-10-17 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "core_count": {
+          "value": {"literal": 56},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "nvidia.dgx_b200.gpu.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "NVIDIA DGX B200 User Guide, System Specifications and Network Modules. Configured rail order, decimal capacities and MPO12 faces.",
+        "reference": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+        "revision": "DGX B200 User Guide, 2026-10-17 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 180000000000},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "nvidia.dgx_b200.nvswitch5.v1",
+      "revision": "1",
+      "kind": "network_asic",
+      "source": {
+        "title": "NVIDIA DGX B200 User Guide, System Specifications and Network Modules. Configured rail order, decimal capacities and MPO12 faces.",
+        "reference": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+        "revision": "DGX B200 User Guide, 2026-10-17 (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "nvidia.dgx_b200.cx7.v1",
+      "revision": "1",
+      "kind": "nic_controller",
+      "source": {
+        "title": "NVIDIA DGX B200 User Guide, System Specifications and Network Modules. Configured rail order, decimal capacities and MPO12 faces.",
+        "reference": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+        "revision": "DGX B200 User Guide, 2026-10-17 (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "nvidia.dgx_b200.bluefield3.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "NVIDIA DGX B200 User Guide, System Specifications and Network Modules. Configured rail order, decimal capacities and MPO12 faces.",
+        "reference": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+        "revision": "DGX B200 User Guide, 2026-10-17 (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "nvidia.dgx_b200.boot.v1",
+      "revision": "1",
+      "kind": "storage_device",
+      "source": {
+        "title": "NVIDIA DGX B200 User Guide, System Specifications and Network Modules. Configured rail order, decimal capacities and MPO12 faces.",
+        "reference": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+        "revision": "DGX B200 User Guide, 2026-10-17 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 1920000000000},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "nvidia.dgx_b200.cache.v1",
+      "revision": "1",
+      "kind": "storage_device",
+      "source": {
+        "title": "NVIDIA DGX B200 User Guide, System Specifications and Network Modules. Configured rail order, decimal capacities and MPO12 faces.",
+        "reference": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+        "revision": "DGX B200 User Guide, 2026-10-17 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 3840000000000},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "nvidia.dgx_b200.dimm.v1",
+      "revision": "1",
+      "kind": "memory_module",
+      "source": {
+        "title": "NVIDIA DGX B200 User Guide, System Specifications and Network Modules. Configured rail order, decimal capacities and MPO12 faces.",
+        "reference": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+        "revision": "DGX B200 User Guide, 2026-10-17 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"unknown": "2 TB system total. No per-module byte capacity assumed."},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "b200.ufm_ports.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured UFM compute port pairs, not appliance inventory",
+        "reference": "examples/designs/nvidia-dgx-b200-superpod/README.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "p"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "p",
+          "ports": {"literal": 2},
+          "modes": ["infiniband"],
+          "connector": "Mpo12"
+        }
+      ],
+      "modes": [
+        {
+          "id": "infiniband",
+          "protocol": "infiniband",
+          "rate_bps": {"literal": 400000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {"literal": 1},
+          "unit": "rack_units"
+        }
+      },
+      "stand_ins": [
+        {
+          "fact": "",
+          "actual": "Compute-fabric UFM connections",
+          "reason": "Two peers with two ports each reserve the four links. Appliance layout is a study choice."
+        }
+      ],
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {"terminal": "p0", "capacity_bps": 400000000000}
+          ],
+          "lane_mapping_unknown": "No electrical pin map assumed."
+        },
+        {
+          "id": "cage1",
+          "form_factor": "OSFP",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {"terminal": "p1", "capacity_bps": 400000000000}
+          ],
+          "lane_mapping_unknown": "No electrical pin map assumed."
+        }
+      ],
+      "transceivers": [
+        {"id": "xcvr0", "partition": "cage0", "port_index": 0, "port_label": "1", "catalog_ref": "configured_single_400g"},
+        {"id": "xcvr1", "partition": "cage1", "port_index": 1, "port_label": "2", "catalog_ref": "configured_single_400g"}
+      ]
+    },
+    {
+      "id": "b200.rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {"title": "Configured 42U enclosure", "reference": "examples/designs/nvidia-dgx-b200-superpod/README.md", "revision": "1"},
+      "facts": {
+        "rack_units": {
+          "value": {"literal": 42},
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "nvidia.dgx_b200.host_memory.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "NVIDIA DGX B200 User Guide, System Specifications and Network Modules. Configured rail order, decimal capacities and MPO12 faces.",
+        "reference": "https://docs.nvidia.com/dgx/dgxb200-user-guide/introduction-to-dgxb200.html",
+        "revision": "DGX B200 User Guide, 2026-10-17 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 2000000000000},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "b200.qm9700_leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "NVIDIA DGX SuperPOD Cabling Data Centers Design Guide, NDR Components, Figure 13. Configured MPO12 realization.",
+        "reference": "https://docs.nvidia.com/dgx-superpod/design-guide-cabling-data-centers/latest/ndr-components.html",
+        "revision": "2025-11-19 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {"literal": 1},
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "leaf",
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "p"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "p",
+          "ports": {"literal": 64},
+          "modes": ["infiniband"],
+          "connector": "Mpo12"
+        }
+      ],
+      "modes": [
+        {
+          "id": "infiniband",
+          "protocol": "infiniband",
+          "rate_bps": {"literal": 400000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "port_capacity_partitions": [
+        {"id": "cage0", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p0", "capacity_bps": 400000000000}, {"terminal": "p1", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage1", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p2", "capacity_bps": 400000000000}, {"terminal": "p3", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage2", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p4", "capacity_bps": 400000000000}, {"terminal": "p5", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage3", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p6", "capacity_bps": 400000000000}, {"terminal": "p7", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage4", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p8", "capacity_bps": 400000000000}, {"terminal": "p9", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage5", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p10", "capacity_bps": 400000000000}, {"terminal": "p11", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage6", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p12", "capacity_bps": 400000000000}, {"terminal": "p13", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage7", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p14", "capacity_bps": 400000000000}, {"terminal": "p15", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage8", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p16", "capacity_bps": 400000000000}, {"terminal": "p17", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage9", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p18", "capacity_bps": 400000000000}, {"terminal": "p19", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage10", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p20", "capacity_bps": 400000000000}, {"terminal": "p21", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage11", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p22", "capacity_bps": 400000000000}, {"terminal": "p23", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage12", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p24", "capacity_bps": 400000000000}, {"terminal": "p25", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage13", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p26", "capacity_bps": 400000000000}, {"terminal": "p27", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage14", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p28", "capacity_bps": 400000000000}, {"terminal": "p29", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage15", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p30", "capacity_bps": 400000000000}, {"terminal": "p31", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage16", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p32", "capacity_bps": 400000000000}, {"terminal": "p33", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage17", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p34", "capacity_bps": 400000000000}, {"terminal": "p35", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage18", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p36", "capacity_bps": 400000000000}, {"terminal": "p37", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage19", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p38", "capacity_bps": 400000000000}, {"terminal": "p39", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage20", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p40", "capacity_bps": 400000000000}, {"terminal": "p41", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage21", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p42", "capacity_bps": 400000000000}, {"terminal": "p43", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage22", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p44", "capacity_bps": 400000000000}, {"terminal": "p45", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage23", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p46", "capacity_bps": 400000000000}, {"terminal": "p47", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage24", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p48", "capacity_bps": 400000000000}, {"terminal": "p49", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage25", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p50", "capacity_bps": 400000000000}, {"terminal": "p51", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage26", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p52", "capacity_bps": 400000000000}, {"terminal": "p53", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage27", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p54", "capacity_bps": 400000000000}, {"terminal": "p55", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage28", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p56", "capacity_bps": 400000000000}, {"terminal": "p57", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage29", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p58", "capacity_bps": 400000000000}, {"terminal": "p59", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage30", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p60", "capacity_bps": 400000000000}, {"terminal": "p61", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage31", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p62", "capacity_bps": 400000000000}, {"terminal": "p63", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."}
+      ],
+      "transceivers": [
+        {"id": "xcvr0", "partition": "cage0", "port_index": 0, "port_label": "1", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr1", "partition": "cage1", "port_index": 1, "port_label": "2", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr2", "partition": "cage2", "port_index": 2, "port_label": "3", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr3", "partition": "cage3", "port_index": 3, "port_label": "4", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr4", "partition": "cage4", "port_index": 4, "port_label": "5", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr5", "partition": "cage5", "port_index": 5, "port_label": "6", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr6", "partition": "cage6", "port_index": 6, "port_label": "7", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr7", "partition": "cage7", "port_index": 7, "port_label": "8", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr8", "partition": "cage8", "port_index": 8, "port_label": "9", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr9", "partition": "cage9", "port_index": 9, "port_label": "10", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr10", "partition": "cage10", "port_index": 10, "port_label": "11", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr11", "partition": "cage11", "port_index": 11, "port_label": "12", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr12", "partition": "cage12", "port_index": 12, "port_label": "13", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr13", "partition": "cage13", "port_index": 13, "port_label": "14", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr14", "partition": "cage14", "port_index": 14, "port_label": "15", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr15", "partition": "cage15", "port_index": 15, "port_label": "16", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr16", "partition": "cage16", "port_index": 16, "port_label": "17", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr17", "partition": "cage17", "port_index": 17, "port_label": "18", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr18", "partition": "cage18", "port_index": 18, "port_label": "19", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr19", "partition": "cage19", "port_index": 19, "port_label": "20", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr20", "partition": "cage20", "port_index": 20, "port_label": "21", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr21", "partition": "cage21", "port_index": 21, "port_label": "22", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr22", "partition": "cage22", "port_index": 22, "port_label": "23", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr23", "partition": "cage23", "port_index": 23, "port_label": "24", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr24", "partition": "cage24", "port_index": 24, "port_label": "25", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr25", "partition": "cage25", "port_index": 25, "port_label": "26", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr26", "partition": "cage26", "port_index": 26, "port_label": "27", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr27", "partition": "cage27", "port_index": 27, "port_label": "28", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr28", "partition": "cage28", "port_index": 28, "port_label": "29", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr29", "partition": "cage29", "port_index": 29, "port_label": "30", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr30", "partition": "cage30", "port_index": 30, "port_label": "31", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr31", "partition": "cage31", "port_index": 31, "port_label": "32", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"}
+      ]
+    },
+    {
+      "id": "b200.qm9700_spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "NVIDIA DGX SuperPOD Cabling Data Centers Design Guide, NDR Components, Figure 13. Configured MPO12 realization.",
+        "reference": "https://docs.nvidia.com/dgx-superpod/design-guide-cabling-data-centers/latest/ndr-components.html",
+        "revision": "2025-11-19 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {"literal": 1},
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "spine",
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "p"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "p",
+          "ports": {"literal": 64},
+          "modes": ["infiniband"],
+          "connector": "Mpo12"
+        }
+      ],
+      "modes": [
+        {
+          "id": "infiniband",
+          "protocol": "infiniband",
+          "rate_bps": {"literal": 400000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "port_capacity_partitions": [
+        {"id": "cage0", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p0", "capacity_bps": 400000000000}, {"terminal": "p1", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage1", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p2", "capacity_bps": 400000000000}, {"terminal": "p3", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage2", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p4", "capacity_bps": 400000000000}, {"terminal": "p5", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage3", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p6", "capacity_bps": 400000000000}, {"terminal": "p7", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage4", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p8", "capacity_bps": 400000000000}, {"terminal": "p9", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage5", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p10", "capacity_bps": 400000000000}, {"terminal": "p11", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage6", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p12", "capacity_bps": 400000000000}, {"terminal": "p13", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage7", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p14", "capacity_bps": 400000000000}, {"terminal": "p15", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage8", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p16", "capacity_bps": 400000000000}, {"terminal": "p17", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage9", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p18", "capacity_bps": 400000000000}, {"terminal": "p19", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage10", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p20", "capacity_bps": 400000000000}, {"terminal": "p21", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage11", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p22", "capacity_bps": 400000000000}, {"terminal": "p23", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage12", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p24", "capacity_bps": 400000000000}, {"terminal": "p25", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage13", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p26", "capacity_bps": 400000000000}, {"terminal": "p27", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage14", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p28", "capacity_bps": 400000000000}, {"terminal": "p29", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage15", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p30", "capacity_bps": 400000000000}, {"terminal": "p31", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage16", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p32", "capacity_bps": 400000000000}, {"terminal": "p33", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage17", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p34", "capacity_bps": 400000000000}, {"terminal": "p35", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage18", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p36", "capacity_bps": 400000000000}, {"terminal": "p37", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage19", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p38", "capacity_bps": 400000000000}, {"terminal": "p39", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage20", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p40", "capacity_bps": 400000000000}, {"terminal": "p41", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage21", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p42", "capacity_bps": 400000000000}, {"terminal": "p43", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage22", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p44", "capacity_bps": 400000000000}, {"terminal": "p45", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage23", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p46", "capacity_bps": 400000000000}, {"terminal": "p47", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage24", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p48", "capacity_bps": 400000000000}, {"terminal": "p49", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage25", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p50", "capacity_bps": 400000000000}, {"terminal": "p51", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage26", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p52", "capacity_bps": 400000000000}, {"terminal": "p53", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage27", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p54", "capacity_bps": 400000000000}, {"terminal": "p55", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage28", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p56", "capacity_bps": 400000000000}, {"terminal": "p57", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage29", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p58", "capacity_bps": 400000000000}, {"terminal": "p59", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage30", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p60", "capacity_bps": 400000000000}, {"terminal": "p61", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."},
+        {"id": "cage31", "form_factor": "OSFP", "capacity_bps": 800000000000, "slices": [{"terminal": "p62", "capacity_bps": 400000000000}, {"terminal": "p63", "capacity_bps": 400000000000}], "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."}
+      ],
+      "transceivers": [
+        {"id": "xcvr0", "partition": "cage0", "port_index": 0, "port_label": "1", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr1", "partition": "cage1", "port_index": 1, "port_label": "2", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr2", "partition": "cage2", "port_index": 2, "port_label": "3", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr3", "partition": "cage3", "port_index": 3, "port_label": "4", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr4", "partition": "cage4", "port_index": 4, "port_label": "5", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr5", "partition": "cage5", "port_index": 5, "port_label": "6", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr6", "partition": "cage6", "port_index": 6, "port_label": "7", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr7", "partition": "cage7", "port_index": 7, "port_label": "8", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr8", "partition": "cage8", "port_index": 8, "port_label": "9", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr9", "partition": "cage9", "port_index": 9, "port_label": "10", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr10", "partition": "cage10", "port_index": 10, "port_label": "11", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr11", "partition": "cage11", "port_index": 11, "port_label": "12", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr12", "partition": "cage12", "port_index": 12, "port_label": "13", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr13", "partition": "cage13", "port_index": 13, "port_label": "14", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr14", "partition": "cage14", "port_index": 14, "port_label": "15", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr15", "partition": "cage15", "port_index": 15, "port_label": "16", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr16", "partition": "cage16", "port_index": 16, "port_label": "17", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr17", "partition": "cage17", "port_index": 17, "port_label": "18", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr18", "partition": "cage18", "port_index": 18, "port_label": "19", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr19", "partition": "cage19", "port_index": 19, "port_label": "20", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr20", "partition": "cage20", "port_index": 20, "port_label": "21", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr21", "partition": "cage21", "port_index": 21, "port_label": "22", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr22", "partition": "cage22", "port_index": 22, "port_label": "23", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr23", "partition": "cage23", "port_index": 23, "port_label": "24", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr24", "partition": "cage24", "port_index": 24, "port_label": "25", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr25", "partition": "cage25", "port_index": 25, "port_label": "26", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr26", "partition": "cage26", "port_index": 26, "port_label": "27", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr27", "partition": "cage27", "port_index": 27, "port_label": "28", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr28", "partition": "cage28", "port_index": 28, "port_label": "29", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr29", "partition": "cage29", "port_index": 29, "port_label": "30", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr30", "partition": "cage30", "port_index": 30, "port_label": "31", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"},
+        {"id": "xcvr31", "partition": "cage31", "port_index": 31, "port_label": "32", "catalog_ref": "configured_800g_dual_400g_geometry_unknown"}
+      ]
+    }
+  ]
+}

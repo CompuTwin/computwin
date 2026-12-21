@@ -1,0 +1,4 @@
+{
+  "provenance": "Illustrative per-GPU memory capacity used only as an estimate input. Configured capacity comes from each exact GPU component capacity_bytes; unknown values stay null. GPU identities come from captured owner_path/component_id, never synthesized from counts.",
+  "gpu_memory_bytes": 180000000000
+}

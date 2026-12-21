@@ -1,0 +1,13 @@
+{
+  "format": "computwin.fabric-def.v1",
+  "name": "kat-minimal",
+  "groups": [],
+  "switches": [],
+  "computes": [],
+  "connections": [],
+  "bundles": [],
+  "connectors": [],
+  "racks": [],
+  "panels": [],
+  "transceivers": []
+}

@@ -1,0 +1,234 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "gira.schuko-16a.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {"title": "Supply: Western Power Distribution ST:SD5E/1 Design of Low Voltage Commercial and Industrial Connections, clause 5.1: nominal 230 V (the clause names 8% of 230V as the permitted drop) and the statutory limits 253 V to 216.2 V. The feed delivers the nominal 230 V only: the 253 V upper statutory limit exceeds the 250 V rating of every coupler and cord below, so the model does not claim it. Socket outlet: Gira SCHUKO socket outlet 16 A 250 V~ catalogue data sheet, rated current 16 A (the feed's current limit); read 2026-11-21", "reference": "https://www.nationalgrid.co.uk/downloads/3391 (ST:SD5E/1, page 5, clause 5.1); https://katalog.gira.de/en/datenblatt.html?id=803676", "revision": "ST:SD5E/1 July 2017; Gira data sheet (no revision number)"},
+      "interfaces": {
+        "out": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out"]}}
+      },
+      "terminals": [
+        {"id": "out", "modes": ["feed_out"], "connector": "SchukoSocket"}
+      ],
+      "modes": [
+        {"id": "feed_out", "protocol": "power", "voltage_min_mv": 230000, "voltage_max_mv": 230000, "current_limit_ma": 16000}
+      ],
+      "facts": {},
+      "containment": {"allowed_parents": ["datacenter"], "allowed_children": []}
+    },
+    {
+      "id": "eaton.9px3000irt2u.v1",
+      "revision": "1",
+      "kind": "component",
+      "forwarding": "all_ports",
+      "source": {"title": "Eaton 9PX3000IRT2U (9PX UPS, 3000 VA, 3000 W, Input: C20, Outputs: (8) C13, (2) C19, Rack/tower, 2U), Specifications data sheet from Eaton.com, read 2026-11-21: input connection C20, input voltage range 176-276 V, output voltage min 200 V max 240 V, receptacles (8) C13 (2) C19. The data sheet states no per-receptacle current: the limits are the IEC 60320 coupler ratings of Schurter datasheets 1624 (C20 inlet, 16 A / 250 VAC), VAC19KS (C19, 16 A / 250 VAC) and 6007.0214 (C13, 10 A / 250 VAC)", "reference": "Eaton data sheet 9PX3000IRT2U (Electrical input, Electrical output tables), read at https://media.bechtle.com/asrc/180712/1c4b3d4ee288fc9434f5175bf56070570/c3/-/27ed76036a724ed1b480b5260cdc2ebe/eaton-9px-3000-rt2u-ups-230v-datablad-1; https://www.schurter.com/en/datasheet/1624; https://www.schurter.com/en/datasheet/VAC19KS; https://www.schurter.com/en/datasheet/6007.0214", "revision": "Eaton data sheet 2026 (no revision number); Schurter 1624, VAC19KS 01.09.2025, 6007.0214 21.04.2026"},
+      "interfaces": {
+        "feed": {"direction": "input", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["feed"]}, "required": true},
+        "out0": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out0"]}},
+        "out1": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out1"]}},
+        "out2": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out2"]}},
+        "out3": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out3"]}},
+        "out4": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out4"]}},
+        "out5": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out5"]}},
+        "out6": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out6"]}},
+        "out7": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out7"]}},
+        "out8": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out8"]}},
+        "out9": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out9"]}}
+      },
+      "terminals": [
+        {"id": "feed", "modes": ["ups_in"], "connector": "IecC20"},
+        {"id": "out0", "modes": ["ups_out_c19"], "connector": "IecC19"},
+        {"id": "out1", "modes": ["ups_out_c19"], "connector": "IecC19"},
+        {"id": "out2", "modes": ["ups_out_c13"], "connector": "IecC13"},
+        {"id": "out3", "modes": ["ups_out_c13"], "connector": "IecC13"},
+        {"id": "out4", "modes": ["ups_out_c13"], "connector": "IecC13"},
+        {"id": "out5", "modes": ["ups_out_c13"], "connector": "IecC13"},
+        {"id": "out6", "modes": ["ups_out_c13"], "connector": "IecC13"},
+        {"id": "out7", "modes": ["ups_out_c13"], "connector": "IecC13"},
+        {"id": "out8", "modes": ["ups_out_c13"], "connector": "IecC13"},
+        {"id": "out9", "modes": ["ups_out_c13"], "connector": "IecC13"}
+      ],
+      "modes": [
+        {"id": "ups_in", "protocol": "power", "voltage_min_mv": 176000, "voltage_max_mv": 276000, "current_limit_ma": 16000},
+        {"id": "ups_out_c19", "protocol": "power", "voltage_min_mv": 200000, "voltage_max_mv": 240000, "current_limit_ma": 16000},
+        {"id": "ups_out_c13", "protocol": "power", "voltage_min_mv": 200000, "voltage_max_mv": 240000, "current_limit_ma": 10000}
+      ],
+      "facts": {},
+      "containment": {"allowed_parents": ["datacenter"], "allowed_children": []}
+    },
+    {
+      "id": "eaton.eswh28.v1",
+      "revision": "1",
+      "kind": "component",
+      "forwarding": "all_ports",
+      "source": {"title": "Eaton ESWH28 (Eaton G3+ Switched Rack PDU, 1U, Inputs C20, 3.84 kW max, 16A, 200-240V, Outlets 8XC13), Specifications data sheet from Eaton.com, read 2026-11-21: input connection C20, amperage rating 16A, input voltage 200-240V, outlets (8) C13. The PDU vendor's document states no per-outlet figure: the outlet's limit is its coupler's rating, Schurter 6007.0214 (C13, 10 A / 250 VAC)", "reference": "Eaton data sheet ESWH28 (Electrical input, Electrical output tables), read at https://docs.rs-online.com/34cc/A700000015319132.pdf; https://www.schurter.com/en/datasheet/6007.0214", "revision": "Eaton data sheet (no revision number); Schurter 6007.0214 21.04.2026"},
+      "interfaces": {
+        "feed": {"direction": "input", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["feed"]}, "required": true},
+        "out0": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out0"]}},
+        "out1": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out1"]}},
+        "out2": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out2"]}},
+        "out3": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out3"]}},
+        "out4": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out4"]}},
+        "out5": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out5"]}},
+        "out6": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out6"]}},
+        "out7": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["out7"]}}
+      },
+      "terminals": [
+        {"id": "feed", "modes": ["pdu_in"], "connector": "IecC20"},
+        {"id": "out0", "modes": ["pdu_out"], "connector": "IecC13"},
+        {"id": "out1", "modes": ["pdu_out"], "connector": "IecC13"},
+        {"id": "out2", "modes": ["pdu_out"], "connector": "IecC13"},
+        {"id": "out3", "modes": ["pdu_out"], "connector": "IecC13"},
+        {"id": "out4", "modes": ["pdu_out"], "connector": "IecC13"},
+        {"id": "out5", "modes": ["pdu_out"], "connector": "IecC13"},
+        {"id": "out6", "modes": ["pdu_out"], "connector": "IecC13"},
+        {"id": "out7", "modes": ["pdu_out"], "connector": "IecC13"}
+      ],
+      "modes": [
+        {"id": "pdu_in", "protocol": "power", "voltage_min_mv": 200000, "voltage_max_mv": 240000, "current_limit_ma": 16000},
+        {"id": "pdu_out", "protocol": "power", "voltage_min_mv": 200000, "voltage_max_mv": 240000, "current_limit_ma": 10000}
+      ],
+      "facts": {},
+      "containment": {"allowed_parents": ["rack"], "allowed_children": []}
+    },
+    {
+      "id": "supermicro.pws-802a-1r.v1",
+      "revision": "1",
+      "kind": "component",
+      "forwarding": "all_ports",
+      "source": {"title": "Supermicro PWS-802A-1R 800W 1U Redundant Power Supply Specification: AC inlet IEC 60320 C14, rated voltage/current 100-240Vac / 10.5 - 5A, maximum power 800W, +12V 66A, regulation +/- 5%. The node's draw (power fact below) is a configured load, not a vendor figure", "reference": "https://store.supermicro.com/nl_nl/pub/media/wysiwyg/productspecs/PWS-802A-1R/PWS-802A-1R_datasheet_05162022.pdf (page 1, Input Characteristics, DC Output Characteristics)", "revision": "REV 051622"},
+      "interfaces": {
+        "ac": {"direction": "input", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["ac"]}, "required": true},
+        "dc": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["dc"]}}
+      },
+      "terminals": [
+        {"id": "ac", "modes": ["psu_ac_in"], "connector": "IecC14"},
+        {"id": "dc", "modes": ["psu_dc_out"]}
+      ],
+      "modes": [
+        {"id": "psu_ac_in", "protocol": "power", "voltage_min_mv": 100000, "voltage_max_mv": 240000, "current_limit_ma": 10500},
+        {"id": "psu_dc_out", "protocol": "power", "voltage_min_mv": 11400, "voltage_max_mv": 12600, "current_limit_ma": 66000}
+      ],
+      "facts": {"power": {"value": {"literal": 180000}, "unit": "milliwatts"}, "power_basis": "configured"},
+      "containment": {"allowed_parents": ["computer"], "allowed_children": []}
+    },
+    {
+      "id": "site-to-die.buck.v1",
+      "revision": "1",
+      "kind": "component",
+      "forwarding": "all_ports",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "vin": {"direction": "input", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["vin"]}, "required": true},
+        "vout": {"direction": "output", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["vout"]}}
+      },
+      "terminals": [
+        {"id": "vin", "modes": ["buck_in"]},
+        {"id": "vout", "modes": ["buck_out"]}
+      ],
+      "modes": [
+        {"id": "buck_in", "protocol": "power", "voltage_min_mv": 10800, "voltage_max_mv": 13200, "current_limit_ma": 2000},
+        {"id": "buck_out", "protocol": "power", "voltage_min_mv": 855, "voltage_max_mv": 945, "current_limit_ma": 20000}
+      ],
+      "facts": {},
+      "containment": {"allowed_parents": ["board"], "allowed_children": []}
+    },
+    {
+      "id": "schurter.6007-0214.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {"title": "Schurter 6007.0214 Interconnection Cord C13, 10 A (Cord Sets data sheet, page 1 Technical Data: ratings IEC 10 A / 250 VAC 50 Hz, appliance inlet/outlet C13, H05VV-F3G1.0 3 x 1 mm2, 2.0 m); the far end is the interconnection plug of IEC 60320-1, the C14 that mates a C13; end a (to the PDU outlet) is the C14 plug and end b (to the equipment inlet) is the C13 connector", "reference": "https://www.schurter.com/en/datasheet/6007.0214", "revision": "Schurter datasheet 21.04.2026 (no revision number)"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["a"]}, "required": true},
+        "b": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["b"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["ac_conductor"], "connector": "IecC14"},
+        {"id": "b", "modes": ["ac_conductor"], "connector": "IecC13"}
+      ],
+      "modes": [
+        {"id": "ac_conductor", "protocol": "power", "voltage_min_mv": 0, "voltage_max_mv": 250000}
+      ],
+      "facts": {"length": {"value": {"parameter": "LENGTH_MM"}, "unit": "millimeters"}, "current_rating": {"value": {"literal": 10000}, "unit": "milliamps"}},
+      "cable": {"medium": "copper", "positions": {"literal": 3}}
+    },
+    {
+      "id": "schurter.3-100-363.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {"title": "Schurter 3-100-363, row 12 of the Variants table of VAC19KS Power Cord with IEC Appliance Connector C19: interconnection cord, C19, H05VV-F3G1.5 / SJT 3x14 AWG 3 x 1.5 mm2, 3.0 m; ratings IEC 16 A / 250 VAC 50 Hz; the far end is the interconnection plug of IEC 60320-1, the C20 that mates a C19; end a (to the UPS outlet) is the C20 plug and end b (to the PDU inlet) is the C19 connector", "reference": "https://www.schurter.com/en/datasheet/VAC19KS", "revision": "Schurter datasheet 01.09.2025 (no revision number)"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["a"]}, "required": true},
+        "b": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["b"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["ac_conductor"], "connector": "IecC20"},
+        {"id": "b", "modes": ["ac_conductor"], "connector": "IecC19"}
+      ],
+      "modes": [
+        {"id": "ac_conductor", "protocol": "power", "voltage_min_mv": 0, "voltage_max_mv": 250000}
+      ],
+      "facts": {"length": {"value": {"parameter": "LENGTH_MM"}, "unit": "millimeters"}, "current_rating": {"value": {"literal": 16000}, "unit": "milliamps"}},
+      "cable": {"medium": "copper", "positions": {"literal": 3}}
+    },
+    {
+      "id": "schurter.6051-2043.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {"title": "Schurter 6051.2043 EU Power Cord with IEC Appliance Connector C19, V-Lock, straight (Cord Sets data sheet, row 6 of the VAC19KS Variants table: 16 A / 250 VAC 50 Hz, C19 and CEE 7/VII plug, H05VV-F3G1.5 3 x 1.5 mm2, 2.0 m); end a (to the socket outlet) is the CEE 7/VII plug and end b (to the UPS inlet) is the C19 connector", "reference": "https://www.schurter.com/en/datasheet/6051.2043", "revision": "Schurter datasheet 01.09.2025 (no revision number)"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["a"]}, "required": true},
+        "b": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["b"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["ac_conductor"], "connector": "Cee7Plug"},
+        {"id": "b", "modes": ["ac_conductor"], "connector": "IecC19"}
+      ],
+      "modes": [
+        {"id": "ac_conductor", "protocol": "power", "voltage_min_mv": 0, "voltage_max_mv": 250000}
+      ],
+      "facts": {"length": {"value": {"parameter": "LENGTH_MM"}, "unit": "millimeters"}, "current_rating": {"value": {"literal": 16000}, "unit": "milliamps"}},
+      "cable": {"medium": "copper", "positions": {"literal": 3}}
+    },
+    {
+      "id": "site-to-die.busbar.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["a"]}, "required": true},
+        "b": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["b"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["busbar"]},
+        {"id": "b", "modes": ["busbar"]}
+      ],
+      "modes": [
+        {"id": "busbar", "protocol": "power", "voltage_min_mv": 11400, "voltage_max_mv": 12600}
+      ],
+      "facts": {"current_rating": {"value": {"literal": 20000}, "unit": "milliamps"}},
+      "internal_link": {"protocol": "power", "mode": "busbar", "topology": "point_to_point", "bidirectional": false}
+    },
+    {
+      "id": "site-to-die.rail.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["a"]}, "required": true},
+        "b": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["b"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["plane"]},
+        {"id": "b", "modes": ["plane"]}
+      ],
+      "modes": [
+        {"id": "plane", "protocol": "power", "voltage_min_mv": 855, "voltage_max_mv": 945}
+      ],
+      "facts": {"current_rating": {"value": {"literal": 20000}, "unit": "milliamps"}},
+      "internal_link": {"protocol": "power", "mode": "plane", "topology": "point_to_point", "bidirectional": false}
+    }
+  ]
+}

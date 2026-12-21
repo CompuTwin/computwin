@@ -1,0 +1,117 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "site-to-die.bridge.v1",
+      "revision": "1",
+      "kind": "component",
+      "forwarding": "all_ports",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "usb": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["usb"]}},
+        "clk": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["clk"]}},
+        "rst_n": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["rst_n"]}},
+        "tck": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["tck"]}},
+        "tms": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["tms"]}},
+        "tdi": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["tdi"]}},
+        "tdo": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["tdo"]}}
+      },
+      "terminals": [
+        {"id": "usb", "modes": ["usb2"], "connector": "UsbC4Receptacle"},
+        {"id": "clk", "modes": ["clock"]},
+        {"id": "rst_n", "modes": ["reset"]},
+        {"id": "tck", "modes": ["jtag"]},
+        {"id": "tms", "modes": ["jtag"]},
+        {"id": "tdi", "modes": ["jtag"]},
+        {"id": "tdo", "modes": ["jtag"]}
+      ],
+      "modes": [
+        {"id": "usb2", "protocol": "usb", "rate_bps": {"literal": 480000000}},
+        {"id": "clock", "protocol": "electrical"},
+        {"id": "reset", "protocol": "electrical"},
+        {"id": "jtag", "protocol": "jtag"}
+      ],
+      "facts": {},
+      "containment": {"allowed_parents": ["board"], "allowed_children": []}
+    },
+    {
+      "id": "site-to-die.mgmt.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "usb": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["usb0", "usb1", "usb2", "usb3"]}}
+      },
+      "terminals": [
+        {"id": "usb0", "modes": ["usb2"], "export": {"instance": ["hub"], "interface": "usb", "bit": 0}, "connector": "UsbC4Receptacle"},
+        {"id": "usb1", "modes": ["usb2"], "export": {"instance": ["hub"], "interface": "usb", "bit": 1}, "connector": "UsbC4Receptacle"},
+        {"id": "usb2", "modes": ["usb2"], "export": {"instance": ["hub"], "interface": "usb", "bit": 2}, "connector": "UsbC4Receptacle"},
+        {"id": "usb3", "modes": ["usb2"], "export": {"instance": ["hub"], "interface": "usb", "bit": 3}, "connector": "UsbC4Receptacle"}
+      ],
+      "modes": [
+        {"id": "usb2", "protocol": "usb", "rate_bps": {"literal": 480000000}}
+      ],
+      "facts": {"rack_units": {"value": {"literal": 1}, "unit": "rack_units"}, "width": {"value": {"literal": 440}, "unit": "millimeters"}, "height": {"value": {"literal": 40}, "unit": "millimeters"}, "depth": {"value": {"literal": 400}, "unit": "millimeters"}},
+      "containment": {"allowed_parents": ["hall"], "allowed_children": ["component"]}
+    },
+    {
+      "id": "site-to-die.usb-hub.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "forwarding": "all_ports",
+      "interfaces": {
+        "usb": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["p0", "p1", "p2", "p3"]}}
+      },
+      "terminals": [
+        {"id": "p0", "modes": ["usb2"], "connector": "UsbC4Receptacle"},
+        {"id": "p1", "modes": ["usb2"], "connector": "UsbC4Receptacle"},
+        {"id": "p2", "modes": ["usb2"], "connector": "UsbC4Receptacle"},
+        {"id": "p3", "modes": ["usb2"], "connector": "UsbC4Receptacle"}
+      ],
+      "modes": [
+        {"id": "usb2", "protocol": "usb", "rate_bps": {"literal": 480000000}}
+      ],
+      "facts": {},
+      "containment": {"allowed_parents": ["computer"], "allowed_children": []}
+    },
+    {
+      "id": "site-to-die.usb-cable.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["a"]}, "required": true},
+        "b": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["b"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["usb2"], "connector": "UsbC4Plug"},
+        {"id": "b", "modes": ["usb2"], "connector": "UsbC4Plug"}
+      ],
+      "modes": [
+        {"id": "usb2", "protocol": "usb", "rate_bps": {"literal": 480000000}}
+      ],
+      "facts": {"length": {"value": {"parameter": "LENGTH_MM"}, "unit": "millimeters"}},
+      "cable": {"medium": "copper", "positions": {"literal": 4}}
+    },
+    {
+      "id": "site-to-die.trace-jtag.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["a"]}, "required": true},
+        "b": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["b"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["jtag"]},
+        {"id": "b", "modes": ["jtag"]}
+      ],
+      "modes": [
+        {"id": "jtag", "protocol": "jtag"}
+      ],
+      "facts": {},
+      "internal_link": {"protocol": "jtag", "mode": "jtag", "topology": "point_to_point", "bidirectional": true}
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "illustrative.nvl72.rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Illustrative complete GPU-to-ASIC logical incidence; not vendor terminal or cartridge wiring",
+        "reference": "libraries/topologies/nvidia_nvl72_logical.v",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "illustrative.nvl72.incidence.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {
+        "title": "Illustrative complete GPU-to-ASIC logical incidence; not vendor terminal or cartridge wiring",
+        "reference": "libraries/topologies/nvidia_nvl72_logical.v",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "b",
+          "modes": [
+            "nvlink5"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "nvlink5",
+          "protocol": "nvlink",
+          "generation": 5,
+          "rate_bps": {
+            "unknown": "Published aggregate bidirectional bandwidth is not an authored per-direction operating rate"
+          },
+          "lanes": {
+            "unknown": "Electrical lane mapping is not supplied by these sources"
+          }
+        }
+      ],
+      "internal_link": {
+        "scope": "rack",
+        "protocol": "nvlink",
+        "mode": "nvlink5",
+        "topology": "point_to_point",
+        "bidirectional": true
+      }
+    }
+  ]
+}

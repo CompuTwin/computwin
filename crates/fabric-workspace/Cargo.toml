@@ -1,0 +1,31 @@
+[package]
+name = "fabric-workspace"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "File-backed workspace for datacenter fabric lifecycle management"
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[dependencies]
+fabric-model = { path = "../fabric-model", version = "0.1.0" }
+fabric-reconcile = { path = "../fabric-reconcile", version = "0.1.0" }
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+csv.workspace = true
+uuid = { version = "1", features = ["v4", "serde"] }
+sha2 = "0.10"
+
+[dev-dependencies]
+fabric-engine = { path = "../fabric-engine", version = "0.1.0" }
+fabric-artifacts = { path = "../fabric-artifacts", version = "0.1.0" }
+fabric-trust = { path = "../fabric-trust", version = "0.1.0" }
+tempfile.workspace = true

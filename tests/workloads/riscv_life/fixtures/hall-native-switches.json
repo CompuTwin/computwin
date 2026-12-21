@@ -1,0 +1,747 @@
+{
+  "origin": "Native developer MCP capture; leaf36/spine16; RT531 regression, native null defaults preserved",
+  "source": {
+    "kind": "system_model",
+    "sha256": "sha256:f3f28f5252ff0d2eed34a95154793c7bf9492a8dbd2b30ce6c287f0a27419e16",
+    "uri": "file:///Volumes/RackTwinScratch/rt520-artifacts/developer.graph/system-model.json",
+    "version": "1"
+  },
+  "specifications": {
+    "configured.riscv-hall.leaf.v1": {
+      "definition": {
+        "breakouts": [],
+        "cable": null,
+        "containment": {
+          "allowed_children": [],
+          "allowed_parents": [
+            "rack"
+          ]
+        },
+        "facts": {
+          "capacity": null,
+          "core_count": null,
+          "depth": {
+            "unit": "millimeters",
+            "value": {
+              "literal": 400
+            }
+          },
+          "gpu_count": null,
+          "height": {
+            "unit": "millimeters",
+            "value": {
+              "literal": 40
+            }
+          },
+          "length": null,
+          "power": null,
+          "power_basis": null,
+          "rack_units": {
+            "unit": "rack_units",
+            "value": {
+              "literal": 1
+            }
+          },
+          "width": {
+            "unit": "millimeters",
+            "value": {
+              "literal": 440
+            }
+          }
+        },
+        "id": "configured.riscv-hall.leaf.v1",
+        "interfaces": {
+          "network": {
+            "binding": {
+              "kind": "fixed",
+              "terminals": [
+                "network0",
+                "network1",
+                "network2",
+                "network3",
+                "network4",
+                "network5",
+                "network6",
+                "network7",
+                "network8",
+                "network9",
+                "network10",
+                "network11",
+                "network12",
+                "network13",
+                "network14",
+                "network15",
+                "network16",
+                "network17",
+                "network18",
+                "network19",
+                "network20",
+                "network21",
+                "network22",
+                "network23",
+                "network24",
+                "network25",
+                "network26",
+                "network27",
+                "network28",
+                "network29",
+                "network30",
+                "network31",
+                "network32",
+                "network33",
+                "network34",
+                "network35"
+              ]
+            },
+            "direction": "inout",
+            "granularity": "link",
+            "required": false
+          }
+        },
+        "internal_link": null,
+        "inventory_complete": false,
+        "kind": "switch",
+        "lane_groups": [],
+        "modes": [
+          {
+            "generation": null,
+            "id": "network",
+            "lanes": null,
+            "protocol": "ethernet",
+            "rate_bps": null
+          }
+        ],
+        "numa": null,
+        "panel": null,
+        "revision": "1",
+        "source": {
+          "reference": "docs/contracts/riscv-hall.md",
+          "revision": "1",
+          "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts"
+        },
+        "switch_tier": "leaf",
+        "terminals": [
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network0",
+            "lane_group": null,
+            "logical_index": 0,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network1",
+            "lane_group": null,
+            "logical_index": 1,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network2",
+            "lane_group": null,
+            "logical_index": 2,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network3",
+            "lane_group": null,
+            "logical_index": 3,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network4",
+            "lane_group": null,
+            "logical_index": 4,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network5",
+            "lane_group": null,
+            "logical_index": 5,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network6",
+            "lane_group": null,
+            "logical_index": 6,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network7",
+            "lane_group": null,
+            "logical_index": 7,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network8",
+            "lane_group": null,
+            "logical_index": 8,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network9",
+            "lane_group": null,
+            "logical_index": 9,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network10",
+            "lane_group": null,
+            "logical_index": 10,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network11",
+            "lane_group": null,
+            "logical_index": 11,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network12",
+            "lane_group": null,
+            "logical_index": 12,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network13",
+            "lane_group": null,
+            "logical_index": 13,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network14",
+            "lane_group": null,
+            "logical_index": 14,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network15",
+            "lane_group": null,
+            "logical_index": 15,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network16",
+            "lane_group": null,
+            "logical_index": 16,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network17",
+            "lane_group": null,
+            "logical_index": 17,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network18",
+            "lane_group": null,
+            "logical_index": 18,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network19",
+            "lane_group": null,
+            "logical_index": 19,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network20",
+            "lane_group": null,
+            "logical_index": 20,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network21",
+            "lane_group": null,
+            "logical_index": 21,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network22",
+            "lane_group": null,
+            "logical_index": 22,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network23",
+            "lane_group": null,
+            "logical_index": 23,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network24",
+            "lane_group": null,
+            "logical_index": 24,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network25",
+            "lane_group": null,
+            "logical_index": 25,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network26",
+            "lane_group": null,
+            "logical_index": 26,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network27",
+            "lane_group": null,
+            "logical_index": 27,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network28",
+            "lane_group": null,
+            "logical_index": 28,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network29",
+            "lane_group": null,
+            "logical_index": 29,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network30",
+            "lane_group": null,
+            "logical_index": 30,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network31",
+            "lane_group": null,
+            "logical_index": 31,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network32",
+            "lane_group": null,
+            "logical_index": 32,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network33",
+            "lane_group": null,
+            "logical_index": 33,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network34",
+            "lane_group": null,
+            "logical_index": 34,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network35",
+            "lane_group": null,
+            "logical_index": 35,
+            "modes": [
+              "network"
+            ]
+          }
+        ]
+      },
+      "sha256": "sha256:f8c5ebf348a2bdd61f58be215ef13a384f5564e26d24d863046dfa52c21072a1"
+    },
+    "configured.riscv-hall.spine.v1": {
+      "definition": {
+        "breakouts": [],
+        "cable": null,
+        "containment": {
+          "allowed_children": [],
+          "allowed_parents": [
+            "rack"
+          ]
+        },
+        "facts": {
+          "capacity": null,
+          "core_count": null,
+          "depth": {
+            "unit": "millimeters",
+            "value": {
+              "literal": 400
+            }
+          },
+          "gpu_count": null,
+          "height": {
+            "unit": "millimeters",
+            "value": {
+              "literal": 40
+            }
+          },
+          "length": null,
+          "power": null,
+          "power_basis": null,
+          "rack_units": {
+            "unit": "rack_units",
+            "value": {
+              "literal": 1
+            }
+          },
+          "width": {
+            "unit": "millimeters",
+            "value": {
+              "literal": 440
+            }
+          }
+        },
+        "id": "configured.riscv-hall.spine.v1",
+        "interfaces": {
+          "network": {
+            "binding": {
+              "kind": "fixed",
+              "terminals": [
+                "network0",
+                "network1",
+                "network2",
+                "network3",
+                "network4",
+                "network5",
+                "network6",
+                "network7",
+                "network8",
+                "network9",
+                "network10",
+                "network11",
+                "network12",
+                "network13",
+                "network14",
+                "network15"
+              ]
+            },
+            "direction": "inout",
+            "granularity": "link",
+            "required": false
+          }
+        },
+        "internal_link": null,
+        "inventory_complete": false,
+        "kind": "switch",
+        "lane_groups": [],
+        "modes": [
+          {
+            "generation": null,
+            "id": "network",
+            "lanes": null,
+            "protocol": "ethernet",
+            "rate_bps": null
+          }
+        ],
+        "numa": null,
+        "panel": null,
+        "revision": "1",
+        "source": {
+          "reference": "docs/contracts/riscv-hall.md",
+          "revision": "1",
+          "title": "Authored RISC-V hall capacity and geometry assumptions, not vendor hardware facts"
+        },
+        "switch_tier": "spine",
+        "terminals": [
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network0",
+            "lane_group": null,
+            "logical_index": 0,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network1",
+            "lane_group": null,
+            "logical_index": 1,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network2",
+            "lane_group": null,
+            "logical_index": 2,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network3",
+            "lane_group": null,
+            "logical_index": 3,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network4",
+            "lane_group": null,
+            "logical_index": 4,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network5",
+            "lane_group": null,
+            "logical_index": 5,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network6",
+            "lane_group": null,
+            "logical_index": 6,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network7",
+            "lane_group": null,
+            "logical_index": 7,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network8",
+            "lane_group": null,
+            "logical_index": 8,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network9",
+            "lane_group": null,
+            "logical_index": 9,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network10",
+            "lane_group": null,
+            "logical_index": 10,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network11",
+            "lane_group": null,
+            "logical_index": 11,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network12",
+            "lane_group": null,
+            "logical_index": 12,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network13",
+            "lane_group": null,
+            "logical_index": 13,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network14",
+            "lane_group": null,
+            "logical_index": 14,
+            "modes": [
+              "network"
+            ]
+          },
+          {
+            "connector": "LcDuplex",
+            "export": null,
+            "id": "network15",
+            "lane_group": null,
+            "logical_index": 15,
+            "modes": [
+              "network"
+            ]
+          }
+        ]
+      },
+      "sha256": "sha256:5561c446c99160077e6b5ff58c6368e1b697c36a2c4f995763766298ee2da218"
+    }
+  }
+}

@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""CompuTwin physical snapshot command-line and standalone HTML inspection viewer."""
+
+import argparse
+import json
+import os
+import sqlite3
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+from engine import Snapshot, compile_design
+from engine.compiler import BuildError
+from engine.viewer import terminal_page
+
+
+def validate(source, constraints):
+    with tempfile.TemporaryDirectory() as tmp:
+        if source.suffix in (".json", ".v"):
+            source = compile_design(source, Path(tmp) / "design.graph", constraints=constraints)
+        with Snapshot(source) as snapshot:
+            rows = snapshot.evaluate()
+            proofs = [row for row in rows if row["rule"] == "RT_PROVE_CABLE_FAILURES"]
+            certificate = snapshot.path.parent / "trust/survivability.json"
+            if not proofs and not certificate.exists() and not snapshot.db.execute(
+                "select 1 from physical_fact f, json_each(f.value,'$.clauses') c "
+                "where f.collection='domain_decls' and json_extract(c.value,'$.property')="
+                "'ProveCableFailures' limit 1"
+            ).fetchone():
+                return rows, int(any(row["outcome"] in ("violated", "unknown") for row in rows))
+            try:
+                checked = subprocess.run([os.environ.get("COMPUTWIN_BIN", "computwin"), "validate",
+                                          snapshot.path, "--format", "json"],
+                                         capture_output=True, text=True)
+            except OSError as error:
+                for row in proofs:
+                    row["outcome"] = "unknown"
+                print(f"Required proof validation unavailable: {error}", file=sys.stderr)
+                return rows, 1
+        if checked.returncode:
+            sys.stderr.write(checked.stderr or checked.stdout)
+            for row in proofs:
+                row["outcome"] = "unknown"
+        else:
+            replay = json.loads(checked.stdout)["authored_replay"]
+            if len(proofs) != replay["required_proof_clauses"]:
+                raise ValueError("the authored proof requirements changed during validation")
+            for row in proofs:
+                row["outcome"] = "satisfied"
+        failed = any(row["outcome"] in ("violated", "unknown") for row in rows)
+        return rows, checked.returncode or int(failed)
+
+
+def main():
+    if sys.argv[1:2] in (["build"], ["route"], ["simulate"], ["trace"]):
+        return subprocess.run([os.environ.get("COMPUTWIN_BIN", "computwin"), *sys.argv[1:]]).returncode
+    parser = argparse.ArgumentParser()
+    commands = parser.add_subparsers(dest="action", required=True)
+    imp = commands.add_parser(
+        "import", help="preview and apply provider observations as an editable design"
+    )
+    inputs = imp.add_mutually_exclusive_group(required=True)
+    inputs.add_argument("--from-inventory", type=Path)
+    inputs.add_argument("--plugin")
+    imp.add_argument("--design", type=Path, required=True)
+    imp.add_argument("--identity-map", type=Path)
+    imp.add_argument("--apply")
+    imp.add_argument("--select")
+    imp.add_argument("provider_args", nargs="*")
+    pair = commands.add_parser("select-pair", help="find two hosts with a verified direct link")
+    pair.add_argument("snapshot", type=Path)
+    pair.add_argument("--min-bps", type=int, required=True)
+    pair.add_argument("--disable")
+    commands.add_parser("build", help="build a sealed model through the installed CLI")
+    check = commands.add_parser("validate")
+    check.add_argument("source", type=Path)
+    check.add_argument("--constraints", choices=("strict", "warn"), default="strict",
+                       help="how to treat optical and latency findings when compiling a design")
+    peer = commands.add_parser("check-peer", help="check a physical peer under a placement failure")
+    peer.add_argument("snapshot", type=Path)
+    peer.add_argument("source")
+    peer.add_argument("target")
+    peer.add_argument("--disable", metavar="PLACEMENT")
+    physical = commands.add_parser("physical", help="physical rows owned by a placement")
+    physical.add_argument("snapshot", type=Path)
+    physical.add_argument("address")
+    physical.add_argument("--collection")
+    selection = commands.add_parser("selection", help="selected parameters and objective ranks")
+    selection.add_argument("snapshot", type=Path)
+    choice = commands.add_parser("device-choice", help="selected specification, rank and clause origins at a placement")
+    choice.add_argument("snapshot", type=Path)
+    choice.add_argument("address")
+    assessments = commands.add_parser("assessments", help="saved engineering assessments and selection evidence")
+    assessments.add_argument("snapshot", type=Path)
+    assessments.add_argument("name", nargs="?")
+    assessments.add_argument("--definition", help="show assessments owned by this module definition")
+    report = commands.add_parser("report", help="persisted design and electrical checks")
+    report.add_argument("snapshot", type=Path)
+    commands.add_parser("simulate", help="simulate failures on the sealed model")
+    commands.add_parser("trace", help="trace conductors on the sealed model")
+    commands.add_parser("route", help="check routed copper through the installed CLI")
+
+    reach = commands.add_parser("reach")
+    reach.add_argument("snapshot", type=Path)
+    reach.add_argument("source")
+    reach.add_argument("target")
+    for action in (
+        "inspect",
+        "view",
+        "locate",
+        "children",
+        "terminals",
+        "facts",
+        "component",
+    ):
+        cmd = commands.add_parser(action)
+        cmd.add_argument("snapshot", type=Path)
+        cmd.add_argument("address")
+    args = parser.parse_args()
+    if args.action == "import":
+        from engine.inventory import run
+
+        run(args, Path(__file__).resolve())
+        return 0
+    if args.action == "validate":
+        rows, status = validate(args.source, args.constraints)
+        print(json.dumps(rows, indent=2))
+        return status
+    with Snapshot(args.snapshot) as model:
+        if args.action == "select-pair":
+            from engine.workload import select_pair
+
+            result = select_pair(model, args.min_bps, args.disable)
+        elif args.action == "physical":
+            result = model.physical(args.address, args.collection)
+        elif args.action == "device-choice":
+            result = model.device_choice(args.address)
+        elif args.action == "assessments":
+            if args.definition:
+                result = model.definition_assessments(args.definition)
+                if args.name:
+                    result = result.get(args.name)
+            else:
+                result = model.assessments(args.name)
+        elif args.action == "report":
+            result = model.validation()
+        elif args.action == "selection":
+            result = model.selection()
+        elif args.action == "check-peer":
+            result = model.check_peer(args.source, args.target, args.disable)
+        elif args.action == "reach":
+            result = model.reachability(args.source, args.target)
+        elif args.action in ("inspect", "view"):
+            result = model.inspect(args.address)
+        else:
+            result = getattr(model, args.action)(args.address)
+    data = json.dumps(result, indent=2)
+    if args.action == "view":
+        print(terminal_page(result))
+    else:
+        print(data)
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except BuildError as error:
+        sys.stdout.write(error.stdout)
+        sys.stderr.write(error.stderr)
+        sys.exit(1)
+    except (
+        ValueError,
+        OSError,
+        sqlite3.Error,
+        KeyError,
+        subprocess.SubprocessError,
+    ) as e:
+        sys.exit(str(e))

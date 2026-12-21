@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable configured NUMA membership",
+  "description": "Workload-independent projection of native known membership. This is a replayable fact view, not a live native response or an execution plan.",
+  "type": "object",
+  "required": ["format", "source_uri", "runtime_observed", "domains"],
+  "properties": {
+    "format": {"const": "computwin-numa-facts-v1"},
+    "source_uri": {"type": "string"},
+    "runtime_observed": {"const": false},
+    "domains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "socket", "owner", "cpus", "memory"],
+        "properties": {
+          "id": {"type": "string"}, "socket": {"type": "string"}, "owner": {"type": "string"},
+          "cpus": {"type": "array", "items": {"type": "string"}},
+          "memory": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

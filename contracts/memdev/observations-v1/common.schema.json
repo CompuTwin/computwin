@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/memdev/observations/v1/common.schema.json",
+  "title": "Observation values",
+  "$defs": {
+    "Identifier": {
+      "allOf": [{"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/Identifier"}],
+      "maxLength": 256
+    },
+    "Unsigned64": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/Unsigned64"},
+    "Sha256": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/Sha256"},
+    "FileUri": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/FileUri"},
+    "CIdentifier": {"type": "string", "maxLength": 256, "pattern": "^[A-Za-z_][A-Za-z0-9_]*(?![\\s\\S])"},
+    "Timestamp": {
+      "type": "string",
+      "pattern": "^(?!0000)[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z(?![\\s\\S])"
+    },
+    "SourceReference": {
+      "type": "object",
+      "properties": {
+        "uri": {"$ref": "#/$defs/FileUri"},
+        "sha256": {"$ref": "#/$defs/Sha256"},
+        "span": {
+          "type": "object",
+          "properties": {
+            "unit": {"const": "utf16_code_units"},
+            "start": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/SafeCount"},
+            "end": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/SafeCount"}
+          },
+          "required": ["unit", "start", "end"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["uri", "sha256", "span"],
+      "additionalProperties": false
+    },
+    "Subject": {
+      "type": "object",
+      "properties": {
+        "source_uri": {"$ref": "#/$defs/FileUri"},
+        "source_sha256": {"$ref": "#/$defs/Sha256"},
+        "binding_id": {"$ref": "#/$defs/Identifier"},
+        "symbol": {"$ref": "#/$defs/Identifier"},
+        "label": {"$ref": "#/$defs/Identifier"}
+      },
+      "required": ["source_uri", "source_sha256", "label"],
+      "additionalProperties": false
+    },
+    "Build": {
+      "type": "object",
+      "properties": {
+        "fingerprint": {"$ref": "#/$defs/Sha256"},
+        "compiler": {"type": "string", "minLength": 1, "maxLength": 4096, "pattern": "\\S"},
+        "target_triple": {"$ref": "#/$defs/Identifier"}
+      },
+      "required": ["fingerprint"],
+      "additionalProperties": false
+    },
+    "RuntimeBinding": {
+      "description": "A producer assertion. Schema validation does not verify this external evidence or native entity membership.",
+      "type": "object",
+      "properties": {
+        "entity": {"$ref": "https://computwin.invalid/contracts/development/v1/entity-ref.schema.json"},
+        "evidence_kind": {"$ref": "#/$defs/Identifier"},
+        "evidence_ref": {
+          "type": "object",
+          "properties": {
+            "uri": {"$ref": "#/$defs/FileUri"},
+            "sha256": {"$ref": "#/$defs/Sha256"},
+            "record_id": {"$ref": "#/$defs/Identifier"}
+          },
+          "required": ["uri", "sha256", "record_id"],
+          "additionalProperties": false
+        }
+      },
+      "required": ["entity", "evidence_kind", "evidence_ref"],
+      "additionalProperties": false
+    },
+    "ProcessAddress": {
+      "type": "object",
+      "properties": {
+        "space": {"const": "process_virtual"},
+        "hex": {"type": "string", "pattern": "^0x(?:0|[1-9a-f][0-9a-f]{0,15})(?![\\s\\S])"}
+      },
+      "required": ["space", "hex"],
+      "additionalProperties": false
+    }
+  }
+}

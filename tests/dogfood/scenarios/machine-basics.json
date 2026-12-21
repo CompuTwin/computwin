@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "id": "machine-basics",
+  "steps": [
+    {"id": "resolve", "tool": "computwin_resolve_machine", "arguments": {"contract_version": 1, "source_uri": "file:///REPLACE_WITH_MACHINE"}, "bind_snapshot": "machine"},
+    {"id": "components", "tool": "computwin_list_components", "snapshot": "machine", "arguments": {"contract_version": 1}, "page_all": {}},
+    {"id": "dependencies", "tool": "computwin_list_dependencies", "snapshot": "machine", "arguments": {"contract_version": 1}, "page_all": {}},
+    {"id": "validate", "tool": "computwin_validate_machine", "snapshot": "machine", "arguments": {"contract_version": 1, "policy": "diagnostic_review"}, "page_all": {}, "assertions": [{"pointer": "/metadata/verdict", "equals": "valid"}]},
+    {"id": "release", "tool": "computwin_release_machine", "snapshot": "machine", "arguments": {"contract_version": 1}}
+  ]
+}

@@ -1,0 +1,207 @@
+{
+  "schema": "racktwin.progression-blueprint/v2",
+  "stage": "C03",
+  "source": "tests/fixtures/progression/C03-four-plane-panels.intent.yaml",
+  "source_sha256": "fe4d2772aedfe673071b4f8b96e727849549d9c0ce2b7f9395a0de2c309fe617",
+  "origin": "independently_human_counted",
+  "counting_boundary": "materialized_physical_view",
+  "counting_model": {
+    "symbols": {
+      "computes": 8,
+      "compute_racks": 2,
+      "nics_per_compute": 4,
+      "planes": 4,
+      "leaf_racks": 4,
+      "switch_ports": 16,
+      "lc_positions_per_connector": 2
+    },
+    "equations": {
+      "logical_endpoint_links": "8 computes * 4 NICs = 32",
+      "endpoint_cable_segments": "32 relations * (source patch + trunk + destination drop) = 96",
+      "leaf_spine_cable_segments": "32 logical tier links * 1 direct segment = 32",
+      "binary_cables": "96 structured endpoint segments + 32 direct tier segments = 128"
+    }
+  },
+  "expected_inventory": {
+    "racks": {
+      "value": 10,
+      "derivation": "2 compute racks + 4 dedicated leaf racks + 4 plane-specific spine racks"
+    },
+    "panels": {
+      "value": 6,
+      "derivation": "1 panel in each of 2 compute racks + 1 panel in each of 4 leaf racks"
+    },
+    "devices": {
+      "value": 16,
+      "derivation": "8 computes + 4 leaves + 4 spines; panels are not devices"
+    },
+    "switches": {
+      "value": 8,
+      "derivation": "4 planes * (1 leaf + 1 spine)"
+    },
+    "computes": {
+      "value": 8,
+      "derivation": "C03 preserves C02's compute inventory"
+    },
+    "leaf_switches": {
+      "value": 4,
+      "derivation": "4 planes * 1 leaf switch per plane"
+    },
+    "spine_switches": {
+      "value": 4,
+      "derivation": "4 planes * 1 spine switch per plane"
+    },
+    "ports": {
+      "value": 160,
+      "derivation": "8 * 4 compute NIC ports + 8 * 16 switch ports"
+    },
+    "nvlink_ports": {
+      "value": 0,
+      "derivation": "C03 has no NVLink subfabric"
+    },
+    "transceivers": {
+      "value": 160,
+      "derivation": "32 endpoint cages + 8 * 16 provisioned switch cages"
+    },
+    "connectors": {
+      "value": 256,
+      "derivation": "2 real cable-end connectors * 128 binary cable segments"
+    },
+    "connector_positions": {
+      "value": 512,
+      "derivation": "256 LC-duplex connectors * 2 fiber positions"
+    },
+    "cables": {
+      "value": 128,
+      "derivation": "32 * 3 structured endpoint segments + 32 direct tier segments"
+    },
+    "cable_strand_positions": {
+      "value": 256,
+      "derivation": "128 LC-duplex cable segments * 2 fiber positions"
+    },
+    "mate_keys": {
+      "value": 128,
+      "derivation": "exactly 1 unique binary mate key per physical cable segment"
+    }
+  },
+  "expected_transceiver_stock": [
+    {
+      "owner_role": "compute",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 32,
+      "derivation": "8 computes * 4 installed SFP cages"
+    },
+    {
+      "owner_role": "leaf",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 64,
+      "derivation": "4 leaves * 16 provisioned SFP cages"
+    },
+    {
+      "owner_role": "spine",
+      "capacity_gbps": 100,
+      "connector_types": [
+        "LcDuplex"
+      ],
+      "active_pairs_per_face": [
+        1
+      ],
+      "endpoint_unit": "connector",
+      "count": 64,
+      "derivation": "4 spines * 16 provisioned SFP cages"
+    }
+  ],
+  "expected_connector_types": {
+    "LcDuplex": {
+      "value": 256,
+      "derivation": "128 binary LC-duplex segments * 2 connector ends"
+    }
+  },
+  "expected_cable_stock": [
+    {
+      "segment_role": "source_patch",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 1.0,
+      "count": 32,
+      "derivation": "32 independently counted source patches"
+    },
+    {
+      "segment_role": "destination_drop",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 1.0,
+      "count": 32,
+      "derivation": "32 independently counted destination drops"
+    },
+    {
+      "segment_role": "trunk",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 12.0,
+      "count": 32,
+      "derivation": "32 independently counted structured trunks"
+    },
+    {
+      "segment_role": "tier",
+      "connector_types": [
+        "LcDuplex",
+        "LcDuplex"
+      ],
+      "medium": "fiber",
+      "length_m": 12.0,
+      "count": 32,
+      "derivation": "32 independently counted direct leaf-to-spine assemblies"
+    }
+  ],
+  "contracts": [
+    {
+      "id": "C03.construction_stock",
+      "kind": "exact_construction_stock",
+      "assertion": "Every source patch, trunk, destination drop, and tier assembly has its independently authored connector type and stock length."
+    },
+    {
+      "id": "C03.logical_projection",
+      "kind": "exact_parent_projection",
+      "assertion": "After projecting away panel hops, C03 has exactly C02's 32 compute-to-leaf and 32 leaf-to-spine endpoint relations."
+    },
+    {
+      "id": "C03.structured_route",
+      "kind": "exact_route_shape",
+      "assertion": "Every compute-to-leaf relation is ordered source patch -> trunk -> destination drop, with exact front/back panel-side continuity."
+    },
+    {
+      "id": "C03.panel_capacity",
+      "kind": "exact_capacity",
+      "assertion": "No panel row position is reused and every used position is below the authored 24-position row capacity."
+    },
+    {
+      "id": "C03.binary_cable_bijection",
+      "kind": "exact_binary_mate_key_bijection",
+      "assertion": "Each of 128 physical cable segments has one unique mate key naming exactly two distinct real connectors."
+    }
+  ]
+}

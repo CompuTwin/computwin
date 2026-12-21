@@ -1,0 +1,19 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "gb200.ai_pod_960kw.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {},
+      "source": {
+        "title": "Configured original structure Plane identity; logical ordinal was not authored",
+        "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw.structure.yaml",
+        "revision": "sha256:22a986679798e8bf8fda7515f8d4700ea7470b127021246c04a571bc15853075"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

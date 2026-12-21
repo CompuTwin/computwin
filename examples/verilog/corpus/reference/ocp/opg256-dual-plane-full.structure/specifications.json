@@ -1,0 +1,692 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "kind": "structure",
+    "version": "2",
+    "name": "ocp-opg256-dual-plane-full",
+    "transceiver_endpoint_unit": "connector",
+    "parts_library": null,
+    "panel_templates": {},
+    "templates": {},
+    "tray_templates": {},
+    "hierarchy": [],
+    "connections": [],
+    "transceivers": {
+      "bf3_2x200g": {
+        "form_factor": "QSFP-DD",
+        "capacity_gbps": 400,
+        "breakout": [
+          {
+            "connector": "Mpo8"
+          },
+          {
+            "connector": "Mpo8"
+          }
+        ]
+      },
+      "cx8_2x400g": {
+        "form_factor": "OSFP",
+        "capacity_gbps": 800,
+        "breakout": [
+          {
+            "connector": "Mpo12"
+          },
+          {
+            "connector": "Mpo12"
+          }
+        ]
+      },
+      "ocp_1x800g": {
+        "form_factor": "OSFP",
+        "capacity_gbps": 800,
+        "breakout": [
+          {
+            "connector": "Mpo16"
+          }
+        ]
+      },
+      "fe_4x200g": {
+        "form_factor": "OSFP",
+        "capacity_gbps": 800,
+        "breakout": [
+          {
+            "connector": "Mpo8"
+          },
+          {
+            "connector": "Mpo8"
+          },
+          {
+            "connector": "Mpo8"
+          },
+          {
+            "connector": "Mpo8"
+          }
+        ]
+      }
+    },
+    "components": {
+      "compute_tray": {
+        "type": "compute",
+        "height_u": 2,
+        "gpus": null,
+        "nics": 9,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "leaf_switch": {
+        "type": "switch",
+        "height_u": 2,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "spine_switch": {
+        "type": "switch",
+        "height_u": 2,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      }
+    },
+    "rack_elevations": {
+      "compute_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 2,
+            "c": "compute_tray",
+            "n": 4
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      },
+      "leaf_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 2,
+            "c": "leaf_switch",
+            "n": 1
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      },
+      "spine_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 2,
+            "c": "spine_switch",
+            "n": 1
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      }
+    }
+  },
+  "nodes": {
+    "node_4d91b7fad3b7": {
+      "panel_template": null,
+      "tier": null,
+      "ports": null,
+      "transceiver": {
+        "banks": [
+          {
+            "cages": 8,
+            "transceiver": "cx8_2x400g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "bf3_2x200g"
+          }
+        ]
+      },
+      "nics": 18,
+      "part_ref": null,
+      "slot_h": 2,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_87cc0503fbc7": {
+      "panel_template": null,
+      "tier": "leaf",
+      "ports": 96,
+      "transceiver": {
+        "banks": [
+          {
+            "cages": 32,
+            "transceiver": "cx8_2x400g"
+          },
+          {
+            "cages": 32,
+            "transceiver": "ocp_1x800g"
+          }
+        ]
+      },
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "leaf_switch",
+      "slot_u": 1,
+      "slot_h": 2,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_ff547d0ede43": {
+      "panel_template": null,
+      "tier": "spine",
+      "ports": 64,
+      "transceiver": "ocp_1x800g",
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "spine_switch",
+      "slot_u": 1,
+      "slot_h": 2,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_d1041feca9a9": {
+      "panel_template": null,
+      "tier": "leaf",
+      "ports": 160,
+      "transceiver": {
+        "banks": [
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "fe_4x200g"
+          },
+          {
+            "cages": 1,
+            "transceiver": "ocp_1x800g"
+          }
+        ]
+      },
+      "nics": null,
+      "part_ref": null,
+      "elevation_component": "leaf_switch",
+      "slot_u": 1,
+      "slot_h": 2,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_f791a6ef77cc": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_2114f14a8474": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_3c4198b381bd": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_720cbe118b7f": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_b00baecf4c99": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_d7d5952d83e3": {
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_4347700370cf": {
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_7f6dab4b5bf0": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_5781d63053b6": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_e74789dd08ea": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_8f0814e5916e": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_841293702144": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_6fe14fd50387": {
+      "_children_present": true,
+      "_template_nulls": []
+    },
+    "node_45baa6d3841f": {
+      "_children_present": false,
+      "_template_nulls": []
+    }
+  },
+  "templates": {
+    "templates/compute_rack": {
+      "description": "Compute rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "_children_present": true
+    },
+    "templates/leaf_rack": {
+      "description": "Leaf switch rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "leaf_rack",
+      "_children_present": true
+    },
+    "templates/spine_rack": {
+      "description": "Spine switch rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "spine_rack",
+      "_children_present": true
+    },
+    "templates/fe_leaf_rack": {
+      "description": "Frontend leaf rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "leaf_rack",
+      "_children_present": true
+    },
+    "templates/fe_spine_rack": {
+      "description": "Frontend spine rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "elevation_ref": "spine_rack",
+      "_children_present": true
+    }
+  },
+  "connections": {}
+}

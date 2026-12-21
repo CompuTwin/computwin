@@ -1,0 +1,57 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "cm2.node.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Thinking Machines, Connection Machine Model CM-2 Technical Summary, router network",
+        "reference": "https://bitsavers.org/pdf/thinkingMachines/CM2/HA87-4_Connection_Machine_Model_CM-2_Technical_Summary_Apr1987.pdf",
+        "revision": "HA87-4, April 1987 (retrieved 2026-12-13)"
+      },
+      "stand_ins": [
+        {
+          "fact": "/modes/0/protocol",
+          "actual": "Processor injection point",
+          "reason": "Abstract reachability only. The original interconnect is not a catalogued cable system."
+        },
+        {
+          "fact": "/terminals/0/connector",
+          "actual": "No external connector at processor injection",
+          "reason": "Abstract reachability only. The original interconnect is not a catalogued cable system."
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["local"]},
+          "required": false
+        }
+      },
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "terminals": [
+        {"id": "local", "connector": "LcDuplex", "modes": ["optical"], "logical_index": 0}
+      ]
+    },
+    {
+      "id": "cm2.data_processor.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Thinking Machines, Connection Machine Model CM-2 Technical Summary, router network",
+        "reference": "https://bitsavers.org/pdf/thinkingMachines/CM2/HA87-4_Connection_Machine_Model_CM-2_Technical_Summary_Apr1987.pdf",
+        "revision": "HA87-4, April 1987 (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    }
+  ]
+}

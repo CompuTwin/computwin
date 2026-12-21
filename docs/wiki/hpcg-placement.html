@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Improve existing HPC code · CompuTwin</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a><header><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">▦</span>CompuTwin<span class="brand-detail">Machine-aware development</span></a><nav aria-label="Main"><a href="index.html">Overview</a><a href="getting-started.html">Get started</a><a href="llm-examples.html">Inference</a><a href="hardware-runs.html">Hardware runs</a><a href="datacenter.html">Datacenter</a><a href="how-it-works.html">How it works</a><a href="case-studies.html">Case studies</a><a href="contributing.html">Contribute</a></nav></header>
+<main id="main">
+<h1>86% less modeled cross-socket halo payload</h1>
+<p>We applied the eight-domain, two-socket NUMA model to an existing workload: the official <a href="https://github.com/hpcg-benchmark/hpcg">HPCG</a> sparse matrix–vector kernel. Its upstream computation remains unchanged. The optimization assigns neighboring partitions to modeled domains to reduce inter-socket communication.</p>
+<p>For the original membership and a 2×2×2 partition grid with local shape 64×8×8, cross-socket packed halo data drops from <strong>37,440 to 5,184 bytes per SpMV</strong>. All partitions retain equal row counts and the total halo payload stays unchanged.</p>
+<h2>What was proved and run</h2>
+<ul>
+<li>All 70 balanced four/four socket assignments were evaluated. The selected assignment minimizes the defined cross-socket payload.</li>
+<li>The actual upstream C++ SpMV kernel compiled and ran locally. Before/after results were bitwise equal in all 18 numerical cases and matched an independent stencil oracle.</li>
+<li>Unique halo dependencies from the actual matrix matched the planner's closed-form counts for every sender/receiver pair.</li>
+<li>Three already-optimal controls reported zero improvement.</li>
+</ul>
+<h2>Why the placement changes</h2>
+<pre><code>Partition:       0 1 2 3 4 5 6 7
+Baseline socket: A A A A B B B B
+Selected socket: A B A B A B A B</code></pre>
+<p>HPCG numbers partitions with x varying fastest. Pairing those ranks with sorted modeled domains cuts large z-normal halo faces for this elongated problem. Alternating socket membership cuts smaller x-normal faces. The baseline binding is explicit experiment input, not an observed upstream launch configuration.</p>
+<h2>Change the model and keep the test meaningful</h2>
+<p>The current workflow also executes the upstream kernel with the interleaved-membership definition. Both definitions passed all 18 numerical cases. The comparison checks outputs and halo counts; it does not require every valid machine to reproduce the original fixture's improvement.</p>
+<div class="table-scroll"><table><thead><tr><th>Membership</th><th>Local shape</th><th>Baseline → chosen bytes</th></tr></thead><tbody><tr><td>Original</td><td>64×8×8</td><td>37,440 → 5,184</td></tr><tr><td>Interleaved</td><td>64×8×8</td><td>5,184 → 5,184</td></tr><tr><td>Original</td><td>8×8×64</td><td>5,184 → 5,184</td></tr><tr><td>Interleaved</td><td>8×8×64</td><td>37,440 → 5,184</td></tr></tbody></table></div>
+<p>Zero savings is useful evidence that the baseline already fits this model. <a href="model-validation.html#use-case-tests">The test map</a> connects this real-kernel regression to the other use cases.</p>
+<h2>Repeat the example</h2>
+<p>In the source checkout, follow <code>examples/hpcg-placement/README.md</code> to fetch the pinned HPCG source, capture the configured NUMA machine and run:</p>
+<pre><code>python3 -B examples/hpcg-placement/run.py \
+  --capture numa-capture.json --upstream /path/to/hpcg</code></pre>
+<p>Requirements are Python, Git, a C++17 compiler and the existing CompuTwin capture workflow. No target hardware or new Python packages are required.</p>
+<h2>What the result does not claim</h2>
+<p>This is a reduction in modeled packed communication payload. Physical memory-bus traffic, OS binding and EPYC runtime speedup remain unverified. Local serial timings were approximately unchanged. This separate experiment does not produce an official HPCG score or validate the full solver.</p>
+<p>The <a href="model-validation.html">model-validation workflow</a> separates architectural contracts, actual numerical correctness and measurements rather than treating a machine model as a performance measurement.</p>
+</main><footer><div><strong>CompuTwin</strong><p>Machine facts. Explainable choices. Executable code.</p></div><nav aria-label="More"><a href="status.html">Capabilities &amp; evidence</a><a href="playthrough.html">Follow the walkthrough</a><a href="contributing.html#license">MIT OR Apache-2.0</a></nav><p class="fine">Documentation and examples for topology-aware software development.</p></footer>
+</body></html>

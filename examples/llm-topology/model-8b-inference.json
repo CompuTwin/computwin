@@ -1,0 +1,19 @@
+{
+  "name": "Illustrative 8B-class dense GQA inference shapes; no downloaded checkpoint",
+  "layers": 32,
+  "hidden": 4096,
+  "ffn": 14336,
+  "heads": 32,
+  "kv_heads": 8,
+  "vocab": 128256,
+  "context_tokens": 4096,
+  "concurrent_sequences": 1,
+  "weight_bytes": 2,
+  "gradient_bytes": 2,
+  "optimizer_bytes": 8,
+  "master_weight_bytes": 4,
+  "cache_bytes": 2,
+  "training_activation_bytes": 0,
+  "inference_activation_bytes": 1000000000,
+  "workspace_bytes": 2000000000
+}

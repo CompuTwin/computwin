@@ -1,0 +1,53 @@
+{
+  "schema": "computwin.scale-profile/v1",
+  "profile_id": "small-regression-v1",
+  "version": 1,
+  "status": "active",
+  "description": "Bounded regression rung S02 of the hyperscale_nvl72_hall_v2 ladder (tests/fixtures/verilog/progression/oracles/anchors.json): one full hall built by the same construction formula as the named 2GW-scale fixture, executed through the declared full diagnostic pipeline. It is a regression signal for its own hardware class only; it is never extrapolated to the named 2GW profile or any public claim.",
+  "generator": {
+    "kind": "cargo-test",
+    "package": "fabric-verify",
+    "package_dir": "crates/fabric-verify",
+    "test_target": "hyperscale_scale_ladder",
+    "test_name": "nightly_full_hall_executes_declared_full_pipeline",
+    "ignored": true,
+    "cargo_profile": "release"
+  },
+  "inputs": [],
+  "phases": {
+    "marker": null,
+    "names": []
+  },
+  "hardware_class": {
+    "id": "galatheus-milan-pod",
+    "cpu_model": "AMD EPYC 7773X 64-Core Processor",
+    "logical_cpus": 128,
+    "cpu_quota": "8000000 100000",
+    "memory_limit_bytes": 161061273600
+  },
+  "resource_ceiling": {
+    "memory_bytes": 103000000000,
+    "timeout_seconds": 1800,
+    "basis": "memory: the main gate lane per-test peak limit (deploy/diag/xl-tests.json gate_lane.peak_limit_gb = 103.0 GB) that classifies this test as a gate-lane test; timeout: 1800 s authored budget, about 46x the 39.1 s RT-ARCH-258 release measurement on epyc"
+  },
+  "state": {
+    "cache": "warm-binary",
+    "warmup_repetitions": 1
+  },
+  "repetitions": 5,
+  "statistics": {
+    "wall_seconds": "median",
+    "peak_rss_kib": "max"
+  },
+  "threshold_rule": {
+    "wall_seconds_factor": 1.5,
+    "peak_rss_kib_factor": 1.25,
+    "basis": "coordinator-delegated decision 2026-10-19 (RT-ARCH-051): threshold = factor x the maximum measured repetition of one retained calibration result on the bound hardware class; wall rounded up to 0.1 s, RSS rounded up to 1 KiB. The factors are regression tolerances, not hardware facts."
+  },
+  "threshold": {
+    "wall_seconds": 36.0,
+    "peak_rss_kib": 3187345,
+    "calibration_result_sha256": "361e5f59cf0e2507dc2a5b404b56b4134fe09d29eee9b1cb51c5924e262206e2"
+  },
+  "release_required": false
+}

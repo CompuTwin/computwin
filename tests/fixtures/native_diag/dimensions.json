@@ -1,0 +1,479 @@
+{
+  "schema": "racktwin.native-diag-dimensions/v1",
+  "meaning": "Finite parameter domains of the generated native Verilog matrix. Each point becomes one project whose design.json carries the point as `parameters`; the same domains are also handed to the engine as `parameter_domains` in the domain-search project.",
+  "families": {
+    "clos": {
+      "template": "clos",
+      "dimensions": {
+        "K": [
+          2,
+          4,
+          6,
+          8
+        ],
+        "PODS": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    "torus": {
+      "template": "torus",
+      "dimensions": {
+        "X": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "Y": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "mesh": {
+      "template": "mesh",
+      "dimensions": {
+        "X": [
+          2,
+          3,
+          4
+        ],
+        "Y": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    "hypercube": {
+      "template": "hypercube",
+      "dimensions": {
+        "D": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    "dragonfly": {
+      "template": "dragonfly",
+      "dimensions": {
+        "GROUPS": [
+          2,
+          3,
+          4
+        ],
+        "ROUTERS": [
+          2,
+          4
+        ],
+        "LINKS_PER_PAIR": [
+          1,
+          2
+        ],
+        "GLOBAL_PORTS_PER_ROUTER": [
+          1,
+          2
+        ]
+      }
+    },
+    "leaf_spine": {
+      "template": "leaf_spine",
+      "dimensions": {
+        "LEAVES": [
+          1,
+          2,
+          4
+        ],
+        "SPINES": [
+          1,
+          2
+        ],
+        "LINKS_PER_PAIR": [
+          1,
+          2
+        ]
+      }
+    }
+  },
+  "retired_obligations": [
+    {
+      "obligation": "count minimality (solver emits the fewest racks/switches that satisfy demand)",
+      "reason": "Only the intent solver sizes a design. A native project authors its device counts, so there is no minimum to prove; counts are checked against closed-form formulas instead."
+    },
+    {
+      "obligation": "tier auto-sizing (tiers/oversubscription chosen by Z3)",
+      "reason": "Native tiers are authored in Verilog; the oracle is the formula for the authored shape, not a solver choice."
+    },
+    {
+      "obligation": "dimension pairwise/threewise coverage reduction",
+      "reason": "The native domains are small enough for the full cross product, which is generated; no reduction is needed."
+    },
+    {
+      "obligation": "canonicalized/suite-scoped exclusion witnesses of generate.py",
+      "reason": "They describe the intent encoder; native invalid points are rejected by library rt_error guards and are asserted as such."
+    },
+    {
+      "obligation": "bug: explicit-stats-scope (explicit mate-key stats use materializer scope)",
+      "reason": "Mate keys are deleted in v1; no native counterpart exists."
+    },
+    {
+      "obligation": "bug: domain-panel-selector-unsupported",
+      "reason": "Intent topology-domain panel selectors are an intent-only construct."
+    },
+    {
+      "obligation": "bug: domain-through-panel-hooks (hook-patch-/trunk/drop mate-key prefixes)",
+      "reason": "Synthetic mate-key hooks are deleted with mate keys; native panel routing is covered by cutsheet and panel Rust tests."
+    }
+  ],
+  "fixed_projects": [
+    {
+      "id": "fat-tree-k4",
+      "project": "examples/designs/fat-tree-k4/design.json",
+      "family": "fat_tree",
+      "basis": "hall of 2 rows x (4 compute racks x 2 + 4 leaf racks), 8 spines, 4 cores, every device 4 ports; 16 compute, 16 leaf-spine and 16 spine-core cables",
+      "computes": 16,
+      "cables": 48,
+      "panels": 0,
+      "tier_names": [
+        "leaf",
+        "spine",
+        "core"
+      ],
+      "tiers": {
+        "leaf": {
+          "count": 8,
+          "degrees": {
+            "4": 8
+          }
+        },
+        "spine": {
+          "count": 8,
+          "degrees": {
+            "4": 8
+          }
+        },
+        "core": {
+          "count": 4,
+          "degrees": {
+            "4": 4
+          }
+        }
+      },
+      "aux": 0
+    },
+    {
+      "id": "ib-cluster-64",
+      "project": "examples/designs/ib-cluster-64/design.json",
+      "family": "infiniband",
+      "basis": "64 computers x 4 rails = 256 attachments on 32-port leaves with DOWN=16 -> 16 leaves; 16 uplinks per leaf -> 256 leaf-spine cables into 8 full 32-port spines",
+      "computes": 64,
+      "cables": 512,
+      "panels": 24,
+      "tier_names": [
+        "leaf",
+        "spine"
+      ],
+      "tiers": {
+        "leaf": {
+          "count": 16,
+          "degrees": {
+            "32": 16
+          }
+        },
+        "spine": {
+          "count": 8,
+          "degrees": {
+            "32": 8
+          }
+        }
+      },
+      "aux": 0
+    },
+    {
+      "id": "nvl72-gb200",
+      "project": "examples/designs/nvl72-gb200/design.json",
+      "family": "nvlink",
+      "basis": "one NVL72 rack: 18 compute trays and 9 NVSwitch trays; NVLink enclosures are auxiliary switches, never fabric tiers (RT-ARCH-371)",
+      "computes": 18,
+      "cables": 0,
+      "panels": 0,
+      "tier_names": [],
+      "tiers": {},
+      "aux": 9
+    },
+    {
+      "id": "nvl72-one-rack",
+      "project": "examples/designs/nvl72-one-rack/design.json",
+      "family": "nvlink",
+      "basis": "R=1 racks: 18R trays, 9R NVSwitch trays; 144R ethernet cables to 24 leaves (degree 12R) plus 144R plane trunks into 32 spines (degree sum 144R)",
+      "computes": 18,
+      "cables": 288,
+      "panels": 8,
+      "tier_names": [
+        "leaf",
+        "spine"
+      ],
+      "tiers": {
+        "leaf": {
+          "count": 24,
+          "degrees": {
+            "12": 24
+          }
+        },
+        "spine": {
+          "count": 32,
+          "degree_sum": 144
+        }
+      },
+      "aux": 9
+    },
+    {
+      "id": "nvl72-two-racks",
+      "project": "examples/designs/nvl72-two-racks/design.json",
+      "family": "nvlink",
+      "basis": "R=2 racks: same formulas as R=1 scaled by R",
+      "computes": 36,
+      "cables": 576,
+      "panels": 8,
+      "tier_names": [
+        "leaf",
+        "spine"
+      ],
+      "tiers": {
+        "leaf": {
+          "count": 24,
+          "degrees": {
+            "24": 24
+          }
+        },
+        "spine": {
+          "count": 32,
+          "degree_sum": 288
+        }
+      },
+      "aux": 18
+    },
+    {
+      "id": "facility-evolution-01_ideal",
+      "project": "examples/designs/facility-evolution-01_ideal/design.json",
+      "family": "facility",
+      "basis": "8 compute racks x 4 computers, 4 leaf racks x (8 down + 8 up); 32 patch cables to compute panels plus 32 leaf uplinks; 12 panels = 8 compute + 4 leaf racks; one 32-port spine",
+      "computes": 32,
+      "cables": 64,
+      "panels": 12,
+      "tier_names": [
+        "leaf",
+        "spine"
+      ],
+      "tiers": {
+        "leaf": {
+          "count": 4,
+          "degrees": {
+            "16": 4
+          }
+        },
+        "spine": {
+          "count": 1,
+          "degrees": {
+            "32": 1
+          }
+        }
+      },
+      "aux": 0
+    },
+    {
+      "id": "facility-evolution-02_column_introduced",
+      "project": "examples/designs/facility-evolution-02_column_introduced/design.json",
+      "family": "facility",
+      "basis": "8 compute racks x 4 computers, 4 leaf racks x (8 down + 8 up); 32 patch cables to compute panels plus 32 leaf uplinks; 12 panels = 8 compute + 4 leaf racks; one 32-port spine",
+      "computes": 32,
+      "cables": 64,
+      "panels": 12,
+      "tier_names": [
+        "leaf",
+        "spine"
+      ],
+      "tiers": {
+        "leaf": {
+          "count": 4,
+          "degrees": {
+            "16": 4
+          }
+        },
+        "spine": {
+          "count": 1,
+          "degrees": {
+            "32": 1
+          }
+        }
+      },
+      "aux": 0
+    },
+    {
+      "id": "facility-evolution-03_column_bypass",
+      "project": "examples/designs/facility-evolution-03_column_bypass/design.json",
+      "family": "facility",
+      "basis": "8 compute racks x 4 computers, 4 leaf racks x (8 down + 8 up); 32 patch cables to compute panels plus 32 leaf uplinks; 12 panels = 8 compute + 4 leaf racks; one 32-port spine",
+      "computes": 32,
+      "cables": 64,
+      "panels": 12,
+      "tier_names": [
+        "leaf",
+        "spine"
+      ],
+      "tiers": {
+        "leaf": {
+          "count": 4,
+          "degrees": {
+            "16": 4
+          }
+        },
+        "spine": {
+          "count": 1,
+          "degrees": {
+            "32": 1
+          }
+        }
+      },
+      "aux": 0
+    },
+    {
+      "id": "facility-evolution-04_weighted_trunks",
+      "project": "examples/designs/facility-evolution-04_weighted_trunks/design.json",
+      "family": "facility",
+      "basis": "8 compute racks x 4 computers, 4 leaf racks x (8 down + 8 up); 32 patch cables to compute panels plus 32 leaf uplinks; 12 panels = 8 compute + 4 leaf racks; one 32-port spine",
+      "computes": 32,
+      "cables": 64,
+      "panels": 12,
+      "tier_names": [
+        "leaf",
+        "spine"
+      ],
+      "tiers": {
+        "leaf": {
+          "count": 4,
+          "degrees": {
+            "16": 4
+          }
+        },
+        "spine": {
+          "count": 1,
+          "degrees": {
+            "32": 1
+          }
+        }
+      },
+      "aux": 0
+    },
+    {
+      "id": "facility-evolution-05_segment_limited_split",
+      "project": "examples/designs/facility-evolution-05_segment_limited_split/design.json",
+      "family": "facility",
+      "basis": "8 compute racks x 4 computers, 4 leaf racks x (8 down + 8 up); 32 patch cables to compute panels plus 32 leaf uplinks; 12 panels = 8 compute + 4 leaf racks; one 32-port spine",
+      "computes": 32,
+      "cables": 64,
+      "panels": 12,
+      "tier_names": [
+        "leaf",
+        "spine"
+      ],
+      "tiers": {
+        "leaf": {
+          "count": 4,
+          "degrees": {
+            "16": 4
+          }
+        },
+        "spine": {
+          "count": 1,
+          "degrees": {
+            "32": 1
+          }
+        }
+      },
+      "aux": 0
+    },
+    {
+      "id": "dedicated-spine-hall",
+      "project": "examples/designs/dedicated-spine-hall/design.json",
+      "family": "facility",
+      "basis": "8 compute racks x 4 computers, 4 leaf racks x (8 down + 8 up); 32 patch cables to compute panels plus 32 leaf uplinks; 12 panels = 8 compute + 4 leaf racks; two dedicated-hall spines taking 16 uplinks each",
+      "computes": 32,
+      "cables": 64,
+      "panels": 12,
+      "tier_names": [
+        "leaf",
+        "spine"
+      ],
+      "tiers": {
+        "leaf": {
+          "count": 4,
+          "degrees": {
+            "16": 4
+          }
+        },
+        "spine": {
+          "count": 2,
+          "degrees": {
+            "16": 2
+          }
+        }
+      },
+      "aux": 0
+    },
+    {
+      "id": "dual-row-leaf",
+      "project": "examples/designs/dual-row-leaf/design.json",
+      "family": "facility",
+      "basis": "8 compute racks x 4 computers, 4 leaf racks x (8 down + 8 up); 32 patch cables to compute panels plus 32 leaf uplinks; 12 panels = 8 compute + 4 leaf racks; two spines taking 16 uplinks each",
+      "computes": 32,
+      "cables": 64,
+      "panels": 12,
+      "tier_names": [
+        "leaf",
+        "spine"
+      ],
+      "tiers": {
+        "leaf": {
+          "count": 4,
+          "degrees": {
+            "16": 4
+          }
+        },
+        "spine": {
+          "count": 2,
+          "degrees": {
+            "16": 2
+          }
+        }
+      },
+      "aux": 0
+    }
+  ],
+  "no_native_library": [
+    {
+      "family": "n-dimensional torus (3D and above)",
+      "reason": "libraries/topologies/grid.v is two-dimensional only (X by Y); no 3D torus library exists, and none is authored here."
+    },
+    {
+      "family": "three-tier InfiniBand (CORE_TIER=1) and ROWS>1 sweeps",
+      "reason": "The library supports them (rt_ib_tier_links CORES>0) but only ROWS=1 CORE_TIER=0 is checked, because each IB project takes about 20 s per check on a small pod; a parametric IB oracle was not added to keep sizes small."
+    },
+    {
+      "family": "parametric NVL72 rack-count sweep",
+      "reason": "No library module takes a rack count; nvl72-gb200, nvl72-one-rack and nvl72-two-racks are authored fixed projects, checked by R-scaled formulas."
+    },
+    {
+      "family": "parametric facility sweep (floors, halls, spine locale)",
+      "reason": "Facility libraries are authored fixed-shape (32 computers, 4 leaves); the seven facility projects are checked as fixed shapes. A parametric facility library does not exist."
+    }
+  ]
+}

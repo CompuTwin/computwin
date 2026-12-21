@@ -1,0 +1,13 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v", "components.v",
+    "../../../libraries/devices/hardware_reference.v"
+  ],
+  "specifications": [
+    "specifications.json",
+    "../../../specifications/configured/hardware-reference.json"
+  ],
+  "constraints": ["constraints.tcl"]
+}

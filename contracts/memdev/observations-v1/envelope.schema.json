@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/memdev/observations/v1/envelope.schema.json",
+  "title": "Versioned observation record",
+  "type": "object",
+  "properties": {
+    "version": {"const": 1},
+    "run_id": {"$ref": "common.schema.json#/$defs/Identifier"},
+    "sequence": {"$ref": "common.schema.json#/$defs/Unsigned64"},
+    "timestamp": {"$ref": "common.schema.json#/$defs/Timestamp"},
+    "adapter": {
+      "type": "object",
+      "properties": {
+        "name": {"$ref": "common.schema.json#/$defs/Identifier"},
+        "version": {"$ref": "common.schema.json#/$defs/Identifier"}
+      },
+      "required": ["name", "version"],
+      "additionalProperties": false
+    },
+    "subject": {"$ref": "common.schema.json#/$defs/Subject"},
+    "build": {"oneOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/Build"}]},
+    "machine_fingerprint": {"oneOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/Sha256"}]},
+    "process": {
+      "type": "object",
+      "properties": {
+        "pid": {"type": "integer", "minimum": 1, "maximum": 9007199254740991},
+        "host_observation_id": {"$ref": "common.schema.json#/$defs/Identifier"}
+      },
+      "required": ["pid"],
+      "additionalProperties": false
+    },
+    "runtime_binding": {"oneOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/RuntimeBinding"}]},
+    "payload": {"oneOf": [{"$ref": "c-layout.schema.json"}, {"$ref": "c-field-bytes.schema.json"}]}
+  },
+  "required": ["version", "run_id", "sequence", "timestamp", "adapter", "subject", "build", "machine_fingerprint", "process", "runtime_binding", "payload"],
+  "additionalProperties": false
+}

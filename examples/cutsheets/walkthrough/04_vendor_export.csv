@@ -1,0 +1,10 @@
+Cable Name,From Device,From Port,From Port Role,To Device,To Port,To Port Role,From Connector,To Connector,Fibers,Distance (m),Cable Class,Pathway,Lifecycle
+VND-001,room-spine-a,ports/room-spine-a/et-0/0/1,interface,rack1-tor-a,ports/rack1-tor-a/et-0/0/48,interface,Mpo12,Mpo12,12,24.0,trunk,ladder-01,active
+VND-002,room-spine-a,ports/room-spine-a/et-0/0/2,interface,rack2-tor-a,ports/rack2-tor-a/et-0/0/48,interface,Mpo12,Mpo12,12,26.0,trunk,ladder-01,active
+VND-003,room-spine-b,ports/room-spine-b/et-0/0/1,interface,rack1-tor-a,ports/rack1-tor-a/et-0/0/49,interface,Mpo12,Mpo12,12,24.0,trunk,ladder-02,active
+VND-004,room-spine-b,ports/room-spine-b/et-0/0/2,interface,rack2-tor-a,ports/rack2-tor-a/et-0/0/49,interface,Mpo12,Mpo12,12,26.0,trunk,ladder-02,planned
+VND-005,rack1-tor-a,ports/rack1-tor-a/et-0/0/1,interface,rack1-gpu-01,ports/rack1-gpu-01/nic0,interface,LcDuplex,LcDuplex,2,2.0,patch,rack1,active
+VND-006,rack1-tor-a,ports/rack1-tor-a/et-0/0/2,interface,rack1-gpu-02,ports/rack1-gpu-02/nic0,interface,LcDuplex,LcDuplex,2,2.0,patch,rack1,active
+VND-007,rack2-tor-a,ports/rack2-tor-a/et-0/0/1,interface,rack2-gpu-01,ports/rack2-gpu-01/nic0,interface,LcDuplex,LcDuplex,2,2.0,patch,rack2,active
+VND-008,rack2-tor-a,ports/rack2-tor-a/et-0/0/2,interface,rack2-gpu-02,ports/rack2-gpu-02/nic0,interface,LcDuplex,LcDuplex,2,2.0,patch,rack2,active
+VND-OLD,rack2-tor-a,ports/rack2-tor-a/et-0/0/3,interface,rack2-retired-99,ports/rack2-retired-99/nic0,interface,LcDuplex,LcDuplex,2,2.0,patch,rack2,decommissioned

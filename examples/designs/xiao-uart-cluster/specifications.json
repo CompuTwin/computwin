@@ -1,0 +1,104 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "xiao-uart-cluster.carrier.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {"title": "Illustrative two-socket UART carrier", "reference": "examples/designs/xiao-uart-cluster/README.md", "revision": "1"},
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {}
+    },
+    {
+      "id": "xiao-uart-cluster.xiao-esp32s3-uart.v1",
+      "revision": "1",
+      "kind": "board",
+      "source": {"title": "Seeed Studio XIAO ESP32-S3 hardware overview and board pin map, retrieved 2026-11-23", "reference": "https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#xiao-esp32-s3-back", "revision": "2026-11-04"},
+      "interfaces": {
+        "D6": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["D6"]}},
+        "D7": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["D7"]}},
+        "GND": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["GND"]}}
+      },
+      "terminals": [
+        {"id": "D6", "modes": ["uart"]},
+        {"id": "D7", "modes": ["uart"]},
+        {"id": "GND", "modes": ["electrical"]}
+      ],
+      "modes": [{"id": "uart", "protocol": "uart"}, {"id": "electrical", "protocol": "electrical"}],
+      "facts": {}
+    },
+    {
+      "id": "xiao-uart-cluster.host.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {"title": "Illustrative host UART terminals for two independent channels", "reference": "examples/designs/xiao-uart-cluster/README.md", "revision": "1"},
+      "interfaces": {
+        "tx": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["tx0", "tx1"]}},
+        "rx": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["rx0", "rx1"]}},
+        "gnd": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["gnd"]}}
+      },
+      "terminals": [
+        {"id": "tx0", "modes": ["uart"]},
+        {"id": "tx1", "modes": ["uart"]},
+        {"id": "rx0", "modes": ["uart"]},
+        {"id": "rx1", "modes": ["uart"]},
+        {"id": "gnd", "modes": ["electrical"]}
+      ],
+      "modes": [{"id": "uart", "protocol": "uart"}, {"id": "electrical", "protocol": "electrical"}],
+      "facts": {}
+    },
+    {
+      "id": "xiao-uart-cluster.ground.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {"title": "Illustrative shared signal-ground junction", "reference": "examples/designs/xiao-uart-cluster/README.md", "revision": "1"},
+      "interfaces": {
+        "t": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["t0", "t1", "t2"]}}
+      },
+      "terminals": [
+        {"id": "t0", "modes": ["electrical"]},
+        {"id": "t1", "modes": ["electrical"]},
+        {"id": "t2", "modes": ["electrical"]}
+      ],
+      "modes": [{"id": "electrical", "protocol": "electrical"}],
+      "facts": {},
+      "forwarding": "all_ports"
+    },
+    {
+      "id": "xiao-uart-cluster.copper.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {"title": "Illustrative carrier copper connection", "reference": "examples/designs/xiao-uart-cluster/README.md", "revision": "1"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["a"]}},
+        "b": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["b"]}}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["electrical"]},
+        {"id": "b", "modes": ["electrical"]}
+      ],
+      "modes": [{"id": "electrical", "protocol": "electrical"}],
+      "facts": {},
+      "internal_link": {"protocol": "electrical", "mode": "electrical", "topology": "point_to_point", "bidirectional": true}
+    },
+    {
+      "id": "xiao-uart-cluster.uart-copper.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {"title": "Illustrative copper connection between UART pins", "reference": "examples/designs/xiao-uart-cluster/README.md", "revision": "1"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["a"]}},
+        "b": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["b"]}}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["uart"]},
+        {"id": "b", "modes": ["uart"]}
+      ],
+      "modes": [{"id": "uart", "protocol": "uart"}],
+      "facts": {},
+      "internal_link": {"protocol": "uart", "mode": "uart", "topology": "point_to_point", "bidirectional": true}
+    }
+  ]
+}

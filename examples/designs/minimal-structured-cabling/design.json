@@ -1,0 +1,19 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices"
+  ],
+  "specifications": [
+    "../../../specifications/configured/minimal-structured-cabling.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {
+    "COMPUTE_RACKS": 2
+  }
+}

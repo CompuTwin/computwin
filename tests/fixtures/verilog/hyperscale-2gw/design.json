@@ -1,0 +1,21 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "components.v"
+  ],
+  "specifications": [
+    "specifications.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {},
+  "resource_budgets": {
+    "resolution_seconds": 13200,
+    "constraint_seconds": 600,
+    "constraint_commands": 200000,
+    "constraint_memory_bytes": 268435456
+  }
+}

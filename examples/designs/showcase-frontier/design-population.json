@@ -1,0 +1,29 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/showcase-frontier.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {
+    "COMPUTERS": 9856,
+    "GROUPS": 77
+  },
+  "resource_budgets": {
+    "elaboration_seconds": 300,
+    "constraint_seconds": 300,
+    "constraint_commands": 20000000,
+    "constraint_memory_bytes": 1073741824,
+    "constraint_output_bytes": 16777216,
+    "resolution_seconds": 3600
+  }
+}

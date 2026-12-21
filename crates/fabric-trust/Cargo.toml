@@ -1,0 +1,38 @@
+[package]
+name = "fabric-trust"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Trust witnesses and translation validators for CompuTwin pipeline stages"
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[[test]]
+name = "digest"
+path = "tests/digest.rs"
+
+[[test]]
+name = "root_semantic_obligations"
+path = "tests/root_semantic_obligations.rs"
+
+[dependencies]
+fabric-model = { path = "../fabric-model", version = "0.1.0" }
+fabric-design = { path = "../fabric-design", version = "0.1.0" }
+anyhow.workspace = true
+fabric-graph = { path = "../fabric-graph", version = "0.1.0" }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+thiserror.workspace = true
+rustc-hash.workspace = true
+
+[dev-dependencies]
+proptest.workspace = true
+fabric-engine = { path = "../fabric-engine", version = "0.1.0", default-features = false, features = ["graph-lowering"] }
+tempfile.workspace = true
+rayon.workspace = true

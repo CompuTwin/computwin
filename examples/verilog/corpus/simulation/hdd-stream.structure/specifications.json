@@ -1,0 +1,469 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "kind": "structure",
+    "version": "2",
+    "name": "hdd-stream-two-machines",
+    "physical_templates": {
+      "racks": {
+        "test_rack": {
+          "slot_pitch_m": 0.04445,
+          "width_m": 0.6
+        }
+      }
+    },
+    "tray_templates": {},
+    "templates": {},
+    "hierarchy": [],
+    "connections": [],
+    "internal_topology": {
+      "templates": {
+        "machine": {
+          "components": [
+            {
+              "id": "hdd",
+              "kind": "hdd",
+              "ports": [
+                "media",
+                "sata"
+              ]
+            },
+            {
+              "id": "controller",
+              "kind": "storage_controller",
+              "ports": [
+                "sata",
+                "pcie"
+              ]
+            },
+            {
+              "id": "root",
+              "kind": "pcie_root_complex",
+              "ports": [
+                "storage",
+                "bridge",
+                "memory"
+              ]
+            },
+            {
+              "id": "bridge",
+              "kind": "pcie_bridge",
+              "ports": [
+                "upstream",
+                "downstream"
+              ],
+              "pcie": {
+                "generation": 4,
+                "lanes": 8
+              }
+            },
+            {
+              "id": "memory_controller",
+              "kind": "memory_controller",
+              "ports": [
+                "io",
+                "dram"
+              ]
+            },
+            {
+              "id": "dram",
+              "kind": "memory",
+              "ports": [
+                "bank"
+              ]
+            },
+            {
+              "id": "nic",
+              "kind": "nic",
+              "ports": [
+                "pcie",
+                "fabric"
+              ]
+            }
+          ],
+          "resources": [
+            {
+              "id": "disk",
+              "capacity_bytes_per_second": 200000000
+            },
+            {
+              "id": "host_io",
+              "capacity_bytes_per_second": 300000000
+            },
+            {
+              "id": "memory",
+              "capacity_bytes_per_second": 800000000
+            },
+            {
+              "id": "nic",
+              "capacity_bytes_per_second": 1000000000
+            },
+            {
+              "id": "link_sata",
+              "capacity_bytes_per_second": 2000000000
+            },
+            {
+              "id": "link_controller",
+              "capacity_bytes_per_second": 2000000000
+            },
+            {
+              "id": "link_storage_pcie",
+              "capacity_bytes_per_second": 2000000000
+            },
+            {
+              "id": "link_host_memory",
+              "capacity_bytes_per_second": 2000000000
+            },
+            {
+              "id": "link_memory_controller",
+              "capacity_bytes_per_second": 2000000000
+            },
+            {
+              "id": "link_bridge_up",
+              "capacity_bytes_per_second": 2000000000
+            },
+            {
+              "id": "link_bridge",
+              "capacity_bytes_per_second": 2000000000
+            },
+            {
+              "id": "link_bridge_down",
+              "capacity_bytes_per_second": 2000000000
+            }
+          ],
+          "links": [
+            {
+              "id": "disk_service",
+              "from": {
+                "component": "hdd",
+                "port": "media"
+              },
+              "to": {
+                "component": "hdd",
+                "port": "sata"
+              },
+              "medium": "internal",
+              "bidirectional": true,
+              "resources": [
+                "disk"
+              ]
+            },
+            {
+              "id": "sata",
+              "from": {
+                "component": "hdd",
+                "port": "sata"
+              },
+              "to": {
+                "component": "controller",
+                "port": "sata"
+              },
+              "medium": "sata",
+              "bidirectional": true,
+              "resources": [
+                "link_sata"
+              ]
+            },
+            {
+              "id": "controller",
+              "from": {
+                "component": "controller",
+                "port": "sata"
+              },
+              "to": {
+                "component": "controller",
+                "port": "pcie"
+              },
+              "medium": "internal",
+              "bidirectional": true,
+              "resources": [
+                "link_controller"
+              ]
+            },
+            {
+              "id": "storage_pcie",
+              "from": {
+                "component": "controller",
+                "port": "pcie"
+              },
+              "to": {
+                "component": "root",
+                "port": "storage"
+              },
+              "medium": "pcie",
+              "bidirectional": true,
+              "resources": [
+                "link_storage_pcie"
+              ]
+            },
+            {
+              "id": "root_storage",
+              "from": {
+                "component": "root",
+                "port": "storage"
+              },
+              "to": {
+                "component": "root",
+                "port": "memory"
+              },
+              "medium": "internal",
+              "bidirectional": true,
+              "resources": [
+                "host_io"
+              ]
+            },
+            {
+              "id": "host_memory",
+              "from": {
+                "component": "root",
+                "port": "memory"
+              },
+              "to": {
+                "component": "memory_controller",
+                "port": "io"
+              },
+              "medium": "host_io",
+              "bidirectional": true,
+              "resources": [
+                "link_host_memory"
+              ]
+            },
+            {
+              "id": "memory_controller",
+              "from": {
+                "component": "memory_controller",
+                "port": "io"
+              },
+              "to": {
+                "component": "memory_controller",
+                "port": "dram"
+              },
+              "medium": "internal",
+              "bidirectional": true,
+              "resources": [
+                "link_memory_controller"
+              ]
+            },
+            {
+              "id": "memory",
+              "from": {
+                "component": "memory_controller",
+                "port": "dram"
+              },
+              "to": {
+                "component": "dram",
+                "port": "bank"
+              },
+              "medium": "memory",
+              "bidirectional": true,
+              "resources": [
+                "memory"
+              ]
+            },
+            {
+              "id": "root_nic",
+              "from": {
+                "component": "root",
+                "port": "memory"
+              },
+              "to": {
+                "component": "root",
+                "port": "bridge"
+              },
+              "medium": "internal",
+              "bidirectional": true,
+              "resources": [
+                "host_io"
+              ]
+            },
+            {
+              "id": "bridge_up",
+              "from": {
+                "component": "root",
+                "port": "bridge"
+              },
+              "to": {
+                "component": "bridge",
+                "port": "upstream"
+              },
+              "medium": "pcie",
+              "bidirectional": true,
+              "resources": [
+                "link_bridge_up"
+              ]
+            },
+            {
+              "id": "bridge",
+              "from": {
+                "component": "bridge",
+                "port": "upstream"
+              },
+              "to": {
+                "component": "bridge",
+                "port": "downstream"
+              },
+              "medium": "internal",
+              "bidirectional": true,
+              "resources": [
+                "link_bridge"
+              ]
+            },
+            {
+              "id": "bridge_down",
+              "from": {
+                "component": "bridge",
+                "port": "downstream"
+              },
+              "to": {
+                "component": "nic",
+                "port": "pcie"
+              },
+              "medium": "pcie",
+              "bidirectional": true,
+              "resources": [
+                "link_bridge_down"
+              ]
+            },
+            {
+              "id": "nic",
+              "from": {
+                "component": "nic",
+                "port": "pcie"
+              },
+              "to": {
+                "component": "nic",
+                "port": "fabric"
+              },
+              "medium": "internal",
+              "bidirectional": true,
+              "resources": [
+                "nic"
+              ]
+            }
+          ]
+        }
+      },
+      "instances": [
+        {
+          "owner_path": "DC.A.machine.host",
+          "template": "machine",
+          "bindings": [
+            {
+              "endpoint": {
+                "component": "nic",
+                "port": "fabric"
+              },
+              "fabric_port_path": "DC.A.machine.host.nic0"
+            }
+          ]
+        },
+        {
+          "owner_path": "DC.B.machine.host",
+          "template": "machine",
+          "bindings": [
+            {
+              "endpoint": {
+                "component": "nic",
+                "port": "fabric"
+              },
+              "fabric_port_path": "DC.B.machine.host.nic0"
+            }
+          ]
+        }
+      ],
+      "fabric": {
+        "resources": [
+          {
+            "id": "fabric_shared",
+            "capacity_bytes_per_second": 500000000
+          }
+        ],
+        "transits": [
+          {
+            "id": "leaf_forwarding",
+            "from_port": "DC.N.leaf.p0",
+            "to_port": "DC.N.leaf.p1",
+            "bidirectional": true,
+            "resources": [
+              "fabric_shared"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from_port": "DC.A.machine.host.nic0",
+            "to_port": "DC.N.leaf.p0",
+            "resources": [
+              "fabric_shared"
+            ]
+          },
+          {
+            "from_port": "DC.B.machine.host.nic0",
+            "to_port": "DC.N.leaf.p1",
+            "resources": [
+              "fabric_shared"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "nodes": {
+    "node_e29fdcc5c034": {
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_f04f99fcac5e": {
+      "tier": "leaf",
+      "ports": 2,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_826cef5f417c": {
+      "nics": 1,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_4dbdb1ce2ab2": {
+      "_children_present": true,
+      "_template_nulls": []
+    },
+    "node_6c167b68db12": {
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_30ef3e71377b": {
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_6d2cc1d58be6": {
+      "_children_present": false,
+      "_template_nulls": []
+    }
+  },
+  "templates": {
+    "templates/machine_rack": {
+      "rack_type": "test_rack",
+      "rack_units": 10,
+      "_children_present": true
+    },
+    "templates/network_rack": {
+      "rack_type": "test_rack",
+      "rack_units": 10,
+      "_children_present": true
+    },
+    "tray_templates/machine": {
+      "_children_present": true
+    }
+  },
+  "connections": {
+    "connection_0": {
+      "connector_type": "LcDuplex",
+      "medium": "fiber",
+      "cable_length_m": 10
+    }
+  }
+}

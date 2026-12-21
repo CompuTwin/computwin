@@ -1,0 +1,11 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../numa/components.v"
+  ],
+  "specifications": [
+    "../numa/specifications.json"
+  ]
+}

@@ -1,0 +1,479 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.numa.source-envelope.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Configured source display envelope of the NUMA original: Lab datacenter, 4U rack A at the origin and 1U machine tray/host slots, copied from the original's authored structure; the original disclaims it as synthetic display geometry, not an OEM specification",
+        "reference": "examples/case_studies/machines/numa.yaml",
+        "revision": "sha256:c5df685203a9bc9cb82e2e30380d3e4389030857d58f9caaa2fc3eec01effd9a"
+      }
+    },
+    {
+      "id": "configured.numa.source-envelope.rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured source display envelope of the NUMA original: Lab datacenter, 4U rack A at the origin and 1U machine tray/host slots, copied from the original's authored structure; the original disclaims it as synthetic display geometry, not an OEM specification",
+        "reference": "examples/case_studies/machines/numa.yaml",
+        "revision": "sha256:c5df685203a9bc9cb82e2e30380d3e4389030857d58f9caaa2fc3eec01effd9a"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 4
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.numa.source-envelope.tray.v1",
+      "revision": "1",
+      "kind": "tray",
+      "source": {
+        "title": "Configured source display envelope of the NUMA original: Lab datacenter, 4U rack A at the origin and 1U machine tray/host slots, copied from the original's authored structure; the original disclaims it as synthetic display geometry, not an OEM specification",
+        "reference": "examples/case_studies/machines/numa.yaml",
+        "revision": "sha256:c5df685203a9bc9cb82e2e30380d3e4389030857d58f9caaa2fc3eec01effd9a"
+      }
+    },
+    {
+      "id": "configured.numa.contiguous.source-envelope.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured source display envelope of the NUMA original: Lab datacenter, 4U rack A at the origin and 1U machine tray/host slots, copied from the original's authored structure; the original disclaims it as synthetic display geometry, not an OEM specification",
+        "reference": "examples/case_studies/machines/numa.yaml",
+        "revision": "sha256:c5df685203a9bc9cb82e2e30380d3e4389030857d58f9caaa2fc3eec01effd9a"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [],
+          "logical_index": 0,
+          "export": {
+            "instance": [
+              "hardware",
+              "nic"
+            ],
+            "interface": "fabric",
+            "bit": 0
+          },
+          "topology_direction": "up"
+        }
+      ],
+      "numa": {
+        "sockets": [
+          {
+            "id": "socket_a"
+          },
+          {
+            "id": "socket_b"
+          }
+        ],
+        "domains": [
+          {
+            "id": "domain_a",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_a"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_a"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_b",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_b"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_b"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_c",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_c"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_c"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_d",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_d"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_d"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_e",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_e"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_e"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_f",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_f"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_f"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_g",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_g"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_g"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_h",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_h"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_h"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.numa.interleaved.source-envelope.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured source display envelope of the interleaved NUMA original: Lab datacenter, 4U rack A at the origin and 1U machine tray/host slots, copied from the original's authored structure; the original disclaims it as synthetic display geometry, not an OEM specification",
+        "reference": "examples/portable-stencil/machines/numa-interleaved.yaml",
+        "revision": "sha256:62eb26d34e95f75394bc785d6db446a60694b84a46725f221de6912155ac01d4"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [],
+          "logical_index": 0,
+          "export": {
+            "instance": [
+              "hardware",
+              "nic"
+            ],
+            "interface": "fabric",
+            "bit": 0
+          },
+          "topology_direction": "up"
+        }
+      ],
+      "numa": {
+        "sockets": [
+          {
+            "id": "socket_a"
+          },
+          {
+            "id": "socket_b"
+          }
+        ],
+        "domains": [
+          {
+            "id": "domain_a",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_a"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_a"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_b",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_b"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_b"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_c",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_c"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_c"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_d",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_d"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_d"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_e",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_e"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_e"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_f",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_f"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_f"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_g",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_g"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_g"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_h",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "hardware",
+                  "cpu_h"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "hardware",
+                  "memory_h"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      }
+    }
+  ]
+}

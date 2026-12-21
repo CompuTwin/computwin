@@ -1,0 +1,795 @@
+{
+ "format": "computwin.specifications.v1",
+ "components": [
+  {
+   "id": "fixture.spine16.v1",
+   "revision": "1",
+   "kind": "switch",
+   "switch_tier": "spine",
+   "source": {
+    "title": "Illustrative multi-lane harness fixture",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "f0": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "l0",
+       "l1",
+       "l2",
+       "l3",
+       "l4",
+       "l5",
+       "l6",
+       "l7"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "l0",
+     "logical_index": 0,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l1",
+     "logical_index": 1,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l2",
+     "logical_index": 2,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l3",
+     "logical_index": 3,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l4",
+     "logical_index": 4,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l5",
+     "logical_index": 5,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l6",
+     "logical_index": 6,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l7",
+     "logical_index": 7,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "face0"
+    }
+   ],
+   "lane_groups": [
+    {
+     "id": "face0",
+     "terminals": [
+      "l0",
+      "l1",
+      "l2",
+      "l3",
+      "l4",
+      "l5",
+      "l6",
+      "l7"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "port_capacity_partitions": [
+    {
+     "id": "cage0",
+     "form_factor": "OSFP",
+     "capacity_bps": 800000000000,
+     "slices": [
+      {
+       "terminal": "l0",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l1",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l2",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l3",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l4",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l5",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l6",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l7",
+       "capacity_bps": 100000000000
+      }
+     ],
+     "lane_mapping_unknown": "fixture electrical lane map is not modeled"
+    }
+   ],
+   "transceivers": [
+    {
+     "id": "xcvr0",
+     "partition": "cage0",
+     "port_index": 0,
+     "catalog_ref": "fixture_8x100g"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "fixture.leaf8.v1",
+   "revision": "1",
+   "kind": "switch",
+   "switch_tier": "leaf",
+   "source": {
+    "title": "Illustrative multi-lane harness fixture",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "f0": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "l0",
+       "l1",
+       "l2",
+       "l3"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "l0",
+     "logical_index": 0,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l1",
+     "logical_index": 1,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l2",
+     "logical_index": 2,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "face0"
+    },
+    {
+     "id": "l3",
+     "logical_index": 3,
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "face0"
+    }
+   ],
+   "lane_groups": [
+    {
+     "id": "face0",
+     "terminals": [
+      "l0",
+      "l1",
+      "l2",
+      "l3"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "port_capacity_partitions": [
+    {
+     "id": "cage0",
+     "form_factor": "QSFP-DD",
+     "capacity_bps": 400000000000,
+     "slices": [
+      {
+       "terminal": "l0",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l1",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l2",
+       "capacity_bps": 100000000000
+      },
+      {
+       "terminal": "l3",
+       "capacity_bps": 100000000000
+      }
+     ],
+     "lane_mapping_unknown": "fixture electrical lane map is not modeled"
+    }
+   ],
+   "transceivers": [
+    {
+     "id": "xcvr0",
+     "partition": "cage0",
+     "port_index": 0,
+     "catalog_ref": "fixture_4x100g"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "fixture.mpo16_2xmpo8.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Illustrative multi-lane harness fixture",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "part_number": "FIXTURE-MPO16-2XMPO8",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a0",
+       "a1",
+       "a2",
+       "a3",
+       "a4",
+       "a5",
+       "a6",
+       "a7"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0",
+       "b1",
+       "b2",
+       "b3"
+      ]
+     },
+     "required": true
+    },
+    "c": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "c0",
+       "c1",
+       "c2",
+       "c3"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "a0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "a"
+    },
+    {
+     "id": "a1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "a"
+    },
+    {
+     "id": "a2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "a"
+    },
+    {
+     "id": "a3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "a"
+    },
+    {
+     "id": "a4",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "a"
+    },
+    {
+     "id": "a5",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "a"
+    },
+    {
+     "id": "a6",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "a"
+    },
+    {
+     "id": "a7",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo16",
+     "lane_group": "a"
+    },
+    {
+     "id": "b0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "b"
+    },
+    {
+     "id": "b1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "b"
+    },
+    {
+     "id": "b2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "b"
+    },
+    {
+     "id": "b3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "b"
+    },
+    {
+     "id": "c0",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "c"
+    },
+    {
+     "id": "c1",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "c"
+    },
+    {
+     "id": "c2",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "c"
+    },
+    {
+     "id": "c3",
+     "modes": [
+      "eth100"
+     ],
+     "connector": "Mpo8",
+     "lane_group": "c"
+    }
+   ],
+   "lane_groups": [
+    {
+     "id": "a",
+     "terminals": [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "a7"
+     ]
+    },
+    {
+     "id": "b",
+     "terminals": [
+      "b0",
+      "b1",
+      "b2",
+      "b3"
+     ]
+    },
+    {
+     "id": "c",
+     "terminals": [
+      "c0",
+      "c1",
+      "c2",
+      "c3"
+     ]
+    }
+   ],
+   "breakouts": [
+    {
+     "id": "leg0",
+     "upstream": "a0",
+     "downstream": [
+      "b0"
+     ]
+    },
+    {
+     "id": "leg1",
+     "upstream": "a1",
+     "downstream": [
+      "b1"
+     ]
+    },
+    {
+     "id": "leg2",
+     "upstream": "a2",
+     "downstream": [
+      "b2"
+     ]
+    },
+    {
+     "id": "leg3",
+     "upstream": "a3",
+     "downstream": [
+      "b3"
+     ]
+    },
+    {
+     "id": "leg4",
+     "upstream": "a4",
+     "downstream": [
+      "c0"
+     ]
+    },
+    {
+     "id": "leg5",
+     "upstream": "a5",
+     "downstream": [
+      "c1"
+     ]
+    },
+    {
+     "id": "leg6",
+     "upstream": "a6",
+     "downstream": [
+      "c2"
+     ]
+    },
+    {
+     "id": "leg7",
+     "upstream": "a7",
+     "downstream": [
+      "c3"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 16},
+    "medium": "fiber",
+    "positions": {
+     "literal": 16
+    },
+    "assembly": {
+     "strands": [
+      {
+       "a": {
+        "terminal": "a",
+        "position": 0
+       },
+       "b": {
+        "terminal": "b",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 8
+       },
+       "b": {
+        "terminal": "b",
+        "position": 4
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 1
+       },
+       "b": {
+        "terminal": "b",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 9
+       },
+       "b": {
+        "terminal": "b",
+        "position": 5
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 2
+       },
+       "b": {
+        "terminal": "b",
+        "position": 2
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 10
+       },
+       "b": {
+        "terminal": "b",
+        "position": 6
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 3
+       },
+       "b": {
+        "terminal": "b",
+        "position": 3
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 11
+       },
+       "b": {
+        "terminal": "b",
+        "position": 7
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 4
+       },
+       "b": {
+        "terminal": "c",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 12
+       },
+       "b": {
+        "terminal": "c",
+        "position": 4
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 5
+       },
+       "b": {
+        "terminal": "c",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 13
+       },
+       "b": {
+        "terminal": "c",
+        "position": 5
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 6
+       },
+       "b": {
+        "terminal": "c",
+        "position": 2
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 14
+       },
+       "b": {
+        "terminal": "c",
+        "position": 6
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 7
+       },
+       "b": {
+        "terminal": "c",
+        "position": 3
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 15
+       },
+       "b": {
+        "terminal": "c",
+        "position": 7
+       }
+      }
+     ]
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 5000
+     },
+     "unit": "millimeters"
+    }
+   }
+  }
+ ]
+}

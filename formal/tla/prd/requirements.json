@@ -1,0 +1,1355 @@
+{
+  "schema_version": 1,
+  "validation_commands": {
+    "RT-PRD-CODEC-001": [
+      "cargo test -p fabric-verilog --test specifications",
+      "cargo test -p fabric-design --test structural_root"
+    ],
+    "RT-PRD-REF-001": [
+      "cargo test -p fabric-trust --test digest"
+    ],
+    "RT-PRD-PHYS-001": [
+      "cargo test -p fabric-trust --test root_semantic_obligations",
+      "cargo test -p fabric-engine --test verilog_persisted_physical_facts"
+    ],
+    "RT-PRD-INGEST-001": [
+      "cargo test -p fabric-model guided_inference_end_to_end_minimal",
+      "cargo test -p fabric-model exact_import_preserves_physical_segment_identity_for_failure_selection"
+    ],
+    "RT-PRD-OBS-001": [
+      "cargo test -p fabric-reconcile desired_import_inference_and_synthetic_provenance_are_distinct"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "RT-PRD-BOUND-001",
+      "title": "Core remains local-first and layer-owned",
+      "input_contract": "Core inputs and typed IRs are local data; hosted identity and workflow are outside this repository.",
+      "transition": "Only the declared writer layer may create each stage and each action may read only its declared predecessors.",
+      "output_contract": "Core outputs remain reusable local artifacts with no upward trusted-core dependency.",
+      "rejection": "A layer-skipping dependency or remotely exposed local-only surface is non-conformant.",
+      "status": "partial",
+      "formal_invariants": [
+        "CoreReadsOnlyDeclaredPredecessors",
+        "CoreBoundaryIsLocal",
+        "LayerOwnership"
+      ],
+      "source_evidence": [
+        {
+          "path": "docs/architecture.md",
+          "contains": "The intended OSS viewer boundary is local-use and read-only"
+        },
+        {
+          "path": "crates/fabric-viewer/src/server.rs",
+          "contains": "SocketAddr::from((Ipv4Addr::LOCALHOST, port))"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-trust/tests/tcb_closure.rs",
+          "contains": "trusted_core_manifest_does_not_depend_on_transform_impl_crates"
+        }
+      ],
+      "finding": "The viewer binds IPv4 loopback, reports its actual address, grants no CORS access, and rejects non-exact Host/Origin authorities (RT-ARCH-042). Final full-gate qualification remains open."
+    },
+    {
+      "id": "RT-PRD-CODEC-001",
+      "title": "Topology documents cross a strict versioned codec",
+      "input_contract": "Native Verilog project specifications and elaborated JSON roots with explicit supported envelopes.",
+      "transition": "Decode with duplicate-key, unknown-field, scalar, version, and semantic-identity checks.",
+      "output_contract": "A typed native specification or elaborated root with exact identity and supported format.",
+      "rejection": "Malformed, duplicate, unsupported or ambiguous input is rejected before native lowering.",
+      "status": "implemented",
+      "formal_invariants": [
+        "MalformedDocumentsStopBeforeExpansion",
+        "StrictCodecIsEnforced",
+        "RejectedStagesDoNotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-design/src/root.rs",
+          "contains": "Reject duplicate object keys before typed decoding"
+        },
+        {
+          "path": "crates/fabric-design/src/specification.rs",
+          "contains": "deny_unknown_fields"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-verilog/tests/specifications.rs",
+          "contains": "fn duplicate_json_interface_names_do_not_silently_replace_pin_maps"
+        },
+        {
+          "path": "crates/fabric-verilog/tests/specifications.rs",
+          "contains": "fn unsupported_units_modes_and_unknown_metadata_fail_closed"
+        },
+        {
+          "path": "crates/fabric-design/tests/structural_root.rs",
+          "contains": "fn strict_json_field_identity_and_input_limits_reject"
+        }
+      ]
+    },
+    {
+      "id": "RT-PRD-ENTRY-001",
+      "title": "Release topology entry points are native Verilog",
+      "input_contract": "Runnable projects use design.v, a design.json manifest, specifications.json and constraints.tcl.",
+      "transition": "The CLI and viewer load the native project and preserve its captured inputs.",
+      "output_contract": "A reproducible versioned product document starts every release pipeline.",
+      "rejection": "Legacy YAML and standalone Starlark sources are rejected as product topology inputs.",
+      "status": "partial",
+      "formal_invariants": [
+        "StandaloneScriptNeverStartsRelease",
+        "StrictCodecIsEnforced"
+      ],
+      "source_evidence": [
+        {
+          "path": "AGENTS.md",
+          "contains": "Author designs in Verilog"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-cli/tests/build_gating_tests.rs",
+          "contains": "fn non_native_inputs_fail_naming_the_native_inputs"
+        }
+      ],
+      "finding": "Native CLI rejection and build gating are covered; the historical PRD standalone-script abstraction still needs an explicit native admission refinement (RT-ARCH-393)."
+    },
+    {
+      "id": "RT-PRD-REF-001",
+      "title": "Reference catalogs are exact and digest-bound",
+      "input_contract": "The native trust boundary selects an exact checked connector catalog.",
+      "transition": "Resolution uses that catalog and certificate production retains its effective digest.",
+      "output_contract": "Connector profile facts retain the exact effective catalog commitment.",
+      "rejection": "Missing, ambiguous, changed, or unavailable catalog evidence cannot be replayed heuristically.",
+      "status": "implemented",
+      "formal_invariants": [
+        "CatalogDigestIsBound"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-trust/src/digest.rs",
+          "contains": "catalog_digest"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-trust/tests/digest.rs",
+          "contains": "fn connector_catalog_digest_binds_active_pairs_and_complete_position_profile"
+        }
+      ]
+    },
+    {
+      "id": "RT-PRD-EXP-001",
+      "title": "Native intent resolution has one exact solver boundary",
+      "input_contract": "A checked intent and immutable normalized TierProblem.",
+      "transition": "Invoke the native Z3 solver once, then compose the returned TierSolution without fallback or repair wrappers.",
+      "output_contract": "One ResolvedIntent whose counts and placement facts satisfy the authored constraints.",
+      "rejection": "Unsatisfiable or unavailable native solving is a hard error.",
+      "status": "gap",
+      "formal_invariants": [
+        "ResolvedWitnessIsNative",
+        "NoStageSkipping",
+        "CoreNeverConsumesPreviewInference"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/Cargo.toml",
+          "contains": "graph-lowering ="
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/capability_surface.rs",
+          "contains": "fn engine_has_no_legacy_front_end_dependencies"
+        }
+      ],
+      "finding": "Historical intent/expansion/portable-preview obligation: its production implementation was retired with fabric-dsl, fabric-expand and fabric-wasm. The bounded formal model remains checked, but is not evidence that the native Verilog pipeline implements this historical contract. Native successor traceability is tracked by RT-ARCH-393; current capability tests prove the legacy engine surface remains absent."
+    },
+    {
+      "id": "RT-PRD-EXP-002",
+      "title": "Portable preview resolution is explicit and non-authoritative",
+      "input_contract": "A checked intent loaded in the browser/no-Z3 capability.",
+      "transition": "Use the explicitly named arithmetic preview resolver and shared structure expansion.",
+      "output_contract": "A PortablePreview that cannot mint a native Resolved witness or feed persisted core artifacts.",
+      "rejection": "No native call site may silently choose the Fiddle resolver.",
+      "status": "gap",
+      "formal_invariants": [
+        "PreviewNeverFeedsCheckedStages",
+        "CoreNeverConsumesPreviewInference",
+        "LayerOwnership"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/Cargo.toml",
+          "contains": "graph-lowering ="
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/capability_surface.rs",
+          "contains": "fn engine_has_no_legacy_front_end_dependencies"
+        }
+      ],
+      "finding": "Historical intent/expansion/portable-preview obligation: its production implementation was retired with fabric-dsl, fabric-expand and fabric-wasm. The bounded formal model remains checked, but is not evidence that the native Verilog pipeline implements this historical contract. Native successor traceability is tracked by RT-ARCH-393; current capability tests prove the legacy engine surface remains absent."
+    },
+    {
+      "id": "RT-PRD-EXP-003",
+      "title": "Topology expansion is deterministic and capacity-valid",
+      "input_contract": "A resolved CLOS, InfiniBand, Dragonfly, Torus, or Hypercube design.",
+      "transition": "Elaborate hierarchy, topology adjacency, wiring domains, connectors, and exact partial placements deterministically.",
+      "output_contract": "A FabricDef preserving endpoint demand, family semantics, port uniqueness, and valid capacities.",
+      "rejection": "Impossible placement, duplicate allocation, or insufficient capacity is rejected.",
+      "status": "gap",
+      "formal_invariants": [
+        "ExpansionPreservesPortUniqueness",
+        "NoStageSkipping",
+        "IdentityAndHierarchyPreserved"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/Cargo.toml",
+          "contains": "graph-lowering ="
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/capability_surface.rs",
+          "contains": "fn engine_has_no_legacy_front_end_dependencies"
+        }
+      ],
+      "finding": "Historical intent/expansion/portable-preview obligation: its production implementation was retired with fabric-dsl, fabric-expand and fabric-wasm. The bounded formal model remains checked, but is not evidence that the native Verilog pipeline implements this historical contract. Native successor traceability is tracked by RT-ARCH-393; current capability tests prove the legacy engine surface remains absent."
+    },
+    {
+      "id": "RT-PRD-HIER-001",
+      "title": "Hierarchy identity and order are authoritative typed facts",
+      "input_contract": "Structural nodes carry explicit identity, kind, parent, sibling order, and traversal order.",
+      "transition": "Copy those relations through FabricDef, materialization, mate scopes, and GraphIR persistence.",
+      "output_contract": "Every owned graph vertex and physical entity has one exact typed ancestor relation.",
+      "rejection": "Paths, labels, dotted depth, or filename spelling cannot reconstruct missing hierarchy facts.",
+      "status": "partial",
+      "formal_invariants": [
+        "HierarchySiblingOrderIsAuthoritative",
+        "HierarchyTraversalOrderIsAuthoritative",
+        "IdentityAndHierarchyPreserved"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-model/src/types.rs",
+          "contains": "pub graph_hierarchy: Vec<GraphHierarchyNodeDef>"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-graph/tests/typed_identity.rs",
+          "contains": "typed_hierarchy_parent_order_containment_and_scope_round_trip"
+        }
+      ],
+      "finding": "Typed hierarchy/order now round-trips, but public cable classification and sorted sequence IDs still consume mate-key spelling rather than a typed cable role and stable identity."
+    },
+    {
+      "id": "RT-PRD-PAIR-001",
+      "title": "Mate keys and panel faces reconcile one-to-one",
+      "input_contract": "Real source and target connector entries carry exact returned topology keys and shared panel occupancy.",
+      "transition": "Pair exactly one source with one target and allocate each physical endpoint once globally.",
+      "output_contract": "One cable per accepted real pair; no connector or panel-face reuse.",
+      "rejection": "Stranded keys, same-side collisions, duplicate uses, and sentinels-as-connectors are rejected.",
+      "status": "gap",
+      "formal_invariants": [
+        "MatePairingIsBijective",
+        "RejectedStagesDoNotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/Cargo.toml",
+          "contains": "graph-lowering ="
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/capability_surface.rs",
+          "contains": "fn engine_has_no_legacy_front_end_dependencies"
+        }
+      ],
+      "finding": "Historical intent/expansion/portable-preview obligation: its production implementation was retired with fabric-dsl, fabric-expand and fabric-wasm. The bounded formal model remains checked, but is not evidence that the native Verilog pipeline implements this historical contract. Native successor traceability is tracked by RT-ARCH-393; current capability tests prove the legacy engine surface remains absent."
+    },
+    {
+      "id": "RT-PRD-OPTIC-001",
+      "title": "Lane rate is capacity divided by all active Tx/Rx pairs",
+      "input_contract": "A transceiver has aggregate capacity and ordered connector faces with explicit active pair geometry.",
+      "transition": "Sum active Tx/Rx pairs across every face and retain lane rate as the exact rational capacity/total_pairs.",
+      "output_contract": "800 Gbps over two four-pair MPO8 faces is eight pairs and exactly 100 Gbps per pair.",
+      "rejection": "Zero pairs, contradictory redundant lane fields, or geometry that cannot state active pairs is rejected.",
+      "status": "partial",
+      "formal_invariants": [
+        "LaneRateDerivedFromAllPairs",
+        "EightHundredGTwoMpo8IsOneHundredPerPair"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-model/src/connector_geometry.rs",
+          "contains": "pub active_pairs: Vec<ActiveTxRxPair>"
+        },
+        {
+          "path": "crates/fabric-model/src/breakout.rs",
+          "contains": "pub fn lane_rate_for_connector_types"
+        },
+        {
+          "path": "crates/fabric-graph/src/connector_profiles.rs",
+          "contains": "pub fn exact_lane_rate(&self, cage: u32) -> Option<ExactLaneRate>"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-graph/tests/connector_profile_evidence.rs",
+          "contains": "exact_rational_lane_rate_is_reproducible_after_graphir_round_trip"
+        },
+        {
+          "path": "crates/fabric-validate/tests/graph_tests.rs",
+          "contains": "graph_oversubscription_and_non_blocking_consume_persisted_profile_evidence"
+        },
+        {
+          "path": "crates/fabric-model/src/breakout.rs",
+          "contains": "fn lane_rate_divides_capacity_by_pairs_across_every_connector_face"
+        },
+        {
+          "path": "crates/fabric-model/src/breakout.rs",
+          "contains": "fn validation_preserves_fractional_lane_rates_exactly"
+        }
+      ],
+      "finding": "The DSL catalog states explicit active-pair geometry and derives an exact rational rate. GraphIR now persists a checked, receipt-bound connector profile table: profile identity, active pairs, unused positions and the connector-catalog commitment. Standalone graph oversubscription and non-blocking checks consume it and stay typed-unavailable without it. The passive MPO12-to-six-duplex cassette crossing (RT-ARCH-089 box 4) is still unproven, so the status remains partial."
+    },
+    {
+      "id": "RT-PRD-PHYS-001",
+      "title": "Physical facts remain evidence-bound absence or exact values",
+      "input_contract": "Connector geometry, medium, polarity, length, segment identity, ownership, and position are authored, catalogued, observed, or explicitly absent.",
+      "transition": "Core transforms preserve facts; guided inference records hypotheses separately and confirmation promotes them explicitly.",
+      "output_contract": "Mated materialized endpoints agree on exact media; unmated structural connectors retain no cable medium.",
+      "rejection": "Missing mated facts, contradictions, or guessed Fiber/geometry cannot enter a trusted materialized view.",
+      "status": "implemented",
+      "formal_invariants": [
+        "MatedMediaAgree",
+        "ConnectorMediumIsEvidenceBound",
+        "RejectedStagesDoNotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-model/src/types.rs",
+          "contains": "Unmated connectors are structural enumeration and carry no cable medium."
+        },
+        {
+          "path": "crates/fabric-trust/src/root_semantics.rs",
+          "contains": "O::MatedConnectorPairs => mated_connector_pairs(fabric)"
+        },
+        {
+          "path": "crates/fabric-model/src/check_words.rs",
+          "contains": "mates a connector without an exact cable medium"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-trust/tests/root_semantic_obligations.rs",
+          "contains": "fn each_malformed_case_names_its_owning_obligation"
+        },
+        {
+          "path": "crates/fabric-engine/tests/verilog_persisted_physical_facts.rs",
+          "contains": "fn cutsheet_co_constraints_reopen_rejects_forged_physical_facts"
+        }
+      ]
+    },
+    {
+      "id": "RT-PRD-CONSTR-001",
+      "title": "Every authored hard constraint is enforced or rejected",
+      "input_contract": "Authored Tcl hard-constraint properties are hard product requirements unless explicitly typed advisory.",
+      "transition": "Expansion or validation discharges every hard constraint and records its obligation.",
+      "output_contract": "A checked design satisfies all authored hard constraints.",
+      "rejection": "Unsupported hard fields are rejected at decode/validation, never accepted as unused scoring terms.",
+      "status": "partial",
+      "formal_invariants": [
+        "AuthoredConstraintsAreDischarged",
+        "UnsupportedHardConstraintsAreRejected",
+        "RejectedStagesDoNotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-design/src/constraints.rs",
+          "contains": "Self::MaxHopCount => \"RT_MAX_HOP_COUNT\""
+        },
+        {
+          "path": "crates/fabric-engine/src/verilog_hops.rs",
+          "contains": "hop domain {scope}: {failure}"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-verilog/tests/constraints.rs",
+          "contains": "fn disabled_properties_cannot_create_unenforced_obligations"
+        },
+        {
+          "path": "crates/fabric-engine/tests/verilog_hop_constraints.rs",
+          "contains": "fn switch_port_and_crossbar_traversals_count_exactly_and_caps_accumulate"
+        }
+      ],
+      "finding": "Production parsing now rejects every unsupported hard-looking field and checked validation binds and enforces max_hop_count, but the TLA abstraction still hard-codes Capacity/Connectivity/Power discharge at FabricDef and cannot detect a dropped max-hop obligation or unsupported-field acceptance."
+    },
+    {
+      "id": "RT-PRD-GRAPH-001",
+      "title": "GraphIR persistence is versioned, typed, and fail-closed",
+      "input_contract": "A checked FabricDef with complete typed hierarchy, ownership, scope, stable identities, and physical cable relations.",
+      "transition": "Write GraphIR v1 tables and independently validate every cardinality, relation, version, and collision witness on reopen.",
+      "output_contract": "A mmap-friendly graph whose IDs and scope are exact persisted evidence.",
+      "rejection": "Current writers reject absent typed evidence; legacy readers never infer missing evidence from path or row size.",
+      "status": "partial",
+      "formal_invariants": [
+        "GraphPersistenceIsTypedAndScoped",
+        "ScopeContractMatchesDeclaredSource",
+        "GraphIsFaithfulAndScoped"
+      ],
+      "source_evidence": [
+        {
+          "path": "docs/graph-format.md",
+          "contains": "`GraphBuilder` writes version 1 and refuses to finish without typed identity and scope."
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-graph/tests/typed_identity.rs",
+          "contains": "current_writer_refuses_to_emit_without_typed_identity"
+        }
+      ],
+      "finding": "Current GraphIR writers persist exact supplied scope, but structure-only production paths still substitute Global because the structure schema cannot carry an explicit isolation contract."
+    },
+    {
+      "id": "RT-PRD-GRAPH-002",
+      "title": "FabricDef lowering is an exact typed refinement",
+      "input_contract": "A semantically checked FabricDef with explicit ports, connections, strands, failure domains, hierarchy, and scope.",
+      "transition": "Lower to typed GraphIR with a design-edge/strand bijection and no synthesized product facts.",
+      "output_contract": "Graph connectivity and public cable failure semantics exactly mirror the source FabricDef.",
+      "rejection": "Missing ports, ownership, scope, or edge evidence prevents a GraphIR witness.",
+      "status": "partial",
+      "formal_invariants": [
+        "GraphCablesBijectWithFabricCables",
+        "GraphIsFaithfulAndScoped",
+        "ExplicitPortsAreRequired"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/src/graph_lowering.rs",
+          "contains": "fn validate_explicit_port_banks(fabric: &FabricDef)"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/graph_lowering_parity.rs",
+          "contains": "exact_lowering_preserves_metadata_hierarchy_vertices_edges_cables_and_scope"
+        }
+      ],
+      "finding": "Lowering still synthesizes PortDef identities when only num_ports is present and internal forwarding is represented as cable edges."
+    },
+    {
+      "id": "RT-PRD-TRUST-001",
+      "title": "Every trusted root discharges source-specific semantics",
+      "input_contract": "An unverified Intent or FabricDef plus provenance identifies its ingest/transform boundary.",
+      "transition": "The trusted validator runs the applicable semantic obligations before minting the root receipt.",
+      "output_contract": "A Validated root proves semantics, not merely canonical serialization and hashing.",
+      "rejection": "Arbitrary FabricDef bytes cannot become trusted from a hash alone.",
+      "status": "gap",
+      "formal_invariants": [
+        "FabricRootSemanticsChecked",
+        "RejectedStagesDoNotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-trust/src/lib.rs",
+          "contains": "pub fn validate_fabricdef_root<F>("
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-trust/tests/materialized_validation.rs",
+          "contains": "let trusted_fabric = validate_fabricdef_root("
+        }
+      ],
+      "finding": "validate_fabricdef_root canonicalizes and hashes arbitrary FabricDef values without semantic checks, and production CLI paths call it."
+    },
+    {
+      "id": "RT-PRD-TRUST-002",
+      "title": "Materialized witnesses prove a lossless physical refinement",
+      "input_contract": "A Validated FabricDef and an unverified MaterializedView.",
+      "transition": "Compare exact device, port, connector, transceiver, cable, strand, medium, geometry, ownership, and provenance contracts.",
+      "output_contract": "A Validated MaterializedView is a bijective physical realization of its FabricDef source.",
+      "rejection": "Deleted or mutated cables, strands, or connector physical facts reject witness minting.",
+      "status": "partial",
+      "formal_invariants": [
+        "MaterializedRefinementIsLossless",
+        "TrustChainIsClosed"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-trust/src/materialized.rs",
+          "contains": "pub struct MaterializedCableContract"
+        },
+        {
+          "path": "crates/fabric-trust/src/materialized.rs",
+          "contains": "BomHasZeroQuantity"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-trust/tests/materialized_validation.rs",
+          "contains": "deleted_cables_and_strands_cannot_mint_witness"
+        },
+        {
+          "path": "crates/fabric-trust/tests/materialized_validation.rs",
+          "contains": "stable_connector_identity_cannot_hide_changed_physical_facts"
+        }
+      ],
+      "finding": "Cable, strand, connector, panel, endpoint-bank, and source-identity slices now reject deletion or mutation, but the witness still lacks complete rack, device metadata, bundle, BOM, facility/route, and provenance bijections."
+    },
+    {
+      "id": "RT-PRD-ANALYSIS-001",
+      "title": "Analysis uses declared scope and honest exactness",
+      "input_contract": "A checked GraphIR with global or explicit reachability domains and typed failure facts.",
+      "transition": "Run reachability, paths, components, bridges, articulation, or connectivity within declared domains.",
+      "output_contract": "Exact reports cover the full declared population; approximate reports state sampled and total populations and never scale observations into exact claims.",
+      "rejection": "Missing scope or an unlabeled approximation cannot produce a checked analysis.",
+      "status": "partial",
+      "formal_invariants": [
+        "AnalysisUsesDeclaredScope",
+        "AnalysisClaimsAreHonest",
+        "GraphIsFaithfulAndScoped"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-analysis/tests/failure_reachability_exactness.rs",
+          "contains": "approximate_connectivity_reports_observed_sample_and_provenance_without_scaling"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-validate/tests/graph_tests.rs",
+          "contains": "explicit_domains_allow_disconnected_floor_hall_components"
+        }
+      ],
+      "finding": "The N-1 validator checks one global compute population rather than each persisted reachability domain."
+    },
+    {
+      "id": "RT-PRD-FAIL-001",
+      "title": "Failure simulation resolves exact public physical identity",
+      "input_contract": "A public stable cable, connector, strand, or bundle identity persisted in GraphIR.",
+      "transition": "Resolve through exact registry relations to the affected failure domain and graph edges.",
+      "output_contract": "A deterministic FailureSet and blast-radius report for that physical object.",
+      "rejection": "Unknown identity fails closed; internal forwarding is never enumerated as a physical cable cut.",
+      "status": "partial",
+      "formal_invariants": [
+        "FailureIdentityIsPhysical",
+        "RejectedStagesDoNotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-graph/src/graph.rs",
+          "contains": "pub fn fail_cable_by_name"
+        },
+        {
+          "path": "crates/fabric-engine/src/graph_lowering.rs",
+          "contains": "sink.add_forwarding_edge("
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-graph/tests/typed_identity.rs",
+          "contains": "exact_segment_ids_remain_distinct_and_resolve_to_one_edge_cut"
+        }
+      ],
+      "finding": "Exact public segment lookup is implemented, but CROSSBAR internal edges enter the cable registry and failure enumeration."
+    },
+    {
+      "id": "RT-PRD-INGEST-001",
+      "title": "Exact and guided cut-sheet ingest are separate",
+      "input_contract": "Exact import has required physical columns/mappings; guided import may begin with incomplete brownfield evidence.",
+      "transition": "Exact mode preserves facts or errors; guided mode emits every hypothesis with reason/confidence for review.",
+      "output_contract": "Observed or desired topology retains opaque identities and evidence provenance.",
+      "rejection": "Missing exact medium, role, length, or device class never becomes an unmarked default.",
+      "status": "implemented",
+      "formal_invariants": [
+        "GuidedMediaRetainProvenance",
+        "ConnectorMediumIsEvidenceBound",
+        "CoreNeverConsumesPreviewInference"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-model/src/cutsheet.rs",
+          "contains": "pub fn parse_cutsheet("
+        },
+        {
+          "path": "crates/fabric-model/src/cutsheet.rs",
+          "contains": "pub fn infer_cutsheet("
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-model/src/cutsheet.rs",
+          "contains": "fn guided_inference_end_to_end_minimal"
+        },
+        {
+          "path": "crates/fabric-model/src/cutsheet.rs",
+          "contains": "fn exact_import_preserves_physical_segment_identity_for_failure_selection"
+        }
+      ]
+    },
+    {
+      "id": "RT-PRD-OBS-001",
+      "title": "Observed topology preserves identity and evidence",
+      "input_contract": "Provider or cut-sheet observations include explicit endpoints, device class, physical facts, source, time, and confidence where applicable.",
+      "transition": "Normalize without parsing device/port identity from spelling and keep inference/synthetic provenance distinct.",
+      "output_contract": "ObservedTopology is an auditable statement of evidence rather than reconstructed intent.",
+      "rejection": "Ambiguous ownership, unsupported type, or contradictory evidence is rejected.",
+      "status": "implemented",
+      "formal_invariants": [
+        "ObservedEvidenceIsConcrete",
+        "IdentityAndHierarchyPreserved",
+        "ConnectorMediumIsEvidenceBound"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-reconcile/src/lib.rs",
+          "contains": "pub struct Evidence"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-reconcile/src/lib.rs",
+          "contains": "desired_import_inference_and_synthetic_provenance_are_distinct"
+        }
+      ]
+    },
+    {
+      "id": "RT-PRD-RECON-001",
+      "title": "Reconciliation is a multiplicity-preserving typed partition",
+      "input_contract": "Desired and observed exact link identities, evidence, selected lens, and explicit link scope.",
+      "transition": "Partition differences into Missing, Unexpected, Conflict, and Stale without losing duplicate multiplicity.",
+      "output_contract": "A deterministic ReconcilePlan whose summary equals its diff rows.",
+      "rejection": "Ambiguous canonical identity or contradictory endpoint facts cannot be silently paired.",
+      "status": "partial",
+      "formal_invariants": [
+        "ReconciliationPartitionIsComplete",
+        "TrustChainIsClosed"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-reconcile/src/lib.rs",
+          "contains": "pub fn reconcile_with_link_scope"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-reconcile/tests/native_partition_oracle.rs",
+          "contains": "native_reconciliation_matches_independent_multiset_partition_oracle"
+        },
+        {
+          "path": "crates/fabric-reconcile/src/lib.rs",
+          "contains": "fn test_diff_summary_consistency"
+        },
+        {
+          "path": "crates/fabric-reconcile/src/lib.rs",
+          "contains": "fn test_all_link_scope_includes_nvlink_terminal_drift"
+        }
+      ],
+      "finding": "Independent native multiset partition oracle and six production mutation controls are restored; exact-candidate canonical qualification remains pending under RT-ARCH-393."
+    },
+    {
+      "id": "RT-PRD-WS-001",
+      "title": "Workspace persistence is versioned and content-addressed",
+      "input_contract": "Desired, observed, plan, refs, notifications, and timeline objects have owned versioned envelopes.",
+      "transition": "Persist atomically with canonical digests, append validation, refs, baselines, and reversible change ancestry.",
+      "output_contract": "A deterministic auditable local lifecycle state.",
+      "rejection": "Duplicate keys, unknown fields, stale hashes, or invalid ancestry reject load/append without mutating refs.",
+      "status": "partial",
+      "formal_invariants": [
+        "WorkspaceCodecAndAncestryAreBound",
+        "RejectedStagesDoNotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-workspace/src/lib.rs",
+          "contains": "documents::decode_meta(&bytes)"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-cli/tests/capture_tests.rs",
+          "contains": "capture"
+        }
+      ],
+      "finding": "Timeline objects are content-addressed, but several workspace documents still use generic unversioned serde decoding."
+    },
+    {
+      "id": "RT-PRD-APPLY-001",
+      "title": "Apply semantics name their actual effect",
+      "input_contract": "A validated desired state, a bound reconciliation plan when applicable, and any approval evidence supplied by an external authority.",
+      "transition": "Either actuate/commit topology state or explicitly perform only construction-artifact/work-order generation and append a local event.",
+      "output_contract": "Users can distinguish generated instructions from physical state mutation.",
+      "rejection": "An artifact-only action cannot claim physical application.",
+      "status": "gap",
+      "formal_invariants": [
+        "ApplyEffectIsExplicit"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-cli/src/cmd/workspace.rs",
+          "contains": "pub(crate) fn cmd_apply"
+        },
+        {
+          "path": "docs/VISION.md",
+          "contains": "fails as unavailable."
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-cli/tests/artifacts_validated_egress.rs",
+          "contains": "fn render_artifacts_emits_validated_materialized_bom"
+        }
+      ],
+      "finding": "RT-ARCH-046 code: apply fails as unavailable and render-artifacts records ArtifactsGenerated with the artifact-set manifest digest; historical Applied rows decode as LegacyAppliedArtifactOnly. Status promotion awaits catalog/findings review."
+    },
+    {
+      "id": "RT-PRD-PLAN-001",
+      "title": "Operational plans are receipt-bound",
+      "input_contract": "Validated desired GraphIR, observed snapshot, lens, link scope, evidence policy, and externally supplied approval evidence when applicable.",
+      "transition": "Reconcile and hash all inputs into a plan receipt before operational consumption; Core validates and binds supplied approval evidence but does not mint organizational approval.",
+      "output_contract": "A Validated Plan whose diffs are inseparable from the topology/evidence that produced them.",
+      "rejection": "Bare or stale ReconcilePlan values cannot generate work orders.",
+      "status": "gap",
+      "formal_invariants": [
+        "PlanInputsAreValueBound",
+        "TrustChainIsClosed"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-artifacts/src/lib.rs",
+          "contains": "pub fn generate_work_orders(plan: &ValidatedReconcilePlan"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-cli/tests/artifacts_validated_egress.rs",
+          "contains": "fn render_artifacts_rejects_corrupt_latest_plan_before_writing_artifacts"
+        }
+      ],
+      "finding": "RT-ARCH-035 code: work-order egress accepts only a ValidatedReconcilePlan (receipt-bound, approved, fresh); bare plans are a compile error and artifact sets bind the plan document digest. Status promotion awaits catalog/findings review."
+    },
+    {
+      "id": "RT-PRD-ART-001",
+      "title": "Construction artifacts require validated physical input",
+      "input_contract": "A Validated MaterializedView and, where needed, a Validated Plan and exact pricing catalog.",
+      "transition": "Preflight every dereferenced identity/fact, write atomically, and preserve exact public cable/endpoint identity.",
+      "output_contract": "Cable schedules, BOMs, labels, panel sheets, work orders, and purchasing output are traceable and complete.",
+      "rejection": "Validation failure leaves no partial operational or purchasing output.",
+      "status": "partial",
+      "formal_invariants": [
+        "ArtifactsRequireValidatedInput",
+        "ArtifactBytesAndInputsAreValueBound",
+        "RejectedStagesDoNotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-artifacts/src/lib.rs",
+          "contains": "pub fn generate_validated_cable_schedule("
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-artifacts/tests/validated_bom.rs",
+          "contains": "bom_egress_requires_validated_materialized_view"
+        }
+      ],
+      "finding": "Most design artifacts require a materialized witness, but work orders consume a bare plan and several writers do not provide atomic output-set semantics."
+    },
+    {
+      "id": "RT-PRD-ART-002",
+      "title": "Every emitted artifact receipt binds exact bytes and inputs",
+      "input_contract": "Validated upstream receipt plus all external catalog, price, policy, and plan digests.",
+      "transition": "Hash the final bytes and chain that digest with every external input digest.",
+      "output_contract": "Each operational file has a verifiable sidecar/manifest that detects mutation and input drift.",
+      "rejection": "A receipt that only copies an upstream link or artifact filename is insufficient.",
+      "status": "partial",
+      "formal_invariants": [
+        "ArtifactReceiptChainsEveryInput",
+        "ArtifactBytesAndInputsAreValueBound",
+        "TrustChainIsClosed"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-artifacts/src/lib.rs",
+          "contains": "\"artifact_digest\": exact_sha256_digest(artifact_bytes)"
+        },
+        {
+          "path": "crates/fabric-artifacts/src/lib.rs",
+          "contains": "panel_face_sheet_manifest_bytes"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-artifacts/tests/validated_bom.rs",
+          "contains": "rt_arch_038_materialized_bom_receipt_binds_exact_csv_bytes"
+        },
+        {
+          "path": "crates/fabric-artifacts/tests/validated_bom.rs",
+          "contains": "materialized_bom_regeneration_rebinds_receipt_to_new_exact_bytes"
+        }
+      ],
+      "finding": "The validated materialized BOM receipt and panel manifest bind exact emitted bytes, but schedules, labels, work orders, and costed BOMs still lack complete byte/input receipts; BOM pair publication is ordered rather than atomic and has no production verifier."
+    },
+    {
+      "id": "RT-PRD-PRICE-001",
+      "title": "Pricing is exact in identity and arithmetic",
+      "input_contract": "Explicit embedded prices or an exact authored part-number/catalog-key match with known ISO currency semantics.",
+      "transition": "Resolve without fuzzy/tag approval and calculate using decimal minor units plus explicit currency exponent/rounding.",
+      "output_contract": "A deterministic auditable costed BOM with no ambiguous match or binary floating error.",
+      "rejection": "Unknown currency, invalid/non-finite price, duplicate identity, overflow, or absent exact match fails closed.",
+      "status": "partial",
+      "formal_invariants": [
+        "PricingUsesMinorUnits"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-workspace/tests/architecture_boundary.rs",
+          "contains": "production_pricing_exposes_no_fuzzy_match_or_auto_approval_surface"
+        },
+        {
+          "path": "crates/fabric-model/src/types.rs",
+          "contains": "pub unit_price: Option<f64>,"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-workspace/tests/price_ingestion_strictness.rs",
+          "contains": "authoritative_price_resolution_does_not_select_a_part_by_tags"
+        }
+      ],
+      "finding": "Exact identity matching and exact ISO 4217 minor-unit Money arithmetic are enforced for price lists and costed BOMs (RT-ARCH-043), but the authored PartSpec.unit_price is still f64 and crosses into Money through shortest-decimal text."
+    },
+    {
+      "id": "RT-PRD-VIEW-001",
+      "title": "OSS viewer is local, read-only, and evidence-only",
+      "input_contract": "Checked MaterializedView/GraphIR and optional checked Plan loaded by strict content kind.",
+      "transition": "Serve loopback read-only endpoints and render only typed authored/catalogued facts or explicit absence.",
+      "output_contract": "The viewer cannot mutate state or fabricate position, tier, faceplate, ownership, cable kind, or identity.",
+      "rejection": "Missing evidence produces an actionable absence/error; remote exposure requires an explicit separate mode.",
+      "status": "gap",
+      "formal_invariants": [
+        "ViewerIdentityIsExact",
+        "CoreBoundaryIsLocal"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-viewer/src/server.rs",
+          "contains": "impl LoopbackBoundary"
+        },
+        {
+          "path": "crates/fabric-viewer/src/server.rs",
+          "contains": "SocketAddr::from((Ipv4Addr::LOCALHOST, port))"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-viewer/src/server.rs",
+          "contains": "simulation_routes_remain_present_when_lazy_graph_build_fails"
+        }
+      ],
+      "finding": "The viewer binds IPv4 loopback with no CORS grants and an exact Host/Origin boundary; logical compact IDs are versioned and collision-witnessed. Evidence-only rendering obligations and final qualification remain open."
+    },
+    {
+      "id": "RT-PRD-WEB-001",
+      "title": "Portable preview validates source capability before publishing a result",
+      "input_contract": "Intent or structure YAML supplied to the no-Z3 Wasm library within its explicit resource limits.",
+      "transition": "Validate the source and resource budget, expand through the portable pipeline, and reject stage failures before publishing layout and detail.",
+      "output_contract": "Portable preview results remain non-authoritative and use the shared versioned packed cable format.",
+      "rejection": "Unknown fields, unsupported input kinds, exceeded budgets, or invalid routes fail before a successful preview result is returned.",
+      "status": "gap",
+      "formal_invariants": [
+        "PreviewCapabilityIsValidated",
+        "CoreNeverConsumesPreviewInference"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/Cargo.toml",
+          "contains": "graph-lowering ="
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/capability_surface.rs",
+          "contains": "fn engine_has_no_legacy_front_end_dependencies"
+        },
+        {
+          "path": "crates/fabric-viewer-core/src/packed.rs",
+          "contains": "fn rust_encoder_matches_cross_language_golden"
+        }
+      ],
+      "finding": "Historical intent/expansion/portable-preview obligation: its production implementation was retired with fabric-dsl, fabric-expand and fabric-wasm. The bounded formal model remains checked, but is not evidence that the native Verilog pipeline implements this historical contract. Native successor traceability is tracked by RT-ARCH-393; current capability tests prove the legacy engine surface remains absent."
+    },
+    {
+      "id": "RT-PRD-FORWARD-001",
+      "title": "Internal forwarding is not a physical cable",
+      "input_contract": "Switch port vertices and an exact owning device.",
+      "transition": "Represent internal forwarding with a distinct typed same-owner crossbar relation excluded from physical registries.",
+      "output_contract": "Graph traversal can cross a switch, while cable enumeration and failure cuts expose only physical cables.",
+      "rejection": "An internal star edge may not carry a public CableId or join a physical failure domain.",
+      "status": "gap",
+      "formal_invariants": [
+        "InternalForwardingIsTyped"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/src/graph_lowering.rs",
+          "contains": "sink.add_forwarding_edge("
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/graph_lowering_parity.rs",
+          "contains": "CROSSBAR:opaque-switch"
+        }
+      ],
+      "finding": "Crossbar edges are created through EdgeAttrs::new with CROSSBAR cable names and are included in cable registries/failure enumeration."
+    },
+    {
+      "id": "RT-PRD-SCHEDULE-001",
+      "title": "Cable schedule semantics are explicitly lossless or projection-only",
+      "input_contract": "A validated routed or direct MaterializedView, including mixed media and exact endpoint roles.",
+      "transition": "A lossless schema exports every required reconstruction fact; a projection schema declares that it cannot reconstruct.",
+      "output_contract": "Round-trip claims hold for production routed/mixed-media designs without injected facts.",
+      "rejection": "Tests may not fabricate connectors, filter media, or inject mappings while claiming an exact round trip.",
+      "status": "gap",
+      "formal_invariants": [
+        "ScheduleContractIsDeclared",
+        "ConnectorMediumIsEvidenceBound"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-artifacts/src/lib.rs",
+          "contains": "\"connector_a\",\n        \"connector_b\",\n        \"strands\""
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-artifacts/tests/cable_assembly_membership_schedule.rs",
+          "contains": "fn grouped_terminals_export_without_a_device_or_port_and_members_stay_binary_rows"
+        }
+      ],
+      "finding": "Native schedule tests retain exact grouped-terminal and binary-member row semantics. They do not establish a lossless complete physical-model round trip; the retired synthetic-connector round-trip test is not cited as evidence."
+    },
+    {
+      "id": "RT-PRD-SAFEIO-001",
+      "title": "Opaque identities never become unsafe filesystem paths",
+      "input_contract": "Arbitrary valid panel/cable/device identities and an authorized output root.",
+      "transition": "Encode identities injectively, record an ID-to-file manifest, and verify canonical containment before writing.",
+      "output_contract": "Every artifact path remains inside the output root and distinct identities cannot collide.",
+      "rejection": "Absolute, traversal, separator, reserved, or colliding encodings fail before any write.",
+      "status": "partial",
+      "formal_invariants": [
+        "ArtifactPathsAreEvidenceBound",
+        "RejectedStagesDoNotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-artifacts/src/lib.rs",
+          "contains": "fn encode_panel_face_sheet_filename"
+        },
+        {
+          "path": "crates/fabric-artifacts/src/lib.rs",
+          "contains": "renameat_with("
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-artifacts/tests/validated_bom.rs",
+          "contains": "rt_arch_040_panel_identity_cannot_escape_the_authorized_output_root"
+        },
+        {
+          "path": "crates/fabric-artifacts/tests/validated_bom.rs",
+          "contains": "panel_face_sheet_encoding_is_portable_and_collision_free_for_hostile_identities"
+        }
+      ],
+      "finding": "Panel face sheets now use a versioned digest filename, exact manifest, and descriptor-anchored Unix publication, but the portable non-Unix fallback is path-based and the scheme is not yet a repository-wide contract for every identity-derived artifact family."
+    },
+    {
+      "id": "RT-PRD-PORT-001",
+      "title": "Graph lowering requires complete explicit PortDefs",
+      "input_contract": "Every switch/compute declares a complete indexed port vector with opaque stable paths.",
+      "transition": "Validate cardinality and index continuity before lowering.",
+      "output_contract": "Every graph vertex identity originates from an explicit PortDef.",
+      "rejection": "num_ports without matching PortDefs is rejected or normalized before the trust boundary, never synthesized during lowering.",
+      "status": "gap",
+      "formal_invariants": [
+        "EveryGraphVertexHasExplicitPortDef",
+        "ExplicitPortsAreRequired",
+        "RejectedStagesDoNotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/src/graph_lowering.rs",
+          "contains": "fn validate_explicit_port_banks(fabric: &FabricDef)"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/graph_lowering_parity.rs",
+          "contains": "fn exact_lowering_preserves_metadata_hierarchy_vertices_edges_cables_and_scope"
+        }
+      ],
+      "finding": "Graph lowering fabricates display-derived port paths for a switch with num_ports and no PortDefs."
+    },
+    {
+      "id": "RT-PRD-SIM-001",
+      "title": "Simulation transitions preserve typed identity and deterministic policy",
+      "input_contract": "A checked GraphIR, explicit traffic/failure scenario, seed, timing, and aggregation windows.",
+      "transition": "Packet and chaos state machines apply typed events without identity reconstruction.",
+      "output_contract": "Seeded runs are reproducible and statistics state exact windows/domains.",
+      "rejection": "Unseeded claimed-reproducible output, guessed ownership, or undefined aggregation is invalid.",
+      "status": "partial",
+      "formal_invariants": [
+        "SimulationClaimsAreDeterministic",
+        "AnalysisClaimsAreHonest"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-chaos/src/config.rs",
+          "contains": "pub struct ChaosConfig"
+        },
+        {
+          "path": "formal/tla/SimulationTransition.tla",
+          "contains": "ClaimedReproducibleRunsNeedExplicitPolicy =="
+        },
+        {
+          "path": "crates/fabric-chaos/src/run.rs",
+          "contains": "pub fn decide("
+        },
+        {
+          "path": "crates/fabric-sim/src/run.rs",
+          "contains": "pub fn decide("
+        },
+        {
+          "path": "formal/tla/check_simulation_refinement.py",
+          "contains": "TraceRefinesSpec == Init /\\\\ [][Next]_vars"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-chaos/tests/e2e_scenarios.rs",
+          "contains": "seed"
+        },
+        {
+          "path": "crates/fabric-chaos/tests/simulation_refinement.rs",
+          "contains": "fn emit_simulation_refinement_traces"
+        },
+        {
+          "path": "crates/fabric-sim/tests/simulation_refinement.rs",
+          "contains": "fn emit_packet_refinement_traces"
+        },
+        {
+          "path": "crates/fabric-chaos/tests/persisted_event_identity.rs",
+          "contains": "fn bundle_damage_groups_by_persisted_bundle_not_name_prefix"
+        },
+        {
+          "path": "crates/fabric-sim/tests/aggregate_scope.rs",
+          "contains": "fn tier_and_rack_aggregates_state_the_engine_window_and_domain"
+        },
+        {
+          "path": "crates/fabric-chaos/tests/run_contract_surfaces.rs",
+          "contains": "fn every_recon_snapshot_states_its_tick_window_and_domain"
+        },
+        {
+          "path": "crates/fabric-chaos/tests/wrong_cable_ports.rs",
+          "contains": "fn wrong_cable_uses_only_real_unused_design_ports"
+        }
+      ],
+      "finding": "SimulationTransition.tla formalizes seeded fixed-step replay, window/domain-labelled aggregates and typed event identity (RT-ARCH-054). check_simulation_refinement.py maps fabric-chaos and fabric-sim run traces onto the spec and has TLC check Init, every Next step and the positive invariants; spec and Rust mutation controls are killed. Every packet aggregate (tier, rack, viewer) and chaos reconciliation snapshot states its window and domain; chaos engines require an explicit seed and resolve every target against the persisted design inventory. Status stays partial until the exact-candidate make test-k8s gate passes."
+    },
+    {
+      "id": "RT-PRD-SCALE-001",
+      "title": "Scale claims have executable resource acceptance criteria",
+      "input_contract": "Versioned profile identity; source, input, and executable digests; named topology size; hardware class; warm/cold state; memory, build, query, and evaluation-throughput budgets; repetitions; and statistical rule.",
+      "transition": "Build GraphIR, reopen the named graph representation, run the declared phase/query/evaluation profile, and record peak resources, latency, and throughput under controlled conditions.",
+      "output_contract": "Published edge-scale, memory, latency, and evaluation-throughput claims are reproducible release evidence.",
+      "rejection": "A missing profile, identity digest, comparable environment, measurement, repetition, or threshold leaves the claim aspirational.",
+      "status": "gap",
+      "formal_invariants": [
+        "ScaleAcceptanceIsExecutable"
+      ],
+      "source_evidence": [
+        {
+          "path": "docs/VISION.md",
+          "contains": "The long-term graph-engine target is billion-edge operation"
+        },
+        {
+          "path": "docs/VISION.md",
+          "contains": "took 1,435.109"
+        },
+        {
+          "path": "docs/VISION.md",
+          "contains": "design evaluations per hour is a future target"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/verilog_hyperscale_source.rs",
+          "contains": "fn hyperscale_2gw_full_scale_matches_its_source"
+        }
+      ],
+      "finding": "The billion-edge and evaluation-throughput goals remain aspirational. The native hyperscale test (a plain test of the normal suite) checks full-scale bounded construction, but is not a versioned performance-acceptance profile."
+    },
+    {
+      "id": "RT-PRD-TEST-001",
+      "title": "The canonical release oracle covers every shipped surface",
+      "input_contract": "All Rust features/tests, formal specs, diag fixtures, guided import, generated bug regressions, portable Wasm builds, native Godot runtime checks, and desktop package qualification.",
+      "transition": "Run every lane in one canonical release gate and retain exact results.",
+      "output_contract": "A green gate establishes the checked-in public core and native viewer behaviors together.",
+      "rejection": "A release is incomplete if a shipped surface is tested only by an undocumented separate command.",
+      "status": "gap",
+      "formal_invariants": [
+        "CanonicalGateCoversShippedSurfaces"
+      ],
+      "source_evidence": [
+        {
+          "path": "deploy/diag/run-k8s-tests.sh",
+          "contains": "RUN_TLA"
+        },
+        {
+          "path": "Makefile",
+          "contains": "test-preview: test-onboarding test-docs-evidence test-desktop"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-cli/tests/desktop_viewer_cli.rs",
+          "contains": "fn native_viewer_receives_bound_url_and_its_exit_stops_backend"
+        }
+      ],
+      "finding": "make test-k8s covers Rust/TLA/diag/guided/bugs but omits Godot runtime and desktop package checks. The native preview gate runs separately in CI; Fiddle and the HTML viewer are retired."
+    }
+  ],
+  "native_successors": {
+    "RT-PRD-ENTRY-001": {
+      "input_contract": "A declared design.v project with strict JSON manifest/specifications and captured Tcl; structural and saved-model JSON are distinct typed admission boundaries.",
+      "transition": "Admit supported native source kinds and validate captured bytes, schema and input identities before downstream authority.",
+      "output_contract": "Checked native input retains exact source evidence; JSON format alone never grants checked authority.",
+      "rejection": "Reject retired YAML/Star/preview entry points, unknown/duplicate JSON fields, stale or unbound input evidence.",
+      "formal_invariants": [
+        "NativeAdmission",
+        "NativeCapturedSource"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-verilog/src/project.rs",
+          "contains": "pub fn load("
+        },
+        {
+          "path": "crates/fabric-design/src/root.rs",
+          "contains": "pub fn decode("
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-verilog/tests/frontend.rs",
+          "contains": "hashes_transitive_includes_and_supporting_inputs"
+        },
+        {
+          "path": "crates/fabric-verilog/tests/frontend.rs",
+          "contains": "project_manifest_cannot_change_between_loading_and_elaboration"
+        },
+        {
+          "path": "crates/fabric-design/tests/structural_root.rs",
+          "contains": "strict_json_field_identity_and_input_limits_reject"
+        },
+        {
+          "path": "crates/fabric-cli/tests/build_gating_tests.rs",
+          "contains": "non_native_inputs_fail_naming_the_native_inputs"
+        },
+        {
+          "path": "crates/fabric-cli/tests/native_anchor_admission_cli.rs",
+          "contains": "egress_with_an_anchor_source_admits_the_matching_project_only"
+        },
+        {
+          "path": "crates/fabric-cli/tests/native_anchor_admission_cli.rs",
+          "contains": "an_edited_row_with_a_repaired_seal_is_refused_by_name_with_and_without_a_source"
+        }
+      ],
+      "validation_commands": [
+        "cargo test -p fabric-verilog --test integration frontend",
+        "cargo test -p fabric-design --test structural_root",
+        "cargo test -p fabric-cli --test integration_5 build_gating_tests",
+        "cargo test -p fabric-cli --test integration_5 native_anchor_admission_cli"
+      ]
+    },
+    "RT-PRD-EXP-001": {
+      "input_contract": "Finite authored Verilog parameter domains, immutable captured inputs, hard constraints and declared objective ranks.",
+      "transition": "Enumerate the complete candidate set through the native elaborator and checked lowering; select the rank-least feasible candidate with canonical ties.",
+      "output_contract": "Complete candidate evidence and rank-least selection; no claim of global hardware-count minimality or the retired Z3 solver.",
+      "rejection": "Budget exhaustion, missing facts and unavailable elaboration cannot publish a partial solution or become exhaustive infeasibility.",
+      "formal_invariants": [
+        "NativeRankLeastComplete",
+        "NativeCapturedSource"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/src/verilog_resolution.rs",
+          "contains": "pub(crate) fn resolve_installation("
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/verilog_resolution.rs",
+          "contains": "native_resolution_publishes_the_rank_least_member_of_the_complete_candidate_set"
+        },
+        {
+          "path": "crates/fabric-engine/tests/verilog_resolution.rs",
+          "contains": "candidate_budget_never_publishes_a_partial_result"
+        },
+        {
+          "path": "crates/fabric-engine/tests/verilog_resolution.rs",
+          "contains": "missing_physical_facts_do_not_become_infeasibility"
+        }
+      ],
+      "validation_commands": [
+        "cargo test -p fabric-engine --test integration_7 verilog_resolution"
+      ]
+    },
+    "RT-PRD-EXP-002": {
+      "input_contract": "Native compilation capability only; no portable intent sizing surface is shipped.",
+      "transition": "Reject retired preview tool identities and retain no fallback resolver dependency.",
+      "output_contract": "A preview cannot become a native checked witness; historical preview availability remains retired.",
+      "rejection": "Reject a retired WebAssembly tool identity or legacy frontend dependency.",
+      "formal_invariants": [
+        "NativePreviewCannotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/Cargo.toml",
+          "contains": "graph-lowering ="
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/capability_surface.rs",
+          "contains": "engine_has_no_legacy_front_end_dependencies"
+        },
+        {
+          "path": "crates/fabric-verilog/tests/frontend.rs",
+          "contains": "native_toolchain_rejects_retired_webassembly_identity"
+        }
+      ],
+      "validation_commands": [
+        "cargo test -p fabric-engine --test capability_surface",
+        "cargo test -p fabric-verilog --test integration frontend"
+      ]
+    },
+    "RT-PRD-EXP-003": {
+      "input_contract": "Native elaborated hierarchy, typed attachments, captured specification and Tcl bytes.",
+      "transition": "Lower structural relations deterministically and independently check output against captured source facts.",
+      "output_contract": "Exact native inventory and attachment relations survive offline checking; no implicit topology family expansion.",
+      "rejection": "Reject coherent output/specification/Tcl forgeries even when rewritten internal claims agree.",
+      "formal_invariants": [
+        "NativeCapturedSource",
+        "NativeAttachmentBijection"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/src/model_store/physical/compiler.rs",
+          "contains": "pub fn build_archive"
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/verilog_native_refinement.rs",
+          "contains": "real_direct_design_checks_offline_and_rejects_coherent_output_forgery"
+        },
+        {
+          "path": "crates/fabric-engine/tests/verilog_native_refinement.rs",
+          "contains": "coherent_order_clause_and_output_forgery_must_fail_captured_tcl_binding"
+        },
+        {
+          "path": "crates/fabric-engine/tests/verilog_native_refinement.rs",
+          "contains": "coherent_height_registry_and_output_forgery_must_fail_captured_specification_binding"
+        }
+      ],
+      "validation_commands": [
+        "cargo test -p fabric-engine --test verilog_native_refinement",
+        "cargo test -p fabric-engine --test verilog_native_refinement coherent_order_clause_and_output_forgery_must_fail_captured_tcl_binding -- --include-ignored"
+      ]
+    },
+    "RT-PRD-PAIR-001": {
+      "input_contract": "Explicit Verilog cable endpoints and typed terminal identity through generated, exported and sliced attachments.",
+      "transition": "Resolve exact attachment equivalence and require one physical occupancy per terminal.",
+      "output_contract": "One typed endpoint pair per realized cable; connectivity uses authored structural identity rather than mate-key spelling.",
+      "rejection": "Reject dangling ends, duplicate occupancy, wrong-width bindings, incompatible modes and cross-owned exports.",
+      "formal_invariants": [
+        "NativeAttachmentBijection"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-design/src/attachments.rs",
+          "contains": "pub fn partition("
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-engine/tests/verilog_connectivity_identities.rs",
+          "contains": "generated_exported_and_sliced_attachments_resolve_to_typed_identities"
+        },
+        {
+          "path": "crates/fabric-engine/tests/verilog_connectivity_identities.rs",
+          "contains": "duplicate_port_occupancy_rejects"
+        },
+        {
+          "path": "crates/fabric-engine/tests/verilog_connectivity_identities.rs",
+          "contains": "dangling_required_end_rejects_by_instance"
+        }
+      ],
+      "validation_commands": [
+        "cargo test -p fabric-engine --test integration_7 verilog_connectivity_identities"
+      ]
+    },
+    "RT-PRD-WEB-001": {
+      "input_contract": "Native local viewer consumes native model data; portable Rust/Wasm preview is retired.",
+      "transition": "Require native tool capability and resource limits before elaboration; preserve the shared cable-format wire golden.",
+      "output_contract": "Native capability is explicit and bounded, without a preview-to-core trust route or a claim of portable preview availability.",
+      "rejection": "Reject retired tool profiles, legacy frontend dependencies and elaboration beyond declared resource limits.",
+      "formal_invariants": [
+        "NativeAdmission",
+        "NativePreviewCannotPublish"
+      ],
+      "source_evidence": [
+        {
+          "path": "crates/fabric-engine/Cargo.toml",
+          "contains": "graph-lowering ="
+        }
+      ],
+      "validation_evidence": [
+        {
+          "path": "crates/fabric-verilog/tests/frontend.rs",
+          "contains": "resource_limits_stop_instance_expansion_and_tool_runtime"
+        },
+        {
+          "path": "crates/fabric-verilog/tests/frontend.rs",
+          "contains": "native_toolchain_rejects_retired_webassembly_identity"
+        },
+        {
+          "path": "crates/fabric-engine/tests/capability_surface.rs",
+          "contains": "engine_has_no_legacy_front_end_dependencies"
+        },
+        {
+          "path": "crates/fabric-viewer-core/src/packed.rs",
+          "contains": "rust_encoder_matches_cross_language_golden"
+        }
+      ],
+      "validation_commands": [
+        "cargo test -p fabric-verilog --test integration frontend",
+        "cargo test -p fabric-engine --test capability_surface",
+        "cargo test -p fabric-viewer-core rust_encoder_matches_cross_language_golden"
+      ]
+    }
+  }
+}

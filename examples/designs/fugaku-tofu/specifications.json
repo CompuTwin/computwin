@@ -1,0 +1,145 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "fugaku.node.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "RIKEN R-CCS, About Fugaku, Computing node and Tofu Interconnect D",
+        "reference": "https://www.r-ccs.riken.jp/en/fugaku/about/",
+        "revision": "Online system specifications, undated (retrieved 2026-12-13)"
+      },
+      "stand_ins": [
+        {
+          "fact": "/modes/0/protocol",
+          "actual": "Processor injection point",
+          "reason": "Abstract reachability only. The original interconnect is not a catalogued cable system."
+        },
+        {
+          "fact": "/terminals/0/connector",
+          "actual": "No external connector at processor injection",
+          "reason": "Abstract reachability only. The original interconnect is not a catalogued cable system."
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["local"]},
+          "required": false
+        }
+      },
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "terminals": [
+        {"id": "local", "connector": "LcDuplex", "modes": ["optical"], "logical_index": 0}
+      ],
+      "numa": {
+        "sockets": [{"id": "s0"}],
+        "domains": [
+          {
+            "id": "d0",
+            "socket_id": "s0",
+            "cpu": [{"path": ["cpu", "cmg[0]", "cpus"]}],
+            "memory": [{"path": ["cpu", "cmg[0]", "hbm"]}]
+          },
+          {
+            "id": "d1",
+            "socket_id": "s0",
+            "cpu": [{"path": ["cpu", "cmg[1]", "cpus"]}],
+            "memory": [{"path": ["cpu", "cmg[1]", "hbm"]}]
+          },
+          {
+            "id": "d2",
+            "socket_id": "s0",
+            "cpu": [{"path": ["cpu", "cmg[2]", "cpus"]}],
+            "memory": [{"path": ["cpu", "cmg[2]", "hbm"]}]
+          },
+          {
+            "id": "d3",
+            "socket_id": "s0",
+            "cpu": [{"path": ["cpu", "cmg[3]", "cpus"]}],
+            "memory": [{"path": ["cpu", "cmg[3]", "hbm"]}]
+          }
+        ],
+        "caches": [
+          {"id": "l2_0", "level": 2, "kind": "unified", "cpu": [["cpu", "cmg[0]", "cpus"]], "capacity_bytes": 8388608, "ways": 16},
+          {"id": "l2_1", "level": 2, "kind": "unified", "cpu": [["cpu", "cmg[1]", "cpus"]], "capacity_bytes": 8388608, "ways": 16},
+          {"id": "l2_2", "level": 2, "kind": "unified", "cpu": [["cpu", "cmg[2]", "cpus"]], "capacity_bytes": 8388608, "ways": 16},
+          {"id": "l2_3", "level": 2, "kind": "unified", "cpu": [["cpu", "cmg[3]", "cpus"]], "capacity_bytes": 8388608, "ways": 16}
+        ]
+      }
+    },
+    {
+      "id": "fugaku.a64fx.v1",
+      "revision": "1",
+      "kind": "cpu_package",
+      "source": {
+        "title": "RIKEN R-CCS, About Fugaku, Computing node and Tofu Interconnect D",
+        "reference": "https://www.r-ccs.riken.jp/en/fugaku/about/",
+        "revision": "Online system specifications, undated (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "core_count": {
+          "value": {"literal": 48},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "fugaku.cpus.v1",
+      "revision": "1",
+      "kind": "cpu",
+      "source": {
+        "title": "Fujitsu, Configuration and Bandwidth of A64FX, 12 compute cores per core memory group",
+        "reference": "https://www.fujitsu.com/global/imagesgig5/icep2022_ajima.pdf#page=16",
+        "revision": "ICEP 2022, slide 16 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "fugaku.hbm2.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Fujitsu, Configuration and Bandwidth of A64FX, one HBM2 stack per core memory group",
+        "reference": "https://www.fujitsu.com/global/imagesgig5/icep2022_ajima.pdf#page=16",
+        "revision": "ICEP 2022, slide 16 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 8589934592},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "fugaku.tni.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "RIKEN R-CCS, About Fugaku, Computing node and Tofu Interconnect D",
+        "reference": "https://www.r-ccs.riken.jp/en/fugaku/about/",
+        "revision": "Online system specifications, undated (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "fugaku.assistant.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "RIKEN R-CCS, About Fugaku, Computing node and Tofu Interconnect D",
+        "reference": "https://www.r-ccs.riken.jp/en/fugaku/about/",
+        "revision": "Online system specifications, undated (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    }
+  ]
+}

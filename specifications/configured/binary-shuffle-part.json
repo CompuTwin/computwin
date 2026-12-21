@@ -1,0 +1,246 @@
+{
+  "components": [
+    {
+      "cable": {
+        "fiber_strands": {
+          "literal": 8
+        },
+        "medium": "fiber",
+        "position_map": {
+          "schema_version": 1,
+          "strands": [
+            {
+              "a": {
+                "position": 0,
+                "terminal": "zeta"
+              },
+              "b": {
+                "position": 1,
+                "terminal": "alpha"
+              }
+            },
+            {
+              "a": {
+                "position": 1,
+                "terminal": "zeta"
+              },
+              "b": {
+                "position": 2,
+                "terminal": "alpha"
+              }
+            },
+            {
+              "a": {
+                "position": 2,
+                "terminal": "zeta"
+              },
+              "b": {
+                "position": 0,
+                "terminal": "alpha"
+              }
+            },
+            {
+              "a": {
+                "position": 3,
+                "terminal": "zeta"
+              },
+              "b": {
+                "position": 3,
+                "terminal": "alpha"
+              }
+            },
+            {
+              "a": {
+                "position": 4,
+                "terminal": "zeta"
+              },
+              "b": {
+                "position": 5,
+                "terminal": "alpha"
+              }
+            },
+            {
+              "a": {
+                "position": 5,
+                "terminal": "zeta"
+              },
+              "b": {
+                "position": 6,
+                "terminal": "alpha"
+              }
+            },
+            {
+              "a": {
+                "position": 6,
+                "terminal": "zeta"
+              },
+              "b": {
+                "position": 4,
+                "terminal": "alpha"
+              }
+            },
+            {
+              "a": {
+                "position": 7,
+                "terminal": "zeta"
+              },
+              "b": {
+                "position": 7,
+                "terminal": "alpha"
+              }
+            }
+          ]
+        },
+        "positions": {
+          "literal": 8
+        }
+      },
+      "facts": {
+        "length": {
+          "unit": "millimeters",
+          "value": {
+            "literal": 3000
+          }
+        }
+      },
+      "id": "configured.binary-shuffle-part.v1",
+      "interfaces": {
+        "alpha": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "alpha0",
+              "alpha1",
+              "alpha2",
+              "alpha3"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": true
+        },
+        "zeta": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "zeta0",
+              "zeta1",
+              "zeta2",
+              "zeta3"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": true
+        }
+      },
+      "kind": "cable",
+      "lane_groups": [
+        {
+          "id": "zeta",
+          "terminals": [
+            "zeta0",
+            "zeta1",
+            "zeta2",
+            "zeta3"
+          ]
+        },
+        {
+          "id": "alpha",
+          "terminals": [
+            "alpha0",
+            "alpha1",
+            "alpha2",
+            "alpha3"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "part_number": "CONFIGURED-MPO8-CYCLE",
+      "revision": "1",
+      "source": {
+        "reference": "examples/designs/binary-cable-shuffle/mapping.json",
+        "revision": "1",
+        "title": "Configured manufactured demonstrator; vendor identity and electrical pinout unknown"
+      },
+      "terminals": [
+        {
+          "connector": "Mpo8",
+          "id": "zeta0",
+          "lane_group": "zeta",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "zeta1",
+          "lane_group": "zeta",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "zeta2",
+          "lane_group": "zeta",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "zeta3",
+          "lane_group": "zeta",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "alpha0",
+          "lane_group": "alpha",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "alpha1",
+          "lane_group": "alpha",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "alpha2",
+          "lane_group": "alpha",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "alpha3",
+          "lane_group": "alpha",
+          "modes": [
+            "eth100"
+          ]
+        }
+      ]
+    }
+  ],
+  "format": "computwin.specifications.v1"
+}

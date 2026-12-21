@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "computwin.scale-profile/v1",
+  "title": "RackTwin scale profile (RT-ARCH-051)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "profile_id",
+    "version",
+    "status",
+    "description",
+    "generator",
+    "inputs",
+    "phases",
+    "hardware_class",
+    "resource_ceiling",
+    "state",
+    "repetitions",
+    "statistics",
+    "threshold_rule",
+    "threshold",
+    "release_required"
+  ],
+  "properties": {
+    "schema": {
+      "const": "computwin.scale-profile/v1"
+    },
+    "profile_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*-v[0-9]+$"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "status": {
+      "enum": [
+        "calibrating",
+        "active"
+      ]
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "package",
+        "package_dir",
+        "test_target",
+        "test_name",
+        "ignored",
+        "cargo_profile"
+      ],
+      "properties": {
+        "kind": {
+          "const": "cargo-test"
+        },
+        "package": {
+          "type": "string",
+          "minLength": 1
+        },
+        "package_dir": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test_target": {
+          "type": "string",
+          "minLength": 1
+        },
+        "test_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ignored": {
+          "type": "boolean"
+        },
+        "cargo_profile": {
+          "const": "release"
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "phases": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "marker",
+        "names"
+      ],
+      "properties": {
+        "marker": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "hardware_class": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "cpu_model",
+            "logical_cpus",
+            "cpu_quota",
+            "memory_limit_bytes"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "cpu_model": {
+              "type": "string",
+              "minLength": 1
+            },
+            "logical_cpus": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cpu_quota": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "memory_limit_bytes": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        }
+      ]
+    },
+    "resource_ceiling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "memory_bytes",
+        "timeout_seconds",
+        "basis"
+      ],
+      "properties": {
+        "memory_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "timeout_seconds": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "cache",
+        "warmup_repetitions"
+      ],
+      "properties": {
+        "cache": {
+          "const": "warm-binary"
+        },
+        "warmup_repetitions": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "repetitions": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "statistics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_seconds",
+        "peak_rss_kib"
+      ],
+      "properties": {
+        "wall_seconds": {
+          "const": "median"
+        },
+        "peak_rss_kib": {
+          "const": "max"
+        }
+      }
+    },
+    "threshold_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall_seconds_factor",
+        "peak_rss_kib_factor",
+        "basis"
+      ],
+      "properties": {
+        "wall_seconds_factor": {
+          "type": "number",
+          "minimum": 1
+        },
+        "peak_rss_kib_factor": {
+          "type": "number",
+          "minimum": 1
+        },
+        "basis": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "threshold": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "wall_seconds",
+            "peak_rss_kib",
+            "calibration_result_sha256"
+          ],
+          "properties": {
+            "wall_seconds": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "peak_rss_kib": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "calibration_result_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      ]
+    },
+    "release_required": {
+      "type": "boolean"
+    }
+  }
+}

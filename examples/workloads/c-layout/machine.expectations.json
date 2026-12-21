@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "expected": {
+    "devices": [
+      {
+        "path": "Lab/A/machine/host",
+        "kind": "compute",
+        "ports": [
+          "Lab/A/machine/host/nic0"
+        ]
+      },
+      {
+        "path": "Lab/B/machine/host",
+        "kind": "compute",
+        "ports": [
+          "Lab/B/machine/host/nic0"
+        ]
+      },
+      {
+        "path": "Lab/N/leaf",
+        "kind": "switch",
+        "ports": [
+          "Lab/N/leaf/p0",
+          "Lab/N/leaf/p1"
+        ]
+      }
+    ],
+    "cable_count": 2,
+    "owners": [
+      "Lab/A/machine/host",
+      "Lab/B/machine/host"
+    ],
+    "components": [
+      {
+        "id": "cpu",
+        "kind": "cpu",
+        "ports": [
+          "memory",
+          "io"
+        ]
+      },
+      {
+        "id": "memory",
+        "kind": "memory",
+        "ports": [
+          "dram"
+        ]
+      },
+      {
+        "id": "nic",
+        "kind": "nic",
+        "ports": [
+          "pcie",
+          "fabric"
+        ]
+      }
+    ],
+    "memory_service_bytes_per_second": 800000000,
+    "nic_service_capacity": "unspecified",
+    "worker": {
+      "kind": "device",
+      "path": "Lab/A/machine/host"
+    },
+    "memory": {
+      "kind": "internal_component",
+      "owner_path": "Lab/A/machine/host",
+      "component_id": "memory"
+    }
+  },
+  "provenance": "Hand-authored identities and facts from the verified F03 two-host seed. Never regenerated from native output.",
+  "source_sha256": {
+    "examples/designs/c-layout-machine/design.v": "sha256:35baee0bf1d58b41dc73d3df4c780466fc3050d7010553d665893b953706680f",
+    "examples/designs/c-layout-machine/design.json": "sha256:8cce371b05468ea1122e44fe7907be867a7abdaa972411c11408a113c5dc10cc",
+    "examples/designs/c-layout-machine/specifications.json": "sha256:07fe08950740683c11391d66292971b625dbc04410e3118f2f8bdeb40a1a77c6",
+    "examples/designs/c-layout-machine/constraints.tcl": "sha256:e0422b13dc5ea58d351cd831790d95ffc2fedc9e0718b0888d2b99c925304012",
+    "libraries/devices/service_machines.v": "sha256:311fd056275902c34c4ac3e1e19a6e77ff38c9c2622686937b162b6c6fdc987d"
+  }
+}

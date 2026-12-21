@@ -1,0 +1,15 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "components.v"
+  ],
+  "library_dirs": [],
+  "specifications": [
+    "../../../specifications/configured/lane-shuffle-800g.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ]
+}

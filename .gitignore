@@ -1,0 +1,73 @@
+viewer/test-results/*
+viewer/tests/screenshots/
+.wrangler/
+.claire/
+.claude/
+
+expanded.structure.yaml
+.racktwin-data
+__pycache__
+
+# Rust
+/target/
+**/*.rs.bk
+
+# IDE/editor
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+
+# Node / frontend
+node_modules/
+viewer/dist/
+viewer/admin-dist/
+apps/*/node_modules/
+apps/*/dist/
+apps/*/src/wasm-pkg/
+apps/*/playwright-report/
+apps/*/test-results/
+
+# Godot imports and local exports
+.godot/
+apps/desktop/build/
+
+# Generated artifacts
+expanded.tier2.yaml
+materialized.yaml
+/site/
+program.md
+results.tsv
+*_results.tsv
+
+# Archives
+*.zip
+*.tar.gz
+*.tgz
+# Frozen RT-ARCH-208 Linux qualification input; .qualification/run-linux-cli.sh pins its SHA-256.
+!.qualification/input/racktwin-rt208-source.tar.gz
+*.pptx
+*.pdf
+examples/hyperscale-200mw/ai_hyperscale_200mw.yaml
+examples/**/*.graph/
+.worktrees/
+.superpowers/
+
+# Generated diag examples (regenerate via: cd tests/fixtures/diag && python3 generate.py)
+tests/fixtures/diag/corpus-manifest.yaml
+tests/fixtures/diag/coverage-report.yaml
+tests/fixtures/diag/layout/
+tests/fixtures/diag/topology/
+tests/fixtures/diag/connectivity/
+tests/fixtures/diag/integrated/
+tests/fixtures/diag/.venv/
+*.graph/
+.omx/
+
+# Development toolkit
+build/
+# The build context of RT-ARCH-814 step 4b is source, not a build directory.
+!crates/fabric-engine/src/build/
+*.egg-info/
+.venv/

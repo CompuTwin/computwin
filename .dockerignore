@@ -1,0 +1,17 @@
+.git
+.gitignore
+.DS_Store
+
+target
+**/target
+
+node_modules
+**/node_modules
+viewer/dist
+viewer/admin-dist
+
+*.graph
+*.graph/
+*.materialized.yaml
+*.materialized.yaml.zst
+*.materialized.yaml.sz

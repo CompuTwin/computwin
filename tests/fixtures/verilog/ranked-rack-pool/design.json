@@ -1,0 +1,21 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "specifications": [
+    "devices.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "objectives": [
+    "RT_PREFERRED_RACK_U",
+    "RT_PREFERRED_PORT"
+  ],
+  "resource_budgets": {
+    "constraint_seconds": 120,
+    "elaboration_seconds": 300
+  }
+}

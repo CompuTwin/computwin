@@ -1,0 +1,17 @@
+cable_id,a_device,a_port,b_device,b_port,connector_a,connector_b,strands,length_m
+CAB-001,spine-01,ports/spine-01/p0,leaf-01,ports/leaf-01/p48,Mpo12,Mpo12,12,5.0
+CAB-002,spine-01,ports/spine-01/p1,leaf-02,ports/leaf-02/p48,Mpo12,Mpo12,12,5.0
+CAB-003,spine-01,ports/spine-01/p2,leaf-03,ports/leaf-03/p48,Mpo12,Mpo12,12,5.0
+CAB-004,spine-01,ports/spine-01/p3,leaf-04,ports/leaf-04/p48,Mpo12,Mpo12,12,5.0
+CAB-005,spine-02,ports/spine-02/p0,leaf-01,ports/leaf-01/p49,Mpo12,Mpo12,12,5.0
+CAB-006,spine-02,ports/spine-02/p1,leaf-02,ports/leaf-02/p49,Mpo12,Mpo12,12,5.0
+CAB-007,spine-02,ports/spine-02/p2,leaf-03,ports/leaf-03/p49,Mpo12,Mpo12,12,5.0
+CAB-008,spine-02,ports/spine-02/p3,leaf-04,ports/leaf-04/p49,Mpo12,Mpo12,12,5.0
+CAB-009,leaf-01,ports/leaf-01/p0,node-01,ports/node-01/nic0,Mpo12,Mpo12,12,2.0
+CAB-010,leaf-01,ports/leaf-01/p1,node-02,ports/node-02/nic0,Mpo12,Mpo12,12,2.0
+CAB-011,leaf-02,ports/leaf-02/p0,node-03,ports/node-03/nic0,Mpo12,Mpo12,12,2.0
+CAB-012,leaf-02,ports/leaf-02/p1,node-04,ports/node-04/nic0,Mpo12,Mpo12,12,2.0
+CAB-013,leaf-03,ports/leaf-03/p0,node-05,ports/node-05/nic0,Mpo12,Mpo12,12,2.0
+CAB-014,leaf-03,ports/leaf-03/p1,node-06,ports/node-06/nic0,Mpo12,Mpo12,12,2.0
+CAB-015,leaf-04,ports/leaf-04/p0,node-07,ports/node-07/nic0,Mpo12,Mpo12,12,2.0
+CAB-016,leaf-04,ports/leaf-04/p1,node-08,ports/node-08/nic0,Mpo12,Mpo12,12,2.0

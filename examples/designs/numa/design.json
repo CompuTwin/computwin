@@ -1,0 +1,11 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "components.v"
+  ],
+  "specifications": [
+    "specifications.json"
+  ]
+}

@@ -1,0 +1,15 @@
+[package]
+name = "fabric-route"
+description = "Router-agnostic routing harness: route jobs, Specctra DSN/SES, exact connectivity and model checks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Deliberately depends on no other workspace crate (RT-ARCH-796): the CLI binds
+# model facts to route jobs. External routers such as Freerouting are run as
+# user-installed processes and are never bundled.
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = "0.10"
+thiserror = { workspace = true }

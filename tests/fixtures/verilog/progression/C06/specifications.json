@@ -1,0 +1,3767 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "progression.computer",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0",
+              "nic1",
+              "nic2",
+              "nic3",
+              "nic4",
+              "nic5",
+              "nic6",
+              "nic7"
+            ]
+          },
+          "required": false
+        },
+        "nv": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nv0",
+              "nv1",
+              "nv2",
+              "nv3",
+              "nv4",
+              "nv5",
+              "nv6",
+              "nv7"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        },
+        {
+          "id": "nic1",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        },
+        {
+          "id": "nic2",
+          "logical_index": 2,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        },
+        {
+          "id": "nic3",
+          "logical_index": 3,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        },
+        {
+          "id": "nic4",
+          "logical_index": 4,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face1"
+        },
+        {
+          "id": "nic5",
+          "logical_index": 5,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face1"
+        },
+        {
+          "id": "nic6",
+          "logical_index": 6,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face1"
+        },
+        {
+          "id": "nic7",
+          "logical_index": 7,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face1"
+        },
+        {
+          "id": "nv0",
+          "logical_index": 8,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpu0"
+            ],
+            "interface": "nv",
+            "bit": 0
+          },
+          "connector": "Simplex"
+        },
+        {
+          "id": "nv1",
+          "logical_index": 9,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpu1"
+            ],
+            "interface": "nv",
+            "bit": 0
+          },
+          "connector": "Simplex"
+        },
+        {
+          "id": "nv2",
+          "logical_index": 10,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpu2"
+            ],
+            "interface": "nv",
+            "bit": 0
+          },
+          "connector": "Simplex"
+        },
+        {
+          "id": "nv3",
+          "logical_index": 11,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpu3"
+            ],
+            "interface": "nv",
+            "bit": 0
+          },
+          "connector": "Simplex"
+        },
+        {
+          "id": "nv4",
+          "logical_index": 12,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpu4"
+            ],
+            "interface": "nv",
+            "bit": 0
+          },
+          "connector": "Simplex"
+        },
+        {
+          "id": "nv5",
+          "logical_index": 13,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpu5"
+            ],
+            "interface": "nv",
+            "bit": 0
+          },
+          "connector": "Simplex"
+        },
+        {
+          "id": "nv6",
+          "logical_index": 14,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpu6"
+            ],
+            "interface": "nv",
+            "bit": 0
+          },
+          "connector": "Simplex"
+        },
+        {
+          "id": "nv7",
+          "logical_index": 15,
+          "modes": [
+            "nvlink"
+          ],
+          "export": {
+            "instance": [
+              "gpu7"
+            ],
+            "interface": "nv",
+            "bit": 0
+          },
+          "connector": "Simplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        },
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Source does not state NVLink rate"
+          },
+          "lanes": {
+            "unknown": "Logical incidences do not state electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        },
+        "gpu_count": {
+          "value": {
+            "literal": 8
+          },
+          "unit": "count"
+        }
+      },
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "OSFP",
+          "capacity_bps": 800000000000,
+          "slices": [
+            {
+              "terminal": "nic0",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic1",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic2",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic3",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic4",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic5",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic6",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "nic7",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "osfp_800g_2xmpo8"
+        }
+      ],
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "nic0",
+            "nic1",
+            "nic2",
+            "nic3"
+          ]
+        },
+        {
+          "id": "face1",
+          "terminals": [
+            "nic4",
+            "nic5",
+            "nic6",
+            "nic7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progression.leaf",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face0"
+        },
+        {
+          "id": "p1",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face1"
+        },
+        {
+          "id": "p2",
+          "logical_index": 2,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face2"
+        },
+        {
+          "id": "p3",
+          "logical_index": 3,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face3"
+        },
+        {
+          "id": "p4",
+          "logical_index": 4,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face4"
+        },
+        {
+          "id": "p5",
+          "logical_index": 5,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face5"
+        },
+        {
+          "id": "p6",
+          "logical_index": 6,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face6"
+        },
+        {
+          "id": "p7",
+          "logical_index": 7,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face7"
+        },
+        {
+          "id": "p8",
+          "logical_index": 8,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face8"
+        },
+        {
+          "id": "p9",
+          "logical_index": 9,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face9"
+        },
+        {
+          "id": "p10",
+          "logical_index": 10,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face10"
+        },
+        {
+          "id": "p11",
+          "logical_index": 11,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face11"
+        },
+        {
+          "id": "p12",
+          "logical_index": 12,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face12"
+        },
+        {
+          "id": "p13",
+          "logical_index": 13,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face13"
+        },
+        {
+          "id": "p14",
+          "logical_index": 14,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face14"
+        },
+        {
+          "id": "p15",
+          "logical_index": 15,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face15"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "leaf",
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p1",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage2",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p2",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage3",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p3",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage4",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p4",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage5",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p5",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage6",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p6",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage7",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p7",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage8",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p8",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage9",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p9",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage10",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p10",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage11",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p11",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage12",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p12",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage13",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p13",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage14",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p14",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage15",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p15",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr2",
+          "partition": "cage2",
+          "port_index": 2,
+          "port_label": "3",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr3",
+          "partition": "cage3",
+          "port_index": 3,
+          "port_label": "4",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr4",
+          "partition": "cage4",
+          "port_index": 4,
+          "port_label": "5",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr5",
+          "partition": "cage5",
+          "port_index": 5,
+          "port_label": "6",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr6",
+          "partition": "cage6",
+          "port_index": 6,
+          "port_label": "7",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr7",
+          "partition": "cage7",
+          "port_index": 7,
+          "port_label": "8",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr8",
+          "partition": "cage8",
+          "port_index": 8,
+          "port_label": "9",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr9",
+          "partition": "cage9",
+          "port_index": 9,
+          "port_label": "10",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr10",
+          "partition": "cage10",
+          "port_index": 10,
+          "port_label": "11",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr11",
+          "partition": "cage11",
+          "port_index": 11,
+          "port_label": "12",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr12",
+          "partition": "cage12",
+          "port_index": 12,
+          "port_label": "13",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr13",
+          "partition": "cage13",
+          "port_index": 13,
+          "port_label": "14",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr14",
+          "partition": "cage14",
+          "port_index": 14,
+          "port_label": "15",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr15",
+          "partition": "cage15",
+          "port_index": 15,
+          "port_label": "16",
+          "catalog_ref": "sfp_100g_lc"
+        }
+      ],
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "p0"
+          ]
+        },
+        {
+          "id": "face1",
+          "terminals": [
+            "p1"
+          ]
+        },
+        {
+          "id": "face2",
+          "terminals": [
+            "p2"
+          ]
+        },
+        {
+          "id": "face3",
+          "terminals": [
+            "p3"
+          ]
+        },
+        {
+          "id": "face4",
+          "terminals": [
+            "p4"
+          ]
+        },
+        {
+          "id": "face5",
+          "terminals": [
+            "p5"
+          ]
+        },
+        {
+          "id": "face6",
+          "terminals": [
+            "p6"
+          ]
+        },
+        {
+          "id": "face7",
+          "terminals": [
+            "p7"
+          ]
+        },
+        {
+          "id": "face8",
+          "terminals": [
+            "p8"
+          ]
+        },
+        {
+          "id": "face9",
+          "terminals": [
+            "p9"
+          ]
+        },
+        {
+          "id": "face10",
+          "terminals": [
+            "p10"
+          ]
+        },
+        {
+          "id": "face11",
+          "terminals": [
+            "p11"
+          ]
+        },
+        {
+          "id": "face12",
+          "terminals": [
+            "p12"
+          ]
+        },
+        {
+          "id": "face13",
+          "terminals": [
+            "p13"
+          ]
+        },
+        {
+          "id": "face14",
+          "terminals": [
+            "p14"
+          ]
+        },
+        {
+          "id": "face15",
+          "terminals": [
+            "p15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progression.spine",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face0"
+        },
+        {
+          "id": "p1",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face1"
+        },
+        {
+          "id": "p2",
+          "logical_index": 2,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face2"
+        },
+        {
+          "id": "p3",
+          "logical_index": 3,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face3"
+        },
+        {
+          "id": "p4",
+          "logical_index": 4,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face4"
+        },
+        {
+          "id": "p5",
+          "logical_index": 5,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face5"
+        },
+        {
+          "id": "p6",
+          "logical_index": 6,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face6"
+        },
+        {
+          "id": "p7",
+          "logical_index": 7,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face7"
+        },
+        {
+          "id": "p8",
+          "logical_index": 8,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face8"
+        },
+        {
+          "id": "p9",
+          "logical_index": 9,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face9"
+        },
+        {
+          "id": "p10",
+          "logical_index": 10,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face10"
+        },
+        {
+          "id": "p11",
+          "logical_index": 11,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face11"
+        },
+        {
+          "id": "p12",
+          "logical_index": 12,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face12"
+        },
+        {
+          "id": "p13",
+          "logical_index": 13,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face13"
+        },
+        {
+          "id": "p14",
+          "logical_index": 14,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face14"
+        },
+        {
+          "id": "p15",
+          "logical_index": 15,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "lane_group": "face15"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "spine",
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p0",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage1",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p1",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage2",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p2",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage3",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p3",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage4",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p4",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage5",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p5",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage6",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p6",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage7",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p7",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage8",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p8",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage9",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p9",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage10",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p10",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage11",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p11",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage12",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p12",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage13",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p13",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage14",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p14",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        },
+        {
+          "id": "cage15",
+          "form_factor": "SFP",
+          "capacity_bps": 100000000000,
+          "slices": [
+            {
+              "terminal": "p15",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "Synthetic source does not supply electrical lane mapping"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "port_label": "1",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr1",
+          "partition": "cage1",
+          "port_index": 1,
+          "port_label": "2",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr2",
+          "partition": "cage2",
+          "port_index": 2,
+          "port_label": "3",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr3",
+          "partition": "cage3",
+          "port_index": 3,
+          "port_label": "4",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr4",
+          "partition": "cage4",
+          "port_index": 4,
+          "port_label": "5",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr5",
+          "partition": "cage5",
+          "port_index": 5,
+          "port_label": "6",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr6",
+          "partition": "cage6",
+          "port_index": 6,
+          "port_label": "7",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr7",
+          "partition": "cage7",
+          "port_index": 7,
+          "port_label": "8",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr8",
+          "partition": "cage8",
+          "port_index": 8,
+          "port_label": "9",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr9",
+          "partition": "cage9",
+          "port_index": 9,
+          "port_label": "10",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr10",
+          "partition": "cage10",
+          "port_index": 10,
+          "port_label": "11",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr11",
+          "partition": "cage11",
+          "port_index": 11,
+          "port_label": "12",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr12",
+          "partition": "cage12",
+          "port_index": 12,
+          "port_label": "13",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr13",
+          "partition": "cage13",
+          "port_index": 13,
+          "port_label": "14",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr14",
+          "partition": "cage14",
+          "port_index": 14,
+          "port_label": "15",
+          "catalog_ref": "sfp_100g_lc"
+        },
+        {
+          "id": "xcvr15",
+          "partition": "cage15",
+          "port_index": 15,
+          "port_label": "16",
+          "catalog_ref": "sfp_100g_lc"
+        }
+      ],
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "p0"
+          ]
+        },
+        {
+          "id": "face1",
+          "terminals": [
+            "p1"
+          ]
+        },
+        {
+          "id": "face2",
+          "terminals": [
+            "p2"
+          ]
+        },
+        {
+          "id": "face3",
+          "terminals": [
+            "p3"
+          ]
+        },
+        {
+          "id": "face4",
+          "terminals": [
+            "p4"
+          ]
+        },
+        {
+          "id": "face5",
+          "terminals": [
+            "p5"
+          ]
+        },
+        {
+          "id": "face6",
+          "terminals": [
+            "p6"
+          ]
+        },
+        {
+          "id": "face7",
+          "terminals": [
+            "p7"
+          ]
+        },
+        {
+          "id": "face8",
+          "terminals": [
+            "p8"
+          ]
+        },
+        {
+          "id": "face9",
+          "terminals": [
+            "p9"
+          ]
+        },
+        {
+          "id": "face10",
+          "terminals": [
+            "p10"
+          ]
+        },
+        {
+          "id": "face11",
+          "terminals": [
+            "p11"
+          ]
+        },
+        {
+          "id": "face12",
+          "terminals": [
+            "p12"
+          ]
+        },
+        {
+          "id": "face13",
+          "terminals": [
+            "p13"
+          ]
+        },
+        {
+          "id": "face14",
+          "terminals": [
+            "p14"
+          ]
+        },
+        {
+          "id": "face15",
+          "terminals": [
+            "p15"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progression.gpu",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {
+        "nv": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "n"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "n",
+          "logical_index": 0,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Source does not state NVLink rate"
+          },
+          "lanes": {
+            "unknown": "Logical incidences do not state electrical lane count"
+          }
+        }
+      ],
+      "containment": {
+        "allowed_parents": [
+          "computer"
+        ]
+      }
+    },
+    {
+      "id": "progression.nvswitch",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15",
+              "p16",
+              "p17",
+              "p18",
+              "p19",
+              "p20",
+              "p21",
+              "p22",
+              "p23",
+              "p24",
+              "p25",
+              "p26",
+              "p27",
+              "p28",
+              "p29",
+              "p30",
+              "p31"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "logical_index": 0,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p1",
+          "logical_index": 1,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p2",
+          "logical_index": 2,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p3",
+          "logical_index": 3,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p4",
+          "logical_index": 4,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p5",
+          "logical_index": 5,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p6",
+          "logical_index": 6,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p7",
+          "logical_index": 7,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p8",
+          "logical_index": 8,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p9",
+          "logical_index": 9,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p10",
+          "logical_index": 10,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p11",
+          "logical_index": 11,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p12",
+          "logical_index": 12,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p13",
+          "logical_index": 13,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p14",
+          "logical_index": 14,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p15",
+          "logical_index": 15,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p16",
+          "logical_index": 16,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p17",
+          "logical_index": 17,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p18",
+          "logical_index": 18,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p19",
+          "logical_index": 19,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p20",
+          "logical_index": 20,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p21",
+          "logical_index": 21,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p22",
+          "logical_index": 22,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p23",
+          "logical_index": 23,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p24",
+          "logical_index": 24,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p25",
+          "logical_index": 25,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p26",
+          "logical_index": 26,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p27",
+          "logical_index": 27,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p28",
+          "logical_index": 28,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p29",
+          "logical_index": 29,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p30",
+          "logical_index": 30,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "p31",
+          "logical_index": 31,
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Source does not state NVLink rate"
+          },
+          "lanes": {
+            "unknown": "Logical incidences do not state electrical lane count"
+          }
+        }
+      ],
+      "switch_tier": "nvlink",
+      "forwarding": "all_ports",
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "progression.source_patch",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0",
+              "a1",
+              "a2",
+              "a3"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "a"
+        },
+        {
+          "id": "a1",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "a"
+        },
+        {
+          "id": "a2",
+          "logical_index": 2,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "a"
+        },
+        {
+          "id": "a3",
+          "logical_index": 3,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "a"
+        },
+        {
+          "id": "b0",
+          "logical_index": 4,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "b"
+        },
+        {
+          "id": "b1",
+          "logical_index": 5,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "b"
+        },
+        {
+          "id": "b2",
+          "logical_index": 6,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "b"
+        },
+        {
+          "id": "b3",
+          "logical_index": 7,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "b"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {
+        "fiber_strands": {
+          "literal": 8
+        },
+        "medium": "fiber",
+        "positions": {
+          "literal": 8
+        }
+      },
+      "lane_groups": [
+        {
+          "id": "a",
+          "terminals": [
+            "a0",
+            "a1",
+            "a2",
+            "a3"
+          ]
+        },
+        {
+          "id": "b",
+          "terminals": [
+            "b0",
+            "b1",
+            "b2",
+            "b3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progression.tier",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b0",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 30000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {
+        "fiber_strands": {
+          "literal": 2
+        },
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      }
+    },
+    {
+      "id": "progression.destination_drop",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b0",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {
+        "fiber_strands": {
+          "literal": 2
+        },
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      }
+    },
+    {
+      "id": "progression.trunk",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b0",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 24000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {
+        "fiber_strands": {
+          "literal": 2
+        },
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      }
+    },
+    {
+      "id": "progression.source_panel",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0",
+              "f1",
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "f7",
+              "f8",
+              "f9",
+              "f10",
+              "f11",
+              "f12",
+              "f13",
+              "f14",
+              "f15",
+              "f16",
+              "f17",
+              "f18",
+              "f19",
+              "f20",
+              "f21",
+              "f22",
+              "f23",
+              "f24",
+              "f25",
+              "f26",
+              "f27",
+              "f28",
+              "f29",
+              "f30",
+              "f31"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7",
+              "b8",
+              "b9",
+              "b10",
+              "b11",
+              "b12",
+              "b13",
+              "b14",
+              "b15",
+              "b16",
+              "b17",
+              "b18",
+              "b19",
+              "b20",
+              "b21",
+              "b22",
+              "b23",
+              "b24",
+              "b25",
+              "b26",
+              "b27",
+              "b28",
+              "b29",
+              "b30",
+              "b31"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        },
+        {
+          "id": "f1",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        },
+        {
+          "id": "f2",
+          "logical_index": 2,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        },
+        {
+          "id": "f3",
+          "logical_index": 3,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        },
+        {
+          "id": "f4",
+          "logical_index": 4,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face1"
+        },
+        {
+          "id": "f5",
+          "logical_index": 5,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face1"
+        },
+        {
+          "id": "f6",
+          "logical_index": 6,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face1"
+        },
+        {
+          "id": "f7",
+          "logical_index": 7,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face1"
+        },
+        {
+          "id": "f8",
+          "logical_index": 8,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face2"
+        },
+        {
+          "id": "f9",
+          "logical_index": 9,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face2"
+        },
+        {
+          "id": "f10",
+          "logical_index": 10,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face2"
+        },
+        {
+          "id": "f11",
+          "logical_index": 11,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face2"
+        },
+        {
+          "id": "f12",
+          "logical_index": 12,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face3"
+        },
+        {
+          "id": "f13",
+          "logical_index": 13,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face3"
+        },
+        {
+          "id": "f14",
+          "logical_index": 14,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face3"
+        },
+        {
+          "id": "f15",
+          "logical_index": 15,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face3"
+        },
+        {
+          "id": "f16",
+          "logical_index": 16,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face4"
+        },
+        {
+          "id": "f17",
+          "logical_index": 17,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face4"
+        },
+        {
+          "id": "f18",
+          "logical_index": 18,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face4"
+        },
+        {
+          "id": "f19",
+          "logical_index": 19,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face4"
+        },
+        {
+          "id": "f20",
+          "logical_index": 20,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face5"
+        },
+        {
+          "id": "f21",
+          "logical_index": 21,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face5"
+        },
+        {
+          "id": "f22",
+          "logical_index": 22,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face5"
+        },
+        {
+          "id": "f23",
+          "logical_index": 23,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face5"
+        },
+        {
+          "id": "f24",
+          "logical_index": 24,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face6"
+        },
+        {
+          "id": "f25",
+          "logical_index": 25,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face6"
+        },
+        {
+          "id": "f26",
+          "logical_index": 26,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face6"
+        },
+        {
+          "id": "f27",
+          "logical_index": 27,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face6"
+        },
+        {
+          "id": "f28",
+          "logical_index": 28,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face7"
+        },
+        {
+          "id": "f29",
+          "logical_index": 29,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face7"
+        },
+        {
+          "id": "f30",
+          "logical_index": 30,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face7"
+        },
+        {
+          "id": "f31",
+          "logical_index": 31,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face7"
+        },
+        {
+          "id": "b0",
+          "logical_index": 32,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b1",
+          "logical_index": 33,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b2",
+          "logical_index": 34,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b3",
+          "logical_index": 35,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b4",
+          "logical_index": 36,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b5",
+          "logical_index": 37,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b6",
+          "logical_index": 38,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b7",
+          "logical_index": 39,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b8",
+          "logical_index": 40,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b9",
+          "logical_index": 41,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b10",
+          "logical_index": 42,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b11",
+          "logical_index": 43,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b12",
+          "logical_index": 44,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b13",
+          "logical_index": 45,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b14",
+          "logical_index": 46,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b15",
+          "logical_index": 47,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b16",
+          "logical_index": 48,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b17",
+          "logical_index": 49,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b18",
+          "logical_index": 50,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b19",
+          "logical_index": 51,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b20",
+          "logical_index": 52,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b21",
+          "logical_index": 53,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b22",
+          "logical_index": 54,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b23",
+          "logical_index": 55,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b24",
+          "logical_index": 56,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b25",
+          "logical_index": 57,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b26",
+          "logical_index": 58,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b27",
+          "logical_index": 59,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b28",
+          "logical_index": 60,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b29",
+          "logical_index": 61,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b30",
+          "logical_index": 62,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b31",
+          "logical_index": 63,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7",
+          "f8",
+          "f9",
+          "f10",
+          "f11",
+          "f12",
+          "f13",
+          "f14",
+          "f15",
+          "f16",
+          "f17",
+          "f18",
+          "f19",
+          "f20",
+          "f21",
+          "f22",
+          "f23",
+          "f24",
+          "f25",
+          "f26",
+          "f27",
+          "f28",
+          "f29",
+          "f30",
+          "f31"
+        ],
+        "back": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7",
+          "b8",
+          "b9",
+          "b10",
+          "b11",
+          "b12",
+          "b13",
+          "b14",
+          "b15",
+          "b16",
+          "b17",
+          "b18",
+          "b19",
+          "b20",
+          "b21",
+          "b22",
+          "b23",
+          "b24",
+          "b25",
+          "b26",
+          "b27",
+          "b28",
+          "b29",
+          "b30",
+          "b31"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "signal_model": "transparent",
+        "row_layout": {
+          "positions_per_row": 24,
+          "row_height_u": 1
+        }
+      },
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "f0",
+            "f1",
+            "f2",
+            "f3"
+          ]
+        },
+        {
+          "id": "face1",
+          "terminals": [
+            "f4",
+            "f5",
+            "f6",
+            "f7"
+          ]
+        },
+        {
+          "id": "face2",
+          "terminals": [
+            "f8",
+            "f9",
+            "f10",
+            "f11"
+          ]
+        },
+        {
+          "id": "face3",
+          "terminals": [
+            "f12",
+            "f13",
+            "f14",
+            "f15"
+          ]
+        },
+        {
+          "id": "face4",
+          "terminals": [
+            "f16",
+            "f17",
+            "f18",
+            "f19"
+          ]
+        },
+        {
+          "id": "face5",
+          "terminals": [
+            "f20",
+            "f21",
+            "f22",
+            "f23"
+          ]
+        },
+        {
+          "id": "face6",
+          "terminals": [
+            "f24",
+            "f25",
+            "f26",
+            "f27"
+          ]
+        },
+        {
+          "id": "face7",
+          "terminals": [
+            "f28",
+            "f29",
+            "f30",
+            "f31"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "progression.leaf_panel",
+      "revision": "1",
+      "kind": "panel",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {
+        "front": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0",
+              "f1",
+              "f2",
+              "f3",
+              "f4",
+              "f5",
+              "f6",
+              "f7"
+            ]
+          },
+          "required": false
+        },
+        "back": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3",
+              "b4",
+              "b5",
+              "b6",
+              "b7"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "f0",
+          "logical_index": 0,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f1",
+          "logical_index": 1,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f2",
+          "logical_index": 2,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f3",
+          "logical_index": 3,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f4",
+          "logical_index": 4,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f5",
+          "logical_index": 5,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f6",
+          "logical_index": 6,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "f7",
+          "logical_index": 7,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b0",
+          "logical_index": 8,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b1",
+          "logical_index": 9,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b2",
+          "logical_index": 10,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b3",
+          "logical_index": 11,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b4",
+          "logical_index": 12,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b5",
+          "logical_index": 13,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b6",
+          "logical_index": 14,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b7",
+          "logical_index": 15,
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "panel": {
+        "front": [
+          "f0",
+          "f1",
+          "f2",
+          "f3",
+          "f4",
+          "f5",
+          "f6",
+          "f7"
+        ],
+        "back": [
+          "b0",
+          "b1",
+          "b2",
+          "b3",
+          "b4",
+          "b5",
+          "b6",
+          "b7"
+        ],
+        "wiring": "straight_through",
+        "strand_continuity": "identity",
+        "signal_model": "transparent",
+        "row_layout": {
+          "positions_per_row": 24,
+          "row_height_u": 1
+        }
+      }
+    },
+    {
+      "id": "progression.compute_rack",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "progression.leaf_rack",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "progression.spine_rack",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "unknown": "Source active connector pairs do not specify electrical lane count"
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "progression.plane0",
+      "revision": "1",
+      "kind": "plane",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "literal": 0
+          },
+          "unit": "ordinal"
+        }
+      }
+    },
+    {
+      "id": "progression.plane1",
+      "revision": "1",
+      "kind": "plane",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "ordinal"
+        }
+      }
+    },
+    {
+      "id": "progression.plane2",
+      "revision": "1",
+      "kind": "plane",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "ordinal"
+        }
+      }
+    },
+    {
+      "id": "progression.plane3",
+      "revision": "1",
+      "kind": "plane",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "literal": 3
+          },
+          "unit": "ordinal"
+        }
+      }
+    },
+    {
+      "id": "progression.plane4",
+      "revision": "1",
+      "kind": "plane",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "literal": 4
+          },
+          "unit": "ordinal"
+        }
+      }
+    },
+    {
+      "id": "progression.plane5",
+      "revision": "1",
+      "kind": "plane",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "literal": 5
+          },
+          "unit": "ordinal"
+        }
+      }
+    },
+    {
+      "id": "progression.plane6",
+      "revision": "1",
+      "kind": "plane",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "literal": 6
+          },
+          "unit": "ordinal"
+        }
+      }
+    },
+    {
+      "id": "progression.plane7",
+      "revision": "1",
+      "kind": "plane",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "literal": 7
+          },
+          "unit": "ordinal"
+        }
+      }
+    },
+    {
+      "id": "progression.row",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    },
+    {
+      "id": "progression.hall",
+      "revision": "1",
+      "kind": "hall",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    },
+    {
+      "id": "progression.datacenter",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Synthetic progression source facts; no vendor hardware claims",
+        "reference": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "revision": "sha256:b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    },
+    {
+      "id": "progression.nvlink_cable",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Authored progression NVLink copper links",
+        "reference": "tests/fixtures/progression/C06 intent: nvlink cable_length_m 0.5 and Simplex port contract",
+        "revision": "2026-10-20"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "nvlink"
+          ],
+          "connector": "Simplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {
+            "unknown": "Source does not state NVLink rate"
+          },
+          "lanes": {
+            "unknown": "Logical incidences do not state electrical lane count"
+          }
+        }
+      ],
+      "cable": {
+        "medium": "copper",
+        "positions": {
+          "literal": 1
+        }
+      },
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 500
+          },
+          "unit": "millimeters"
+        }
+      }
+    }
+  ]
+}

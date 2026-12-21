@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Generate vLLM and llama.cpp configurations from a CompuTwin hardware design and workload profile. Start a working service first, then tune and measure when useful."><title>How to optimize inference · CompuTwin</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a><header><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">▦</span>CompuTwin<span class="brand-detail">Machine-aware development</span></a><nav aria-label="Main"><a href="index.html">Overview</a><a href="getting-started.html">Get started</a><a href="llm-examples.html">Inference</a><a href="hardware-runs.html">Hardware runs</a><a href="datacenter.html">Datacenter</a><a href="how-it-works.html">How it works</a><a href="case-studies.html">Case studies</a><a href="contributing.html">Contribute</a></nav></header>
+<main id="main">
+<section>
+<p class="eyebrow">vLLM · llama.cpp · Machine-derived configuration</p>
+<h1>How to optimize inference</h1>
+<p class="lead">Hardware design + workload profile → generated vLLM or llama.cpp configuration.</p>
+<p>The first useful outcome is a configuration whose placement and parallelism come from the hardware design. The workload profile supplies the checkpoint and serving settings. CompuTwin connects those choices to the GPUs, hosts and links they use. Starting the service and sending a request is the next operational check when applying it; performance tuning can follow later.</p>
+<nav aria-label="On this page"><a href="#machine">Machine inputs</a><a href="#generate">Generate recipes</a><a href="#vllm">vLLM</a><a href="#llama-cpp">llama.cpp</a><a href="#working-service">Checkpoints</a><a href="#measure">Later: measure efficiency</a><a href="#agent">Coding-agent task</a></nav>
+<p class="note">Configuration generation runs locally with the Python package. The server and benchmark commands below run on a prepared GPU host with model files. This guide reports no measured inference speedup or energy saving.</p>
+</section>
+
+<section id="machine">
+<h2>Start with the hardware and workload you have</h2>
+<div class="table-scroll"><table><thead><tr><th>Machine facts</th><th>Configuration or investigation</th><th>Later performance investigation</th></tr></thead><tbody>
+<tr><td>One GPU on each of several hosts</td><td>One local engine per GPU, TP=1 and PP=1; route independent requests across engines.</td><td>Per-engine latency and energy first, then pool throughput and aggregate energy.</td></tr>
+<tr><td>Several GPUs in one connected NVLink domain</td><td>Compare an intra-domain tensor group with independent replicas when the model fits both configurations.</td><td>Collective overhead, useful output rate, time to first token and joules/token.</td></tr>
+<tr><td>Unequal GPU capacities</td><td>Inspect per-device memory and the runtime's partitioning scheme. A llama.cpp recipe can express proportional splitting.</td><td>Actual allocations, offload, stalls and throughput; total capacity is not free capacity.</td></tr>
+<tr><td>CPU memory or offload matters</td><td>Use observed NUMA affinity and memory bandwidth to investigate CPU/GPU placement.</td><td>Transfer traffic, CPU utilization and whole-system energy. Automatic affinity binding is unfinished.</td></tr>
+</tbody></table></div>
+<p>Keep configured facts and observations distinct. A definition can name host <code>gpu-a</code> and device ordinals; inspect the execution environment before using those bindings. A logical rack membership does not establish NVLink connectivity. The current planner uses explicit connections, not rack names, to form tensor groups.</p>
+<p>Keep the workload profile explicit: checkpoint and tokenizer revision, quantization, context, reasoning mode and serving settings. Start with the existing working profile and derive its hardware placement from the definition. For later performance comparisons, also fix input/output lengths, prompt mix, arrival rate and prefix-cache treatment.</p>
+</section>
+
+<section id="generate">
+<h2>Generate vLLM and llama.cpp configurations</h2>
+<p>Install the source package as shown in <a href="getting-started.html">Get started</a>, then run these commands from the repository root. The checked-in capture is an <strong>authored demonstration</strong>: two GPUs on <code>gpu-a</code>, one NVLink connection, and configured capacities of 80 and 40 GB. The 8B JSON supplies illustrative dense-decoder shapes; it is not a downloaded checkpoint.</p>
+<pre><code data-check="local-recipes">mkdir -p inference-output
+.venv/bin/python -m examples.workloads infer \
+  contracts/topology/examples/gpu-capture.json \
+  --mode inference --model examples/llm-topology/model-8b-inference.json \
+  --launch-map inference-output/launch-mapping.json \
+  &gt; inference-output/plan.json &amp;&amp;
+.venv/bin/python -m examples.workloads launch inference-output/launch-mapping.json \
+  --model /models/decoder-hf &gt; inference-output/vllm-recipes.json &amp;&amp;
+.venv/bin/python -m examples.workloads launch inference-output/launch-mapping.json \
+  --model /models/decoder.gguf &gt; inference-output/llama-recipes.json</code></pre>
+<p>Inspect the <code>vllm</code> array in the first recipe file and the <code>llama_cpp</code> array in the second. Each file includes both alternatives; use the one matching its model format. The result names its <code>execution_host</code> and reports <code>executed: false</code>. The two engines are alternatives for this GPU allocation.</p>
+<p>The sample yields TP=2 and PP=1. Its memory report uses the stated dense FP16 shapes, activation allowance and workspace allowance. Replace those inputs with your actual workload when planning an execution. Dense-decoder estimates do not establish allocations for hybrid, MoE or quantized checkpoints; use runtime observations for those.</p>
+<p>For a simple model-change control, remove the demo's NVLink edge and generate again:</p>
+<pre><code data-check="local-control">.venv/bin/python - &lt;&lt;'PY'
+import json
+from pathlib import Path
+capture = json.loads(Path('contracts/topology/examples/gpu-capture.json').read_text())
+capture['connections'] = []
+capture['source']['uri'] = 'authored-demo:independent-gpus'
+Path('inference-output/independent-gpus.json').write_text(json.dumps(capture))
+PY
+.venv/bin/python -m examples.workloads infer inference-output/independent-gpus.json \
+  --mode inference --model examples/llm-topology/model-8b-inference.json \
+  --launch-map inference-output/independent-mapping.json \
+  &gt; inference-output/independent-plan.json &amp;&amp;
+.venv/bin/python -m examples.workloads launch inference-output/independent-mapping.json \
+  --model /models/decoder-hf &gt; inference-output/independent-recipes.json</code></pre>
+<p>The result changes to two TP=1 replicas on ports 8000 and 8001 on the same host. That demonstrates the definition changing the software plan. Actual checkpoint allocations and performance still come from the serving runtime. Unknown host/device bindings and multi-host replicas currently return an explicit <code>unsupported</code> recipe with null commands.</p>
+</section>
+
+<section id="vllm">
+<h2>vLLM: apply the selected GPU group</h2>
+<p>On the mapped host, with an installed compatible vLLM and a local Hugging Face model directory, the two-GPU recipe becomes:</p>
+<pre><code data-check="target-vllm">vllm serve /models/decoder-hf \
+  --tensor-parallel-size 2 --pipeline-parallel-size 1 \
+  --device-ids 0,1 --distributed-executor-backend mp --port 8000</code></pre>
+<p>With one configured GPU, the recipe becomes:</p>
+<pre><code data-check="target-vllm-single">vllm serve /models/decoder-hf \
+  --tensor-parallel-size 1 --pipeline-parallel-size 1 \
+  --device-ids 0 --distributed-executor-backend mp --port 8000</code></pre>
+<p>A pool of single-GPU hosts can serve independent replicas through a router. Inter-host tensor parallelism needs a separate distributed-runtime configuration; it is not produced by the current local recipe generator. See <a href="https://docs.vllm.ai/en/v0.26.0/serving/parallelism_scaling/">vLLM's parallelism guide</a> and <a href="https://docs.vllm.ai/en/v0.26.0/cli/serve/">0.26 serving arguments</a>.</p>
+<p>Preserve the working checkpoint, image, context, KV format and speculative-decoding settings when first adopting the placement. Then compare batching, prefix reuse or speculative decoding against the baseline. Read the actual KV-cache capacity and preemption statistics from the server. The best setting depends on prompt lengths and traffic; the <a href="https://docs.vllm.ai/en/v0.26.0/configuration/optimization/">vLLM tuning guide</a> describes the throughput and latency tradeoffs.</p>
+<p><strong>In Kubernetes:</strong> project the selected host into node placement and the GPU count into the pod's GPU resource request. Let the <a href="https://github.com/NVIDIA/k8s-device-plugin">NVIDIA device plugin</a> assign devices. Container-visible ordinals can differ from host ordinals, so translate bindings at that boundary. Keep placement in a map keyed by engine name when overlaying Helm values; replacing a <code>models</code> list can discard serving profiles.</p>
+</section>
+
+<section id="llama-cpp">
+<h2>llama.cpp: apply the split and device selection</h2>
+<p>Use a CUDA-enabled <code>llama-server</code> and a supported local GGUF. The same mapping generates this alternative:</p>
+<pre><code data-check="target-llama">llama-server -m /models/decoder.gguf \
+  -sm tensor -fa on -ctk f16 -ctv f16 \
+  -dev CUDA0,CUDA1 -ts 80000000000,40000000000 --port 8000</code></pre>
+<p>The split weights express the configured 2:1 capacity ratio, not an allocation measurement. The inspected llama.cpp version calls tensor splitting experimental; model/backend support matters. Its layer and row modes are separate candidates to compare. See the <a href="https://github.com/ggml-org/llama.cpp/blob/1b70350c92563449576bcbbf552994b1d1ed847d/tools/server/README.md">server documentation at the inspected revision</a>.</p>
+<p>For one GPU, the same operation generates:</p>
+<pre><code data-check="target-llama-single">llama-server -m /models/decoder.gguf -sm none -dev CUDA0 --port 8000</code></pre>
+<p>The recipe leaves GPU offload and context selection to runtime defaults. Set them explicitly for an experiment, retain the effective values printed at startup, and inspect CPU offload. A change in quantization or offloaded layers changes the experiment; label it and check quality. For CPU-heavy runs, observed NUMA placement can inform the next candidate.</p>
+</section>
+
+<section id="working-service">
+<h2>First checkpoint: generate and inspect the configuration</h2>
+<p>The initial showcase demonstrates that the hardware design drives real server configuration:</p>
+<ol>
+<li><strong>Generate:</strong> combine the machine facts and an existing workload profile. Inspect the selected host, GPU count and parallelism in the resulting configuration.</li>
+<li><strong>Show the connection:</strong> change a machine fact, such as the connected GPU group, and show the corresponding configuration change. The local control above demonstrates this without loading a checkpoint.</li>
+</ol>
+<p>Generation and inspection complete this first checkpoint. No target GPU run, speedup, energy reduction or baseline benchmark is required to demonstrate it.</p>
+<h3>Next operational check: start the engine and send a request</h3>
+<p>When applying the configuration on a prepared target, start the selected engine with a compatible model and runtime. Retain its effective settings and startup outcome, then send a short completion and check the response. Record those outcomes separately: configuration generation alone does not establish that the server ran.</p>
+</section>
+
+<section id="measure">
+<h2>Later: measure joules per output token</h2>
+<p>This is an optional next step after the generated configuration serves requests. Use it when evaluating a specific tuning change; it is not a prerequisite for adopting machine-derived configuration.</p>
+<p>Use <strong>joules per generated token</strong> for energy efficiency. Watts measure power; dividing average watts by output tokens per second over the same interval gives joules per token. Sum the energy of every participating GPU and divide by actual successful output tokens:</p>
+<pre><code>GPU joules/output token = integral(sum of GPU watts, request window)
+                         / total successful output tokens</code></pre>
+<p>For illustration only, 6,000 J / 3,000 output tokens = 2 J/token. This is arithmetic, not a CompuTwin result. The request-window metric includes prefill, so preserve input lengths. GPU readings exclude CPU, DRAM and networking; measure at the wall for a whole-machine claim. Include all engines' energy for a pool result, including idle engines if they are part of the serving allocation.</p>
+<ol>
+<li><strong>Baseline:</strong> use a direct engine endpoint, a fixed prompt set and a representative arrival rate. Warm up. Record model/runtime versions, placement, effective settings and the measurement interval.</li>
+<li><strong>Candidate:</strong> change one topology or runtime choice. Preserve the workload, tokenizer, quality checks and warm/cold cache treatment. Repeat baseline and candidate runs and report their spread.</li>
+<li><strong>Report together:</strong> GPU J/output token, successful output tokens/second, p50/p95 time to first token and inter-token latency, failures, and quality results. For speculative or reasoning models, state which reported output tokens are counted.</li>
+<li><strong>Interpret:</strong> a lower-energy run with worse quality or unacceptable latency is a tradeoff. Distinguish a placement improvement from benefits due to quantization, caching or a different serving engine.</li>
+</ol>
+<h3>A vLLM serving benchmark</h3>
+<p>On a prepared client with vLLM 0.26 and the same local tokenizer, this exercises the server above. Use a separate result directory for each candidate. The synthetic prompts measure serving behavior; add real task tests for quality.</p>
+<pre><code data-check="target-benchmark">vllm bench serve --backend vllm \
+  --base-url http://127.0.0.1:8000 --endpoint /v1/completions \
+  --model /models/decoder-hf --tokenizer /models/decoder-hf \
+  --dataset-name random --random-input-len 512 --random-output-len 128 \
+  --num-prompts 64 --request-rate 2 --seed 0 --num-warmups 8 \
+  --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,95 \
+  --save-result --save-detailed --result-dir inference-output/baseline \
+  --result-filename serving.json</code></pre>
+<p>The <a href="https://docs.vllm.ai/en/v0.26.0/cli/bench/serve/">benchmark reference</a> also supports OpenAI-compatible chat backends. For a llama.cpp comparison, use a compatible OpenAI request client and the same model/tokenizer and task corpus; record any format or quantization differences. Do not equate synthetic throughput with answer quality.</p>
+<h3>Capture GPU power alongside the request run</h3>
+<p>On each serving host, select the GPUs participating in that run. This example samples two devices until Ctrl-C:</p>
+<pre><code data-check="target-power">nvidia-smi --id=0,1 \
+  --query-gpu=timestamp,uuid,power.draw \
+  --format=csv,noheader,nounits --loop-ms=200 &gt; gpu-power.csv</code></pre>
+<p>Use the actual UUIDs/bindings for your environment. Align samples with the benchmark's measured request interval; exclude model loading and warmup unless reporting their energy separately. Integrate each GPU's samples over that same interval, accounting for telemetry resolution and gaps. An unsupported reading stays unknown. Longer runs reduce the influence of sampling edges. <a href="https://docs.nvidia.com/deploy/nvidia-smi/">NVIDIA-SMI documents the query interface and device-dependent reporting</a>.</p>
+<p>The benchmark saves serving metrics; it does not calculate energy. This guide does not supply an automatic power/benchmark synchronizer. A synchronized collector or supported energy-counter integration is needed for an attributable J/token measurement. An idle snapshot divided by an unrelated throughput number is not that measurement.</p>
+</section>
+
+<section id="agent">
+<h2>Give the coding agent a concrete configuration task</h2>
+<blockquote>Read the target machine facts and the current inference workload profile. Explain which facts determine placement and parallelism. Preserve the working model profile and generate vLLM or llama.cpp configuration from those inputs. Show how changing the hardware design changes the configuration. Report generation and rendering results. Treat target startup and a short completion request as the next operational check when applying it. Leave performance tuning and energy comparisons for a later task.</blockquote>
+<p>Use <a href="vscode-project.html">VS Code source context</a> to connect that request to the application's configuration files. The language-neutral capture and launch-mapping contracts are in <code>contracts/topology/README.md</code>; a coding agent can implement the same consumption in another language.</p>
+<p><a href="llm-examples.html">Explore training and inference topology examples →</a> · <a href="hardware-runs.html">Record an observed hardware run →</a></p>
+</section>
+</main><footer><div><strong>CompuTwin</strong><p>Machine facts. Explainable choices. Executable code.</p></div><nav aria-label="More"><a href="status.html">Capabilities &amp; evidence</a><a href="playthrough.html">Follow the walkthrough</a><a href="contributing.html#license">MIT OR Apache-2.0</a></nav><p class="fine">Documentation and examples for topology-aware software development.</p></footer>
+</body></html>

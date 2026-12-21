@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "source_sha256": "sha256:c5f90adc5843b25d44a7f9b241acdcda9dde3d91b8c1d4d5a3ade5aada3c7c0e",
+  "facts": {
+    "device_paths": [
+      "Imported.host"
+    ],
+    "owner_path": "Imported.host",
+    "components": [
+      {
+        "id": "cpu",
+        "kind": "cpu",
+        "ports": [
+          "memory"
+        ]
+      },
+      {
+        "id": "memory",
+        "kind": "memory",
+        "ports": [
+          "dram"
+        ]
+      },
+      {
+        "id": "nic",
+        "kind": "nic",
+        "ports": [
+          "fabric"
+        ],
+        "pcie": {
+          "generation": 4,
+          "lanes": 8
+        }
+      }
+    ],
+    "links": [
+      {
+        "id": "cpu_memory",
+        "from": {
+          "component": "cpu",
+          "port": "memory"
+        },
+        "to": {
+          "component": "memory",
+          "port": "dram"
+        },
+        "medium": "memory",
+        "bidirectional": true,
+        "resources": [
+          "memory_service"
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "id": "memory_service",
+        "capacity_bytes_per_second": 800000000
+      },
+      {
+        "id": "nic_service"
+      }
+    ],
+    "bindings": [
+      {
+        "endpoint": {
+          "component": "nic",
+          "port": "fabric"
+        },
+        "fabric_port_path": "Imported.host.nic0"
+      }
+    ]
+  }
+}

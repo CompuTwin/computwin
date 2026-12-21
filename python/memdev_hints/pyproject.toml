@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memdev-hints"
+version = "0.1.0"
+description = "Inert architecture-intent metadata for Python code"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE"]
+dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["memdev_hints"]
+
+[tool.setuptools.package-data]
+memdev_hints = ["py.typed"]

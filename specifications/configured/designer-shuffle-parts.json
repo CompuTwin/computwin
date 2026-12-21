@@ -1,0 +1,386 @@
+{
+  "components": [
+    {
+      "facts": {
+        "rack_units": {
+          "unit": "rack_units",
+          "value": {
+            "literal": 1
+          }
+        }
+      },
+      "id": "configured.designer-shuffle-panel.v1",
+      "interfaces": {
+        "back": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "link",
+          "required": true
+        },
+        "front": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "f0",
+              "f1",
+              "f2"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "link",
+          "required": true
+        }
+      },
+      "kind": "panel",
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "panel": {
+        "back": [
+          "b0",
+          "b1",
+          "b2"
+        ],
+        "front": [
+          "f0",
+          "f1",
+          "f2"
+        ],
+        "strand_continuity": "identity",
+        "wiring": {
+          "mapping": [
+            1,
+            2,
+            0
+          ],
+          "type": "shuffle"
+        }
+      },
+      "part_number": "CONFIGURED-CYCLE3-PANEL",
+      "revision": "1",
+      "source": {
+        "reference": "examples/designs/designer-shuffle/mapping.json",
+        "revision": "1",
+        "title": "Configured demonstrator; no vendor identity or pinout claimed"
+      },
+      "terminals": [
+        {
+          "connector": "LcDuplex",
+          "id": "f0",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "LcDuplex",
+          "id": "f1",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "LcDuplex",
+          "id": "f2",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "LcDuplex",
+          "id": "b0",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "LcDuplex",
+          "id": "b1",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "LcDuplex",
+          "id": "b2",
+          "modes": [
+            "eth100"
+          ]
+        }
+      ]
+    },
+    {
+      "breakouts": [
+        {
+          "downstream": [
+            "b1"
+          ],
+          "id": "leg0",
+          "upstream": "a0"
+        },
+        {
+          "downstream": [
+            "b2"
+          ],
+          "id": "leg1",
+          "upstream": "a1"
+        },
+        {
+          "downstream": [
+            "b0"
+          ],
+          "id": "leg2",
+          "upstream": "a2"
+        },
+        {
+          "downstream": [
+            "b3"
+          ],
+          "id": "leg3",
+          "upstream": "a3"
+        }
+      ],
+      "cable": {
+        "assembly": {
+          "strands": [
+            {
+              "a": {
+                "position": 0,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 0,
+                "terminal": "b1"
+              }
+            },
+            {
+              "a": {
+                "position": 1,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 0,
+                "terminal": "b2"
+              }
+            },
+            {
+              "a": {
+                "position": 2,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 0,
+                "terminal": "b0"
+              }
+            },
+            {
+              "a": {
+                "position": 3,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 0,
+                "terminal": "b3"
+              }
+            },
+            {
+              "a": {
+                "position": 4,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 1,
+                "terminal": "b1"
+              }
+            },
+            {
+              "a": {
+                "position": 5,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 1,
+                "terminal": "b2"
+              }
+            },
+            {
+              "a": {
+                "position": 6,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 1,
+                "terminal": "b0"
+              }
+            },
+            {
+              "a": {
+                "position": 7,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 1,
+                "terminal": "b3"
+              }
+            }
+          ]
+        },
+        "fiber_strands": {
+          "literal": 8
+        },
+        "medium": "fiber",
+        "positions": {
+          "literal": 8
+        }
+      },
+      "facts": {
+        "length": {
+          "unit": "millimeters",
+          "value": {
+            "literal": 3000
+          }
+        }
+      },
+      "id": "configured.designer-shuffle-harness.v1",
+      "interfaces": {
+        "a": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0",
+              "a1",
+              "a2",
+              "a3"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": true
+        },
+        "b": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "link",
+          "required": true
+        }
+      },
+      "kind": "cable",
+      "lane_groups": [
+        {
+          "id": "a",
+          "terminals": [
+            "a0",
+            "a1",
+            "a2",
+            "a3"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "part_number": "CONFIGURED-MPO8-LC4-CYCLE",
+      "revision": "1",
+      "source": {
+        "reference": "examples/designs/designer-shuffle/mapping.json",
+        "revision": "1",
+        "title": "Configured demonstrator; no vendor identity or pinout claimed"
+      },
+      "terminals": [
+        {
+          "connector": "Mpo8",
+          "id": "a0",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "a1",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "a2",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "a3",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "LcDuplex",
+          "id": "b0",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "LcDuplex",
+          "id": "b1",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "LcDuplex",
+          "id": "b2",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "LcDuplex",
+          "id": "b3",
+          "modes": [
+            "eth100"
+          ]
+        }
+      ]
+    }
+  ],
+  "format": "computwin.specifications.v1"
+}

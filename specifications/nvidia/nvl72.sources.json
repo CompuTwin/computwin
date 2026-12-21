@@ -1,0 +1,596 @@
+{
+  "format": "racktwin.vendor-evidence.v1",
+  "sources": {
+    "dgx_hardware": {
+      "url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+      "title": "NVIDIA DGX GB Rack Scale Systems User Guide \u2014 Hardware",
+      "document_revision": "2026-09-17",
+      "retrieved": "2026-10-16",
+      "sha256": "97dbc45676abec7422faf8573335a6795bc46931759efce45269f9b4c418957b",
+      "product_scope": [
+        "DGX GB200 NVL72",
+        "DGX GB300 NVL72"
+      ],
+      "scope_evidence": {
+        "source": "dgx_guide_index",
+        "section": "NVIDIA DGX GB Rack Scale Systems User Guide",
+        "statement": "This document contains detailed information about the hardware and software stack of DGX Grace Blackwell rack scale systems (such as GB200 and GB300). Each rack is an NVL72 rack (72-GPU NVL domain).",
+        "page_structure": "The Hardware page's Rack Configuration, Compute Trays and NVLink Switch Trays sections each present parallel 'DGX GB200' and 'DGX GB300' figures, and the Compute Trays table has DGX GB300-specific rows (ConnectX-8 800G); unqualified statements in those sections apply to both products",
+        "url_note": "The 'dgxgb200-user-guide' URL slug predates GB300 coverage; it does not limit the document scope"
+      },
+      "reverified": {
+        "retrieved": "2026-10-18",
+        "sha256": "97dbc45676abec7422faf8573335a6795bc46931759efce45269f9b4c418957b",
+        "by": "RT-ARCH-150"
+      }
+    },
+    "gb200_nvlink": {
+      "url": "https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/",
+      "title": "NVIDIA GB200 NVL72 Delivers Trillion-Parameter LLM Training and Real-Time Inference",
+      "document_revision": "2024-03-18",
+      "retrieved": "2026-10-16",
+      "sha256": "7a401cb37e600bf7595fe96ac08d1c6c2ef076307f12ae348487940dcbf5471c",
+      "product_scope": [
+        "GB200 NVL72"
+      ]
+    },
+    "gb300_components": {
+      "url": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html",
+      "title": "NVIDIA NVL72 AI Factory \u2014 System Hardware & Components",
+      "document_revision": "2026-09-15",
+      "retrieved": "2026-10-16",
+      "sha256": "79121fa9f6baa30b19b8b4e2a5b0bd2a39b8430704a2a546ce6ab29f30c7101c",
+      "product_scope": [
+        "GB300 NVL72 (NVIDIA Enterprise Reference Architecture)"
+      ],
+      "reverified": {
+        "retrieved": "2026-10-18",
+        "sha256": "79121fa9f6baa30b19b8b4e2a5b0bd2a39b8430704a2a546ce6ab29f30c7101c",
+        "by": "RT-ARCH-150"
+      }
+    },
+    "grace_cpu": {
+      "url": "https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/index.html",
+      "title": "NVIDIA Grace Performance Tuning Guide",
+      "document_revision": "2026-10-14",
+      "retrieved": "2026-10-16",
+      "sha256": "280934b9acda9d6455bb9b9f42d3557492a17c9413b186ea5aff5eb61164c4c0",
+      "product_scope": [
+        "NVIDIA Grace CPU"
+      ]
+    },
+    "dgx_guide_index": {
+      "url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/index.html",
+      "title": "NVIDIA DGX GB Rack Scale Systems User Guide",
+      "document_revision": "2026-09-17",
+      "retrieved": "2026-10-18",
+      "sha256": "24698aa648c3fe7b63d7d5eb7cb21a9455545b9b31ac22144ce3edb48635c655",
+      "product_scope": [
+        "DGX GB200 NVL72",
+        "DGX GB300 NVL72"
+      ],
+      "scope_evidence": {
+        "source": "dgx_guide_index",
+        "section": "NVIDIA DGX GB Rack Scale Systems User Guide",
+        "statement": "This document contains detailed information about the hardware and software stack of DGX Grace Blackwell rack scale systems (such as GB200 and GB300). Each rack is an NVL72 rack (72-GPU NVL domain)."
+      }
+    }
+  },
+  "components": {
+    "nvidia.gb200.gpu.v1": {
+      "product": "DGX GB200 NVL72",
+      "hardware_revision": null,
+      "source_url": "https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/",
+      "document_revision": "2024-03-18",
+      "retrieved": "2026-10-16",
+      "sections": [
+        "Fifth-generation NVLink and NVLink Switch System"
+      ],
+      "supported_facts": [
+        "18 complete fifth-generation NVLink interfaces per GPU"
+      ],
+      "model_conventions": [
+        "nvlinkN is a local logical-link identifier, not a vendor connector label",
+        "Wrapper array order assigns local component identities, not vendor silkscreen locations"
+      ],
+      "unknowns": [
+        "Exact manufacturing hardware revision",
+        "Mechanical connector pinout and electrical lane ordering",
+        "Configured per-direction link rate",
+        "Internal link length and cable-cartridge terminal membership",
+        "Package memory capacity and unmodeled package internals"
+      ]
+    },
+    "nvidia.gb200.nvswitch.v1": {
+      "product": "DGX GB200 NVL72",
+      "hardware_revision": null,
+      "source_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+      "document_revision": "2026-09-17",
+      "retrieved": "2026-10-16",
+      "sections": [
+        "NVLink Switch Trays"
+      ],
+      "supported_facts": [
+        "72 complete fifth-generation NVLink interfaces per ASIC"
+      ],
+      "model_conventions": [
+        "nvlinkN is a local logical-link identifier, not a vendor connector label",
+        "Wrapper array order assigns local component identities, not vendor silkscreen locations",
+        "Explicit ASIC-local all_ports logical forwarding models the documented NVLink switch function; it asserts no internal physical wiring, configured bandwidth or cross-ASIC connection"
+      ],
+      "unknowns": [
+        "Exact manufacturing hardware revision",
+        "Mechanical connector pinout and electrical lane ordering",
+        "Configured per-direction link rate",
+        "Internal link length and cable-cartridge terminal membership",
+        "Package memory capacity and unmodeled package internals"
+      ]
+    },
+    "nvidia.gb200.compute_tray.v1": {
+      "product": "DGX GB200 NVL72",
+      "hardware_revision": null,
+      "source_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+      "document_revision": "2026-09-17",
+      "retrieved": "2026-10-16",
+      "sections": [
+        "Rack Configuration",
+        "Compute Trays"
+      ],
+      "supported_facts": [
+        "1 rack unit enclosure",
+        "4 GPU packages and 2 Grace CPU packages per compute tray"
+      ],
+      "model_conventions": [
+        "nvlinkN is a local logical-link identifier, not a vendor connector label",
+        "Wrapper array order assigns local component identities, not vendor silkscreen locations"
+      ],
+      "unknowns": [
+        "Exact manufacturing hardware revision",
+        "Mechanical connector pinout and electrical lane ordering",
+        "Configured per-direction link rate",
+        "Internal link length and cable-cartridge terminal membership",
+        "Package memory capacity and unmodeled package internals"
+      ],
+      "additional_sources": [
+        {
+          "source_url": "https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/",
+          "sections": [
+            "Fifth-generation NVLink and NVLink Switch System"
+          ],
+          "supports": "Fifth-generation NVLink interface protocol and GPU interface count"
+        }
+      ]
+    },
+    "nvidia.gb200.switch_tray.v1": {
+      "product": "DGX GB200 NVL72",
+      "hardware_revision": null,
+      "source_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+      "document_revision": "2026-09-17",
+      "retrieved": "2026-10-16",
+      "sections": [
+        "Rack Configuration",
+        "NVLink Switch Trays"
+      ],
+      "supported_facts": [
+        "1 rack unit enclosure",
+        "2 distinct 72-port NVSwitch ASICs per tray"
+      ],
+      "model_conventions": [
+        "nvlinkN is a local logical-link identifier, not a vendor connector label",
+        "Wrapper array order assigns local component identities, not vendor silkscreen locations"
+      ],
+      "unknowns": [
+        "Exact manufacturing hardware revision",
+        "Mechanical connector pinout and electrical lane ordering",
+        "Configured per-direction link rate",
+        "Internal link length and cable-cartridge terminal membership",
+        "Package memory capacity and unmodeled package internals"
+      ],
+      "additional_sources": [
+        {
+          "source_url": "https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/",
+          "sections": [
+            "Fifth-generation NVLink and NVLink Switch System"
+          ],
+          "supports": "Fifth-generation NVLink interface protocol and GPU interface count"
+        }
+      ]
+    },
+    "nvidia.gb200.grace_cpu.v1": {
+      "product": "DGX GB200 NVL72",
+      "hardware_revision": null,
+      "source_url": "https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/index.html",
+      "document_revision": "2026-10-14",
+      "retrieved": "2026-10-16",
+      "sections": [
+        "Introduction"
+      ],
+      "supported_facts": [
+        "Grace CPU package identity within this product profile",
+        "72 Arm Neoverse V2 physical cores per Grace CPU package"
+      ],
+      "model_conventions": [
+        "nvlinkN is a local logical-link identifier, not a vendor connector label",
+        "Wrapper array order assigns local component identities, not vendor silkscreen locations"
+      ],
+      "unknowns": [
+        "Exact manufacturing hardware revision",
+        "Mechanical connector pinout and electrical lane ordering",
+        "Configured per-direction link rate",
+        "Internal link length and cable-cartridge terminal membership",
+        "Package memory capacity and unmodeled package internals",
+        "Individual core identities, configured NUMA membership and runtime CPU IDs"
+      ],
+      "fact_sources": {
+        "core_count": {
+          "source": "grace_cpu",
+          "section": "Introduction",
+          "value": 72,
+          "unit": "count"
+        },
+        "package_identity": {
+          "source": "dgx_hardware",
+          "section": "Compute Trays"
+        }
+      }
+    },
+    "nvidia.gb300.gpu.v1": {
+      "product": "DGX GB300 NVL72",
+      "hardware_revision": null,
+      "source_url": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html",
+      "document_revision": "2026-09-15",
+      "retrieved": "2026-10-16",
+      "sections": [
+        "NVIDIA NVLink Switch Tray"
+      ],
+      "supported_facts": [
+        "18 complete fifth-generation NVLink interfaces per GPU"
+      ],
+      "model_conventions": [
+        "nvlinkN is a local logical-link identifier, not a vendor connector label",
+        "Wrapper array order assigns local component identities, not vendor silkscreen locations"
+      ],
+      "unknowns": [
+        "Exact manufacturing hardware revision",
+        "Mechanical connector pinout and electrical lane ordering",
+        "Configured per-direction link rate",
+        "Internal link length and cable-cartridge terminal membership",
+        "Package memory capacity and unmodeled package internals"
+      ]
+    },
+    "nvidia.gb300.nvswitch.v1": {
+      "product": "DGX GB300 NVL72",
+      "hardware_revision": null,
+      "source_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+      "document_revision": "2026-09-17",
+      "retrieved": "2026-10-16",
+      "sections": [
+        "NVLink Switch Trays"
+      ],
+      "supported_facts": [
+        "72 complete fifth-generation NVLink interfaces per ASIC"
+      ],
+      "model_conventions": [
+        "nvlinkN is a local logical-link identifier, not a vendor connector label",
+        "Wrapper array order assigns local component identities, not vendor silkscreen locations",
+        "Explicit ASIC-local all_ports logical forwarding models the documented NVLink switch function; it asserts no internal physical wiring, configured bandwidth or cross-ASIC connection"
+      ],
+      "unknowns": [
+        "Exact manufacturing hardware revision",
+        "Mechanical connector pinout and electrical lane ordering",
+        "Configured per-direction link rate",
+        "Internal link length and cable-cartridge terminal membership",
+        "Package memory capacity and unmodeled package internals"
+      ],
+      "primary_source": "dgx_hardware",
+      "fact_sources": {
+        "nvlink_terminal_count": {
+          "classification": "vendor_fact",
+          "source": "dgx_hardware",
+          "section": "NVLink Switch Trays",
+          "statement": "Each switch tray has 2x NVLink switches ... 2x NVLink NVSwitches, each of which has 72 NVLink ports",
+          "value": 72,
+          "unit": "count",
+          "corroboration": [
+            {
+              "source": "gb300_components",
+              "section": "NVIDIA NVLink Switch Tray",
+              "statement": "Each GB300 NVL72 rack includes 9 NVLink Fifth-Generation switch trays, with 2 NVSwitch ASICs per tray. Each GPU has 18 NVLink Fifth-Generation links, one per in-rack NVSwitch via the copper backplane.",
+              "supports": "18 in-rack ASICs each terminate one link from each of the 72 GPUs (72 GPU-facing links per ASIC); consistent with, but not by itself a statement of, a 72-port ASIC"
+            }
+          ]
+        },
+        "nvlink_generation": {
+          "classification": "vendor_fact",
+          "source": "gb300_components",
+          "section": "NVIDIA NVLink Switch Tray",
+          "statement": "Each GB300 NVL72 rack includes 9 NVLink Fifth-Generation switch trays, with 2 NVSwitch ASICs per tray. Each GPU has 18 NVLink Fifth-Generation links, one per in-rack NVSwitch via the copper backplane.",
+          "value": 5,
+          "unit": "generation"
+        },
+        "forwarding": {
+          "classification": "model_convention",
+          "basis": "ASIC-local all_ports logical forwarding models the documented switch function ('9 NVSwitch trays for full non-blocking P2P connectivity of all 72 Blackwell Ultra GPUs'); it asserts no internal wiring, bandwidth or cross-ASIC connection",
+          "source": "gb300_components",
+          "section": "System Hardware & Components"
+        },
+        "rate_and_lanes": {
+          "classification": "unknown",
+          "reason": "Per-direction operating rate and electrical lane mapping stay unknown: no GB300 source states them, and published aggregate bandwidth is not a per-link configured rate"
+        }
+      }
+    },
+    "nvidia.gb300.compute_tray.v1": {
+      "product": "DGX GB300 NVL72",
+      "hardware_revision": null,
+      "source_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+      "document_revision": "2026-09-17",
+      "retrieved": "2026-10-16",
+      "sections": [
+        "Rack Configuration",
+        "Compute Trays"
+      ],
+      "supported_facts": [
+        "1 rack unit enclosure",
+        "4 GPU packages and 2 Grace CPU packages per compute tray"
+      ],
+      "model_conventions": [
+        "nvlinkN is a local logical-link identifier, not a vendor connector label",
+        "Wrapper array order assigns local component identities, not vendor silkscreen locations"
+      ],
+      "unknowns": [
+        "Exact manufacturing hardware revision",
+        "Mechanical connector pinout and electrical lane ordering",
+        "Configured per-direction link rate",
+        "Internal link length and cable-cartridge terminal membership",
+        "Package memory capacity and unmodeled package internals"
+      ],
+      "additional_sources": [
+        {
+          "source_url": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html",
+          "sections": [
+            "NVIDIA NVLink Switch Tray"
+          ],
+          "supports": "Fifth-generation NVLink interface protocol and GPU interface count"
+        }
+      ],
+      "primary_source": "dgx_hardware",
+      "fact_sources": {
+        "gpu_count": {
+          "classification": "vendor_fact",
+          "source": "dgx_hardware",
+          "section": "Compute Trays",
+          "statement": "Compute tray configuration table, Compute / Compute node: 2x Grace CPUs and 4x Blackwell GPUs",
+          "value": 4,
+          "unit": "count",
+          "corroboration": [
+            {
+              "source": "gb300_components",
+              "section": "NVIDIA GB300 NVL Compute Tray",
+              "statement": "The compute building block for the NVIDIA GB300 NVL72 is the GB300 NVL compute tray/node (Figure 2), with 4 Blackwell Ultra GPUs and 2 Grace CPUs per tray.",
+              "supports": "4 GPUs per GB300 compute tray"
+            },
+            {
+              "source": "gb300_components",
+              "section": "NVIDIA GB300 NVL Compute Tray",
+              "statement": "Table 1: Compute Tray Components: NVIDIA Grace Processor, quantity 2; NVIDIA B300 GPU, quantity 4",
+              "supports": "4 B300 GPUs per GB300 compute tray"
+            }
+          ]
+        },
+        "rack_units": {
+          "classification": "vendor_fact",
+          "source": "dgx_hardware",
+          "section": "Rack Configuration",
+          "statement": "Each NVL72 rack contains: 18x 1RU compute trays, each with 2 Grace CPUs and 4 Blackwell GPUs. 9x 1RU NVLink switch trays.",
+          "value": 1,
+          "unit": "rack_units",
+          "note": "No GB300-only NVIDIA document located on 2026-10-18 states the tray height; the value rests on the joint DGX GB200/GB300 guide, whose GB300 scope is retained in sources.dgx_hardware.scope_evidence"
+        },
+        "gpu_package_population": {
+          "classification": "vendor_fact",
+          "source": "dgx_hardware",
+          "section": "Compute Trays",
+          "statement": "Compute tray configuration table, Compute / Compute node: 2x Grace CPUs and 4x Blackwell GPUs",
+          "value": 4,
+          "unit": "count",
+          "corroboration": [
+            {
+              "source": "gb300_components",
+              "section": "NVIDIA GB300 NVL Compute Tray",
+              "statement": "The compute building block for the NVIDIA GB300 NVL72 is the GB300 NVL compute tray/node (Figure 2), with 4 Blackwell Ultra GPUs and 2 Grace CPUs per tray.",
+              "supports": "4 GPU packages enumerated by inventory_complete"
+            }
+          ],
+          "note": "inventory_complete certifies only this GPU package population"
+        },
+        "grace_cpu_package_count": {
+          "classification": "vendor_fact",
+          "source": "dgx_hardware",
+          "section": "Compute Trays",
+          "statement": "Compute tray configuration table, Compute / Compute node: 2x Grace CPUs and 4x Blackwell GPUs",
+          "value": 2,
+          "unit": "count",
+          "corroboration": [
+            {
+              "source": "gb300_components",
+              "section": "NVIDIA GB300 NVL Compute Tray",
+              "statement": "The compute building block for the NVIDIA GB300 NVL72 is the GB300 NVL compute tray/node (Figure 2), with 4 Blackwell Ultra GPUs and 2 Grace CPUs per tray.",
+              "supports": "2 Grace CPUs per GB300 compute tray"
+            },
+            {
+              "source": "gb300_components",
+              "section": "NVIDIA GB300 NVL Compute Tray",
+              "statement": "Table 1: Compute Tray Components: NVIDIA Grace Processor, quantity 2; NVIDIA B300 GPU, quantity 4",
+              "supports": "2 Grace processors per GB300 compute tray"
+            }
+          ],
+          "note": "Instantiated by libraries/devices/nvidia_nvl72.v rt_gb300_compute_tray, not a specification fact"
+        },
+        "nvlink_terminal_count": {
+          "classification": "vendor_fact",
+          "source": "gb300_components",
+          "section": "NVIDIA NVLink Switch Tray",
+          "statement": "Each GB300 NVL72 rack includes 9 NVLink Fifth-Generation switch trays, with 2 NVSwitch ASICs per tray. Each GPU has 18 NVLink Fifth-Generation links, one per in-rack NVSwitch via the copper backplane.",
+          "value": 72,
+          "unit": "count",
+          "corroboration": [
+            {
+              "source": "dgx_hardware",
+              "section": "Compute Trays",
+              "statement": "The compute trays in a rack are interconnected via NVLink through the connectors at the back of the tray, which enables communication with the other compute trays via the NVSwitch trays.",
+              "supports": "GPU NVLink links leave the tray through its rear connectors"
+            }
+          ],
+          "note": "72 = 4 GPU packages x 18 NVLink links per GPU; each terminal re-exports one GPU link"
+        },
+        "nvlink_generation": {
+          "classification": "vendor_fact",
+          "source": "gb300_components",
+          "section": "NVIDIA NVLink Switch Tray",
+          "statement": "Each GB300 NVL72 rack includes 9 NVLink Fifth-Generation switch trays, with 2 NVSwitch ASICs per tray. Each GPU has 18 NVLink Fifth-Generation links, one per in-rack NVSwitch via the copper backplane.",
+          "value": 5,
+          "unit": "generation"
+        },
+        "rate_and_lanes": {
+          "classification": "unknown",
+          "reason": "Per-direction operating rate and electrical lane mapping stay unknown: no GB300 source states them, and published aggregate bandwidth is not a per-link configured rate"
+        }
+      }
+    },
+    "nvidia.gb300.switch_tray.v1": {
+      "product": "DGX GB300 NVL72",
+      "hardware_revision": null,
+      "source_url": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+      "document_revision": "2026-09-17",
+      "retrieved": "2026-10-16",
+      "sections": [
+        "Rack Configuration",
+        "NVLink Switch Trays"
+      ],
+      "supported_facts": [
+        "1 rack unit enclosure",
+        "2 distinct 72-port NVSwitch ASICs per tray"
+      ],
+      "model_conventions": [
+        "nvlinkN is a local logical-link identifier, not a vendor connector label",
+        "Wrapper array order assigns local component identities, not vendor silkscreen locations"
+      ],
+      "unknowns": [
+        "Exact manufacturing hardware revision",
+        "Mechanical connector pinout and electrical lane ordering",
+        "Configured per-direction link rate",
+        "Internal link length and cable-cartridge terminal membership",
+        "Package memory capacity and unmodeled package internals"
+      ],
+      "additional_sources": [
+        {
+          "source_url": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html",
+          "sections": [
+            "NVIDIA NVLink Switch Tray"
+          ],
+          "supports": "Fifth-generation NVLink interface protocol and GPU interface count"
+        }
+      ],
+      "primary_source": "dgx_hardware",
+      "fact_sources": {
+        "rack_units": {
+          "classification": "vendor_fact",
+          "source": "dgx_hardware",
+          "section": "Rack Configuration",
+          "statement": "Each NVL72 rack contains: 18x 1RU compute trays, each with 2 Grace CPUs and 4 Blackwell GPUs. 9x 1RU NVLink switch trays.",
+          "value": 1,
+          "unit": "rack_units",
+          "corroboration": [
+            {
+              "source": "dgx_hardware",
+              "section": "NVLink Switch Trays",
+              "statement": "The NVLink switch system delivers an unprecedented 57.6 terabits per second (Tbps) of full duplex bandwidth for the fifth-generation NVLink in a 1U design.",
+              "supports": "1U switch tray design"
+            }
+          ],
+          "note": "No GB300-only NVIDIA document located on 2026-10-18 states the tray height; the value rests on the joint DGX GB200/GB300 guide, whose GB300 scope is retained in sources.dgx_hardware.scope_evidence"
+        },
+        "nvswitch_asic_count": {
+          "classification": "vendor_fact",
+          "source": "gb300_components",
+          "section": "NVIDIA NVLink Switch Tray",
+          "statement": "Each GB300 NVL72 rack includes 9 NVLink Fifth-Generation switch trays, with 2 NVSwitch ASICs per tray. Each GPU has 18 NVLink Fifth-Generation links, one per in-rack NVSwitch via the copper backplane.",
+          "value": 2,
+          "unit": "count",
+          "corroboration": [
+            {
+              "source": "dgx_hardware",
+              "section": "NVLink Switch Trays",
+              "statement": "Each switch tray has 2x NVLink switches ... 2x NVLink NVSwitches, each of which has 72 NVLink ports",
+              "supports": "2 NVSwitch ASICs per switch tray"
+            }
+          ]
+        },
+        "nvlink_terminal_count": {
+          "classification": "vendor_fact",
+          "source": "dgx_hardware",
+          "section": "NVLink Switch Trays",
+          "statement": "Each switch tray has 2x NVLink switches ... 2x NVLink NVSwitches, each of which has 72 NVLink ports",
+          "value": 144,
+          "unit": "count",
+          "note": "144 = 2 ASICs x 72 NVLink ports; each terminal re-exports one ASIC port"
+        },
+        "nvlink_generation": {
+          "classification": "vendor_fact",
+          "source": "gb300_components",
+          "section": "NVIDIA NVLink Switch Tray",
+          "statement": "Each GB300 NVL72 rack includes 9 NVLink Fifth-Generation switch trays, with 2 NVSwitch ASICs per tray. Each GPU has 18 NVLink Fifth-Generation links, one per in-rack NVSwitch via the copper backplane.",
+          "value": 5,
+          "unit": "generation"
+        },
+        "switch_tier": {
+          "classification": "model_convention",
+          "basis": "switch_tier nvlink classifies the tray as an NVLink scale-up switch for engine routing; it is a model classification, not a vendor fact"
+        },
+        "rate_and_lanes": {
+          "classification": "unknown",
+          "reason": "Per-direction operating rate and electrical lane mapping stay unknown: no GB300 source states them, and published aggregate bandwidth is not a per-link configured rate"
+        }
+      }
+    },
+    "nvidia.gb300.grace_cpu.v1": {
+      "product": "DGX GB300 NVL72",
+      "hardware_revision": null,
+      "source_url": "https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/index.html",
+      "document_revision": "2026-10-14",
+      "retrieved": "2026-10-16",
+      "sections": [
+        "Introduction"
+      ],
+      "supported_facts": [
+        "Grace CPU package identity within this product profile",
+        "72 Arm Neoverse V2 physical cores per Grace CPU package"
+      ],
+      "model_conventions": [
+        "nvlinkN is a local logical-link identifier, not a vendor connector label",
+        "Wrapper array order assigns local component identities, not vendor silkscreen locations"
+      ],
+      "unknowns": [
+        "Exact manufacturing hardware revision",
+        "Mechanical connector pinout and electrical lane ordering",
+        "Configured per-direction link rate",
+        "Internal link length and cable-cartridge terminal membership",
+        "Package memory capacity and unmodeled package internals",
+        "Individual core identities, configured NUMA membership and runtime CPU IDs"
+      ],
+      "fact_sources": {
+        "core_count": {
+          "source": "grace_cpu",
+          "section": "Introduction",
+          "value": 72,
+          "unit": "count"
+        },
+        "package_identity": {
+          "source": "dgx_hardware",
+          "section": "Compute Trays"
+        }
+      }
+    }
+  }
+}

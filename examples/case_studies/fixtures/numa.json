@@ -1,0 +1,381 @@
+{
+  "version": 1,
+  "strategy": "numa",
+  "scope": {
+    "owner": "Lab.A.machine.host"
+  },
+  "source": {
+    "uri": "examples/python-intent/machines/numa.yaml"
+  },
+  "snapshot": {
+    "fingerprint": "sha256:1f906f020d52c39822c2c65ba0fc3485300c16048471cbac3b48f2a45354b468"
+  },
+  "coverage": {
+    "internal_topology": "modeled",
+    "runtime": "not_observed"
+  },
+  "details": [
+    {
+      "entity": {
+        "component_id": "cpu_a",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "cpu"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_a"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_a"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "cpu_b",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "cpu"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_b"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_a"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "cpu_c",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "cpu"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_c"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_a"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "cpu_d",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "cpu"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_d"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_a"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "cpu_e",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "cpu"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_e"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_b"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "cpu_f",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "cpu"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_f"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_b"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "cpu_g",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "cpu"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_g"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_b"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "cpu_h",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "cpu"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_h"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_b"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "memory_a",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "memory"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_a"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_a"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "memory_b",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "memory"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_b"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_a"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "memory_c",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "memory"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_c"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_a"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "memory_d",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "memory"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_d"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_a"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "memory_e",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "memory"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_e"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_b"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "memory_f",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "memory"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_f"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_b"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "memory_g",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "memory"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_g"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_b"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "memory_h",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "memory"
+        },
+        "configured_numa_domain_id": {
+          "state": "known",
+          "value": "domain_h"
+        },
+        "configured_numa_socket_id": {
+          "state": "known",
+          "value": "socket_b"
+        }
+      }
+    },
+    {
+      "entity": {
+        "component_id": "nic",
+        "kind": "internal_component",
+        "owner_path": "Lab.A.machine.host"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "nic"
+        },
+        "configured_numa_domain_id": {
+          "reason": "not_modeled",
+          "state": "unknown"
+        },
+        "configured_numa_socket_id": {
+          "reason": "not_modeled",
+          "state": "unknown"
+        }
+      }
+    }
+  ],
+  "fixture": {
+    "kind": "Passive replay of captured configured facts; not a live session or observation",
+    "capture_receipt": "build/hpcg-_3kggi20/numa-capture.json",
+    "fields": "Only entity identities and properties used by the studies; native cables retained for NVLink topology"
+  }
+}

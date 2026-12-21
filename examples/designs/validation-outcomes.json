@@ -1,0 +1,9 @@
+{
+  "format": "computwin.native-example-outcomes.v1",
+  "expected_failures": {
+    "opg256-shared-nics": {
+      "check_name": "E2:NicCoverage",
+      "uncovered_compute_ports": 64
+    }
+  }
+}

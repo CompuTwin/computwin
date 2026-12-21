@@ -1,0 +1,1154 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "vr.compute_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "omissions": [
+        {"part": "SN2201 out-of-band switch", "quantity": 2, "reason": "The scale-out example excludes management."},
+        {"part": "110 kW power shelf", "quantity": 4, "reason": "Input power and redundancy are outside the fabric model."}
+      ]
+    },
+    {
+      "id": "vr.network_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {"title": "Configured one east-west switch rack per plane", "reference": "examples/designs/vera-rubin-nvl72/README.md", "revision": "1"}
+    },
+    {
+      "id": "vr.vera.v1",
+      "revision": "1",
+      "kind": "cpu_package",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "core_count": {
+          "value": {"literal": 88},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "vr.connectx9.v1",
+      "revision": "1",
+      "kind": "nic_controller",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "vr.bluefield4.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "vr.boot.v1",
+      "revision": "1",
+      "kind": "storage_device",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "vr.ssd.v1",
+      "revision": "1",
+      "kind": "storage_device",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "vr.rubin_die.v1",
+      "revision": "1",
+      "kind": "die",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "facts": {}
+    },
+    {
+      "id": "vr.rubin.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"},
+          "generation": 6
+        }
+      ],
+      "facts": {
+        "capacity": {
+          "value": {"literal": 288000000000},
+          "unit": "bytes"
+        }
+      },
+      "interfaces": {
+        "nv": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nv0", "nv1", "nv2", "nv3", "nv4", "nv5", "nv6", "nv7", "nv8", "nv9", "nv10", "nv11",
+              "nv12", "nv13", "nv14", "nv15", "nv16", "nv17", "nv18", "nv19", "nv20", "nv21", "nv22", "nv23",
+              "nv24", "nv25", "nv26", "nv27", "nv28", "nv29", "nv30", "nv31", "nv32", "nv33", "nv34", "nv35"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {"id": "nv0", "modes": ["nvlink"], "logical_index": 0},
+        {"id": "nv1", "modes": ["nvlink"], "logical_index": 1},
+        {"id": "nv2", "modes": ["nvlink"], "logical_index": 2},
+        {"id": "nv3", "modes": ["nvlink"], "logical_index": 3},
+        {"id": "nv4", "modes": ["nvlink"], "logical_index": 4},
+        {"id": "nv5", "modes": ["nvlink"], "logical_index": 5},
+        {"id": "nv6", "modes": ["nvlink"], "logical_index": 6},
+        {"id": "nv7", "modes": ["nvlink"], "logical_index": 7},
+        {"id": "nv8", "modes": ["nvlink"], "logical_index": 8},
+        {"id": "nv9", "modes": ["nvlink"], "logical_index": 9},
+        {"id": "nv10", "modes": ["nvlink"], "logical_index": 10},
+        {"id": "nv11", "modes": ["nvlink"], "logical_index": 11},
+        {"id": "nv12", "modes": ["nvlink"], "logical_index": 12},
+        {"id": "nv13", "modes": ["nvlink"], "logical_index": 13},
+        {"id": "nv14", "modes": ["nvlink"], "logical_index": 14},
+        {"id": "nv15", "modes": ["nvlink"], "logical_index": 15},
+        {"id": "nv16", "modes": ["nvlink"], "logical_index": 16},
+        {"id": "nv17", "modes": ["nvlink"], "logical_index": 17},
+        {"id": "nv18", "modes": ["nvlink"], "logical_index": 18},
+        {"id": "nv19", "modes": ["nvlink"], "logical_index": 19},
+        {"id": "nv20", "modes": ["nvlink"], "logical_index": 20},
+        {"id": "nv21", "modes": ["nvlink"], "logical_index": 21},
+        {"id": "nv22", "modes": ["nvlink"], "logical_index": 22},
+        {"id": "nv23", "modes": ["nvlink"], "logical_index": 23},
+        {"id": "nv24", "modes": ["nvlink"], "logical_index": 24},
+        {"id": "nv25", "modes": ["nvlink"], "logical_index": 25},
+        {"id": "nv26", "modes": ["nvlink"], "logical_index": 26},
+        {"id": "nv27", "modes": ["nvlink"], "logical_index": 27},
+        {"id": "nv28", "modes": ["nvlink"], "logical_index": 28},
+        {"id": "nv29", "modes": ["nvlink"], "logical_index": 29},
+        {"id": "nv30", "modes": ["nvlink"], "logical_index": 30},
+        {"id": "nv31", "modes": ["nvlink"], "logical_index": 31},
+        {"id": "nv32", "modes": ["nvlink"], "logical_index": 32},
+        {"id": "nv33", "modes": ["nvlink"], "logical_index": 33},
+        {"id": "nv34", "modes": ["nvlink"], "logical_index": 34},
+        {"id": "nv35", "modes": ["nvlink"], "logical_index": 35}
+      ]
+    },
+    {
+      "id": "vr.nvswitch6.v1",
+      "revision": "1",
+      "kind": "network_asic",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"},
+          "generation": 6
+        }
+      ],
+      "forwarding": "all_ports",
+      "interfaces": {
+        "nv": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nv0", "nv1", "nv2", "nv3", "nv4", "nv5", "nv6", "nv7", "nv8", "nv9", "nv10", "nv11",
+              "nv12", "nv13", "nv14", "nv15", "nv16", "nv17", "nv18", "nv19", "nv20", "nv21", "nv22", "nv23",
+              "nv24", "nv25", "nv26", "nv27", "nv28", "nv29", "nv30", "nv31", "nv32", "nv33", "nv34", "nv35",
+              "nv36", "nv37", "nv38", "nv39", "nv40", "nv41", "nv42", "nv43", "nv44", "nv45", "nv46", "nv47",
+              "nv48", "nv49", "nv50", "nv51", "nv52", "nv53", "nv54", "nv55", "nv56", "nv57", "nv58", "nv59",
+              "nv60", "nv61", "nv62", "nv63", "nv64", "nv65", "nv66", "nv67", "nv68", "nv69", "nv70", "nv71"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {"id": "nv0", "modes": ["nvlink"], "logical_index": 0},
+        {"id": "nv1", "modes": ["nvlink"], "logical_index": 1},
+        {"id": "nv2", "modes": ["nvlink"], "logical_index": 2},
+        {"id": "nv3", "modes": ["nvlink"], "logical_index": 3},
+        {"id": "nv4", "modes": ["nvlink"], "logical_index": 4},
+        {"id": "nv5", "modes": ["nvlink"], "logical_index": 5},
+        {"id": "nv6", "modes": ["nvlink"], "logical_index": 6},
+        {"id": "nv7", "modes": ["nvlink"], "logical_index": 7},
+        {"id": "nv8", "modes": ["nvlink"], "logical_index": 8},
+        {"id": "nv9", "modes": ["nvlink"], "logical_index": 9},
+        {"id": "nv10", "modes": ["nvlink"], "logical_index": 10},
+        {"id": "nv11", "modes": ["nvlink"], "logical_index": 11},
+        {"id": "nv12", "modes": ["nvlink"], "logical_index": 12},
+        {"id": "nv13", "modes": ["nvlink"], "logical_index": 13},
+        {"id": "nv14", "modes": ["nvlink"], "logical_index": 14},
+        {"id": "nv15", "modes": ["nvlink"], "logical_index": 15},
+        {"id": "nv16", "modes": ["nvlink"], "logical_index": 16},
+        {"id": "nv17", "modes": ["nvlink"], "logical_index": 17},
+        {"id": "nv18", "modes": ["nvlink"], "logical_index": 18},
+        {"id": "nv19", "modes": ["nvlink"], "logical_index": 19},
+        {"id": "nv20", "modes": ["nvlink"], "logical_index": 20},
+        {"id": "nv21", "modes": ["nvlink"], "logical_index": 21},
+        {"id": "nv22", "modes": ["nvlink"], "logical_index": 22},
+        {"id": "nv23", "modes": ["nvlink"], "logical_index": 23},
+        {"id": "nv24", "modes": ["nvlink"], "logical_index": 24},
+        {"id": "nv25", "modes": ["nvlink"], "logical_index": 25},
+        {"id": "nv26", "modes": ["nvlink"], "logical_index": 26},
+        {"id": "nv27", "modes": ["nvlink"], "logical_index": 27},
+        {"id": "nv28", "modes": ["nvlink"], "logical_index": 28},
+        {"id": "nv29", "modes": ["nvlink"], "logical_index": 29},
+        {"id": "nv30", "modes": ["nvlink"], "logical_index": 30},
+        {"id": "nv31", "modes": ["nvlink"], "logical_index": 31},
+        {"id": "nv32", "modes": ["nvlink"], "logical_index": 32},
+        {"id": "nv33", "modes": ["nvlink"], "logical_index": 33},
+        {"id": "nv34", "modes": ["nvlink"], "logical_index": 34},
+        {"id": "nv35", "modes": ["nvlink"], "logical_index": 35},
+        {"id": "nv36", "modes": ["nvlink"], "logical_index": 36},
+        {"id": "nv37", "modes": ["nvlink"], "logical_index": 37},
+        {"id": "nv38", "modes": ["nvlink"], "logical_index": 38},
+        {"id": "nv39", "modes": ["nvlink"], "logical_index": 39},
+        {"id": "nv40", "modes": ["nvlink"], "logical_index": 40},
+        {"id": "nv41", "modes": ["nvlink"], "logical_index": 41},
+        {"id": "nv42", "modes": ["nvlink"], "logical_index": 42},
+        {"id": "nv43", "modes": ["nvlink"], "logical_index": 43},
+        {"id": "nv44", "modes": ["nvlink"], "logical_index": 44},
+        {"id": "nv45", "modes": ["nvlink"], "logical_index": 45},
+        {"id": "nv46", "modes": ["nvlink"], "logical_index": 46},
+        {"id": "nv47", "modes": ["nvlink"], "logical_index": 47},
+        {"id": "nv48", "modes": ["nvlink"], "logical_index": 48},
+        {"id": "nv49", "modes": ["nvlink"], "logical_index": 49},
+        {"id": "nv50", "modes": ["nvlink"], "logical_index": 50},
+        {"id": "nv51", "modes": ["nvlink"], "logical_index": 51},
+        {"id": "nv52", "modes": ["nvlink"], "logical_index": 52},
+        {"id": "nv53", "modes": ["nvlink"], "logical_index": 53},
+        {"id": "nv54", "modes": ["nvlink"], "logical_index": 54},
+        {"id": "nv55", "modes": ["nvlink"], "logical_index": 55},
+        {"id": "nv56", "modes": ["nvlink"], "logical_index": 56},
+        {"id": "nv57", "modes": ["nvlink"], "logical_index": 57},
+        {"id": "nv58", "modes": ["nvlink"], "logical_index": 58},
+        {"id": "nv59", "modes": ["nvlink"], "logical_index": 59},
+        {"id": "nv60", "modes": ["nvlink"], "logical_index": 60},
+        {"id": "nv61", "modes": ["nvlink"], "logical_index": 61},
+        {"id": "nv62", "modes": ["nvlink"], "logical_index": 62},
+        {"id": "nv63", "modes": ["nvlink"], "logical_index": 63},
+        {"id": "nv64", "modes": ["nvlink"], "logical_index": 64},
+        {"id": "nv65", "modes": ["nvlink"], "logical_index": 65},
+        {"id": "nv66", "modes": ["nvlink"], "logical_index": 66},
+        {"id": "nv67", "modes": ["nvlink"], "logical_index": 67},
+        {"id": "nv68", "modes": ["nvlink"], "logical_index": 68},
+        {"id": "nv69", "modes": ["nvlink"], "logical_index": 69},
+        {"id": "nv70", "modes": ["nvlink"], "logical_index": 70},
+        {"id": "nv71", "modes": ["nvlink"], "logical_index": 71}
+      ]
+    },
+    {
+      "id": "vr.compute_tray.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"},
+          "generation": 6
+        },
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "facts": {
+        "gpu_count": {
+          "value": {"literal": 4},
+          "unit": "count"
+        }
+      },
+      "interfaces": {
+        "nic": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["nic0", "nic1", "nic2", "nic3", "nic4", "nic5", "nic6", "nic7"]},
+          "required": false
+        },
+        "nv": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nv0", "nv1", "nv2", "nv3", "nv4", "nv5", "nv6", "nv7", "nv8", "nv9", "nv10", "nv11",
+              "nv12", "nv13", "nv14", "nv15", "nv16", "nv17", "nv18", "nv19", "nv20", "nv21", "nv22", "nv23",
+              "nv24", "nv25", "nv26", "nv27", "nv28", "nv29", "nv30", "nv31", "nv32", "nv33", "nv34", "nv35",
+              "nv36", "nv37", "nv38", "nv39", "nv40", "nv41", "nv42", "nv43", "nv44", "nv45", "nv46", "nv47",
+              "nv48", "nv49", "nv50", "nv51", "nv52", "nv53", "nv54", "nv55", "nv56", "nv57", "nv58", "nv59",
+              "nv60", "nv61", "nv62", "nv63", "nv64", "nv65", "nv66", "nv67", "nv68", "nv69", "nv70", "nv71",
+              "nv72", "nv73", "nv74", "nv75", "nv76", "nv77", "nv78", "nv79", "nv80", "nv81", "nv82", "nv83",
+              "nv84", "nv85", "nv86", "nv87", "nv88", "nv89", "nv90", "nv91", "nv92", "nv93", "nv94", "nv95",
+              "nv96", "nv97", "nv98", "nv99", "nv100", "nv101", "nv102", "nv103", "nv104", "nv105", "nv106", "nv107",
+              "nv108", "nv109", "nv110", "nv111", "nv112", "nv113", "nv114", "nv115", "nv116", "nv117", "nv118", "nv119",
+              "nv120", "nv121", "nv122", "nv123", "nv124", "nv125", "nv126", "nv127", "nv128", "nv129", "nv130", "nv131",
+              "nv132", "nv133", "nv134", "nv135", "nv136", "nv137", "nv138", "nv139", "nv140", "nv141", "nv142", "nv143"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {"id": "nic0", "modes": ["ethernet"], "connector": "LcDuplex", "logical_index": 0},
+        {"id": "nic1", "modes": ["ethernet"], "connector": "LcDuplex", "logical_index": 1},
+        {"id": "nic2", "modes": ["ethernet"], "connector": "LcDuplex", "logical_index": 2},
+        {"id": "nic3", "modes": ["ethernet"], "connector": "LcDuplex", "logical_index": 3},
+        {"id": "nic4", "modes": ["ethernet"], "connector": "LcDuplex", "logical_index": 4},
+        {"id": "nic5", "modes": ["ethernet"], "connector": "LcDuplex", "logical_index": 5},
+        {"id": "nic6", "modes": ["ethernet"], "connector": "LcDuplex", "logical_index": 6},
+        {"id": "nic7", "modes": ["ethernet"], "connector": "LcDuplex", "logical_index": 7},
+        {"id": "nv0", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 0}, "logical_index": 8},
+        {"id": "nv1", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 1}, "logical_index": 9},
+        {"id": "nv2", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 2}, "logical_index": 10},
+        {"id": "nv3", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 3}, "logical_index": 11},
+        {"id": "nv4", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 4}, "logical_index": 12},
+        {"id": "nv5", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 5}, "logical_index": 13},
+        {"id": "nv6", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 6}, "logical_index": 14},
+        {"id": "nv7", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 7}, "logical_index": 15},
+        {"id": "nv8", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 8}, "logical_index": 16},
+        {"id": "nv9", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 9}, "logical_index": 17},
+        {"id": "nv10", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 10}, "logical_index": 18},
+        {"id": "nv11", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 11}, "logical_index": 19},
+        {"id": "nv12", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 12}, "logical_index": 20},
+        {"id": "nv13", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 13}, "logical_index": 21},
+        {"id": "nv14", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 14}, "logical_index": 22},
+        {"id": "nv15", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 15}, "logical_index": 23},
+        {"id": "nv16", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 16}, "logical_index": 24},
+        {"id": "nv17", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 17}, "logical_index": 25},
+        {"id": "nv18", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 18}, "logical_index": 26},
+        {"id": "nv19", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 19}, "logical_index": 27},
+        {"id": "nv20", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 20}, "logical_index": 28},
+        {"id": "nv21", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 21}, "logical_index": 29},
+        {"id": "nv22", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 22}, "logical_index": 30},
+        {"id": "nv23", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 23}, "logical_index": 31},
+        {"id": "nv24", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 24}, "logical_index": 32},
+        {"id": "nv25", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 25}, "logical_index": 33},
+        {"id": "nv26", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 26}, "logical_index": 34},
+        {"id": "nv27", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 27}, "logical_index": 35},
+        {"id": "nv28", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 28}, "logical_index": 36},
+        {"id": "nv29", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 29}, "logical_index": 37},
+        {"id": "nv30", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 30}, "logical_index": 38},
+        {"id": "nv31", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 31}, "logical_index": 39},
+        {"id": "nv32", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 32}, "logical_index": 40},
+        {"id": "nv33", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 33}, "logical_index": 41},
+        {"id": "nv34", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 34}, "logical_index": 42},
+        {"id": "nv35", "modes": ["nvlink"], "export": {"instance": ["gpus[0]", "chip"], "interface": "nv", "bit": 35}, "logical_index": 43},
+        {"id": "nv36", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 0}, "logical_index": 44},
+        {"id": "nv37", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 1}, "logical_index": 45},
+        {"id": "nv38", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 2}, "logical_index": 46},
+        {"id": "nv39", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 3}, "logical_index": 47},
+        {"id": "nv40", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 4}, "logical_index": 48},
+        {"id": "nv41", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 5}, "logical_index": 49},
+        {"id": "nv42", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 6}, "logical_index": 50},
+        {"id": "nv43", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 7}, "logical_index": 51},
+        {"id": "nv44", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 8}, "logical_index": 52},
+        {"id": "nv45", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 9}, "logical_index": 53},
+        {"id": "nv46", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 10}, "logical_index": 54},
+        {"id": "nv47", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 11}, "logical_index": 55},
+        {"id": "nv48", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 12}, "logical_index": 56},
+        {"id": "nv49", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 13}, "logical_index": 57},
+        {"id": "nv50", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 14}, "logical_index": 58},
+        {"id": "nv51", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 15}, "logical_index": 59},
+        {"id": "nv52", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 16}, "logical_index": 60},
+        {"id": "nv53", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 17}, "logical_index": 61},
+        {"id": "nv54", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 18}, "logical_index": 62},
+        {"id": "nv55", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 19}, "logical_index": 63},
+        {"id": "nv56", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 20}, "logical_index": 64},
+        {"id": "nv57", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 21}, "logical_index": 65},
+        {"id": "nv58", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 22}, "logical_index": 66},
+        {"id": "nv59", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 23}, "logical_index": 67},
+        {"id": "nv60", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 24}, "logical_index": 68},
+        {"id": "nv61", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 25}, "logical_index": 69},
+        {"id": "nv62", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 26}, "logical_index": 70},
+        {"id": "nv63", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 27}, "logical_index": 71},
+        {"id": "nv64", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 28}, "logical_index": 72},
+        {"id": "nv65", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 29}, "logical_index": 73},
+        {"id": "nv66", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 30}, "logical_index": 74},
+        {"id": "nv67", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 31}, "logical_index": 75},
+        {"id": "nv68", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 32}, "logical_index": 76},
+        {"id": "nv69", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 33}, "logical_index": 77},
+        {"id": "nv70", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 34}, "logical_index": 78},
+        {"id": "nv71", "modes": ["nvlink"], "export": {"instance": ["gpus[1]", "chip"], "interface": "nv", "bit": 35}, "logical_index": 79},
+        {"id": "nv72", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 0}, "logical_index": 80},
+        {"id": "nv73", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 1}, "logical_index": 81},
+        {"id": "nv74", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 2}, "logical_index": 82},
+        {"id": "nv75", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 3}, "logical_index": 83},
+        {"id": "nv76", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 4}, "logical_index": 84},
+        {"id": "nv77", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 5}, "logical_index": 85},
+        {"id": "nv78", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 6}, "logical_index": 86},
+        {"id": "nv79", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 7}, "logical_index": 87},
+        {"id": "nv80", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 8}, "logical_index": 88},
+        {"id": "nv81", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 9}, "logical_index": 89},
+        {"id": "nv82", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 10}, "logical_index": 90},
+        {"id": "nv83", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 11}, "logical_index": 91},
+        {"id": "nv84", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 12}, "logical_index": 92},
+        {"id": "nv85", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 13}, "logical_index": 93},
+        {"id": "nv86", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 14}, "logical_index": 94},
+        {"id": "nv87", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 15}, "logical_index": 95},
+        {"id": "nv88", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 16}, "logical_index": 96},
+        {"id": "nv89", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 17}, "logical_index": 97},
+        {"id": "nv90", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 18}, "logical_index": 98},
+        {"id": "nv91", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 19}, "logical_index": 99},
+        {"id": "nv92", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 20}, "logical_index": 100},
+        {"id": "nv93", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 21}, "logical_index": 101},
+        {"id": "nv94", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 22}, "logical_index": 102},
+        {"id": "nv95", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 23}, "logical_index": 103},
+        {"id": "nv96", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 24}, "logical_index": 104},
+        {"id": "nv97", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 25}, "logical_index": 105},
+        {"id": "nv98", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 26}, "logical_index": 106},
+        {"id": "nv99", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 27}, "logical_index": 107},
+        {"id": "nv100", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 28}, "logical_index": 108},
+        {"id": "nv101", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 29}, "logical_index": 109},
+        {"id": "nv102", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 30}, "logical_index": 110},
+        {"id": "nv103", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 31}, "logical_index": 111},
+        {"id": "nv104", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 32}, "logical_index": 112},
+        {"id": "nv105", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 33}, "logical_index": 113},
+        {"id": "nv106", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 34}, "logical_index": 114},
+        {"id": "nv107", "modes": ["nvlink"], "export": {"instance": ["gpus[2]", "chip"], "interface": "nv", "bit": 35}, "logical_index": 115},
+        {"id": "nv108", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 0}, "logical_index": 116},
+        {"id": "nv109", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 1}, "logical_index": 117},
+        {"id": "nv110", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 2}, "logical_index": 118},
+        {"id": "nv111", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 3}, "logical_index": 119},
+        {"id": "nv112", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 4}, "logical_index": 120},
+        {"id": "nv113", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 5}, "logical_index": 121},
+        {"id": "nv114", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 6}, "logical_index": 122},
+        {"id": "nv115", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 7}, "logical_index": 123},
+        {"id": "nv116", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 8}, "logical_index": 124},
+        {"id": "nv117", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 9}, "logical_index": 125},
+        {"id": "nv118", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 10}, "logical_index": 126},
+        {"id": "nv119", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 11}, "logical_index": 127},
+        {"id": "nv120", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 12}, "logical_index": 128},
+        {"id": "nv121", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 13}, "logical_index": 129},
+        {"id": "nv122", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 14}, "logical_index": 130},
+        {"id": "nv123", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 15}, "logical_index": 131},
+        {"id": "nv124", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 16}, "logical_index": 132},
+        {"id": "nv125", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 17}, "logical_index": 133},
+        {"id": "nv126", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 18}, "logical_index": 134},
+        {"id": "nv127", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 19}, "logical_index": 135},
+        {"id": "nv128", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 20}, "logical_index": 136},
+        {"id": "nv129", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 21}, "logical_index": 137},
+        {"id": "nv130", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 22}, "logical_index": 138},
+        {"id": "nv131", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 23}, "logical_index": 139},
+        {"id": "nv132", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 24}, "logical_index": 140},
+        {"id": "nv133", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 25}, "logical_index": 141},
+        {"id": "nv134", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 26}, "logical_index": 142},
+        {"id": "nv135", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 27}, "logical_index": 143},
+        {"id": "nv136", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 28}, "logical_index": 144},
+        {"id": "nv137", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 29}, "logical_index": 145},
+        {"id": "nv138", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 30}, "logical_index": 146},
+        {"id": "nv139", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 31}, "logical_index": 147},
+        {"id": "nv140", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 32}, "logical_index": 148},
+        {"id": "nv141", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 33}, "logical_index": 149},
+        {"id": "nv142", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 34}, "logical_index": 150},
+        {"id": "nv143", "modes": ["nvlink"], "export": {"instance": ["gpus[3]", "chip"], "interface": "nv", "bit": 35}, "logical_index": 151}
+      ],
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "OSFP",
+          "capacity_bps": 1600000000000,
+          "slices": [
+            {"terminal": "nic0", "capacity_bps": 800000000000},
+            {"terminal": "nic2", "capacity_bps": 800000000000}
+          ],
+          "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."
+        },
+        {
+          "id": "cage1",
+          "form_factor": "OSFP",
+          "capacity_bps": 1600000000000,
+          "slices": [
+            {"terminal": "nic4", "capacity_bps": 800000000000},
+            {"terminal": "nic6", "capacity_bps": 800000000000}
+          ],
+          "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."
+        },
+        {
+          "id": "cage2",
+          "form_factor": "OSFP",
+          "capacity_bps": 1600000000000,
+          "slices": [
+            {"terminal": "nic1", "capacity_bps": 800000000000},
+            {"terminal": "nic3", "capacity_bps": 800000000000}
+          ],
+          "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."
+        },
+        {
+          "id": "cage3",
+          "form_factor": "OSFP",
+          "capacity_bps": 1600000000000,
+          "slices": [
+            {"terminal": "nic5", "capacity_bps": 800000000000},
+            {"terminal": "nic7", "capacity_bps": 800000000000}
+          ],
+          "lane_mapping_unknown": "Logical port pairing only. Electrical lanes and mechanical pinout unknown."
+        }
+      ],
+      "transceivers": [
+        {"id": "xcvr0", "partition": "cage0", "port_index": 0, "port_label": "1", "catalog_ref": "configured_dual_800g"},
+        {"id": "xcvr1", "partition": "cage1", "port_index": 1, "port_label": "2", "catalog_ref": "configured_dual_800g"},
+        {"id": "xcvr2", "partition": "cage2", "port_index": 2, "port_label": "3", "catalog_ref": "configured_dual_800g"},
+        {"id": "xcvr3", "partition": "cage3", "port_index": 3, "port_label": "4", "catalog_ref": "configured_dual_800g"}
+      ]
+    },
+    {
+      "id": "vr.nv_tray.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"},
+          "generation": 6
+        }
+      ],
+      "switch_tier": "nvlink",
+      "interfaces": {
+        "nv": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nv0", "nv1", "nv2", "nv3", "nv4", "nv5", "nv6", "nv7", "nv8", "nv9", "nv10", "nv11",
+              "nv12", "nv13", "nv14", "nv15", "nv16", "nv17", "nv18", "nv19", "nv20", "nv21", "nv22", "nv23",
+              "nv24", "nv25", "nv26", "nv27", "nv28", "nv29", "nv30", "nv31", "nv32", "nv33", "nv34", "nv35",
+              "nv36", "nv37", "nv38", "nv39", "nv40", "nv41", "nv42", "nv43", "nv44", "nv45", "nv46", "nv47",
+              "nv48", "nv49", "nv50", "nv51", "nv52", "nv53", "nv54", "nv55", "nv56", "nv57", "nv58", "nv59",
+              "nv60", "nv61", "nv62", "nv63", "nv64", "nv65", "nv66", "nv67", "nv68", "nv69", "nv70", "nv71",
+              "nv72", "nv73", "nv74", "nv75", "nv76", "nv77", "nv78", "nv79", "nv80", "nv81", "nv82", "nv83",
+              "nv84", "nv85", "nv86", "nv87", "nv88", "nv89", "nv90", "nv91", "nv92", "nv93", "nv94", "nv95",
+              "nv96", "nv97", "nv98", "nv99", "nv100", "nv101", "nv102", "nv103", "nv104", "nv105", "nv106", "nv107",
+              "nv108", "nv109", "nv110", "nv111", "nv112", "nv113", "nv114", "nv115", "nv116", "nv117", "nv118", "nv119",
+              "nv120", "nv121", "nv122", "nv123", "nv124", "nv125", "nv126", "nv127", "nv128", "nv129", "nv130", "nv131",
+              "nv132", "nv133", "nv134", "nv135", "nv136", "nv137", "nv138", "nv139", "nv140", "nv141", "nv142", "nv143",
+              "nv144", "nv145", "nv146", "nv147", "nv148", "nv149", "nv150", "nv151", "nv152", "nv153", "nv154", "nv155",
+              "nv156", "nv157", "nv158", "nv159", "nv160", "nv161", "nv162", "nv163", "nv164", "nv165", "nv166", "nv167",
+              "nv168", "nv169", "nv170", "nv171", "nv172", "nv173", "nv174", "nv175", "nv176", "nv177", "nv178", "nv179",
+              "nv180", "nv181", "nv182", "nv183", "nv184", "nv185", "nv186", "nv187", "nv188", "nv189", "nv190", "nv191",
+              "nv192", "nv193", "nv194", "nv195", "nv196", "nv197", "nv198", "nv199", "nv200", "nv201", "nv202", "nv203",
+              "nv204", "nv205", "nv206", "nv207", "nv208", "nv209", "nv210", "nv211", "nv212", "nv213", "nv214", "nv215",
+              "nv216", "nv217", "nv218", "nv219", "nv220", "nv221", "nv222", "nv223", "nv224", "nv225", "nv226", "nv227",
+              "nv228", "nv229", "nv230", "nv231", "nv232", "nv233", "nv234", "nv235", "nv236", "nv237", "nv238", "nv239",
+              "nv240", "nv241", "nv242", "nv243", "nv244", "nv245", "nv246", "nv247", "nv248", "nv249", "nv250", "nv251",
+              "nv252", "nv253", "nv254", "nv255", "nv256", "nv257", "nv258", "nv259", "nv260", "nv261", "nv262", "nv263",
+              "nv264", "nv265", "nv266", "nv267", "nv268", "nv269", "nv270", "nv271", "nv272", "nv273", "nv274", "nv275",
+              "nv276", "nv277", "nv278", "nv279", "nv280", "nv281", "nv282", "nv283", "nv284", "nv285", "nv286", "nv287"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {"id": "nv0", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 0}, "logical_index": 0},
+        {"id": "nv1", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 1}, "logical_index": 1},
+        {"id": "nv2", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 2}, "logical_index": 2},
+        {"id": "nv3", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 3}, "logical_index": 3},
+        {"id": "nv4", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 4}, "logical_index": 4},
+        {"id": "nv5", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 5}, "logical_index": 5},
+        {"id": "nv6", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 6}, "logical_index": 6},
+        {"id": "nv7", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 7}, "logical_index": 7},
+        {"id": "nv8", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 8}, "logical_index": 8},
+        {"id": "nv9", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 9}, "logical_index": 9},
+        {"id": "nv10", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 10}, "logical_index": 10},
+        {"id": "nv11", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 11}, "logical_index": 11},
+        {"id": "nv12", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 12}, "logical_index": 12},
+        {"id": "nv13", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 13}, "logical_index": 13},
+        {"id": "nv14", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 14}, "logical_index": 14},
+        {"id": "nv15", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 15}, "logical_index": 15},
+        {"id": "nv16", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 16}, "logical_index": 16},
+        {"id": "nv17", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 17}, "logical_index": 17},
+        {"id": "nv18", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 18}, "logical_index": 18},
+        {"id": "nv19", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 19}, "logical_index": 19},
+        {"id": "nv20", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 20}, "logical_index": 20},
+        {"id": "nv21", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 21}, "logical_index": 21},
+        {"id": "nv22", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 22}, "logical_index": 22},
+        {"id": "nv23", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 23}, "logical_index": 23},
+        {"id": "nv24", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 24}, "logical_index": 24},
+        {"id": "nv25", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 25}, "logical_index": 25},
+        {"id": "nv26", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 26}, "logical_index": 26},
+        {"id": "nv27", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 27}, "logical_index": 27},
+        {"id": "nv28", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 28}, "logical_index": 28},
+        {"id": "nv29", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 29}, "logical_index": 29},
+        {"id": "nv30", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 30}, "logical_index": 30},
+        {"id": "nv31", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 31}, "logical_index": 31},
+        {"id": "nv32", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 32}, "logical_index": 32},
+        {"id": "nv33", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 33}, "logical_index": 33},
+        {"id": "nv34", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 34}, "logical_index": 34},
+        {"id": "nv35", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 35}, "logical_index": 35},
+        {"id": "nv36", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 36}, "logical_index": 36},
+        {"id": "nv37", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 37}, "logical_index": 37},
+        {"id": "nv38", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 38}, "logical_index": 38},
+        {"id": "nv39", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 39}, "logical_index": 39},
+        {"id": "nv40", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 40}, "logical_index": 40},
+        {"id": "nv41", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 41}, "logical_index": 41},
+        {"id": "nv42", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 42}, "logical_index": 42},
+        {"id": "nv43", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 43}, "logical_index": 43},
+        {"id": "nv44", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 44}, "logical_index": 44},
+        {"id": "nv45", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 45}, "logical_index": 45},
+        {"id": "nv46", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 46}, "logical_index": 46},
+        {"id": "nv47", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 47}, "logical_index": 47},
+        {"id": "nv48", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 48}, "logical_index": 48},
+        {"id": "nv49", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 49}, "logical_index": 49},
+        {"id": "nv50", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 50}, "logical_index": 50},
+        {"id": "nv51", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 51}, "logical_index": 51},
+        {"id": "nv52", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 52}, "logical_index": 52},
+        {"id": "nv53", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 53}, "logical_index": 53},
+        {"id": "nv54", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 54}, "logical_index": 54},
+        {"id": "nv55", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 55}, "logical_index": 55},
+        {"id": "nv56", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 56}, "logical_index": 56},
+        {"id": "nv57", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 57}, "logical_index": 57},
+        {"id": "nv58", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 58}, "logical_index": 58},
+        {"id": "nv59", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 59}, "logical_index": 59},
+        {"id": "nv60", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 60}, "logical_index": 60},
+        {"id": "nv61", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 61}, "logical_index": 61},
+        {"id": "nv62", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 62}, "logical_index": 62},
+        {"id": "nv63", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 63}, "logical_index": 63},
+        {"id": "nv64", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 64}, "logical_index": 64},
+        {"id": "nv65", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 65}, "logical_index": 65},
+        {"id": "nv66", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 66}, "logical_index": 66},
+        {"id": "nv67", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 67}, "logical_index": 67},
+        {"id": "nv68", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 68}, "logical_index": 68},
+        {"id": "nv69", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 69}, "logical_index": 69},
+        {"id": "nv70", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 70}, "logical_index": 70},
+        {"id": "nv71", "modes": ["nvlink"], "export": {"instance": ["asics[0]", "chip"], "interface": "nv", "bit": 71}, "logical_index": 71},
+        {"id": "nv72", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 0}, "logical_index": 72},
+        {"id": "nv73", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 1}, "logical_index": 73},
+        {"id": "nv74", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 2}, "logical_index": 74},
+        {"id": "nv75", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 3}, "logical_index": 75},
+        {"id": "nv76", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 4}, "logical_index": 76},
+        {"id": "nv77", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 5}, "logical_index": 77},
+        {"id": "nv78", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 6}, "logical_index": 78},
+        {"id": "nv79", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 7}, "logical_index": 79},
+        {"id": "nv80", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 8}, "logical_index": 80},
+        {"id": "nv81", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 9}, "logical_index": 81},
+        {"id": "nv82", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 10}, "logical_index": 82},
+        {"id": "nv83", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 11}, "logical_index": 83},
+        {"id": "nv84", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 12}, "logical_index": 84},
+        {"id": "nv85", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 13}, "logical_index": 85},
+        {"id": "nv86", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 14}, "logical_index": 86},
+        {"id": "nv87", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 15}, "logical_index": 87},
+        {"id": "nv88", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 16}, "logical_index": 88},
+        {"id": "nv89", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 17}, "logical_index": 89},
+        {"id": "nv90", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 18}, "logical_index": 90},
+        {"id": "nv91", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 19}, "logical_index": 91},
+        {"id": "nv92", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 20}, "logical_index": 92},
+        {"id": "nv93", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 21}, "logical_index": 93},
+        {"id": "nv94", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 22}, "logical_index": 94},
+        {"id": "nv95", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 23}, "logical_index": 95},
+        {"id": "nv96", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 24}, "logical_index": 96},
+        {"id": "nv97", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 25}, "logical_index": 97},
+        {"id": "nv98", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 26}, "logical_index": 98},
+        {"id": "nv99", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 27}, "logical_index": 99},
+        {"id": "nv100", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 28}, "logical_index": 100},
+        {"id": "nv101", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 29}, "logical_index": 101},
+        {"id": "nv102", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 30}, "logical_index": 102},
+        {"id": "nv103", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 31}, "logical_index": 103},
+        {"id": "nv104", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 32}, "logical_index": 104},
+        {"id": "nv105", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 33}, "logical_index": 105},
+        {"id": "nv106", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 34}, "logical_index": 106},
+        {"id": "nv107", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 35}, "logical_index": 107},
+        {"id": "nv108", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 36}, "logical_index": 108},
+        {"id": "nv109", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 37}, "logical_index": 109},
+        {"id": "nv110", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 38}, "logical_index": 110},
+        {"id": "nv111", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 39}, "logical_index": 111},
+        {"id": "nv112", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 40}, "logical_index": 112},
+        {"id": "nv113", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 41}, "logical_index": 113},
+        {"id": "nv114", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 42}, "logical_index": 114},
+        {"id": "nv115", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 43}, "logical_index": 115},
+        {"id": "nv116", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 44}, "logical_index": 116},
+        {"id": "nv117", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 45}, "logical_index": 117},
+        {"id": "nv118", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 46}, "logical_index": 118},
+        {"id": "nv119", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 47}, "logical_index": 119},
+        {"id": "nv120", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 48}, "logical_index": 120},
+        {"id": "nv121", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 49}, "logical_index": 121},
+        {"id": "nv122", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 50}, "logical_index": 122},
+        {"id": "nv123", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 51}, "logical_index": 123},
+        {"id": "nv124", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 52}, "logical_index": 124},
+        {"id": "nv125", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 53}, "logical_index": 125},
+        {"id": "nv126", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 54}, "logical_index": 126},
+        {"id": "nv127", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 55}, "logical_index": 127},
+        {"id": "nv128", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 56}, "logical_index": 128},
+        {"id": "nv129", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 57}, "logical_index": 129},
+        {"id": "nv130", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 58}, "logical_index": 130},
+        {"id": "nv131", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 59}, "logical_index": 131},
+        {"id": "nv132", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 60}, "logical_index": 132},
+        {"id": "nv133", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 61}, "logical_index": 133},
+        {"id": "nv134", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 62}, "logical_index": 134},
+        {"id": "nv135", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 63}, "logical_index": 135},
+        {"id": "nv136", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 64}, "logical_index": 136},
+        {"id": "nv137", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 65}, "logical_index": 137},
+        {"id": "nv138", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 66}, "logical_index": 138},
+        {"id": "nv139", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 67}, "logical_index": 139},
+        {"id": "nv140", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 68}, "logical_index": 140},
+        {"id": "nv141", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 69}, "logical_index": 141},
+        {"id": "nv142", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 70}, "logical_index": 142},
+        {"id": "nv143", "modes": ["nvlink"], "export": {"instance": ["asics[1]", "chip"], "interface": "nv", "bit": 71}, "logical_index": 143},
+        {"id": "nv144", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 0}, "logical_index": 144},
+        {"id": "nv145", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 1}, "logical_index": 145},
+        {"id": "nv146", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 2}, "logical_index": 146},
+        {"id": "nv147", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 3}, "logical_index": 147},
+        {"id": "nv148", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 4}, "logical_index": 148},
+        {"id": "nv149", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 5}, "logical_index": 149},
+        {"id": "nv150", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 6}, "logical_index": 150},
+        {"id": "nv151", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 7}, "logical_index": 151},
+        {"id": "nv152", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 8}, "logical_index": 152},
+        {"id": "nv153", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 9}, "logical_index": 153},
+        {"id": "nv154", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 10}, "logical_index": 154},
+        {"id": "nv155", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 11}, "logical_index": 155},
+        {"id": "nv156", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 12}, "logical_index": 156},
+        {"id": "nv157", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 13}, "logical_index": 157},
+        {"id": "nv158", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 14}, "logical_index": 158},
+        {"id": "nv159", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 15}, "logical_index": 159},
+        {"id": "nv160", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 16}, "logical_index": 160},
+        {"id": "nv161", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 17}, "logical_index": 161},
+        {"id": "nv162", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 18}, "logical_index": 162},
+        {"id": "nv163", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 19}, "logical_index": 163},
+        {"id": "nv164", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 20}, "logical_index": 164},
+        {"id": "nv165", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 21}, "logical_index": 165},
+        {"id": "nv166", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 22}, "logical_index": 166},
+        {"id": "nv167", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 23}, "logical_index": 167},
+        {"id": "nv168", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 24}, "logical_index": 168},
+        {"id": "nv169", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 25}, "logical_index": 169},
+        {"id": "nv170", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 26}, "logical_index": 170},
+        {"id": "nv171", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 27}, "logical_index": 171},
+        {"id": "nv172", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 28}, "logical_index": 172},
+        {"id": "nv173", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 29}, "logical_index": 173},
+        {"id": "nv174", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 30}, "logical_index": 174},
+        {"id": "nv175", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 31}, "logical_index": 175},
+        {"id": "nv176", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 32}, "logical_index": 176},
+        {"id": "nv177", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 33}, "logical_index": 177},
+        {"id": "nv178", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 34}, "logical_index": 178},
+        {"id": "nv179", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 35}, "logical_index": 179},
+        {"id": "nv180", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 36}, "logical_index": 180},
+        {"id": "nv181", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 37}, "logical_index": 181},
+        {"id": "nv182", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 38}, "logical_index": 182},
+        {"id": "nv183", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 39}, "logical_index": 183},
+        {"id": "nv184", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 40}, "logical_index": 184},
+        {"id": "nv185", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 41}, "logical_index": 185},
+        {"id": "nv186", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 42}, "logical_index": 186},
+        {"id": "nv187", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 43}, "logical_index": 187},
+        {"id": "nv188", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 44}, "logical_index": 188},
+        {"id": "nv189", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 45}, "logical_index": 189},
+        {"id": "nv190", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 46}, "logical_index": 190},
+        {"id": "nv191", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 47}, "logical_index": 191},
+        {"id": "nv192", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 48}, "logical_index": 192},
+        {"id": "nv193", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 49}, "logical_index": 193},
+        {"id": "nv194", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 50}, "logical_index": 194},
+        {"id": "nv195", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 51}, "logical_index": 195},
+        {"id": "nv196", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 52}, "logical_index": 196},
+        {"id": "nv197", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 53}, "logical_index": 197},
+        {"id": "nv198", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 54}, "logical_index": 198},
+        {"id": "nv199", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 55}, "logical_index": 199},
+        {"id": "nv200", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 56}, "logical_index": 200},
+        {"id": "nv201", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 57}, "logical_index": 201},
+        {"id": "nv202", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 58}, "logical_index": 202},
+        {"id": "nv203", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 59}, "logical_index": 203},
+        {"id": "nv204", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 60}, "logical_index": 204},
+        {"id": "nv205", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 61}, "logical_index": 205},
+        {"id": "nv206", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 62}, "logical_index": 206},
+        {"id": "nv207", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 63}, "logical_index": 207},
+        {"id": "nv208", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 64}, "logical_index": 208},
+        {"id": "nv209", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 65}, "logical_index": 209},
+        {"id": "nv210", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 66}, "logical_index": 210},
+        {"id": "nv211", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 67}, "logical_index": 211},
+        {"id": "nv212", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 68}, "logical_index": 212},
+        {"id": "nv213", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 69}, "logical_index": 213},
+        {"id": "nv214", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 70}, "logical_index": 214},
+        {"id": "nv215", "modes": ["nvlink"], "export": {"instance": ["asics[2]", "chip"], "interface": "nv", "bit": 71}, "logical_index": 215},
+        {"id": "nv216", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 0}, "logical_index": 216},
+        {"id": "nv217", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 1}, "logical_index": 217},
+        {"id": "nv218", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 2}, "logical_index": 218},
+        {"id": "nv219", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 3}, "logical_index": 219},
+        {"id": "nv220", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 4}, "logical_index": 220},
+        {"id": "nv221", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 5}, "logical_index": 221},
+        {"id": "nv222", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 6}, "logical_index": 222},
+        {"id": "nv223", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 7}, "logical_index": 223},
+        {"id": "nv224", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 8}, "logical_index": 224},
+        {"id": "nv225", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 9}, "logical_index": 225},
+        {"id": "nv226", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 10}, "logical_index": 226},
+        {"id": "nv227", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 11}, "logical_index": 227},
+        {"id": "nv228", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 12}, "logical_index": 228},
+        {"id": "nv229", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 13}, "logical_index": 229},
+        {"id": "nv230", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 14}, "logical_index": 230},
+        {"id": "nv231", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 15}, "logical_index": 231},
+        {"id": "nv232", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 16}, "logical_index": 232},
+        {"id": "nv233", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 17}, "logical_index": 233},
+        {"id": "nv234", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 18}, "logical_index": 234},
+        {"id": "nv235", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 19}, "logical_index": 235},
+        {"id": "nv236", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 20}, "logical_index": 236},
+        {"id": "nv237", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 21}, "logical_index": 237},
+        {"id": "nv238", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 22}, "logical_index": 238},
+        {"id": "nv239", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 23}, "logical_index": 239},
+        {"id": "nv240", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 24}, "logical_index": 240},
+        {"id": "nv241", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 25}, "logical_index": 241},
+        {"id": "nv242", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 26}, "logical_index": 242},
+        {"id": "nv243", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 27}, "logical_index": 243},
+        {"id": "nv244", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 28}, "logical_index": 244},
+        {"id": "nv245", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 29}, "logical_index": 245},
+        {"id": "nv246", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 30}, "logical_index": 246},
+        {"id": "nv247", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 31}, "logical_index": 247},
+        {"id": "nv248", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 32}, "logical_index": 248},
+        {"id": "nv249", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 33}, "logical_index": 249},
+        {"id": "nv250", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 34}, "logical_index": 250},
+        {"id": "nv251", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 35}, "logical_index": 251},
+        {"id": "nv252", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 36}, "logical_index": 252},
+        {"id": "nv253", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 37}, "logical_index": 253},
+        {"id": "nv254", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 38}, "logical_index": 254},
+        {"id": "nv255", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 39}, "logical_index": 255},
+        {"id": "nv256", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 40}, "logical_index": 256},
+        {"id": "nv257", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 41}, "logical_index": 257},
+        {"id": "nv258", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 42}, "logical_index": 258},
+        {"id": "nv259", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 43}, "logical_index": 259},
+        {"id": "nv260", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 44}, "logical_index": 260},
+        {"id": "nv261", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 45}, "logical_index": 261},
+        {"id": "nv262", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 46}, "logical_index": 262},
+        {"id": "nv263", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 47}, "logical_index": 263},
+        {"id": "nv264", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 48}, "logical_index": 264},
+        {"id": "nv265", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 49}, "logical_index": 265},
+        {"id": "nv266", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 50}, "logical_index": 266},
+        {"id": "nv267", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 51}, "logical_index": 267},
+        {"id": "nv268", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 52}, "logical_index": 268},
+        {"id": "nv269", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 53}, "logical_index": 269},
+        {"id": "nv270", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 54}, "logical_index": 270},
+        {"id": "nv271", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 55}, "logical_index": 271},
+        {"id": "nv272", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 56}, "logical_index": 272},
+        {"id": "nv273", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 57}, "logical_index": 273},
+        {"id": "nv274", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 58}, "logical_index": 274},
+        {"id": "nv275", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 59}, "logical_index": 275},
+        {"id": "nv276", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 60}, "logical_index": 276},
+        {"id": "nv277", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 61}, "logical_index": 277},
+        {"id": "nv278", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 62}, "logical_index": 278},
+        {"id": "nv279", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 63}, "logical_index": 279},
+        {"id": "nv280", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 64}, "logical_index": 280},
+        {"id": "nv281", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 65}, "logical_index": 281},
+        {"id": "nv282", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 66}, "logical_index": 282},
+        {"id": "nv283", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 67}, "logical_index": 283},
+        {"id": "nv284", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 68}, "logical_index": 284},
+        {"id": "nv285", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 69}, "logical_index": 285},
+        {"id": "nv286", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 70}, "logical_index": 286},
+        {"id": "nv287", "modes": ["nvlink"], "export": {"instance": ["asics[3]", "chip"], "interface": "nv", "bit": 71}, "logical_index": 287}
+      ]
+    },
+    {
+      "id": "vr.incidence.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, System Hardware, Figures 1–4. Logical ordering configured.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "internal_link": {"scope": "rack", "protocol": "nvlink", "mode": "nvlink", "topology": "point_to_point", "bidirectional": true},
+      "modes": [
+        {
+          "id": "nvlink",
+          "protocol": "nvlink",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"},
+          "generation": 6
+        }
+      ],
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["a"]},
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["b"]},
+          "required": false
+        }
+      },
+      "terminals": [
+        {"id": "a", "modes": ["nvlink"], "logical_index": 0},
+        {"id": "b", "modes": ["nvlink"], "logical_index": 1}
+      ]
+    },
+    {
+      "id": "vr.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, Table 5 and Figure 16. Configured logical indices and optical faces.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/network-logical-architecture",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "switch_tier": "leaf",
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "template",
+            "template": "p"
+          },
+          "required": false
+        },
+        "spare": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "template",
+            "template": "spare"
+          },
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "p",
+          "ports": {
+            "parameter": "CAGES"
+          },
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "faces": {
+            "per_port": 2,
+            "lanes": 1
+          },
+          "cage": {
+            "id": "cage",
+            "form_factor": "OSFP",
+            "capacity_bps": 1600000000000,
+            "slice_capacity_bps": 800000000000,
+            "lane_mapping_unknown": "One atomic 800 Gb/s circuit per face. Electrical lane mapping unknown.",
+            "transceiver": {
+              "id": "xcvr",
+              "catalog_ref": "configured_dual_800g"
+            }
+          }
+        },
+        {
+          "id": "spare",
+          "ports": {
+            "parameter": "SPARE"
+          },
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 800000000000
+          },
+          "lanes": {
+            "unknown": "No electrical lane mapping assumed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vr.spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, Table 5 and Figure 16. Configured logical indices and optical faces.",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/network-logical-architecture",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "switch_tier": "spine",
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "template",
+            "template": "p"
+          },
+          "required": false
+        },
+        "spare": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "template",
+            "template": "spare"
+          },
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "p",
+          "ports": {
+            "parameter": "CAGES"
+          },
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex",
+          "faces": {
+            "per_port": 2,
+            "lanes": 1
+          },
+          "cage": {
+            "id": "cage",
+            "form_factor": "OSFP",
+            "capacity_bps": 1600000000000,
+            "slice_capacity_bps": 800000000000,
+            "lane_mapping_unknown": "One atomic 800 Gb/s circuit per face. Electrical lane mapping unknown.",
+            "transceiver": {
+              "id": "xcvr",
+              "catalog_ref": "configured_dual_800g"
+            }
+          }
+        },
+        {
+          "id": "spare",
+          "ports": {
+            "parameter": "SPARE"
+          },
+          "modes": [
+            "ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 800000000000
+          },
+          "lanes": {
+            "unknown": "No electrical lane mapping assumed"
+          }
+        }
+      ]
+    },
+    {
+      "id": "vr.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {"title": "Configured 800G logical optical connections, geometry and stock", "reference": "examples/designs/vera-rubin-nvl72/README.md", "revision": "1"},
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["a"]},
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["b"]},
+          "required": true
+        }
+      },
+      "terminals": [
+        {"id": "a", "modes": ["ethernet"], "connector": "LcDuplex"},
+        {"id": "b", "modes": ["ethernet"], "connector": "LcDuplex"}
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "cable": {
+        "fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {"literal": 2}
+      },
+      "facts": {
+        "length": {
+          "value": {"parameter": "LENGTH_MM"},
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "vr.lpddr5x.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "NVIDIA Vera Rubin NVL72 AI Factory, Table 2, aggregate host memory per rack, decimal TB",
+        "reference": "https://docs.nvidia.com/reference-architectures/vera-rubin-nvl72-ai-factory/system-hardware",
+        "revision": "Online RA, no revision displayed (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {
+            "literal": 54000000000000
+          },
+          "unit": "bytes"
+        }
+      }
+    }
+  ]
+}

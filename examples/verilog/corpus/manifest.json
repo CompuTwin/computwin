@@ -1,0 +1,695 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "examples": [
+    {
+      "source": "examples/c-layout/machine.structure.yaml",
+      "source_sha256": "23bc5a96866317a6af78f17994d1af6c6ee7df602b1d7538dbc6380ea3730243",
+      "directory": "c-layout/machine.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/case_studies/machines/datacenter.yaml",
+      "source_sha256": "7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b",
+      "directory": "case_studies/machines/datacenter",
+      "status": "translated"
+    },
+    {
+      "source": "examples/case_studies/machines/numa.yaml",
+      "source_sha256": "c5df685203a9bc9cb82e2e30380d3e4389030857d58f9caaa2fc3eec01effd9a",
+      "directory": "case_studies/machines/numa",
+      "status": "translated"
+    },
+    {
+      "source": "examples/case_studies/machines/nvl72.yaml",
+      "source_sha256": "c2b70a201a93d1aed30f82c600a21f4e0548031da34506d182e70fc300b3b552",
+      "directory": "case_studies/machines/nvl72",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customer-evals/costed_bom_procurement/procurement_fabric.intent.yaml",
+      "source_sha256": "1f96353f6d6340b9466232db8943a010701c100204916c9f7cc52d625f47145a",
+      "directory": "customer-evals/costed_bom_procurement/procurement_fabric.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customer-evals/failure_walkthrough/redundant_fabric.intent.yaml",
+      "source_sha256": "8f4badc9c56007bdd2550db0dc6bdb13ea5b1460213e9cc9731f5f0d2cce77d8",
+      "directory": "customer-evals/failure_walkthrough/redundant_fabric.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customer-evals/gpu-generation-mix/a100_brownfield_fixed_racks.intent.yaml",
+      "source_sha256": "f562a64ecf9ef2b71a75d518a1312da18eb33e1af034b19cc874460f65efa786",
+      "directory": "customer-evals/gpu-generation-mix/a100_brownfield_fixed_racks.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customer-evals/gpu-generation-mix/a100_brownfield_gpu_target.intent.yaml",
+      "source_sha256": "63d76bcbb3d3e764f784f93bcb2365486430f195fc6a78396cf97f4e351996f2",
+      "directory": "customer-evals/gpu-generation-mix/a100_brownfield_gpu_target.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customer-evals/gpu-generation-mix/a100_brownfield_power_bound.intent.yaml",
+      "source_sha256": "2372fd9881266adf789099b0f7d11dee637fbe5fb87a29c0cac6c5fb135e429d",
+      "directory": "customer-evals/gpu-generation-mix/a100_brownfield_power_bound.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customer-evals/gpu-generation-mix/nvl72_greenfield_fill.intent.yaml",
+      "source_sha256": "9e92cddffc4b9b4b41c344c951d8e775abb6020de6a52cb1a4c60fe8721669c9",
+      "directory": "customer-evals/gpu-generation-mix/nvl72_greenfield_fill.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customer-evals/minimal_structured_cabling/small_fabric.intent.yaml",
+      "source_sha256": "451001798ab2ff5c7e037219bdf9eea3074c893d499e81bb4777923b28c7b0d3",
+      "directory": "customer-evals/minimal_structured_cabling/small_fabric.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customer-evals/mixed-height/mixed_height_ai_cluster.intent.yaml",
+      "source_sha256": "875c1f7ec202136aa78098dfc77f7bec1b38d5d7044f82e352fd23596294ab78",
+      "directory": "customer-evals/mixed-height/mixed_height_ai_cluster.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customer-evals/mixed-height/mixed_height_enterprise.intent.yaml",
+      "source_sha256": "b0e7552772dcf4639ea85c7803f61ec773a2676027f62e90b020958efe66b38b",
+      "directory": "customer-evals/mixed-height/mixed_height_enterprise.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customer-evals/validation_failures/duplicate_tier_names.intent.yaml",
+      "source_sha256": "602b1732676e53c83fd7d8901bc0c27e9c65ae2800d45a54ca1adab7c22cdead",
+      "directory": "customer-evals/validation_failures/duplicate_tier_names.intent",
+      "status": "blocked_source",
+      "diagnostic": "Error: Failed to parse intent YAML\n\nCaused by:\n    invalid intent spec: intent document version 1 at fabric.tiers[1]: duplicate semantic identity \"leaf\""
+    },
+    {
+      "source": "examples/customer-evals/validation_failures/impossible_oversub.intent.yaml",
+      "source_sha256": "59697f60b869eea8e7bd77c21594b3a7dd69866290cb7b44bc6d1d791f53747c",
+      "directory": "customer-evals/validation_failures/impossible_oversub.intent",
+      "status": "blocked_source",
+      "diagnostic": "Error: Failed to parse intent YAML\n\nCaused by:\n    invalid intent spec: tier 'leaf' oversub must be >= 1.0, got -2"
+    },
+    {
+      "source": "examples/customer-evals/validation_failures/insufficient_spine_ports.intent.yaml",
+      "source_sha256": "beb8b18c11ce6bd6ea502e23059d7c2eea87d8af67a1cf6324c0b322e28948f8",
+      "directory": "customer-evals/validation_failures/insufficient_spine_ports.intent",
+      "status": "blocked_source",
+      "diagnostic": "Error: Failed to expand intent\n\nCaused by:\n    tier constraints are unsatisfiable: no assignment satisfies exact capacity, topology, range, and rack-packing constraints"
+    },
+    {
+      "source": "examples/customer-evals/validation_failures/missing_endpoints.intent.yaml",
+      "source_sha256": "3d4f401060d3486ecc361ccd507d7907401bc7b05db9df9d418e6c2b858eceba",
+      "directory": "customer-evals/validation_failures/missing_endpoints.intent",
+      "status": "blocked_source",
+      "diagnostic": "Error: Failed to parse intent YAML\n\nCaused by:\n    invalid intent spec: endpoints.count must be > 0"
+    },
+    {
+      "source": "examples/customer-evals/validation_failures/top_tier_oversub.intent.yaml",
+      "source_sha256": "98d9ffca8ef1353c3aee5e6a9ead6c39abf982ba4febe085897648b6aee99246",
+      "directory": "customer-evals/validation_failures/top_tier_oversub.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customize/wiring-patterns/custom_pairing.intent.yaml",
+      "source_sha256": "875aab1467cf1f5dc60e4a1de321d134ec76701dc4835d06b79d82ab8a03dc61",
+      "directory": "customize/wiring-patterns/custom_pairing.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customize/wiring-patterns/dual_row_leaf.intent.yaml",
+      "source_sha256": "028a143bb17ccfdafff36294f13014f0b7e827c0e38b4dc0c5271252160457f5",
+      "directory": "customize/wiring-patterns/dual_row_leaf.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customize/wiring-patterns/mpo8_direct.intent.yaml",
+      "source_sha256": "fe53b6f5845ec4875c619e94a6c4dd25fae44ed063bf83768a89324b97031203",
+      "directory": "customize/wiring-patterns/mpo8_direct.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customize/wiring-patterns/random_breakout.intent.yaml",
+      "source_sha256": "56ab75ee3a3c3f484b6f424e2ed06b7e0cf715e2a00f74a9cfcb529eb9d5ee17",
+      "directory": "customize/wiring-patterns/random_breakout.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/customize/wiring-patterns/spine_panel.intent.yaml",
+      "source_sha256": "5debdbbd8701775a5ca61a267bcb25ad8f17a53689bd3b864c9b776981e9c647",
+      "directory": "customize/wiring-patterns/spine_panel.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/cutsheets/sample_infer.intent.yaml",
+      "source_sha256": "ba180a672b6eb21a4384a72a3571e325481555e5eb8e0cb6d164d11001d90d22",
+      "directory": "cutsheets/sample_infer.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/cutsheets/walkthrough/co_constraints.intent.yaml",
+      "source_sha256": "41e334558511c6f54090279bdb323f5713df75d4aaca0651f87ac43bca5082dd",
+      "directory": "cutsheets/walkthrough/co_constraints.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/edge/edge_modular_90kw.intent.yaml",
+      "source_sha256": "912a371f7f575e0c4ab697711c8f824de1b58a019042366eecb0d7ea0835cb00",
+      "directory": "edge/edge_modular_90kw.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/enterprise/enterprise_240kw.intent.yaml",
+      "source_sha256": "ec22e9acc6bc0ca39caac4e8076ce728d87121167b86a679d5c6f23342f48694",
+      "directory": "enterprise/enterprise_240kw.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/facility/constraints/facility_constraints.intent.yaml",
+      "source_sha256": "5d15896d1dba143656feb6cc5896ab07be50a10ac926efab8539a348a1d8f18c",
+      "directory": "facility/constraints/facility_constraints.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/facility/evolution/01_ideal.intent.yaml",
+      "source_sha256": "4181f3693b20a6cc58d3f26c829f360f714c4fc31880e5f1f17843e38a50e209",
+      "directory": "facility/evolution/01_ideal.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/facility/evolution/02_column_introduced.intent.yaml",
+      "source_sha256": "673f2eab39a2c1ad21108bc80a936502e707f39a08ecefff1f76a5dde22607d8",
+      "directory": "facility/evolution/02_column_introduced.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/facility/evolution/03_column_bypass.intent.yaml",
+      "source_sha256": "b15c229066e83beec6ee6a54c2ccd1fef7081c1a7c285c844ffb5eade62d6972",
+      "directory": "facility/evolution/03_column_bypass.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/facility/evolution/04_weighted_trunks.intent.yaml",
+      "source_sha256": "c24762385c4fcee010e264c2eebce94d4927986fd7211d498a0e7dc3d1f6cfd6",
+      "directory": "facility/evolution/04_weighted_trunks.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/facility/evolution/05_segment_limited_split.intent.yaml",
+      "source_sha256": "070a1cb1663c7e5542d6fcf1aa497bdb8780f5ba43fbeb54b8362a6f1a5124bb",
+      "directory": "facility/evolution/05_segment_limited_split.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/getting-started/01-minimal-leaf-spine.intent.yaml",
+      "source_sha256": "45e2ec9b2127fd7cf4fb4e7d2ba202320ea312c612c6e300e034266222fc8d95",
+      "directory": "getting-started/01-minimal-leaf-spine.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/getting-started/02-planes-and-auto.intent.yaml",
+      "source_sha256": "342a598881b5c091c68afed8817d5c236304f48fa777590c4977f248344cc7ad",
+      "directory": "getting-started/02-planes-and-auto.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/getting-started/03-structured-cabling.intent.yaml",
+      "source_sha256": "b98d23aef077e5bacbff874662abe5428bd99c488c5facd564e88d8921444083",
+      "directory": "getting-started/03-structured-cabling.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/getting-started/04-rack-elevation.intent.yaml",
+      "source_sha256": "49b3e3068cee9c68a34b4104a3fdb7bec8567a4031c50c3cc53827121671768a",
+      "directory": "getting-started/04-rack-elevation.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/getting-started/05-complex-ai-training.intent.yaml",
+      "source_sha256": "0f3626644b5fe9183632314657bac7d8dd5c0877ed6d36a8fd793c2f25d72344",
+      "directory": "getting-started/05-complex-ai-training.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/getting-started/06-checked-resolved-design.intent.yaml",
+      "source_sha256": "21f7929e45027c1b53adcaabf2ecbe3a49760c1b044742037e6adcb1bf547673",
+      "directory": "getting-started/06-checked-resolved-design.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/getting-started/ai_cluster_128.intent.yaml",
+      "source_sha256": "039495665c3d561d47253c3b05f702a40924360ca8a12adc235cb4131da24c2a",
+      "directory": "getting-started/ai_cluster_128.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/hyperscale/ai_hyperscale_200mw.intent.yaml",
+      "source_sha256": "d153cc5a8a642cb4a0609e69298ae2aba6daa72ecf986e15a0fc0fc0bfa5f21c",
+      "directory": "hyperscale/ai_hyperscale_200mw.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/hyperscale/ai_hyperscale_200mw_planar.intent.yaml",
+      "source_sha256": "cd7921e0dca1fd01f39186107601b06c9c7ded7c845c748fa34dadd4f2a90da9",
+      "directory": "hyperscale/ai_hyperscale_200mw_planar.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/hyperscale/ai_hyperscale_200mw_planar.structure.yaml",
+      "source_sha256": "0c48e0b2a9f2ecb1271143853fcd5191e5ab00fc166e2cd4eebb9223abbbafdb",
+      "directory": "hyperscale/ai_hyperscale_200mw_planar.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/hyperscale/ai_hyperscale_200mw_power_capped.intent.yaml",
+      "source_sha256": "7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b",
+      "directory": "hyperscale/ai_hyperscale_200mw_power_capped.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/hyperscale/ai_hyperscale_2gw.intent.yaml",
+      "source_sha256": "d5f481303117fca26548068a5f47e0ce26f85676d9072a82a500b9f9d0ca9cc2",
+      "directory": "hyperscale/ai_hyperscale_2gw.intent",
+      "status": "blocked_source",
+      "diagnostic": "Error: expand-intent cannot serialize hall-local reachability domains with the current structure schema"
+    },
+    {
+      "source": "examples/hyperscale/ai_hyperscale_2gw.structure.yaml",
+      "source_sha256": "275abffd9fa439b556183600cc0910d2b83f5e3b77e4a6620ded87cbe03c4f2b",
+      "directory": "hyperscale/ai_hyperscale_2gw.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/infiniband/ib_cluster_256.intent.yaml",
+      "source_sha256": "0bb46216cacef279d1c3b24da8e6b64b4f22f663744e2fbe798009211179e65e",
+      "directory": "infiniband/ib_cluster_256.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/infiniband/ib_cluster_64.intent.yaml",
+      "source_sha256": "bc27e7e4932eeedb2cd49c938b572431ef8d901e1c47bfd4adefcedf3e5cd34b",
+      "directory": "infiniband/ib_cluster_64.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/infiniband/ib_fat_tree_128.intent.yaml",
+      "source_sha256": "73329007d3ae48562326955c1ce55132632042062981bd2c4e110302e33eb645",
+      "directory": "infiniband/ib_fat_tree_128.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/infiniband/ib_nonblocking_64.intent.yaml",
+      "source_sha256": "3f2c1453bfad87986488913816e23f58f78a9bcdd13847caec032910a466c7fb",
+      "directory": "infiniband/ib_nonblocking_64.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/inspired/aws_efa_cluster.intent.yaml",
+      "source_sha256": "e4ba11d9736c61fd148ca22f69b6a78d1c6a97f86039b7588498b11a7b91dff7",
+      "directory": "inspired/aws_efa_cluster.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/inspired/azure_ai_cluster.intent.yaml",
+      "source_sha256": "e5520d4fc9c69ebcbb030680e641489d660d05397b2934fb3fa4a1338f3476ef",
+      "directory": "inspired/azure_ai_cluster.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/inspired/jupiter_clos.intent.yaml",
+      "source_sha256": "ed55f2507b023b5677f35353d39158078bf372c130a8742abb1e91bf3c5eb140",
+      "directory": "inspired/jupiter_clos.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/inspired/meta_dsf.intent.yaml",
+      "source_sha256": "2656376d730351177ac0e7adea813b377b7fe699b45b6677c30e50708ecacaed",
+      "directory": "inspired/meta_dsf.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/inspired/meta_f16.intent.yaml",
+      "source_sha256": "1df28037aa4f872aae1c555af20bf3007a248e948fb1833bce18c95bd89d4b60",
+      "directory": "inspired/meta_f16.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/inspired/meta_f16.structure.yaml",
+      "source_sha256": "b10263ddd3227b8794c7e6d3318e65813863a78b249ffd0746337275786e24b8",
+      "directory": "inspired/meta_f16.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/lane-diversity/800g_1xmpo16.intent.yaml",
+      "source_sha256": "812192762ffc35278a299297aba7755759d4da71df31cbf50473eb562417daf2",
+      "directory": "lane-diversity/800g_1xmpo16.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/lane-diversity/800g_2xmpo8.intent.yaml",
+      "source_sha256": "4c91adef9f1fe704d66e17c78849b0d0d364c4c3baf466913af7be4156c56f12",
+      "directory": "lane-diversity/800g_2xmpo8.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/lane-diversity/800g_2xmpo8_two_leaf_rows.intent.yaml",
+      "source_sha256": "fc1b023c277b87dfe4b621f8ebbe3b8f02f683d6543efb47448dede200bc08fb",
+      "directory": "lane-diversity/800g_2xmpo8_two_leaf_rows.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/lane-diversity/800g_8xlc.intent.yaml",
+      "source_sha256": "83371a330909f837b111e3c7e376d2232a3b1c61424c146a75b4d33118819d9f",
+      "directory": "lane-diversity/800g_8xlc.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/lane-diversity/breakout_2xmpo8.intent.yaml",
+      "source_sha256": "d92f8de99c7601e0698ac41e3ef931b22627599bae6c9ab1b68ee51332519579",
+      "directory": "lane-diversity/breakout_2xmpo8.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/lane-diversity/cross_row_diversity.intent.yaml",
+      "source_sha256": "0ca0d9e657ade6325e27f64a74e081b70585d776f57940af903fdb2103be4c26",
+      "directory": "lane-diversity/cross_row_diversity.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/lane-diversity/lane_per_connector.intent.yaml",
+      "source_sha256": "0109c253b35ff78468341bef87a62e806292dfcc848f4e135f18f5ce13af8cef",
+      "directory": "lane-diversity/lane_per_connector.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/lane-diversity/single_trunk.intent.yaml",
+      "source_sha256": "7d50ab5ca266941e76c6dee50d30120ba7a1647136193df0abdbea449670d1d3",
+      "directory": "lane-diversity/single_trunk.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/llm-topology/machines/one-rack.intent.yaml",
+      "source_sha256": "7d989061b2e3b26c80bc739dfe41a909cb15cbc4393d0639a01e5d4c0048d971",
+      "directory": "llm-topology/machines/one-rack.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/llm-topology/machines/two-racks.intent.yaml",
+      "source_sha256": "c2b70a201a93d1aed30f82c600a21f4e0548031da34506d182e70fc300b3b552",
+      "directory": "llm-topology/machines/two-racks.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/portable-stencil/machines/numa-interleaved.yaml",
+      "source_sha256": "62eb26d34e95f75394bc785d6db446a60694b84a46725f221de6912155ac01d4",
+      "directory": "portable-stencil/machines/numa-interleaved",
+      "status": "translated"
+    },
+    {
+      "source": "examples/portable-stencil/machines/numa.yaml",
+      "source_sha256": "c5df685203a9bc9cb82e2e30380d3e4389030857d58f9caaa2fc3eec01effd9a",
+      "directory": "portable-stencil/machines/numa",
+      "status": "translated"
+    },
+    {
+      "source": "examples/python-intent/machines/datacenter.yaml",
+      "source_sha256": "7b44b4861de4d3eda5bf99fdacd8d15efc599d398ed3233fb05844890fc7927b",
+      "directory": "python-intent/machines/datacenter",
+      "status": "translated"
+    },
+    {
+      "source": "examples/python-intent/machines/numa.yaml",
+      "source_sha256": "c5df685203a9bc9cb82e2e30380d3e4389030857d58f9caaa2fc3eec01effd9a",
+      "directory": "python-intent/machines/numa",
+      "status": "translated"
+    },
+    {
+      "source": "examples/python-intent/machines/nvl72.yaml",
+      "source_sha256": "7d989061b2e3b26c80bc739dfe41a909cb15cbc4393d0639a01e5d4c0048d971",
+      "directory": "python-intent/machines/nvl72",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/hardware/arista-7060x6-64pe.intent.yaml",
+      "source_sha256": "67db126795464e33bf21a6b73f0708838ae69036a34b7c2caada321504357942",
+      "directory": "reference/hardware/arista-7060x6-64pe.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/hardware/cisco-n9364e-sg2-o.intent.yaml",
+      "source_sha256": "36b422e7d524be6baa8ac77dbda8a841a68759d468d817c26136ac1898092d92",
+      "directory": "reference/hardware/cisco-n9364e-sg2-o.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/hardware/nvidia-qm9700.intent.yaml",
+      "source_sha256": "011262200508647c6011049b63474b11e5fe92b77fd94584944bbc2eed7223ed",
+      "directory": "reference/hardware/nvidia-qm9700.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/hardware/nvidia-sn5600.intent.yaml",
+      "source_sha256": "f99c9ff38c8eaf732645fb3aa453e85cffa6f15976e72aa8aef71c265c0c4cdf",
+      "directory": "reference/hardware/nvidia-sn5600.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/dgx-h100-superpod/dgx_superpod_h100.intent.yaml",
+      "source_sha256": "374cd01dea8286549bfb8707d40d1be98dffaa5eb5b8439e76de893f83e1468a",
+      "directory": "reference/nvidia/dgx-h100-superpod/dgx_superpod_h100.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/dgx-h100-superpod/dgx_superpod_h100.structure.yaml",
+      "source_sha256": "7fd97eb210848ea0f8081f9dffc609e88848f3200ba2ce520756e9e4cbfc4b04",
+      "directory": "reference/nvidia/dgx-h100-superpod/dgx_superpod_h100.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw.intent.yaml",
+      "source_sha256": "af6ba44db968d399306d079ed40135816af4bbf10805ee3c8e9f2cece06e997b",
+      "directory": "reference/nvidia/gb200-nvl72/ai_pod_960kw.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw.structure.yaml",
+      "source_sha256": "22a986679798e8bf8fda7515f8d4700ea7470b127021246c04a571bc15853075",
+      "directory": "reference/nvidia/gb200-nvl72/ai_pod_960kw.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/gb200-nvl72/gb200_nvl72_16rack.intent.yaml",
+      "source_sha256": "abccd2b4718e58b9a886655b34b9c6574651d74f59310c83b8ac79d76249ed9b",
+      "directory": "reference/nvidia/gb200-nvl72/gb200_nvl72_16rack.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/gb200-nvl72/gb200_nvl72_aria_800g.intent.yaml",
+      "source_sha256": "a284e4c099e39f0ea3f2359a7a2d0c94a02edb85816ec652c99098693f4ab2e3",
+      "directory": "reference/nvidia/gb200-nvl72/gb200_nvl72_aria_800g.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/gb200-nvl72/gb200_nvl72_aria_800g.structure.yaml",
+      "source_sha256": "8e256c107b0a5d0b0cd570a9957d851c758fbe24fc471f8b797d83eedfba9415",
+      "directory": "reference/nvidia/gb200-nvl72/gb200_nvl72_aria_800g.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/gb200-nvl72/gb200_single_hall_leaf.intent.yaml",
+      "source_sha256": "d3016ecd8820bf828e86e1be6c69aaa47dfac7e1d0053a54bdc5f43d1771b5e7",
+      "directory": "reference/nvidia/gb200-nvl72/gb200_single_hall_leaf.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/gb200-nvl72/nvl72_16plane_merged_core.intent.yaml",
+      "source_sha256": "ec2690ac90b1becc40ad5df274d4fbaae2457a3c2fd6bb9a015453dd4da1a174",
+      "directory": "reference/nvidia/gb200-nvl72/nvl72_16plane_merged_core.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/gb200-nvl72/nvl72_16plane_merged_core.structure.yaml",
+      "source_sha256": "b6e6e68aee5b144c3a32f0f495cfb9f5f8a1ae1058f46d7ed97a5a3f0c3e5520",
+      "directory": "reference/nvidia/gb200-nvl72/nvl72_16plane_merged_core.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/gb200-nvl72/nvl72_32plane_dual_row.intent.yaml",
+      "source_sha256": "b3cedf56f94f37d2739727d4407c26f4f5cb9472b35b9ffd96bc6f57b9b8fea9",
+      "directory": "reference/nvidia/gb200-nvl72/nvl72_32plane_dual_row.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/gb200-nvl72/nvl72_32plane_dual_row.structure.yaml",
+      "source_sha256": "f86575fdd36c287c83d375a20714335224605e6de6c88b2ce914b6595ab6e7fe",
+      "directory": "reference/nvidia/gb200-nvl72/nvl72_32plane_dual_row.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/gb200-nvl72/nvl72_4plane_breakout.intent.yaml",
+      "source_sha256": "bc945c68ec4be385761c3dd6b5442ccdf48d243d5cc08b8c1bb5d7977e1fcfd1",
+      "directory": "reference/nvidia/gb200-nvl72/nvl72_4plane_breakout.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/nvl72-ai-factory-gb300-2su-dual-plane.intent.yaml",
+      "source_sha256": "7aa40039f9850dbc109bf9fda1270c98cda2cae1d97454e42b42e90abea9531b",
+      "directory": "reference/nvidia/nvl72-ai-factory-gb300-2su-dual-plane.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/nvl72-ai-factory-gb300-4su-dual-plane.intent.yaml",
+      "source_sha256": "37e047bd8a66b3aeab600255645e52a6ac814e13afa5782377b2d450af9391d0",
+      "directory": "reference/nvidia/nvl72-ai-factory-gb300-4su-dual-plane.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/nvidia/nvl72-ai-factory-gb300-8su-dual-plane.intent.yaml",
+      "source_sha256": "8a2bfd7ada3ce84df57bb2b1b03775b853e1e93d1bbd086fa5b0ef41aa8a0d44",
+      "directory": "reference/nvidia/nvl72-ai-factory-gb300-8su-dual-plane.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/ocp/opg256-dual-plane-backend.intent.yaml",
+      "source_sha256": "923a481a9d08ac4d4701ae663eedc32e0b6755adce57679545feceb00db22853",
+      "directory": "reference/ocp/opg256-dual-plane-backend.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/ocp/opg256-dual-plane-full.structure.yaml",
+      "source_sha256": "1cb0c55492ed50f6bf196bac17f69dd8f038fc0b6e92b1289048bc2e3ca7c893",
+      "directory": "reference/ocp/opg256-dual-plane-full.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/reference/ocp/opg256-dual-plane-shared-nics.intent.yaml",
+      "source_sha256": "617b85a0c0b5c719d57e9b9eda304dd6f8f61942fea8ccf1be7b5f2fbbf41e44",
+      "directory": "reference/ocp/opg256-dual-plane-shared-nics.intent",
+      "status": "blocked_source",
+      "diagnostic": "Error: expand-intent cannot serialize per-compute unselected NIC-face domains with the current structure schema"
+    },
+    {
+      "source": "examples/showcase/alps/alps.intent.yaml",
+      "source_sha256": "87c1f691dd7d1a4d260abc1d5f69ee007f451ee59b2868daac59b56e1e59d82b",
+      "directory": "showcase/alps/alps.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/aurora/aurora.intent.yaml",
+      "source_sha256": "9f6acf9a8fe7385021e53fe077181489cc09f6f2c741ad102d4f39f0dcfabaa2",
+      "directory": "showcase/aurora/aurora.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/blue-gene-l/blue_gene_l.intent.yaml",
+      "source_sha256": "cef0e200e1113f8638b36ac33d06a95c080f0ce98486f6644c5cdcabac6e17bd",
+      "directory": "showcase/blue-gene-l/blue_gene_l.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/cm-2/cm2.intent.yaml",
+      "source_sha256": "0f9ba231c82509e552b64eec070b92faa8502e9418032d091cee35898e953c3e",
+      "directory": "showcase/cm-2/cm2.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/cm-5/cm5.intent.yaml",
+      "source_sha256": "7bf01a46ea7be7afab4d0494add5a1c54f309cce832b2ccef380bedab49a1b6b",
+      "directory": "showcase/cm-5/cm5.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/colossus/colossus.intent.yaml",
+      "source_sha256": "a21bf3a492216d705ce8d22cc3156a3a5fdf664b602af41f3b9d4d3a1709d72b",
+      "directory": "showcase/colossus/colossus.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/cray-t3e/cray_t3e.intent.yaml",
+      "source_sha256": "547d5e47336bd21ec8fbc2669d41d26414d22aedf9f5ffc62ff8d89202f2363d",
+      "directory": "showcase/cray-t3e/cray_t3e.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/el-capitan/el_capitan.intent.yaml",
+      "source_sha256": "8f232aea3c3c2e2ceaef1d71f5aaeffe28bd9d9d7392d1969a38d3b308e90fa3",
+      "directory": "showcase/el-capitan/el_capitan.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/frontier/frontier.intent.yaml",
+      "source_sha256": "ca677bd755b7ab8b1176b3eabcb8874254466c2ad9157ab60d26ea8c48b860d2",
+      "directory": "showcase/frontier/frontier.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/fugaku/fugaku.intent.yaml",
+      "source_sha256": "d0c67882768700e7dfb89d02d42a64916cdb94d86d68fd2b4b02040ab45a434b",
+      "directory": "showcase/fugaku/fugaku.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/jaguar/jaguar.intent.yaml",
+      "source_sha256": "cd90333e12323b3b22c8a584c42e99ae63d302a0fde7122e090008cdbb1bd4b5",
+      "directory": "showcase/jaguar/jaguar.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/lumi/lumi.intent.yaml",
+      "source_sha256": "3ef2dc681ec6ff687b1c26ea08aca0ba82a2fc7ae11ad943e709dcb888c20976",
+      "directory": "showcase/lumi/lumi.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/showcase/summit/summit.intent.yaml",
+      "source_sha256": "b7c0f0862e2e436e9dd57bfc1b090a95a10a6e910bb317ef78cccb57e2752d7f",
+      "directory": "showcase/summit/summit.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/simulation/hdd-stream.structure.yaml",
+      "source_sha256": "307a3e63b80c43f776839a155c87c5f0cb3d3352908250d1c9066d4262b3f9c2",
+      "directory": "simulation/hdd-stream.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/templates/cpu-node.yaml",
+      "source_sha256": "876f19296bb212702ef379dc712f4716ccbaffc6ea10e1f6cadfa0c4d786f6a3",
+      "directory": "templates/cpu-node",
+      "status": "translated"
+    },
+    {
+      "source": "examples/templates/gpu-node.yaml",
+      "source_sha256": "ea5b26558b537407a5b83b579e416f0e0afc5af89e4c5568f10cf6d4b6f2e7f5",
+      "directory": "templates/gpu-node",
+      "status": "translated"
+    },
+    {
+      "source": "examples/topologies/clos_design.intent.yaml",
+      "source_sha256": "7af6f5383f06d258174e70558f6acae83ef3992a8c74251513a6edc14d6faedf",
+      "directory": "topologies/clos_design.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/topologies/dragonfly.intent.yaml",
+      "source_sha256": "acd14836694baf007e5bd8a2088b8f0d7952e7e4e2e3cdc35def65f4cb6bc3dc",
+      "directory": "topologies/dragonfly.intent",
+      "status": "translated"
+    },
+    {
+      "source": "examples/topologies/dragonfly.structure.yaml",
+      "source_sha256": "f6481987301ade3c34150a7ef1aa517f3baa5c254e5a6127d2d741ac1fafce44",
+      "directory": "topologies/dragonfly.structure",
+      "status": "translated"
+    },
+    {
+      "source": "examples/topologies/fat_tree.intent.yaml",
+      "source_sha256": "6259b156c89915cac60d010ea4a275a5b808396610a901c60746eef04f9ca5f2",
+      "directory": "topologies/fat_tree.intent",
+      "status": "translated"
+    }
+  ]
+}

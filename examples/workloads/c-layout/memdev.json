@@ -1,0 +1,45 @@
+{
+  "$schema": "https://computwin.invalid/contracts/memdev/v1/manifest.schema.json",
+  "version": 1,
+  "default_profile": "synthetic",
+  "profiles": {
+    "synthetic": {
+      "machine": "machine.graph/model.sqlite",
+      "roles": {
+        "worker": {
+          "kind": "device",
+          "path": "Lab/A/machine/host"
+        },
+        "memory": {
+          "kind": "internal_component",
+          "owner_path": "Lab/A/machine/host",
+          "component_id": "memory"
+        }
+      }
+    }
+  },
+  "bindings": [
+    {
+      "id": "packet-layout",
+      "source": {
+        "file": "src/main.c"
+      },
+      "intent": {
+        "target_role": "worker",
+        "memory_role": "memory",
+        "access": "sequential"
+      }
+    },
+    {
+      "id": "packet-capture",
+      "source": {
+        "file": "src/capture.c"
+      },
+      "intent": {
+        "target_role": "worker",
+        "memory_role": "memory",
+        "access": "sequential"
+      }
+    }
+  ]
+}

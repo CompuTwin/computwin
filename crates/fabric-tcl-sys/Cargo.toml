@@ -1,0 +1,18 @@
+[package]
+name = "fabric-tcl-sys"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Pinned static Tcl 9.0.4 interpreter linked into CompuTwin"
+build = "build.rs"
+
+[dependencies]
+libc = "0.2"
+
+[build-dependencies]
+cc = "1.2"
+flate2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+tar = "0.4"

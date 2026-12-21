@@ -1,0 +1,1119 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "riscv.mesh128.core.v1",
+      "revision": "1",
+      "kind": "core",
+      "source": {
+        "title": "CPU-only mesh_16_8 functional projection; ingress is an authored discovery/transport anchor for the host bank-select mux, NOT an RTL CPU port or physical host traffic route; retrieved 2026-10-26; no performance claim",
+        "reference": "https://github.com/galatheus-labs/fpga/tree/46f0967e4d85190850dafd8bfb44af4afe7aaea7/riscv/mesh128",
+        "revision": "46f0967e4d85190850dafd8bfb44af4afe7aaea7"
+      },
+      "interfaces": {
+        "east": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "east"
+            ]
+          }
+        },
+        "west": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "west"
+            ]
+          }
+        },
+        "north": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "north"
+            ]
+          }
+        },
+        "south": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "south"
+            ]
+          }
+        },
+        "ingress": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "ingress"
+            ]
+          }
+        },
+        "memory": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "memory"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "east",
+          "modes": [
+            "mesh"
+          ]
+        },
+        {
+          "id": "west",
+          "modes": [
+            "mesh"
+          ]
+        },
+        {
+          "id": "north",
+          "modes": [
+            "mesh"
+          ]
+        },
+        {
+          "id": "south",
+          "modes": [
+            "mesh"
+          ]
+        },
+        {
+          "id": "ingress",
+          "modes": [
+            "mesh"
+          ]
+        },
+        {
+          "id": "memory",
+          "modes": [
+            "bank"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "bank",
+          "protocol": "electrical"
+        },
+        {
+          "id": "mesh",
+          "protocol": "cpu_interconnect"
+        }
+      ],
+      "facts": {},
+      "containment": {
+        "allowed_children": [],
+        "allowed_parents": [
+          "cpu_package"
+        ]
+      }
+    },
+    {
+      "id": "riscv.mesh128.bank.v1",
+      "revision": "1",
+      "kind": "memory_chip",
+      "source": {
+        "title": "CPU-only mesh_16_8 functional source correspondence; retrieved 2026-10-26; no physical performance claim",
+        "reference": "https://github.com/galatheus-labs/fpga/tree/46f0967e4d85190850dafd8bfb44af4afe7aaea7/riscv/mesh128",
+        "revision": "46f0967e4d85190850dafd8bfb44af4afe7aaea7"
+      },
+      "interfaces": {
+        "memory": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "memory"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "memory",
+          "modes": [
+            "bank"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "bank",
+          "protocol": "electrical"
+        }
+      ],
+      "facts": {
+        "capacity": {
+          "value": {
+            "literal": 32768
+          },
+          "unit": "bytes"
+        }
+      },
+      "containment": {
+        "allowed_children": [],
+        "allowed_parents": [
+          "cpu_package"
+        ]
+      }
+    },
+    {
+      "id": "riscv.mesh128.chip.v1",
+      "revision": "1",
+      "kind": "cpu_package",
+      "source": {
+        "title": "CPU-only mesh_16_8 functional projection; ingress is an authored discovery/transport anchor for the host bank-select mux, NOT an RTL CPU port or physical host traffic route; retrieved 2026-10-26; no performance claim",
+        "reference": "https://github.com/galatheus-labs/fpga/tree/46f0967e4d85190850dafd8bfb44af4afe7aaea7/riscv/mesh128",
+        "revision": "46f0967e4d85190850dafd8bfb44af4afe7aaea7"
+      },
+      "interfaces": {
+        "ingress": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "ingress"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "ingress",
+          "modes": [
+            "mesh"
+          ],
+          "export": {
+            "instance": [
+              "mesh",
+              "rows[0]",
+              "columns[0]",
+              "entry",
+              "core"
+            ],
+            "interface": "ingress",
+            "bit": 0
+          }
+        }
+      ],
+      "modes": [
+        {
+          "id": "mesh",
+          "protocol": "cpu_interconnect"
+        }
+      ],
+      "facts": {
+        "core_count": {
+          "value": {
+            "literal": 128
+          },
+          "unit": "count"
+        }
+      },
+      "inventory_complete": true,
+      "containment": {
+        "allowed_children": [
+          "core",
+          "memory_chip",
+          "internal_link"
+        ],
+        "allowed_parents": [
+          "board"
+        ]
+      }
+    },
+    {
+      "id": "riscv.mesh128.mesh-link.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {
+        "title": "CPU-only mesh_16_8 functional source correspondence; retrieved 2026-10-26; no physical performance claim",
+        "reference": "https://github.com/galatheus-labs/fpga/tree/46f0967e4d85190850dafd8bfb44af4afe7aaea7/riscv/mesh128",
+        "revision": "46f0967e4d85190850dafd8bfb44af4afe7aaea7"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          }
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "mesh"
+          ]
+        },
+        {
+          "id": "b",
+          "modes": [
+            "mesh"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "mesh",
+          "protocol": "cpu_interconnect"
+        }
+      ],
+      "facts": {},
+      "internal_link": {
+        "protocol": "cpu_interconnect",
+        "mode": "mesh",
+        "topology": "point_to_point",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "riscv.mesh128.bank-link.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {
+        "title": "CPU-only mesh_16_8 functional source correspondence; retrieved 2026-10-26; no physical performance claim",
+        "reference": "https://github.com/galatheus-labs/fpga/tree/46f0967e4d85190850dafd8bfb44af4afe7aaea7/riscv/mesh128",
+        "revision": "46f0967e4d85190850dafd8bfb44af4afe7aaea7"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          }
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "bank"
+          ]
+        },
+        {
+          "id": "b",
+          "modes": [
+            "bank"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "bank",
+          "protocol": "electrical"
+        }
+      ],
+      "facts": {},
+      "internal_link": {
+        "protocol": "electrical",
+        "mode": "bank",
+        "topology": "point_to_point",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "configured.riscv-demo.pcie-link.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          }
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "pcie"
+          ]
+        },
+        {
+          "id": "b",
+          "modes": [
+            "pcie"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "pcie",
+          "protocol": "pcie"
+        }
+      ],
+      "facts": {},
+      "internal_link": {
+        "protocol": "pcie",
+        "mode": "pcie",
+        "topology": "point_to_point",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "configured.riscv-demo.host-link.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          }
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "mesh"
+          ]
+        },
+        {
+          "id": "b",
+          "modes": [
+            "mesh"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "mesh",
+          "protocol": "cpu_interconnect"
+        }
+      ],
+      "facts": {},
+      "internal_link": {
+        "protocol": "cpu_interconnect",
+        "mode": "mesh",
+        "topology": "point_to_point",
+        "bidirectional": true
+      }
+    },
+    {
+      "id": "configured.riscv-demo.root.v1",
+      "revision": "1",
+      "kind": "pcie_root_complex",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "chip0": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "chip0"
+            ]
+          }
+        },
+        "chip1": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "chip1"
+            ]
+          }
+        },
+        "nic": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "chip0",
+          "modes": [
+            "pcie"
+          ]
+        },
+        {
+          "id": "chip1",
+          "modes": [
+            "pcie"
+          ]
+        },
+        {
+          "id": "nic",
+          "modes": [
+            "pcie"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "pcie",
+          "protocol": "pcie"
+        }
+      ],
+      "facts": {},
+      "containment": {
+        "allowed_children": [],
+        "allowed_parents": [
+          "board"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-demo.bridge.v1",
+      "revision": "1",
+      "kind": "pcie_bridge",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "pcie": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "pcie"
+            ]
+          }
+        },
+        "host": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "host"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "pcie",
+          "modes": [
+            "pcie"
+          ]
+        },
+        {
+          "id": "host",
+          "modes": [
+            "mesh"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "mesh",
+          "protocol": "cpu_interconnect"
+        },
+        {
+          "id": "pcie",
+          "protocol": "pcie"
+        }
+      ],
+      "facts": {},
+      "containment": {
+        "allowed_children": [],
+        "allowed_parents": [
+          "board"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-demo.nic.v1",
+      "revision": "1",
+      "kind": "nic",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "pcie": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "pcie"
+            ]
+          }
+        },
+        "network": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "network0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "pcie",
+          "modes": [
+            "pcie"
+          ]
+        },
+        {
+          "id": "network0",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        }
+      ],
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        },
+        {
+          "id": "pcie",
+          "protocol": "pcie"
+        }
+      ],
+      "facts": {},
+      "containment": {
+        "allowed_children": [],
+        "allowed_parents": [
+          "board"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-demo.board.v1",
+      "revision": "1",
+      "kind": "board",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "network": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "network0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "network0",
+          "modes": [
+            "network"
+          ],
+          "export": {
+            "instance": [
+              "nic"
+            ],
+            "interface": "network",
+            "bit": 0
+          },
+          "connector": "LcDuplex",
+          "logical_index": 0
+        }
+      ],
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "width": {
+          "value": {
+            "literal": 400
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 80
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 500
+          },
+          "unit": "millimeters"
+        }
+      },
+      "containment": {
+        "allowed_children": [
+          "cpu_package",
+          "nic",
+          "pcie_root_complex",
+          "pcie_bridge",
+          "internal_link"
+        ],
+        "allowed_parents": [
+          "computer"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-demo.computer.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "network": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "network0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "network0",
+          "modes": [
+            "network"
+          ],
+          "export": {
+            "instance": [
+              "board"
+            ],
+            "interface": "network",
+            "bit": 0
+          },
+          "connector": "LcDuplex",
+          "logical_index": 0
+        }
+      ],
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "width": {
+          "value": {
+            "literal": 400
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 80
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 500
+          },
+          "unit": "millimeters"
+        },
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        }
+      },
+      "containment": {
+        "allowed_children": [
+          "board"
+        ],
+        "allowed_parents": [
+          "tray"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-demo.tray.v1",
+      "revision": "1",
+      "kind": "tray",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {},
+      "containment": {
+        "allowed_children": [
+          "computer"
+        ],
+        "allowed_parents": [
+          "rack"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-demo.rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 2000
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "containment": {
+        "allowed_children": [
+          "tray",
+          "switch",
+          "cable"
+        ],
+        "allowed_parents": [
+          "datacenter"
+        ]
+      }
+    },
+    {
+      "id": "configured.riscv-demo.switch.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "network": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "network0",
+              "network1",
+              "network2",
+              "network3",
+              "network4",
+              "network5"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "network0",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "network1",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        },
+        {
+          "id": "network2",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 2
+        },
+        {
+          "id": "network3",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 3
+        },
+        {
+          "id": "network4",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 4
+        },
+        {
+          "id": "network5",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 5
+        }
+      ],
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 440
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 40
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 400
+          },
+          "unit": "millimeters"
+        }
+      },
+      "switch_tier": "access"
+    },
+    {
+      "id": "configured.riscv-demo.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {},
+      "containment": {
+        "allowed_children": [
+          "rack",
+          "cable"
+        ],
+        "allowed_parents": []
+      }
+    },
+    {
+      "id": "configured.riscv-demo.cable.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured RISC-V demo geometry and proposed standalone adapters; not vendor hardware facts",
+        "reference": "docs/tickets/501-model-riscv-boards-trays-racks-and-datacenter.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          }
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "network"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "network",
+          "protocol": "ethernet"
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        },
+        "fiber_strands": {
+          "literal": 2
+        }
+      }
+    }
+  ]
+}

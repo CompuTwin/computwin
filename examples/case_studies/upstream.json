@@ -1,0 +1,6 @@
+[
+  {"name":"hpcg","repository":"https://github.com/hpcg-benchmark/hpcg.git","commit":"114602d458d1034faa52b71e4c15aba9b3a17698","paths":["/COPYING","/src"]},
+  {"name":"mingpt","repository":"https://github.com/karpathy/minGPT.git","commit":"37baab71b9abea1b76ab957409a1cc2fbfba8a26","paths":["/LICENSE","/mingpt/model.py","/mingpt/utils.py"]},
+  {"name":"pytorch-tutorials","repository":"https://github.com/pytorch/tutorials.git","commit":"ce8d551d11baebcf8064be3caba7b28a4d84a15d","paths":["/LICENSE","/intermediate_source/dist_tuto.rst"]},
+  {"name":"cuda-samples","repository":"https://github.com/NVIDIA/cuda-samples.git","commit":"5443602d89ed99aede2e4b7bf329daddeadb320e","paths":["/LICENSE","/cpp/6_Performance/transpose/transpose.cu"]}
+]

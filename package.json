@@ -1,0 +1,50 @@
+{
+  "name": "vscode-memdev",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "workspaces": [
+    "packages/contracts",
+    "packages/core",
+    "packages/python-adapter",
+    "packages/extension"
+  ],
+  "scripts": {
+    "test": "node scripts/test.mjs",
+    "typecheck": "npm run typecheck:contracts && npm run typecheck:core && npm run typecheck:python-adapter && npm run typecheck:extension",
+    "typecheck:extension": "tsc -p packages/extension/tsconfig.json --noEmit",
+    "build:extension": "npm run build:python-adapter && tsc -p packages/extension/tsconfig.build.json && node scripts/copy_viewer_assets.mjs",
+    "test:observation-view": "npm run build:extension && node --test tests/unit/observation-view/*.test.mjs",
+    "test:freshness": "npm run build:extension && node --test tests/unit/freshness/*.test.mjs",
+    "test:viewer-native": "npm run build:extension && node --test tests/integration/viewer/*.test.mjs",
+    "test:viewer": "npm run build:extension && node --test tests/unit/viewer/*.test.mjs",
+    "test:machine-view": "npm run build:extension && node --test tests/unit/machine-view/*.test.mjs",
+    "test:code-context": "npm run build:extension && node --test tests/unit/code-context/*.test.mjs",
+    "test:extension": "npm run build:extension && node scripts/test_extension.mjs",
+    "typecheck:python-adapter": "tsc -p packages/python-adapter/tsconfig.json --noEmit",
+    "build:python-adapter": "npm run build:core && tsc -p packages/python-adapter/tsconfig.build.json",
+    "test:python-adapter": "npm run build:python-adapter && node --test tests/unit/python-adapter/*.test.mjs",
+    "typecheck:core": "tsc -p packages/core/tsconfig.json --noEmit",
+    "build:core": "npm run build:contracts && tsc -p packages/core/tsconfig.build.json",
+    "test:bindings": "npm run build:core && node --test tests/unit/bindings/*.test.mjs tests/integration/bindings/*.test.mjs",
+    "test:observations": "npm run build:core && node --test tests/unit/observations/*.test.mjs",
+    "contracts:generate": "node scripts/generate_contract_types.mjs",
+    "contracts:check": "node scripts/generate_contract_types.mjs --check && npm run typecheck:contracts",
+    "typecheck:contracts": "tsc -p packages/contracts/tsconfig.json --noEmit",
+    "build:contracts": "tsc -p packages/contracts/tsconfig.build.json",
+    "test:contracts": "npm run build:contracts && node --test packages/contracts/tests/decoder.test.mjs packages/contracts/tests/validation_report.test.mjs",
+    "test:acceptance": "node scripts/test_acceptance.mjs",
+    "test:target-integration": "node --test tests/integration/bindings/*.test.mjs tests/integration/machine-view/*.test.mjs tests/integration/freshness/*.test.mjs tests/extension/code-context/native-read.test.mjs tests/integration/viewer/*.test.mjs",
+    "test:wiki-model-handoff": "npm run build:extension && node --test tests/integration/freshness/wiki-system-model.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.0",
+    "@types/vscode": "1.102.0",
+    "json-schema-to-typescript": "16.0.0",
+    "typescript": "7.0.2"
+  },
+  "license": "MIT OR Apache-2.0"
+}

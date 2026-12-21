@@ -1,0 +1,7 @@
+{
+  "format": "computwin.toolchain-licenses.v1",
+  "source": "https://github.com/astral-sh/python-build-standalone/releases/download/20261013/cpython-3.13.16%2B20261013-aarch64-apple-darwin-pgo%2Blto-full.tar.zst",
+  "source_sha256": "3497822d8bf4884bc79258f62668f985654d03d40ec74da4ca9ae7a5667c4362",
+  "archive_directory": "python/licenses",
+  "yosys_source_lock": "../yosys-source.json"
+}

@@ -1,0 +1,527 @@
+{
+  "schema": "racktwin.progression/v2",
+  "authority": {
+    "capability_oracles": "independently_human_counted",
+    "vendor_oracles": "pinned_official_source_extractions",
+    "generated_engine_output_is_not_an_oracle": true,
+    "pending_count_values_allowed": false
+  },
+  "capability_ladder": {
+    "id": "synthetic_physical_capabilities_v2",
+    "purpose": "Isolate one reviewable semantic delta at a time before vendor scale is introduced.",
+    "authored_diff_model": {
+      "ignored": [
+        "yaml_comments",
+        "yaml_mapping_order"
+      ],
+      "sequence_order_is_semantic": true,
+      "path_syntax": "dot_separated_yaml_paths"
+    },
+    "materialized_comparison_model": {
+      "identity": "normalized_typed_physical_graph",
+      "retains": [
+        "device roles and tier ownership",
+        "rack, row, panel-side, and panel-position placement",
+        "transceiver cage, connector face, connector type, and connector-position order",
+        "cable endpoint incidence, medium, strand positions, and length",
+        "lane-to-plane ownership and NVLink incidence"
+      ]
+    },
+    "stages": [
+      {
+        "id": "C00",
+        "parent": null,
+        "source": "tests/fixtures/progression/C00-direct-lc.intent.yaml",
+        "source_sha256": "f7f535bb36824d461cf69d857dc16ef5c542d2241d389d156f5883865d1dc0d0",
+        "delta": {
+          "adds": [
+            "one-plane two-tier CLOS",
+            "four directly cabled 100G LC-duplex endpoints"
+          ],
+          "replaces": [],
+          "preserves": []
+        },
+        "allowed_authored_path_changes": [],
+        "oracle": {
+          "path": "tests/fixtures/progression/oracles/C00.blueprint.yaml",
+          "sha256": "881c9fabfb0acea06d833e7d6769050f9641ef2b025f5ffac52ab63cd2b7fc99",
+          "origin": "independently_human_counted"
+        }
+      },
+      {
+        "id": "C01",
+        "parent": "C00",
+        "source": "tests/fixtures/progression/C01-scaled-direct-lc.intent.yaml",
+        "source_sha256": "a5015d6ff6663fbe2aa8728be835bbccb45bea3fdd6ddd1411c56df78d318e80",
+        "delta": {
+          "adds": [
+            "one compute rack and four compute endpoints"
+          ],
+          "replaces": [
+            "endpoint count 4 -> 8",
+            "compute rack count 1 -> 2"
+          ],
+          "preserves": [
+            "one leaf and one spine",
+            "LC-duplex connector and 100G pair-rate geometry",
+            "direct endpoint and tier routes"
+          ]
+        },
+        "allowed_authored_path_changes": [
+          "name",
+          "endpoints.count",
+          "placement.racks_per_row"
+        ],
+        "oracle": {
+          "path": "tests/fixtures/progression/oracles/C01.blueprint.yaml",
+          "sha256": "e97571ada8df17e08d0913ec1b1dfd4de81ad250e87c470c5bb758011469d569",
+          "origin": "independently_human_counted"
+        }
+      },
+      {
+        "id": "C02",
+        "parent": "C01",
+        "source": "tests/fixtures/progression/C02-four-plane-direct-lc.intent.yaml",
+        "source_sha256": "51533780cf6d4449e6ceccebcfabdfba0af9f76745a90ad0923197fba6079adc",
+        "delta": {
+          "adds": [
+            "four physically isolated plane-specific leaf and spine rack domains",
+            "exact NIC-index-to-plane bijection"
+          ],
+          "replaces": [
+            "one NIC and plane per compute -> four NICs and planes per compute",
+            "stock direct-cable lengths to satisfy the wider physical placement"
+          ],
+          "preserves": [
+            "eight computes in two compute racks",
+            "LC-duplex connector and 100G pair-rate geometry",
+            "direct endpoint and tier route shapes"
+          ]
+        },
+        "allowed_authored_path_changes": [
+          "name",
+          "fabric.planes",
+          "endpoints.nics.count",
+          "placement.leaf_racks",
+          "cabling.endpoint_to_leaf.patch_length_m",
+          "cabling.leaf_to_spine.length_m"
+        ],
+        "oracle": {
+          "path": "tests/fixtures/progression/oracles/C02.blueprint.yaml",
+          "sha256": "86ff74e71e6bf2e560c1625e1d3e55f888fbed1cffe86ac4954f16c0760c4856",
+          "origin": "independently_human_counted"
+        }
+      },
+      {
+        "id": "C03",
+        "parent": "C02",
+        "source": "tests/fixtures/progression/C03-four-plane-panels.intent.yaml",
+        "source_sha256": "fe4d2772aedfe673071b4f8b96e727849549d9c0ce2b7f9395a0de2c309fe617",
+        "delta": {
+          "adds": [
+            "compute-side and leaf-side panels",
+            "ordered source-patch, trunk, and destination-drop segments"
+          ],
+          "replaces": [
+            "each direct endpoint cable with an exact three-segment structured route"
+          ],
+          "preserves": [
+            "projected compute-to-leaf endpoint relation",
+            "all four plane assignments and tier links",
+            "LC-duplex connector and 100G pair-rate geometry"
+          ]
+        },
+        "allowed_authored_path_changes": [
+          "name",
+          "cabling.endpoint_to_leaf"
+        ],
+        "oracle": {
+          "path": "tests/fixtures/progression/oracles/C03.blueprint.yaml",
+          "sha256": "915125eedb38bd359d92a57926b19d7b7ee8abe37635aa3b1c8268aba493a8bb",
+          "origin": "independently_human_counted"
+        }
+      },
+      {
+        "id": "C04",
+        "parent": "C03",
+        "source": "tests/fixtures/progression/C04-rack-nvlink-panels.intent.yaml",
+        "source_sha256": "ad8094317d4c24c91c8b876887aa04dd0ff6bfc327e6b784aa20bbe86f9eb5af",
+        "delta": {
+          "adds": [
+            "authored 42U GPU-rack elevation",
+            "one NVSwitch tray and exact in-rack NVLink bipartite graph per rack"
+          ],
+          "replaces": [
+            "implicit compute packing with explicit rack components and intervals"
+          ],
+          "preserves": [
+            "C03 four-plane LC network projection",
+            "exact structured endpoint route shape and panel continuity"
+          ]
+        },
+        "allowed_authored_path_changes": [
+          "name",
+          "components",
+          "rack_elevations",
+          "endpoints",
+          "placement.nodes_per_rack"
+        ],
+        "oracle": {
+          "path": "tests/fixtures/progression/oracles/C04.blueprint.yaml",
+          "sha256": "0663f95e9285b49dbef11007b6bacc4454e44e9e804ee7449e8eef59aef02e0e",
+          "origin": "independently_human_counted"
+        }
+      },
+      {
+        "id": "C05",
+        "parent": "C04",
+        "source": "tests/fixtures/progression/C05-rack-nvlink-mpo16-lanes.intent.yaml",
+        "source_sha256": "c88a003180626af738886489453c6787c14ea11ce6616462d447b0421df5c177",
+        "delta": {
+          "adds": [
+            "exact lane endpoint unit and eight-plane lane fanout",
+            "one ordered 16-position MPO16 connector face per endpoint cage"
+          ],
+          "replaces": [
+            "four 100G LC NIC cages -> one 800G MPO16 NIC cage per compute",
+            "four connector endpoints -> eight 100G lane endpoints per compute",
+            "one-row endpoint panel -> two-row endpoint panel",
+            "stock trunk and tier lengths for eight dedicated plane racks"
+          ],
+          "preserves": [
+            "authored rack interval layout",
+            "in-rack NVLink graph",
+            "structured endpoint routing through binary cable segments"
+          ]
+        },
+        "allowed_authored_path_changes": [
+          "name",
+          "transceivers.osfp_800g_1xmpo16",
+          "components",
+          "fabric.planes",
+          "placement.leaf_racks",
+          "cabling.patch_panels",
+          "cabling.endpoint_to_leaf.trunk_length_m",
+          "cabling.leaf_to_spine.length_m"
+        ],
+        "oracle": {
+          "path": "tests/fixtures/progression/oracles/C05.blueprint.yaml",
+          "sha256": "b78d01b6d1266355360a6557d323079ec4395c5a122a6b79f60ff9af6feca2a9",
+          "origin": "independently_human_counted"
+        }
+      },
+      {
+        "id": "C06",
+        "parent": "C05",
+        "source": "tests/fixtures/progression/C06-rack-nvlink-dual-mpo8-lanes.intent.yaml",
+        "source_sha256": "b8bc8db8c992eb688da26ea2c63ef70b3d247900717b6710c83ec9f2524ac554",
+        "delta": {
+          "adds": [
+            "second ordered breakout connector face per endpoint cage"
+          ],
+          "replaces": [
+            "one MPO16 face with eight active pairs -> two MPO8 faces with four active pairs each"
+          ],
+          "preserves": [
+            "exactly eight 100G lanes per 800G cage",
+            "normalized lane-to-plane graph",
+            "rack, panel, NVLink, tier, and row placement"
+          ]
+        },
+        "allowed_authored_path_changes": [
+          "name",
+          "transceivers.osfp_800g_1xmpo16",
+          "transceivers.osfp_800g_2xmpo8",
+          "components"
+        ],
+        "oracle": {
+          "path": "tests/fixtures/progression/oracles/C06.blueprint.yaml",
+          "sha256": "49ee6083a674af98d75b79f550813b8e75d5095a16b90421388c60e0b8f7744b",
+          "origin": "independently_human_counted"
+        }
+      },
+      {
+        "id": "C07",
+        "parent": "C06",
+        "source": "tests/fixtures/progression/C07-dual-mpo8-two-leaf-rows.intent.yaml",
+        "source_sha256": "11bae011d2e0a5b8793d16c7d5a22223c5c682eaf2df31095c204d9c6838e346",
+        "delta": {
+          "adds": [
+            "exact two-row plane placement schedule"
+          ],
+          "replaces": [
+            "one eight-plane leaf-row declaration with two disjoint four-plane rows"
+          ],
+          "preserves": [
+            "exact lane-to-plane and leaf-to-spine projections",
+            "role-bound connector/cable stock, structured segment counts, and NVLink incidence",
+            "all inventory counts"
+          ]
+        },
+        "allowed_authored_path_changes": [
+          "name",
+          "placement.leaf_racks"
+        ],
+        "oracle": {
+          "path": "tests/fixtures/progression/oracles/C07.blueprint.yaml",
+          "sha256": "7017725c417f494ff1be6e1eab92fd5b60cdd36dfa8c5ef2c3b323709550ab60",
+          "origin": "independently_human_counted"
+        }
+      }
+    ]
+  },
+  "reference_ladders": [
+    {
+      "id": "nvidia_gb300_nvl72_table6",
+      "purpose": "Compare RackTwin materialization to exact published Table 6 facts without mixing vendor claims into the synthetic capability ladder.",
+      "conformance_manifest": "examples/reference/nvidia/conformance/gb300-table6.yaml",
+      "conformance_sha256": "efc49000d14eea45d4c164a8af75a5926b692be66c7317e944d513c03e8b9237",
+      "implementation_hardware_profile": {
+        "conformance_manifest": "examples/reference/hardware/conformance/product-profiles.yaml",
+        "conformance_sha256": "7120923b3e224b8c4e7b8d9f5360610c7b8b6cdfeace0b921a15292dc8670969",
+        "switch_target_id": "nvidia-sn5600-switch-profile",
+        "transceiver_target_id": "nvidia-mma4z00-ns-optic-profile",
+        "authored_switch_part_number": "920-9N42F-00RI-7C0",
+        "authored_transceiver_catalog_ref": "NVIDIA-MMA4Z00-NS",
+        "official_transceiver_part_number": "MMA4Z00-NS",
+        "host_transceiver_source_id": "nvidia-linkx-mma4z00-ns-product-specification",
+        "authored_host_transceiver_catalog_ref": "NVIDIA-MMA4Z00-NS-FLT",
+        "official_host_transceiver_part_number": "MMA4Z00-NS-FLT",
+        "reuse_scope": "configured_implementation_not_table6_source_fact"
+      },
+      "result_class": "reference_aligned_not_vendor_certified",
+      "required_behavior": [
+        "compare every same-semantics official metric exactly",
+        "retain pending human review status from the pinned extraction",
+        "surface unknown or conflicting source claims without converting them to passes",
+        "never infer connector polish, keying, installed-fiber subset, or independent-fabric identity",
+        "preserve 18 modeled NVLink links per GPU and 144 terminations per two-ASIC switch tray",
+        "keep flat-top ConnectX-8 and finned-top SN5600 optic identities role-distinct",
+        "keep copper-backplane assembly packaging and configured segment length explicitly unknown"
+      ],
+      "targets": [
+        {
+          "id": "R00",
+          "official_target_id": "nvidia-gb300-nvl72-2su",
+          "intent": "examples/reference/nvidia/nvl72-ai-factory-gb300-2su-dual-plane.intent.yaml",
+          "intent_sha256": "7aa40039f9850dbc109bf9fda1270c98cda2cae1d97454e42b42e90abea9531b"
+        },
+        {
+          "id": "R01",
+          "official_target_id": "nvidia-gb300-nvl72-4su",
+          "intent": "examples/reference/nvidia/nvl72-ai-factory-gb300-4su-dual-plane.intent.yaml",
+          "intent_sha256": "37e047bd8a66b3aeab600255645e52a6ac814e13afa5782377b2d450af9391d0"
+        },
+        {
+          "id": "R02",
+          "official_target_id": "nvidia-gb300-nvl72-8su",
+          "intent": "examples/reference/nvidia/nvl72-ai-factory-gb300-8su-dual-plane.intent.yaml",
+          "intent_sha256": "8a2bfd7ada3ce84df57bb2b1b03775b853e1e93d1bbd086fa5b0ef41aa8a0d44"
+        }
+      ]
+    }
+  ],
+  "scale_ladders": [
+    {
+      "id": "hyperscale_nvl72_hall_v2",
+      "purpose": "Apply one construction formula from a one-rack micro-hall through the named 2GW-scale 64-hall fixture.",
+      "base_source": "examples/hyperscale/ai_hyperscale_2gw.intent.yaml",
+      "base_sha256": "d5f481303117fca26548068a5f47e0ce26f85676d9072a82a500b9f9d0ca9cc2",
+      "mutation_authority": "only_the_exact_rung_overrides_listed_below",
+      "construction_formula": "endpoint_trays = halls * rows_per_hall * racks_per_row * 18",
+      "invariants": {
+        "trays_per_rack": 18,
+        "gpus_per_tray": 4,
+        "nics_per_tray": 4,
+        "racks_per_row": 16,
+        "rows_per_full_hall": 16,
+        "endpoint_trays_per_full_hall": 4608,
+        "gpus_per_full_hall": 18432,
+        "nic_cages_per_full_hall": 18432,
+        "rack_elevation_intervals": "18 compute trays at U1-U18, 9 NVSwitch trays at U19-U27, one 3U panel at U28-U30",
+        "physical_contracts": [
+          "exact connector types, face counts, and ordered positions",
+          "exact binary cable/mate-key bijection",
+          "exact tray-level NVLink matrix with 8 links per compute-tray/switch-tray pair, 1,296 modeled link incidences per rack, and one use of every typed port",
+          "modeled NVLink rows are link incidence, not cartridge, backplane, internal-coax, BOM, or replaceable-assembly counts; ASIC identity and assembly packaging remain unknown under RT-ARCH-119",
+          "exact panel inventory and declared capacity; route coverage is rung-specific below",
+          "exact rack intervals and cable-length feasibility"
+        ]
+      },
+      "power_claim": {
+        "status": "label_only_not_validated_by_this_ladder",
+        "explanation": "The 2GW source name is retained, but this ladder has no independent facility-power oracle."
+      },
+      "rungs": [
+        {
+          "id": "S00_micro",
+          "gate": "pr",
+          "check_depth": "full_expand_materialize_and_physical_contract",
+          "validator": "crates/fabric-verify/tests/hyperscale_scale_ladder.rs::pr_rungs_execute_declared_full_pipeline",
+          "route_oracle": {
+            "depth": "exhaustive_materialized",
+            "selection": "all_compute_to_leaf_routes",
+            "claim": "exact_endpoint_incidence_populated_face_coverage_and_declared_capacity"
+          },
+          "overrides": {
+            "endpoints.count": 18,
+            "placement.halls": 1,
+            "placement.floors": 1,
+            "placement.halls_per_floor": 1,
+            "placement.hall_grid": [
+              1,
+              1
+            ],
+            "placement.rows_per_hall": 1,
+            "placement.racks_per_row": 1
+          }
+        },
+        {
+          "id": "S01_row",
+          "gate": "pr",
+          "check_depth": "full_expand_materialize_and_physical_contract",
+          "validator": "crates/fabric-verify/tests/hyperscale_scale_ladder.rs::pr_rungs_execute_declared_full_pipeline",
+          "route_oracle": {
+            "depth": "exhaustive_materialized",
+            "selection": "all_compute_to_leaf_routes",
+            "claim": "exact_endpoint_incidence_populated_face_coverage_and_declared_capacity"
+          },
+          "overrides": {
+            "endpoints.count": 288,
+            "placement.halls": 1,
+            "placement.floors": 1,
+            "placement.halls_per_floor": 1,
+            "placement.hall_grid": [
+              1,
+              1
+            ],
+            "placement.rows_per_hall": 1,
+            "placement.racks_per_row": 16
+          }
+        },
+        {
+          "id": "S02_hall",
+          "gate": "nightly",
+          "check_depth": "full_expand_materialize_and_physical_contract",
+          "validator": "crates/fabric-verify/tests/hyperscale_scale_ladder.rs::nightly_full_hall_executes_declared_full_pipeline",
+          "route_oracle": {
+            "depth": "exhaustive_materialized",
+            "selection": "all_compute_to_leaf_routes",
+            "claim": "exact_endpoint_incidence_populated_face_coverage_and_declared_capacity"
+          },
+          "overrides": {
+            "endpoints.count": 4608,
+            "placement.halls": 1,
+            "placement.floors": 1,
+            "placement.halls_per_floor": 1,
+            "placement.hall_grid": [
+              1,
+              1
+            ],
+            "placement.rows_per_hall": 16,
+            "placement.racks_per_row": 16
+          }
+        },
+        {
+          "id": "S03_halls_32",
+          "gate": "k8s_release",
+          "check_depth": "full_diagnostic_graph_and_physical_contract",
+          "validator": "crates/fabric-verify/tests/hyperscale_scale_ladder.rs::release_32_halls_executes_declared_diagnostic_pipeline",
+          "route_oracle": {
+            "depth": "bounded_materialized_hall_anchors",
+            "selection": "first_middle_last_compute_by_typed_hierarchy_traversal_all_four_nics",
+            "routes_per_hall": 12,
+            "claim": "bounded_regression_only_not_exhaustive_materialized_route_proof"
+          },
+          "overrides": {
+            "endpoints.count": 147456,
+            "placement.halls": 32,
+            "placement.floors": 2,
+            "placement.halls_per_floor": 16,
+            "placement.hall_grid": [
+              4,
+              4
+            ],
+            "placement.rows_per_hall": 16,
+            "placement.racks_per_row": 16
+          }
+        },
+        {
+          "id": "S04_halls_64_named_2gw",
+          "gate": "k8s_release",
+          "check_depth": "full_diagnostic_graph_and_physical_contract",
+          "validator": "crates/fabric-verify/tests/validation_positive_tests.rs::test_valid_hyperscale_2gw",
+          "route_oracle": {
+            "depth": "bounded_source_hall_anchors",
+            "selection": "first_middle_last_compute_by_typed_hierarchy_traversal_all_four_nics",
+            "routes_per_hall": 12,
+            "claim": "bounded_regression_only_no_materialized_route_oracle"
+          },
+          "overrides": {
+            "endpoints.count": 294912,
+            "placement.halls": 64,
+            "placement.floors": 4,
+            "placement.halls_per_floor": 16,
+            "placement.hall_grid": [
+              4,
+              4
+            ],
+            "placement.rows_per_hall": 16,
+            "placement.racks_per_row": 16
+          }
+        }
+      ]
+    }
+  ],
+  "permutation_suites": [
+    {
+      "id": "P00_c07_semantic_invariance",
+      "source_stage": "C07",
+      "seeds": [
+        17,
+        101
+      ],
+      "transforms": [
+        {
+          "id": "yaml_mapping_order",
+          "action": "deterministically_permute_mapping_keys_only",
+          "excludes": [
+            "all_yaml_sequences"
+          ]
+        },
+        {
+          "id": "consistent_symbol_rename",
+          "action": "bijectively_rename_catalog_component_and_rack_template_symbols",
+          "excludes": [
+            "connector enum values",
+            "tier names and plane numbers",
+            "sequence indexes and physical coordinates"
+          ]
+        }
+      ],
+      "comparison": {
+        "relation": "normalized_typed_physical_isomorphism",
+        "must_preserve": [
+          "all inventory counts",
+          "connector face and position order",
+          "cable endpoint incidence and mate-key cardinality",
+          "lane-to-plane ownership",
+          "rack, row, panel-side, and panel-position placement",
+          "NVLink incidence"
+        ]
+      },
+      "negative_controls": [
+        {
+          "id": "reduce_connector_pair_capacity",
+          "mutation": "replace one endpoint Mpo8 face with LcDuplex without changing the eight-lane requirement",
+          "expected": "rejected_or_non_isomorphic"
+        },
+        {
+          "id": "duplicate_plane_in_row_partition",
+          "mutation": "repeat one C07 plane and omit another",
+          "expected": "rejected_or_non_isomorphic"
+        }
+      ]
+    }
+  ]
+}

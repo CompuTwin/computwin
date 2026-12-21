@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "id": "capabilities",
+  "steps": [
+    {"id": "capabilities", "tool": "computwin_capabilities", "arguments": {"contract_version": 1}}
+  ]
+}

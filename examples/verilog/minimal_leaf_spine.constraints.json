@@ -1,0 +1,72 @@
+{
+  "format": "computwin-verilog-physical-v1",
+  "top": "minimal_leaf_spine",
+  "source": "examples/getting-started/01-minimal-leaf-spine.intent.yaml",
+  "bindings": [
+    {
+      "target": "minimal_leaf_spine.DC.HALL.ROW_0.RACK_0",
+      "facts": {
+        "rack_type": "standard",
+        "rack_units": 42,
+        "position_m": [
+          0,
+          0,
+          0.0
+        ]
+      }
+    },
+    {
+      "target": "minimal_leaf_spine.DC.HALL.ROW_0.LEAF_RACK_0",
+      "facts": {
+        "rack_type": "standard",
+        "rack_units": 42,
+        "position_m": [
+          0.6,
+          0,
+          0.0
+        ]
+      }
+    },
+    {
+      "target": "minimal_leaf_spine.DC.HALL.ROW_1.RACK_0",
+      "facts": {
+        "rack_type": "standard",
+        "rack_units": 42,
+        "position_m": [
+          0,
+          0,
+          2.4
+        ]
+      }
+    },
+    {
+      "target": "minimal_leaf_spine.DC.HALL.ROW_1.LEAF_RACK_0",
+      "facts": {
+        "rack_type": "standard",
+        "rack_units": 42,
+        "position_m": [
+          0.6,
+          0,
+          2.4
+        ]
+      }
+    },
+    {
+      "target": "minimal_leaf_spine.DC.HALL.SPINE_ROW.SPINE_RACK_0",
+      "facts": {
+        "rack_type": "standard",
+        "rack_units": 42,
+        "position_m": [
+          0,
+          0,
+          4.8
+        ]
+      }
+    }
+  ],
+  "device_optic": {
+    "form_factor": "SFP",
+    "capacity_gbps": 100,
+    "connector": "LcDuplex"
+  }
+}

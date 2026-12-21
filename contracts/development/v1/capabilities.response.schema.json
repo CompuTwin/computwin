@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/capabilities.response.schema.json",
+  "title": "capabilities structured result",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "status": {
+          "const": "ok"
+        },
+        "engine": {
+          "$ref": "common.schema.json#/$defs/EngineIdentity"
+        },
+        "contract_versions": {
+          "type": "array",
+          "prefixItems": [
+            {
+              "const": 1
+            }
+          ],
+          "minItems": 1,
+          "maxItems": 1
+        },
+        "protocol_versions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+            "minLength": 10,
+            "maxLength": 10
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "input_formats": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/InputFormat"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "entity_kinds": {
+          "type": "array",
+          "items": {
+            "$ref": "common.schema.json#/$defs/EntityKind"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "computwin_capabilities",
+              "computwin_resolve_machine",
+              "computwin_list_components",
+              "computwin_list_dependencies",
+              "computwin_inspect_component",
+              "computwin_query_connections",
+              "computwin_validate_machine",
+              "computwin_release_machine"
+            ]
+          },
+          "minItems": 8,
+          "maxItems": 8,
+          "uniqueItems": true
+        },
+        "features": {
+          "type": "object",
+          "properties": {
+            "tracked_imports": {
+              "type": "boolean"
+            },
+            "starlark_helpers": false,
+            "checked_validation": {
+              "type": "boolean"
+            },
+            "native_system_model": {
+              "type": "boolean"
+            },
+            "native_intent": false
+          },
+          "required": [
+            "native_system_model",
+            "tracked_imports",
+            "checked_validation"
+          ],
+          "additionalProperties": true
+        },
+        "worker_memory_ceiling": {
+          "enum": [
+            "enforced",
+            "unsupported"
+          ]
+        },
+        "limits": {
+          "$ref": "common.schema.json#/$defs/Limits"
+        },
+        "error": false
+      },
+      "required": [
+        "contract_version",
+        "status",
+        "engine",
+        "contract_versions",
+        "protocol_versions",
+        "input_formats",
+        "entity_kinds",
+        "tools",
+        "features",
+        "worker_memory_ceiling",
+        "limits"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "$ref": "common.schema.json#/$defs/ErrorResult"
+    }
+  ]
+}

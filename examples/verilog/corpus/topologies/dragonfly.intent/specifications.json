@@ -1,0 +1,479 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "kind": "structure",
+    "version": "2",
+    "name": "dragonfly-small",
+    "transceiver_endpoint_unit": "connector",
+    "parts_library": null,
+    "panel_templates": {},
+    "templates": {},
+    "tray_templates": {},
+    "hierarchy": [],
+    "connections": [],
+    "transceivers": {
+      "sfp_100g_lc": {
+        "form_factor": "SFP",
+        "capacity_gbps": 100,
+        "breakout": [
+          {
+            "connector": "LcDuplex"
+          }
+        ]
+      }
+    },
+    "components": {
+      "compute_tray": {
+        "type": "compute",
+        "height_u": 2,
+        "gpus": null,
+        "nics": 1,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      },
+      "endpoint_switch": {
+        "type": "switch",
+        "height_u": 1,
+        "gpus": null,
+        "nics": null,
+        "nic_speed_gbps": null,
+        "transceiver": null,
+        "connector_type": null
+      }
+    },
+    "rack_elevations": {
+      "compute_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 2,
+            "c": "compute_tray",
+            "n": 8
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      },
+      "endpoint_rack": {
+        "rack_units": 42,
+        "top_down": true,
+        "layout": [
+          {
+            "u": 1,
+            "h": 1,
+            "c": "endpoint_switch",
+            "n": 1
+          }
+        ],
+        "nvlink": null,
+        "power_kw": null
+      }
+    }
+  },
+  "nodes": {
+    "node_24d82fcafb12": {
+      "panel_template": null,
+      "tier": null,
+      "ports": null,
+      "transceiver": "sfp_100g_lc",
+      "nics": 1,
+      "part_ref": null,
+      "slot_h": 2,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_8f8ee23b54a2": {
+      "panel_template": null,
+      "tier": "endpoint",
+      "ports": 32,
+      "transceiver": "sfp_100g_lc",
+      "nics": null,
+      "part_ref": null,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_61365d6dffe4": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_983209d800aa": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_6b58e3e56f4e": {
+      "replica_scope": true,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_720cbe118b7f": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_4c7655fbec39": {
+      "replica_scope": false,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "tray_template"
+      ]
+    },
+    "node_691c30673c49": {
+      "replica_scope": true,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_ebae158ff7a2": {
+      "replica_scope": true,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    },
+    "node_b0d61ed16a15": {
+      "replica_scope": true,
+      "params": {},
+      "tier": null,
+      "ports": null,
+      "nics": null,
+      "panel_template": null,
+      "rack_type": null,
+      "part_ref": null,
+      "_children_present": true,
+      "_template_nulls": [
+        "template",
+        "tray_template"
+      ]
+    }
+  },
+  "templates": {
+    "templates/compute_rack": {
+      "description": "Compute rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "_children_present": true
+    },
+    "templates/group_switch_rack": {
+      "description": "Group switch rack",
+      "rack_type": "standard",
+      "rack_units": 42,
+      "part_ref": null,
+      "params": {},
+      "_children_present": true
+    }
+  },
+  "connections": {
+    "connection_0": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 2.0,
+      "part_ref": null,
+      "from_ports": null,
+      "starlark": null,
+      "mate_scope": 3,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": "stdlib:dragonfly/intra_group_src",
+      "dst_mate_key_fn": "stdlib:dragonfly/intra_group_dst",
+      "extras": {
+        "switches_per_group": 4,
+        "switches_per_rack": 1
+      },
+      "family": "dragonfly"
+    },
+    "connection_1": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 10.0,
+      "part_ref": null,
+      "from_ports": [
+        3,
+        31
+      ],
+      "starlark": null,
+      "mate_scope": null,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": "stdlib:dragonfly/inter_group_src",
+      "dst_mate_key_fn": "stdlib:dragonfly/inter_group_dst",
+      "extras": {
+        "dst_port_1": 0,
+        "inter_group_links": 1,
+        "intra_ports": 3,
+        "link_offset": 1,
+        "pair_id": 1,
+        "src_port_1": 0,
+        "switches_per_group": 4,
+        "switches_per_rack": 1
+      },
+      "family": "dragonfly"
+    },
+    "connection_2": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 10.0,
+      "part_ref": null,
+      "from_ports": [
+        3,
+        31
+      ],
+      "starlark": null,
+      "mate_scope": null,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": "stdlib:dragonfly/inter_group_src",
+      "dst_mate_key_fn": "stdlib:dragonfly/inter_group_dst",
+      "extras": {
+        "dst_port_2": 0,
+        "inter_group_links": 1,
+        "intra_ports": 3,
+        "link_offset": 2,
+        "pair_id": 2,
+        "src_port_2": 0,
+        "switches_per_group": 4,
+        "switches_per_rack": 1
+      },
+      "family": "dragonfly"
+    },
+    "connection_3": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 10.0,
+      "part_ref": null,
+      "from_ports": [
+        3,
+        31
+      ],
+      "starlark": null,
+      "mate_scope": null,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": "stdlib:dragonfly/inter_group_src",
+      "dst_mate_key_fn": "stdlib:dragonfly/inter_group_dst",
+      "extras": {
+        "dst_port_3": 0,
+        "inter_group_links": 1,
+        "intra_ports": 3,
+        "link_offset": 3,
+        "pair_id": 3,
+        "src_port_3": 0,
+        "switches_per_group": 4,
+        "switches_per_rack": 1
+      },
+      "family": "dragonfly"
+    },
+    "connection_4": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 10.0,
+      "part_ref": null,
+      "from_ports": [
+        3,
+        31
+      ],
+      "starlark": null,
+      "mate_scope": null,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": "stdlib:dragonfly/inter_group_src",
+      "dst_mate_key_fn": "stdlib:dragonfly/inter_group_dst",
+      "extras": {
+        "dst_port_3": 0,
+        "inter_group_links": 1,
+        "intra_ports": 3,
+        "link_offset": 3,
+        "pair_id": 6,
+        "src_port_3": 0,
+        "switches_per_group": 4,
+        "switches_per_rack": 1
+      },
+      "family": "dragonfly"
+    },
+    "connection_5": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 10.0,
+      "part_ref": null,
+      "from_ports": [
+        3,
+        31
+      ],
+      "starlark": null,
+      "mate_scope": null,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": "stdlib:dragonfly/inter_group_src",
+      "dst_mate_key_fn": "stdlib:dragonfly/inter_group_dst",
+      "extras": {
+        "dst_port_0": 0,
+        "inter_group_links": 1,
+        "intra_ports": 3,
+        "link_offset": 0,
+        "pair_id": 7,
+        "src_port_0": 0,
+        "switches_per_group": 4,
+        "switches_per_rack": 1
+      },
+      "family": "dragonfly"
+    },
+    "connection_6": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 10.0,
+      "part_ref": null,
+      "from_ports": [
+        3,
+        31
+      ],
+      "starlark": null,
+      "mate_scope": null,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": "stdlib:dragonfly/inter_group_src",
+      "dst_mate_key_fn": "stdlib:dragonfly/inter_group_dst",
+      "extras": {
+        "dst_port_1": 0,
+        "inter_group_links": 1,
+        "intra_ports": 3,
+        "link_offset": 1,
+        "pair_id": 11,
+        "src_port_1": 0,
+        "switches_per_group": 4,
+        "switches_per_rack": 1
+      },
+      "family": "dragonfly"
+    },
+    "connection_7": {
+      "connector_type": null,
+      "connector_type_source": "endpoint_faces",
+      "medium": "fiber",
+      "planes": null,
+      "nics_per_plane": null,
+      "through": null,
+      "cable_specs": null,
+      "cable_length_m": 2.0,
+      "part_ref": null,
+      "from_ports": null,
+      "starlark": null,
+      "mate_scope": 3,
+      "transceiver": null,
+      "lane_map": null,
+      "src_mate_key_fn": null,
+      "dst_mate_key_fn": "stdlib:dragonfly/endpoint_to_group_dst",
+      "extras": {
+        "ep_start_port": 4
+      },
+      "family": "dragonfly"
+    }
+  }
+}

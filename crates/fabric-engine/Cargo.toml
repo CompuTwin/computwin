@@ -1,0 +1,242 @@
+[package]
+name = "fabric-engine"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Native Verilog compilation, materialization and detail services for CompuTwin CLI and viewer"
+autotests = false
+
+[[example]]
+name = "native_gate_observations"
+path = "tests/support/native_gate_observations.rs"
+required-features = ["verilog"]
+
+[[test]]
+name = "build_by_structure"
+path = "tests/build_by_structure.rs"
+
+[[test]]
+name = "integration_1"
+path = "tests/integration_1.rs"
+
+[[test]]
+name = "integration_2"
+path = "tests/integration_2.rs"
+
+[[test]]
+name = "verilog_nvidia_gb200_originals"
+path = "tests/verilog_nvidia_gb200_originals.rs"
+
+[[test]]
+name = "integration_3"
+path = "tests/integration_3.rs"
+
+[[test]]
+name = "integration_4"
+path = "tests/integration_4.rs"
+
+[[test]]
+name = "integration_5"
+path = "tests/integration_5.rs"
+
+[[test]]
+name = "integration_6"
+path = "tests/integration_6.rs"
+
+[[test]]
+name = "verilog_jupiter_meta_full"
+path = "tests/verilog_jupiter_meta_full.rs"
+
+[[test]]
+name = "riscv_datacenter_full"
+path = "tests/riscv_datacenter_full.rs"
+
+[[test]]
+name = "verilog_aws_efa_full"
+path = "tests/verilog_aws_efa_full.rs"
+
+[[test]]
+name = "verilog_datacenter_full"
+path = "tests/verilog_datacenter_full.rs"
+
+[[test]]
+name = "verilog_gate_host_budgets_large"
+path = "tests/verilog_gate_host_budgets_large.rs"
+
+[[test]]
+name = "verilog_showcase_alps_full_scopes"
+path = "tests/verilog_showcase_alps_full_scopes.rs"
+
+[[test]]
+name = "verilog_azure_ai_full_source"
+path = "tests/verilog_azure_ai_full_source.rs"
+
+[[test]]
+name = "integration_7"
+path = "tests/integration_7.rs"
+
+[[test]]
+name = "capability_surface"
+path = "tests/capability_surface.rs"
+
+[[test]]
+name = "end_to_end_graph_pipeline"
+path = "tests/end_to_end_graph_pipeline.rs"
+
+[[test]]
+name = "materialization_cable_naming"
+path = "tests/materialization_cable_naming.rs"
+
+[[test]]
+name = "multiplane_graph_pipeline"
+path = "tests/multiplane_graph_pipeline.rs"
+
+[[test]]
+name = "physical_route_allocation"
+path = "tests/physical_route_allocation.rs"
+
+[[test]]
+name = "system_model_canonical_bytes"
+path = "tests/system_model_canonical_bytes.rs"
+
+[[test]]
+name = "verilog_cm2_source"
+path = "tests/verilog_cm2_source.rs"
+
+[[test]]
+name = "verilog_hyperscale_project"
+path = "tests/verilog_hyperscale_project.rs"
+
+[[test]]
+name = "hyperscale_2gw_source_terms"
+path = "tests/hyperscale_2gw_source_terms.rs"
+
+[[test]]
+name = "verilog_hyperscale_source"
+path = "tests/verilog_hyperscale_source.rs"
+
+[[test]]
+name = "hyperscale_200mw_source_terms"
+path = "tests/hyperscale_200mw_source_terms.rs"
+
+[[test]]
+name = "verilog_native_refinement"
+path = "tests/verilog_native_refinement.rs"
+
+[[test]]
+name = "verilog_nvidia_gb200_single_hall_source"
+path = "tests/verilog_nvidia_gb200_single_hall_source.rs"
+
+[[test]]
+name = "verilog_persisted_physical_facts"
+path = "tests/verilog_persisted_physical_facts.rs"
+
+[[test]]
+name = "verilog_showcase_grid_source"
+path = "tests/verilog_showcase_grid_source.rs"
+
+[[test]]
+name = "verilog_showcase_grouped_source"
+path = "tests/verilog_showcase_grouped_source.rs"
+
+[[test]]
+name = "path_class_mutations"
+path = "tests/path_class_mutations.rs"
+
+[[test]]
+name = "bandwidth_composed"
+path = "tests/bandwidth_composed.rs"
+
+[[test]]
+name = "rack_u_composed"
+path = "tests/rack_u_composed.rs"
+
+[[test]]
+name = "root_checks"
+path = "tests/root_checks.rs"
+
+[[test]]
+name = "model_checks"
+path = "tests/model_checks.rs"
+
+[[test]]
+name = "graph_bridges"
+path = "tests/graph_bridges.rs"
+
+[[test]]
+name = "design_rows"
+path = "tests/design_rows.rs"
+
+[[test]]
+name = "graph_fabric"
+path = "tests/graph_fabric.rs"
+
+[[test]]
+name = "hop_200mw"
+path = "tests/hop_200mw.rs"
+
+[[test]]
+name = "latency_fold"
+path = "tests/latency_fold.rs"
+
+[[test]]
+name = "verilog_orientation"
+path = "tests/verilog_orientation.rs"
+
+[[test]]
+name = "corpus_sweep"
+path = "tests/corpus_sweep.rs"
+
+[[test]]
+name = "constraint_blocks"
+path = "tests/constraint_blocks.rs"
+
+[[test]]
+name = "constraint_blocks_designs"
+path = "tests/constraint_blocks_designs.rs"
+
+[[test]]
+name = "constraint_block_resolvers"
+path = "tests/constraint_block_resolvers.rs"
+
+[features]
+default = ["graph-lowering", "verilog"]
+verilog = ["dep:fabric-verilog", "dep:serde_json", "dep:sha2", "graph-lowering", "dep:fabric-analysis", "dep:tempfile", "dep:rusqlite", "dep:fabric-route", "dep:fabric-validate", "fabric-validate/graph"]
+graph-lowering = ["dep:fabric-graph"]
+
+[dependencies]
+fabric-validate = { path = "../fabric-validate", version = "0.1.0", default-features = false, optional = true }
+fabric-analysis = { path = "../fabric-analysis", version = "0.1.0", optional = true }
+tempfile = { version = "3", optional = true }
+fabric-verilog = { path = "../fabric-verilog", version = "0.1.0", optional = true }
+serde_json = { workspace = true, optional = true }
+sha2 = { version = "0.10", optional = true }
+rusqlite = { workspace = true, optional = true }
+fabric-model.workspace = true
+fabric-route = { path = "../fabric-route", version = "0.1.0", optional = true }
+fabric-graph = { path = "../fabric-graph", version = "0.1.0", optional = true }
+
+anyhow = { workspace = true }
+rayon = { workspace = true }
+serde = { workspace = true, features = ["rc"] }
+
+[dev-dependencies]
+rusqlite.workspace = true
+fabric-design = { path = "../fabric-design", version = "0.1.0" }
+sha2 = "0.10"
+fabric-verify = { path = "../fabric-verify", version = "0.1.0" }
+fabric-validate = { path = "../fabric-validate", version = "0.1.0", default-features = false, features = ["graph"] }
+fabric-trust = { path = "../fabric-trust", version = "0.1.0" }
+tempfile = "3"
+syn = { version = "2", features = ["full", "visit"] }
+criterion.workspace = true
+libc = "0.2"
+flate2.workspace = true
+fabric-analysis = { path = "../fabric-analysis", version = "0.1.0" }
+fabric-reconcile = { path = "../fabric-reconcile", version = "0.1.0" }
+
+[[bench]]
+name = "graph_build"
+harness = false

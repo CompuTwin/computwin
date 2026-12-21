@@ -1,0 +1,19 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "hyperscale_200mw.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {},
+      "source": {
+        "title": "Configured original structure Plane identity; logical ordinal was not authored",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw.structure.yaml",
+        "revision": "sha256:16f0a5156ad2d58f81187eeda3bd24a91922b48466662b4ea378651986de9127"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

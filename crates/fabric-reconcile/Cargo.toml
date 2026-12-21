@@ -1,0 +1,22 @@
+[package]
+name = "fabric-reconcile"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Drift detection and reconciliation for datacenter fabrics"
+
+[dependencies]
+fabric-model = { path = "../fabric-model", version = "0.1.0" }
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+chrono.workspace = true
+rustc-hash.workspace = true
+reqwest.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile.workspace = true

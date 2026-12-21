@@ -1,0 +1,10 @@
+{
+  "status": "configured_supplement_not_observation",
+  "warp_lanes": 32,
+  "shared_memory_banks": 32,
+  "bank_width_bytes": 4,
+  "global_sector_bytes": 32,
+  "element_bytes": 4,
+  "source": "https://docs.nvidia.com/cuda/cuda-programming-guide/02-basics/writing-cuda-kernels.html",
+  "note": "CUDA memory-access assumptions. Tray membership and GPU slot count come from the resolved machine. No observed device capability, latency, throughput or capacity is inferred."
+}

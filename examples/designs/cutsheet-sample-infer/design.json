@@ -1,0 +1,15 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../../../libraries/devices/cutsheet_onboarding.v"
+  ],
+  "specifications": [
+    "../../../specifications/configured/cutsheet-sample-infer.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {}
+}

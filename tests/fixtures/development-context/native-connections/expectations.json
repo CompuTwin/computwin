@@ -1,0 +1,1029 @@
+{
+  "version": 1,
+  "source_sha256": "sha256:4034827b0b596fd18ffdbfa38d3cbd6c61cc668753cfdf4f7853404f36a79b02",
+  "relations": [
+    {
+      "name": "a-repeat",
+      "identity": {
+        "kind": "internal_link",
+        "owner_path": "enclosure",
+        "id": "repeat"
+      },
+      "facts": {
+        "kind": "internal_link",
+        "owner_path": "enclosure",
+        "id": "repeat",
+        "from": {
+          "kind": "internal_port",
+          "owner_path": "enclosure",
+          "component_id": "cpu",
+          "port": "read"
+        },
+        "to": {
+          "kind": "internal_port",
+          "owner_path": "enclosure",
+          "component_id": "memory",
+          "port": "bus"
+        },
+        "direction": "directed",
+        "medium": "memory",
+        "resources": [
+          {
+            "kind": "service_resource",
+            "id": "shared",
+            "scope": {
+              "kind": "internal",
+              "owner_path": "enclosure"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "back",
+      "identity": {
+        "kind": "internal_link",
+        "owner_path": "enclosure",
+        "id": "back"
+      },
+      "facts": {
+        "kind": "internal_link",
+        "owner_path": "enclosure",
+        "id": "back",
+        "from": {
+          "kind": "internal_port",
+          "owner_path": "enclosure",
+          "component_id": "memory",
+          "port": "bus"
+        },
+        "to": {
+          "kind": "internal_port",
+          "owner_path": "enclosure",
+          "component_id": "cpu",
+          "port": "io"
+        },
+        "direction": "bidirectional",
+        "medium": "memory",
+        "resources": [
+          {
+            "kind": "service_resource",
+            "id": "shared",
+            "scope": {
+              "kind": "internal",
+              "owner_path": "enclosure"
+            }
+          },
+          {
+            "kind": "service_resource",
+            "id": "unknown",
+            "scope": {
+              "kind": "internal",
+              "owner_path": "enclosure"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "legacy",
+      "identity": {
+        "kind": "internal_link",
+        "owner_path": "enclosure",
+        "id": "legacy-attachment"
+      },
+      "facts": {
+        "kind": "internal_link",
+        "owner_path": "enclosure",
+        "id": "legacy-attachment",
+        "from": {
+          "kind": "internal_component",
+          "owner_path": "enclosure",
+          "component_id": "cpu"
+        },
+        "to": {
+          "kind": "internal_component",
+          "owner_path": "enclosure",
+          "component_id": "legacy"
+        },
+        "direction": "directed",
+        "medium": "attachment",
+        "resources": []
+      }
+    },
+    {
+      "name": "io",
+      "identity": {
+        "kind": "internal_link",
+        "owner_path": "enclosure",
+        "id": "io-edge"
+      },
+      "facts": {
+        "kind": "internal_link",
+        "owner_path": "enclosure",
+        "id": "io-edge",
+        "from": {
+          "kind": "internal_port",
+          "owner_path": "enclosure",
+          "component_id": "cpu",
+          "port": "io"
+        },
+        "to": {
+          "kind": "internal_port",
+          "owner_path": "enclosure",
+          "component_id": "nic",
+          "port": "pcie"
+        },
+        "direction": "directed",
+        "medium": "pcie",
+        "resources": [
+          {
+            "kind": "service_resource",
+            "id": "unknown",
+            "scope": {
+              "kind": "internal",
+              "owner_path": "enclosure"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "b-repeat",
+      "identity": {
+        "kind": "internal_link",
+        "owner_path": "alpha.host.shadow",
+        "id": "repeat"
+      },
+      "facts": {
+        "kind": "internal_link",
+        "owner_path": "alpha.host.shadow",
+        "id": "repeat",
+        "from": {
+          "kind": "internal_port",
+          "owner_path": "alpha.host.shadow",
+          "component_id": "cpu",
+          "port": "read"
+        },
+        "to": {
+          "kind": "internal_port",
+          "owner_path": "alpha.host.shadow",
+          "component_id": "memory",
+          "port": "bus"
+        },
+        "direction": "bidirectional",
+        "medium": "memory",
+        "resources": [
+          {
+            "kind": "service_resource",
+            "id": "shared",
+            "scope": {
+              "kind": "internal",
+              "owner_path": "alpha.host.shadow"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nic-binding",
+      "identity": {
+        "kind": "fabric_binding",
+        "owner_path": "enclosure",
+        "internal": {
+          "kind": "internal_port",
+          "owner_path": "enclosure",
+          "component_id": "nic",
+          "port": "fabric"
+        },
+        "fabric_port": {
+          "kind": "fabric_port",
+          "device_path": "alpha.host",
+          "bank": "ports",
+          "path": "unrelated.nic"
+        }
+      },
+      "facts": {
+        "kind": "fabric_binding",
+        "owner_path": "enclosure",
+        "internal": {
+          "kind": "internal_port",
+          "owner_path": "enclosure",
+          "component_id": "nic",
+          "port": "fabric"
+        },
+        "fabric_port": {
+          "kind": "fabric_port",
+          "device_path": "alpha.host",
+          "bank": "ports",
+          "path": "unrelated.nic"
+        },
+        "direction": "association",
+        "resources": []
+      }
+    },
+    {
+      "name": "gpu-binding",
+      "identity": {
+        "kind": "fabric_binding",
+        "owner_path": "alpha.host",
+        "internal": {
+          "kind": "internal_port",
+          "owner_path": "alpha.host",
+          "component_id": "gpu",
+          "port": "nvlink"
+        },
+        "fabric_port": {
+          "kind": "fabric_port",
+          "device_path": "alpha.host",
+          "bank": "nvlink_ports",
+          "path": "foreign.gpu"
+        }
+      },
+      "facts": {
+        "kind": "fabric_binding",
+        "owner_path": "alpha.host",
+        "internal": {
+          "kind": "internal_port",
+          "owner_path": "alpha.host",
+          "component_id": "gpu",
+          "port": "nvlink"
+        },
+        "fabric_port": {
+          "kind": "fabric_port",
+          "device_path": "alpha.host",
+          "bank": "nvlink_ports",
+          "path": "foreign.gpu"
+        },
+        "direction": "association",
+        "resources": []
+      }
+    },
+    {
+      "name": "uplink",
+      "identity": {
+        "kind": "fabric_link",
+        "id": "uplink"
+      },
+      "facts": {
+        "kind": "fabric_link",
+        "id": "uplink",
+        "from": {
+          "kind": "fabric_port",
+          "device_path": "alpha.host",
+          "bank": "ports",
+          "path": "unrelated.nic"
+        },
+        "to": {
+          "kind": "fabric_port",
+          "device_path": "switch.S",
+          "bank": "ports",
+          "path": "fabric.in"
+        },
+        "direction": "bidirectional",
+        "medium": "fiber",
+        "segment_cable_ids": [
+          "segment-0"
+        ],
+        "resources": [
+          {
+            "kind": "service_resource",
+            "id": "shared",
+            "scope": {
+              "kind": "fabric"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "gpu-wire",
+      "identity": {
+        "kind": "fabric_link",
+        "id": "gpu-wire"
+      },
+      "facts": {
+        "kind": "fabric_link",
+        "id": "gpu-wire",
+        "from": {
+          "kind": "fabric_port",
+          "device_path": "alpha.host",
+          "bank": "nvlink_ports",
+          "path": "foreign.gpu"
+        },
+        "to": {
+          "kind": "fabric_port",
+          "device_path": "switch.S",
+          "bank": "ports",
+          "path": "fabric.out"
+        },
+        "direction": "bidirectional",
+        "medium": "fiber",
+        "segment_cable_ids": [
+          "partial-2"
+        ],
+        "resources": [
+          {
+            "kind": "service_resource",
+            "id": "unknown",
+            "scope": {
+              "kind": "fabric"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "reverse-labelled",
+      "identity": {
+        "kind": "fabric_link",
+        "id": "reverse-labelled"
+      },
+      "facts": {
+        "kind": "fabric_link",
+        "id": "reverse-labelled",
+        "from": {
+          "kind": "fabric_port",
+          "device_path": "switch.S",
+          "bank": "ports",
+          "path": "fabric.out"
+        },
+        "to": {
+          "kind": "fabric_port",
+          "device_path": "alpha.host.shadow",
+          "bank": "ports",
+          "path": "shadow.nic"
+        },
+        "direction": "bidirectional",
+        "medium": "fiber",
+        "segment_cable_ids": [
+          "unmaterialized-segment"
+        ],
+        "resources": []
+      }
+    },
+    {
+      "name": "transit",
+      "identity": {
+        "kind": "fabric_transit",
+        "id": "switch-step"
+      },
+      "facts": {
+        "kind": "fabric_transit",
+        "id": "switch-step",
+        "from": {
+          "kind": "fabric_port",
+          "device_path": "switch.S",
+          "bank": "ports",
+          "path": "fabric.in"
+        },
+        "to": {
+          "kind": "fabric_port",
+          "device_path": "switch.S",
+          "bank": "ports",
+          "path": "fabric.out"
+        },
+        "direction": "directed",
+        "resources": [
+          {
+            "kind": "service_resource",
+            "id": "shared",
+            "scope": {
+              "kind": "fabric"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "segment",
+      "identity": {
+        "kind": "physical_cable",
+        "id": "segment-0"
+      },
+      "facts": {
+        "kind": "physical_cable",
+        "id": "segment-0",
+        "connector_a": {
+          "id": "opaque-a",
+          "port": {
+            "kind": "fabric_port",
+            "device_path": "alpha.host",
+            "bank": "ports",
+            "path": "unrelated.nic"
+          }
+        },
+        "connector_b": {
+          "id": "opaque-b",
+          "port": {
+            "kind": "fabric_port",
+            "device_path": "switch.S",
+            "bank": "ports",
+            "path": "fabric.in"
+          }
+        },
+        "direction": "association",
+        "medium": "fiber",
+        "resources": []
+      }
+    },
+    {
+      "name": "unbound",
+      "identity": {
+        "kind": "physical_cable",
+        "id": "unbound-1"
+      },
+      "facts": {
+        "kind": "physical_cable",
+        "id": "unbound-1",
+        "connector_a": {
+          "id": "foreign.gpu",
+          "port": {
+            "kind": "fabric_port",
+            "device_path": "alpha.host.shadow",
+            "bank": "ports",
+            "path": "shadow.nic"
+          }
+        },
+        "connector_b": {
+          "id": "fabric.unwired",
+          "port": {
+            "kind": "fabric_port",
+            "device_path": "switch.S",
+            "bank": "ports",
+            "path": "fabric.unwired"
+          }
+        },
+        "direction": "association",
+        "medium": "fiber",
+        "resources": []
+      }
+    },
+    {
+      "name": "partial",
+      "identity": {
+        "kind": "physical_cable",
+        "id": "partial-2"
+      },
+      "facts": {
+        "kind": "physical_cable",
+        "id": "partial-2",
+        "connector_a": {
+          "id": "opaque-gpu",
+          "port": {
+            "kind": "fabric_port",
+            "device_path": "alpha.host",
+            "bank": "nvlink_ports",
+            "path": "foreign.gpu"
+          }
+        },
+        "connector_b": {
+          "id": "no-known-port",
+          "port": {
+            "kind": "fabric_port",
+            "device_path": "switch.S",
+            "bank": "ports",
+            "path": "fabric.out"
+          }
+        },
+        "direction": "association",
+        "medium": "fiber",
+        "resources": []
+      }
+    }
+  ],
+  "queries": [
+    {
+      "name": "component aggregates only its explicit incidents",
+      "entity": {
+        "kind": "internal_component",
+        "owner_path": "enclosure",
+        "component_id": "cpu"
+      },
+      "incoming": [
+        "back"
+      ],
+      "outgoing": [
+        "a-repeat",
+        "back",
+        "legacy",
+        "io"
+      ],
+      "both": [
+        "a-repeat",
+        "back",
+        "io",
+        "legacy"
+      ]
+    },
+    {
+      "name": "directed CPU port does not acquire the legacy component edge",
+      "entity": {
+        "kind": "internal_port",
+        "owner_path": "enclosure",
+        "component_id": "cpu",
+        "port": "read"
+      },
+      "incoming": [],
+      "outgoing": [
+        "a-repeat"
+      ],
+      "both": [
+        "a-repeat"
+      ]
+    },
+    {
+      "name": "bidir and directed component incidents",
+      "entity": {
+        "kind": "internal_component",
+        "owner_path": "enclosure",
+        "component_id": "memory"
+      },
+      "incoming": [
+        "a-repeat",
+        "back"
+      ],
+      "outgoing": [
+        "back"
+      ],
+      "both": [
+        "a-repeat",
+        "back"
+      ]
+    },
+    {
+      "name": "legacy component endpoint keeps its granularity",
+      "entity": {
+        "kind": "internal_component",
+        "owner_path": "enclosure",
+        "component_id": "legacy"
+      },
+      "incoming": [
+        "legacy"
+      ],
+      "outgoing": [],
+      "both": [
+        "legacy"
+      ]
+    },
+    {
+      "name": "NIC input is not connected implicitly to its output",
+      "entity": {
+        "kind": "internal_port",
+        "owner_path": "enclosure",
+        "component_id": "nic",
+        "port": "pcie"
+      },
+      "incoming": [
+        "io"
+      ],
+      "outgoing": [],
+      "both": [
+        "io"
+      ]
+    },
+    {
+      "name": "NIC output has only its declared binding",
+      "entity": {
+        "kind": "internal_port",
+        "owner_path": "enclosure",
+        "component_id": "nic",
+        "port": "fabric"
+      },
+      "incoming": [
+        "nic-binding"
+      ],
+      "outgoing": [
+        "nic-binding"
+      ],
+      "both": [
+        "nic-binding"
+      ]
+    },
+    {
+      "name": "NVLink binding remains its own port on the GPU-owning instance",
+      "entity": {
+        "kind": "internal_port",
+        "owner_path": "alpha.host",
+        "component_id": "gpu",
+        "port": "nvlink"
+      },
+      "incoming": [
+        "gpu-binding"
+      ],
+      "outgoing": [
+        "gpu-binding"
+      ],
+      "both": [
+        "gpu-binding"
+      ]
+    },
+    {
+      "name": "unused component port has no invented edges",
+      "entity": {
+        "kind": "internal_port",
+        "owner_path": "enclosure",
+        "component_id": "nic",
+        "port": "spare"
+      },
+      "incoming": [],
+      "outgoing": [],
+      "both": []
+    },
+    {
+      "name": "NIC component includes explicit ports",
+      "entity": {
+        "kind": "internal_component",
+        "owner_path": "enclosure",
+        "component_id": "nic"
+      },
+      "incoming": [
+        "io",
+        "nic-binding"
+      ],
+      "outgoing": [
+        "nic-binding"
+      ],
+      "both": [
+        "io",
+        "nic-binding"
+      ]
+    },
+    {
+      "name": "device aggregates actual endpoints but not container-owned internals",
+      "entity": {
+        "kind": "device",
+        "path": "alpha.host"
+      },
+      "incoming": [
+        "nic-binding",
+        "gpu-binding",
+        "uplink",
+        "gpu-wire",
+        "segment",
+        "partial"
+      ],
+      "outgoing": [
+        "nic-binding",
+        "gpu-binding",
+        "uplink",
+        "gpu-wire",
+        "segment",
+        "partial"
+      ],
+      "both": [
+        "gpu-binding",
+        "gpu-wire",
+        "nic-binding",
+        "partial",
+        "segment",
+        "uplink"
+      ]
+    },
+    {
+      "name": "similar dotted sibling is a separate owner",
+      "entity": {
+        "kind": "device",
+        "path": "alpha.host.shadow"
+      },
+      "incoming": [
+        "b-repeat",
+        "reverse-labelled",
+        "unbound"
+      ],
+      "outgoing": [
+        "b-repeat",
+        "reverse-labelled",
+        "unbound"
+      ],
+      "both": [
+        "b-repeat",
+        "reverse-labelled",
+        "unbound"
+      ]
+    },
+    {
+      "name": "switch endpoints merge one transit once per direction",
+      "entity": {
+        "kind": "device",
+        "path": "switch.S"
+      },
+      "incoming": [
+        "uplink",
+        "gpu-wire",
+        "reverse-labelled",
+        "transit",
+        "segment",
+        "unbound",
+        "partial"
+      ],
+      "outgoing": [
+        "uplink",
+        "gpu-wire",
+        "reverse-labelled",
+        "transit",
+        "segment",
+        "unbound",
+        "partial"
+      ],
+      "both": [
+        "gpu-wire",
+        "reverse-labelled",
+        "segment",
+        "transit",
+        "uplink",
+        "unbound",
+        "partial"
+      ]
+    },
+    {
+      "name": "directed transit leaves its exact source",
+      "entity": {
+        "kind": "fabric_port",
+        "device_path": "switch.S",
+        "bank": "ports",
+        "path": "fabric.in"
+      },
+      "incoming": [
+        "uplink",
+        "segment"
+      ],
+      "outgoing": [
+        "uplink",
+        "segment",
+        "transit"
+      ],
+      "both": [
+        "segment",
+        "transit",
+        "uplink"
+      ]
+    },
+    {
+      "name": "directed transit enters its exact destination",
+      "entity": {
+        "kind": "fabric_port",
+        "device_path": "switch.S",
+        "bank": "ports",
+        "path": "fabric.out"
+      },
+      "incoming": [
+        "gpu-wire",
+        "reverse-labelled",
+        "transit",
+        "partial"
+      ],
+      "outgoing": [
+        "gpu-wire",
+        "reverse-labelled",
+        "partial"
+      ],
+      "both": [
+        "gpu-wire",
+        "reverse-labelled",
+        "transit",
+        "partial"
+      ]
+    },
+    {
+      "name": "third switch port has only the cable of its bound connector, no clique",
+      "entity": {
+        "kind": "fabric_port",
+        "device_path": "switch.S",
+        "bank": "ports",
+        "path": "fabric.unwired"
+      },
+      "incoming": [
+        "unbound"
+      ],
+      "outgoing": [
+        "unbound"
+      ],
+      "both": [
+        "unbound"
+      ]
+    },
+    {
+      "name": "NVLink bank keeps its actual associations",
+      "entity": {
+        "kind": "fabric_port",
+        "device_path": "alpha.host",
+        "bank": "nvlink_ports",
+        "path": "foreign.gpu"
+      },
+      "incoming": [
+        "gpu-binding",
+        "gpu-wire",
+        "partial"
+      ],
+      "outgoing": [
+        "gpu-binding",
+        "gpu-wire",
+        "partial"
+      ],
+      "both": [
+        "gpu-binding",
+        "gpu-wire",
+        "partial"
+      ]
+    },
+    {
+      "name": "internal resource use ignores traffic direction",
+      "entity": {
+        "kind": "service_resource",
+        "id": "shared",
+        "scope": {
+          "kind": "internal",
+          "owner_path": "enclosure"
+        }
+      },
+      "incoming": [
+        "a-repeat",
+        "back"
+      ],
+      "outgoing": [
+        "a-repeat",
+        "back"
+      ],
+      "both": [
+        "a-repeat",
+        "back"
+      ]
+    },
+    {
+      "name": "same resource ID on another owner stays distinct",
+      "entity": {
+        "kind": "service_resource",
+        "id": "shared",
+        "scope": {
+          "kind": "internal",
+          "owner_path": "alpha.host.shadow"
+        }
+      },
+      "incoming": [
+        "b-repeat"
+      ],
+      "outgoing": [
+        "b-repeat"
+      ],
+      "both": [
+        "b-repeat"
+      ]
+    },
+    {
+      "name": "fabric resource scope stays distinct",
+      "entity": {
+        "kind": "service_resource",
+        "id": "shared",
+        "scope": {
+          "kind": "fabric"
+        }
+      },
+      "incoming": [
+        "uplink",
+        "transit"
+      ],
+      "outgoing": [
+        "uplink",
+        "transit"
+      ],
+      "both": [
+        "transit",
+        "uplink"
+      ]
+    },
+    {
+      "name": "unknown capacity still has exact resource use",
+      "entity": {
+        "kind": "service_resource",
+        "id": "unknown",
+        "scope": {
+          "kind": "internal",
+          "owner_path": "enclosure"
+        }
+      },
+      "incoming": [
+        "back",
+        "io"
+      ],
+      "outgoing": [
+        "back",
+        "io"
+      ],
+      "both": [
+        "back",
+        "io"
+      ]
+    },
+    {
+      "name": "fabric unknown capacity",
+      "entity": {
+        "kind": "service_resource",
+        "id": "unknown",
+        "scope": {
+          "kind": "fabric"
+        }
+      },
+      "incoming": [
+        "gpu-wire"
+      ],
+      "outgoing": [
+        "gpu-wire"
+      ],
+      "both": [
+        "gpu-wire"
+      ]
+    },
+    {
+      "name": "cable query includes explicit logical segment provenance",
+      "entity": {
+        "kind": "cable",
+        "id": "segment-0"
+      },
+      "incoming": [
+        "segment",
+        "uplink"
+      ],
+      "outgoing": [
+        "segment",
+        "uplink"
+      ],
+      "both": [
+        "segment",
+        "uplink"
+      ]
+    },
+    {
+      "name": "bound cable retains both relation kinds",
+      "entity": {
+        "kind": "cable",
+        "id": "partial-2"
+      },
+      "incoming": [
+        "partial",
+        "gpu-wire"
+      ],
+      "outgoing": [
+        "partial",
+        "gpu-wire"
+      ],
+      "both": [
+        "gpu-wire",
+        "partial"
+      ]
+    },
+    {
+      "name": "cable without logical segment provenance remains queryable by ID",
+      "entity": {
+        "kind": "cable",
+        "id": "unbound-1"
+      },
+      "incoming": [
+        "unbound"
+      ],
+      "outgoing": [
+        "unbound"
+      ],
+      "both": [
+        "unbound"
+      ]
+    },
+    {
+      "name": "GPU component owns its NVLink binding",
+      "entity": {
+        "kind": "internal_component",
+        "owner_path": "alpha.host",
+        "component_id": "gpu"
+      },
+      "incoming": [
+        "gpu-binding"
+      ],
+      "outgoing": [
+        "gpu-binding"
+      ],
+      "both": [
+        "gpu-binding"
+      ]
+    },
+    {
+      "name": "shadow NIC port joins its link and the connector bound to it, not the same-spelled NVLink port",
+      "entity": {
+        "kind": "fabric_port",
+        "device_path": "alpha.host.shadow",
+        "bank": "ports",
+        "path": "shadow.nic"
+      },
+      "incoming": [
+        "reverse-labelled",
+        "unbound"
+      ],
+      "outgoing": [
+        "reverse-labelled",
+        "unbound"
+      ],
+      "both": [
+        "reverse-labelled",
+        "unbound"
+      ]
+    }
+  ]
+}

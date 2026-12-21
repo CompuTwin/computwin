@@ -1,0 +1,101 @@
+{
+  "contract_version": 1,
+  "tools": [
+    {
+      "name": "computwin_capabilities",
+      "description": "Describe this build, supported formats, tools and operational limits.",
+      "input_schema": "capabilities.request.schema.json",
+      "output_schema": "capabilities.response.schema.json",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "computwin_resolve_machine",
+      "description": "Capture a local machine and its dependencies as an immutable snapshot.",
+      "input_schema": "resolve.request.schema.json",
+      "output_schema": "resolve.response.schema.json",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "computwin_list_components",
+      "description": "List exact machine entities in deterministic bounded pages.",
+      "input_schema": "list-components.request.schema.json",
+      "output_schema": "list-components.response.schema.json",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "computwin_list_dependencies",
+      "description": "List captured inputs and directory membership records.",
+      "input_schema": "list-dependencies.request.schema.json",
+      "output_schema": "list-dependencies.response.schema.json",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "computwin_inspect_component",
+      "description": "Inspect one exact entity, preserving evidence and unknown properties.",
+      "input_schema": "inspect.request.schema.json",
+      "output_schema": "inspect.response.schema.json",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "computwin_query_connections",
+      "description": "Query explicit incident relations without inferring routes.",
+      "input_schema": "connections.request.schema.json",
+      "output_schema": "connections.response.schema.json",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "computwin_validate_machine",
+      "description": "Return the exact native validation verdict and a bounded findings page.",
+      "input_schema": "validate.request.schema.json",
+      "output_schema": "validate.response.schema.json",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "computwin_release_machine",
+      "description": "Release a session-owned snapshot handle idempotently within its lifetime.",
+      "input_schema": "release.request.schema.json",
+      "output_schema": "release.response.schema.json",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

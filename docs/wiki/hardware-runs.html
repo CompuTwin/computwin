@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hardware runs · CompuTwin</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a><header><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">▦</span>CompuTwin<span class="brand-detail">Machine-aware development</span></a><nav aria-label="Main"><a href="index.html">Overview</a><a href="getting-started.html">Get started</a><a href="llm-examples.html">Inference</a><a href="hardware-runs.html" aria-current="page">Hardware runs</a><a href="datacenter.html">Datacenter</a><a href="how-it-works.html">How it works</a><a href="case-studies.html">Case studies</a><a href="contributing.html">Contribute</a></nav></header>
+<main id="main">
+<h1>Add physical placement and performance</h1>
+<p><strong>Local program execution is verified. Physical target placement and performance are the next kind of evidence to add.</strong></p>
+<p>The <a href="datacenter.html">datacenter inference path</a> writes <code>launch-mapping.json</code> with <code>host</code> and <code>cuda_ordinal</code> null until the capture reports them. To execute on GPUs, record the observed host and device identities, then use them to bind the planned workers to physical devices.</p>
+<p>The <a href="portable-stencil.html">three-language stencil</a> and <a href="llm-examples.html">LLM examples</a> already support local engineering work. A run on an observed target can test how the model-informed choice behaves on real NUMA or GPU hardware.</p>
+<p>Begin on one available machine, using a model small enough for a quick correctness run. Large checkpoint loading and a full NVL72 deployment are separate follow-ups.</p>
+<h2>Start with an existing inference engine</h2>
+<p>The <a href="inference-optimization.html">inference optimization guide</a> starts with vLLM and llama.cpp configuration generated from a hardware design and an existing workload profile. Generation and inspection are the initial showcase. When applying the configuration, the next operational check is that the selected engine starts and serves a short request. Serving benchmarks and GPU power sampling are optional later experiments.</p>
+<h2>Extend the decoder example to multiple GPUs</h2>
+<ol>
+<li>Record the assigned GPUs, UUIDs, memory, physical connectivity, driver, CUDA and PyTorch versions. Keep the configured hardware design and observed facts separately identifiable.</li>
+<li>Choose tensor-parallel groups from that machine's connectivity. Map each process to its actual visible CUDA device.</li>
+<li>Run the decoder's training and cached inference through NCCL. Compare with the unpartitioned reference on the same hardware.</li>
+<li>Retain correctness results, synchronized elapsed times, peak allocated memory and collective logs. Describe this as a small correctness experiment until a representative workload is measured.</li>
+</ol>
+<p>The existing executable currently supports CPU/Gloo. CUDA/NCCL execution and observed-device binding need implementation before this GPU run can be claimed.</p>
+<h2>Alternative: a large NUMA machine</h2>
+<ol>
+<li>Record OS NUMA nodes, CPU and memory membership, distances, and the process's allowed CPUs and memory nodes. Container visibility may be narrower than the physical machine.</li>
+<li>Model the available domains and run the same compute workload with a baseline placement and explicit domain-local CPU affinity and first-touch allocation.</li>
+<li>Verify equal numerical results and retain placement evidence, elapsed times and memory observations.</li>
+</ol>
+<p>The eight-domain reference describes configured EPYC NPS4 architecture. It does not establish that an arbitrary cluster node exposes eight OS NUMA nodes.</p>
+<h2>Evidence for every run</h2>
+<p>Record the program, hardware design, observed topology, software environment, commands, placement and actual outcomes. Retain the generated inference configuration, then add startup and request outcomes when applying it. For a later performance experiment, add raw measurements and compare the same workload and numerical behavior before and after the change. Start with hardware available to you and a small representative workload.</p>
+</main><footer><div><strong>CompuTwin</strong><p>Machine facts. Explainable choices. Executable code.</p></div><nav aria-label="More"><a href="status.html">Capabilities &amp; evidence</a><a href="playthrough.html">Follow the walkthrough</a><a href="contributing.html#license">MIT OR Apache-2.0</a></nav><p class="fine">Documentation and examples for topology-aware software development.</p></footer>
+</body></html>

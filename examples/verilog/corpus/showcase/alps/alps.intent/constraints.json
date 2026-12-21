@@ -1,0 +1,321 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "pathways": [],
+    "wiring_domains": []
+  },
+  "nodes": {
+    "node_1dc478b3d8d7": {},
+    "node_836fcbcce55f": {},
+    "node_55656835f42a": {},
+    "node_d3964e2ccd09": {},
+    "node_caedf7cb2928": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_51bbfebbec3b": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_adf591255c57": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_720cbe118b7f": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_069db365ebea": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        8.4,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_2ae8620cfb17": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        28.2,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_0e0d441a813d": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        56.4,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_03f24ba0a5ab": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        84.6,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_96e94e19e752": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_ecb64f912cf6": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        28.2,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_bc864fdd8ad5": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        56.4,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_8103e2680484": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        84.6,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_18f6a0ac56cb": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_632ae948bc69": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        28.2,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_2b657fba68ca": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        56.4,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_5c5343ab154f": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        84.6,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_baba4b52b72f": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_3181dc2986ee": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        28.2,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_993602ecbe4e": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        56.4,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_ae48aa89bc58": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        84.6,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_7aa51893a476": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_7e36f79dec59": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        28.2,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_c7bbfb073de8": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        56.4,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_9d7808a5f10d": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        84.6,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_e95cf79e8e4f": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_f3be74a2553a": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        28.2,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_bd42432b28c0": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        56.4,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_ca2f5f32659c": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        84.6,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    }
+  }
+}

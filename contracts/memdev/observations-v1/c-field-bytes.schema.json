@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/memdev/observations/v1/c-field-bytes.schema.json",
+  "title": "Explicitly copied initialized C field bytes",
+  "type": "object",
+  "properties": {
+    "kind": {"const": "c_field_bytes"},
+    "version": {"const": 1},
+    "layout_id": {"$ref": "common.schema.json#/$defs/Identifier"},
+    "object_label": {"$ref": "common.schema.json#/$defs/Identifier"},
+    "process_address": {"$ref": "common.schema.json#/$defs/ProcessAddress"},
+    "ranges": {"type": "array", "minItems": 1, "maxItems": 1024, "items": {"$ref": "#/$defs/Range"}}
+  },
+  "required": ["kind", "version", "layout_id", "object_label", "ranges"],
+  "additionalProperties": false,
+  "$defs": {
+    "Range": {
+      "type": "object",
+      "properties": {
+        "field": {"$ref": "common.schema.json#/$defs/CIdentifier"},
+        "offset": {"$ref": "common.schema.json#/$defs/Unsigned64"},
+        "byte_width": {"$ref": "common.schema.json#/$defs/Unsigned64"},
+        "hex": {"type": "string", "maxLength": 131072, "pattern": "^(?:[0-9a-f]{2})+(?![\\s\\S])"}
+      },
+      "required": ["field", "offset", "byte_width", "hex"],
+      "additionalProperties": false
+    }
+  }
+}

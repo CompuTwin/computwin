@@ -1,0 +1,7 @@
+cable_id,a_device,a_port,b_device,b_port,connector_a,connector_b,strands,length_m,status
+OPAQUE-001,swA,ports/swA/eth1,swB,ports/swB/eth48,Mpo12,Mpo12,12,14.0,active
+OPAQUE-002,swA,ports/swA/eth2,swC,ports/swC/eth48,Mpo12,Mpo12,12,14.0,active
+OPAQUE-003,swB,ports/swB/eth1,h001,ports/h001/eth0,LcDuplex,LcDuplex,2,2.0,active
+OPAQUE-004,swB,ports/swB/eth2,h002,ports/h002/eth0,LcDuplex,LcDuplex,2,2.0,active
+OPAQUE-005,swC,ports/swC/eth1,h003,ports/h003/eth0,LcDuplex,LcDuplex,2,2.0,active
+OPAQUE-006,swC,ports/swC/eth2,h004,ports/h004/eth0,LcDuplex,LcDuplex,2,2.0,active

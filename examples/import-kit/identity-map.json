@@ -1,0 +1,6 @@
+{
+  "wiring:node1": "lab:host1",
+  "wiring:node2": "lab:host2",
+  "wiring:left": "lab:host1-eth0",
+  "wiring:right": "lab:host2-eth0"
+}

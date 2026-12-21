@@ -1,0 +1,142 @@
+{
+  "version": 1,
+  "source_sha256": "sha256:635abe938d6677702f2590c4b50081d8058d35be5fbcda3ce5bdd031e09a601b",
+  "entities": [
+    {
+      "kind": "device",
+      "path": "alpha.host"
+    },
+    {
+      "kind": "device",
+      "path": "alpha.host.shadow"
+    },
+    {
+      "kind": "fabric_port",
+      "device_path": "alpha.host",
+      "bank": "ports",
+      "path": "unrelated.nic"
+    },
+    {
+      "kind": "fabric_port",
+      "device_path": "alpha.host",
+      "bank": "nvlink_ports",
+      "path": "foreign.spelling.gpu"
+    },
+    {
+      "kind": "fabric_port",
+      "device_path": "alpha.host.shadow",
+      "bank": "ports",
+      "path": "independent.nic"
+    },
+    {
+      "kind": "cable",
+      "id": "hand-wired"
+    },
+    {
+      "kind": "service_resource",
+      "scope": {
+        "kind": "fabric"
+      },
+      "id": "shared"
+    },
+    {
+      "kind": "internal_component",
+      "owner_path": "alpha.host",
+      "component_id": "memory"
+    },
+    {
+      "kind": "internal_port",
+      "owner_path": "alpha.host",
+      "component_id": "memory",
+      "port": "bus"
+    },
+    {
+      "kind": "internal_component",
+      "owner_path": "alpha.host",
+      "component_id": "nic"
+    },
+    {
+      "kind": "internal_port",
+      "owner_path": "alpha.host",
+      "component_id": "nic",
+      "port": "pcie"
+    },
+    {
+      "kind": "internal_port",
+      "owner_path": "alpha.host",
+      "component_id": "nic",
+      "port": "fabric"
+    },
+    {
+      "kind": "internal_component",
+      "owner_path": "alpha.host",
+      "component_id": "gpu"
+    },
+    {
+      "kind": "internal_port",
+      "owner_path": "alpha.host",
+      "component_id": "gpu",
+      "port": "nvlink"
+    },
+    {
+      "kind": "service_resource",
+      "scope": {
+        "kind": "internal",
+        "owner_path": "alpha.host"
+      },
+      "id": "shared"
+    },
+    {
+      "kind": "service_resource",
+      "scope": {
+        "kind": "internal",
+        "owner_path": "alpha.host"
+      },
+      "id": "unknown"
+    },
+    {
+      "kind": "internal_component",
+      "owner_path": "alpha.host.shadow",
+      "component_id": "memory"
+    },
+    {
+      "kind": "internal_port",
+      "owner_path": "alpha.host.shadow",
+      "component_id": "memory",
+      "port": "bus"
+    },
+    {
+      "kind": "internal_component",
+      "owner_path": "alpha.host.shadow",
+      "component_id": "nic"
+    },
+    {
+      "kind": "internal_port",
+      "owner_path": "alpha.host.shadow",
+      "component_id": "nic",
+      "port": "pcie"
+    },
+    {
+      "kind": "internal_port",
+      "owner_path": "alpha.host.shadow",
+      "component_id": "nic",
+      "port": "fabric"
+    },
+    {
+      "kind": "service_resource",
+      "scope": {
+        "kind": "internal",
+        "owner_path": "alpha.host.shadow"
+      },
+      "id": "shared"
+    },
+    {
+      "kind": "service_resource",
+      "scope": {
+        "kind": "internal",
+        "owner_path": "alpha.host.shadow"
+      },
+      "id": "unknown"
+    }
+  ]
+}

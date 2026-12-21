@@ -1,0 +1,1172 @@
+{
+ "format": "computwin.specifications.v1",
+ "components": [
+  {
+   "id": "parallac.striped-node.v1",
+   "revision": "1",
+   "kind": "computer",
+   "source": {
+    "title": "Endpoint of the striped plane fixture (not a vendor part): one compute endpoint with one 8-lane port whose lane i is its link into plane i",
+    "reference": "docs/designs/742-isolation-contracts.md",
+    "revision": "fixture"
+   },
+   "interfaces": {
+    "nic": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "nic0",
+       "nic1",
+       "nic2",
+       "nic3",
+       "nic4",
+       "nic5",
+       "nic6",
+       "nic7"
+      ]
+     }
+    }
+   },
+   "lane_groups": [
+    {
+     "id": "nic",
+     "terminals": [
+      "nic0",
+      "nic1",
+      "nic2",
+      "nic3",
+      "nic4",
+      "nic5",
+      "nic6",
+      "nic7"
+     ]
+    }
+   ],
+   "port_capacity_partitions": [
+    {
+     "id": "nic",
+     "form_factor": "QSFP-DD",
+     "capacity_bps": 40000000,
+     "slices": [
+      {
+       "terminal": "nic0",
+       "capacity_bps": 5000000
+      },
+      {
+       "terminal": "nic1",
+       "capacity_bps": 5000000
+      },
+      {
+       "terminal": "nic2",
+       "capacity_bps": 5000000
+      },
+      {
+       "terminal": "nic3",
+       "capacity_bps": 5000000
+      },
+      {
+       "terminal": "nic4",
+       "capacity_bps": 5000000
+      },
+      {
+       "terminal": "nic5",
+       "capacity_bps": 5000000
+      },
+      {
+       "terminal": "nic6",
+       "capacity_bps": 5000000
+      },
+      {
+       "terminal": "nic7",
+       "capacity_bps": 5000000
+      }
+     ],
+     "lane_mapping_unknown": "UART header modeled as an electrical cage; pinout in the draft"
+    }
+   ],
+   "terminals": [
+    {
+     "id": "nic0",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 0,
+     "connector": "QsfpDd",
+     "lane_group": "nic",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic1",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 1,
+     "connector": "QsfpDd",
+     "lane_group": "nic",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic2",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 2,
+     "connector": "QsfpDd",
+     "lane_group": "nic",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic3",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 3,
+     "connector": "QsfpDd",
+     "lane_group": "nic",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic4",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 4,
+     "connector": "QsfpDd",
+     "lane_group": "nic",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic5",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 5,
+     "connector": "QsfpDd",
+     "lane_group": "nic",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic6",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 6,
+     "connector": "QsfpDd",
+     "lane_group": "nic",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic7",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 7,
+     "connector": "QsfpDd",
+     "lane_group": "nic",
+     "topology_direction": "up"
+    }
+   ],
+   "modes": [
+    {
+     "id": "uart5m",
+     "protocol": "electrical",
+     "lanes": {
+      "literal": 1
+     },
+     "rate_bps": {
+      "literal": 5000000
+     }
+    }
+   ],
+   "stand_ins": [
+    {
+     "fact": "/modes[id=uart5m]/protocol",
+     "actual": "UART, 8N1 at 5 Mbaud",
+     "reason": "CompuTwin has no low-speed serial protocol (COMPUTWIN-NOTES.md note 1)"
+    },
+    {
+     "fact": "/terminals/*/connector",
+     "actual": "34-pin 1.27 mm IDC header, 8 links (TX and RX each twisted with a ground)",
+     "reason": "CompuTwin lowers multi-lane copper only through MSA cages (COMPUTWIN-NOTES.md note 21)"
+    }
+   ]
+  },
+  {
+   "id": "parallac.leaf-trunk.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Breakout cable assembly (fixture): one 8-lane common end that fans out into 8 single-lane legs, one per plane; the 34-conductor leaf trunk of the XIAO cluster reused as the endpoint breakout",
+    "reference": "https://github.com/galatheus-labs/parallac",
+    "revision": "draft"
+   },
+   "part_number": "parallac.leaf-trunk.v1",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a0",
+       "a1",
+       "a2",
+       "a3",
+       "a4",
+       "a5",
+       "a6",
+       "a7"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0",
+       "b1",
+       "b2",
+       "b3",
+       "b4",
+       "b5",
+       "b6",
+       "b7"
+      ]
+     },
+     "required": true
+    }
+   },
+   "lane_groups": [
+    {
+     "id": "a",
+     "terminals": [
+      "a0",
+      "a1",
+      "a2",
+      "a3",
+      "a4",
+      "a5",
+      "a6",
+      "a7"
+     ]
+    },
+    {
+     "id": "b0",
+     "terminals": [
+      "b0"
+     ]
+    },
+    {
+     "id": "b1",
+     "terminals": [
+      "b1"
+     ]
+    },
+    {
+     "id": "b2",
+     "terminals": [
+      "b2"
+     ]
+    },
+    {
+     "id": "b3",
+     "terminals": [
+      "b3"
+     ]
+    },
+    {
+     "id": "b4",
+     "terminals": [
+      "b4"
+     ]
+    },
+    {
+     "id": "b5",
+     "terminals": [
+      "b5"
+     ]
+    },
+    {
+     "id": "b6",
+     "terminals": [
+      "b6"
+     ]
+    },
+    {
+     "id": "b7",
+     "terminals": [
+      "b7"
+     ]
+    }
+   ],
+   "terminals": [
+    {
+     "id": "a0",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "QsfpDd",
+     "lane_group": "a"
+    },
+    {
+     "id": "a1",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "QsfpDd",
+     "lane_group": "a"
+    },
+    {
+     "id": "a2",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "QsfpDd",
+     "lane_group": "a"
+    },
+    {
+     "id": "a3",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "QsfpDd",
+     "lane_group": "a"
+    },
+    {
+     "id": "a4",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "QsfpDd",
+     "lane_group": "a"
+    },
+    {
+     "id": "a5",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "QsfpDd",
+     "lane_group": "a"
+    },
+    {
+     "id": "a6",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "QsfpDd",
+     "lane_group": "a"
+    },
+    {
+     "id": "a7",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "QsfpDd",
+     "lane_group": "a"
+    },
+    {
+     "id": "b0",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "Sfp",
+     "lane_group": "b0"
+    },
+    {
+     "id": "b1",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "Sfp",
+     "lane_group": "b1"
+    },
+    {
+     "id": "b2",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "Sfp",
+     "lane_group": "b2"
+    },
+    {
+     "id": "b3",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "Sfp",
+     "lane_group": "b3"
+    },
+    {
+     "id": "b4",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "Sfp",
+     "lane_group": "b4"
+    },
+    {
+     "id": "b5",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "Sfp",
+     "lane_group": "b5"
+    },
+    {
+     "id": "b6",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "Sfp",
+     "lane_group": "b6"
+    },
+    {
+     "id": "b7",
+     "modes": [
+      "uart5m"
+     ],
+     "connector": "Sfp",
+     "lane_group": "b7"
+    }
+   ],
+   "breakouts": [
+    {
+     "id": "leg0",
+     "upstream": "a0",
+     "downstream": [
+      "b0"
+     ]
+    },
+    {
+     "id": "leg1",
+     "upstream": "a1",
+     "downstream": [
+      "b1"
+     ]
+    },
+    {
+     "id": "leg2",
+     "upstream": "a2",
+     "downstream": [
+      "b2"
+     ]
+    },
+    {
+     "id": "leg3",
+     "upstream": "a3",
+     "downstream": [
+      "b3"
+     ]
+    },
+    {
+     "id": "leg4",
+     "upstream": "a4",
+     "downstream": [
+      "b4"
+     ]
+    },
+    {
+     "id": "leg5",
+     "upstream": "a5",
+     "downstream": [
+      "b5"
+     ]
+    },
+    {
+     "id": "leg6",
+     "upstream": "a6",
+     "downstream": [
+      "b6"
+     ]
+    },
+    {
+     "id": "leg7",
+     "upstream": "a7",
+     "downstream": [
+      "b7"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "uart5m",
+     "protocol": "electrical",
+     "lanes": {
+      "literal": 1
+     },
+     "rate_bps": {
+      "literal": 5000000
+     }
+    }
+   ],
+   "cable": {
+    "medium": "copper",
+    "positions": {
+     "literal": 16
+    },
+    "assembly": {
+     "strands": [
+      {
+       "a": {
+        "terminal": "a",
+        "position": 0
+       },
+       "b": {
+        "terminal": "b0",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 8
+       },
+       "b": {
+        "terminal": "b0",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 1
+       },
+       "b": {
+        "terminal": "b1",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 9
+       },
+       "b": {
+        "terminal": "b1",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 2
+       },
+       "b": {
+        "terminal": "b2",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 10
+       },
+       "b": {
+        "terminal": "b2",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 3
+       },
+       "b": {
+        "terminal": "b3",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 11
+       },
+       "b": {
+        "terminal": "b3",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 4
+       },
+       "b": {
+        "terminal": "b4",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 12
+       },
+       "b": {
+        "terminal": "b4",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 5
+       },
+       "b": {
+        "terminal": "b5",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 13
+       },
+       "b": {
+        "terminal": "b5",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 6
+       },
+       "b": {
+        "terminal": "b6",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 14
+       },
+       "b": {
+        "terminal": "b6",
+        "position": 0
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 7
+       },
+       "b": {
+        "terminal": "b7",
+        "position": 1
+       }
+      },
+      {
+       "a": {
+        "terminal": "a",
+        "position": 15
+       },
+       "b": {
+        "terminal": "b7",
+        "position": 0
+       }
+      }
+     ]
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "parameter": "LENGTH_MM"
+     },
+     "unit": "millimeters"
+    }
+   },
+   "stand_ins": [
+    {
+     "fact": "/modes[id=uart5m]/protocol",
+     "actual": "UART, 8N1 at 5 Mbaud",
+     "reason": "CompuTwin has no low-speed serial protocol (COMPUTWIN-NOTES.md note 1)"
+    },
+    {
+     "fact": "/terminals[id^=a]/connector",
+     "actual": "34-pin 1.27 mm IDC header, 8 links (TX and RX each twisted with a ground)",
+     "reason": "CompuTwin lowers multi-lane copper only through MSA cages (COMPUTWIN-NOTES.md note 21)"
+    },
+    {
+     "fact": "/terminals[id^=b]/connector",
+     "actual": "34-pin header on the spine tray for ports 0-7, reached from the shuffle board by a short 34-conductor lead",
+     "reason": "CompuTwin panels take only optical connectors, so the shuffle board and spine leads are folded into the trunk legs (COMPUTWIN-NOTES.md notes 20 and 22)"
+    },
+    {
+     "fact": "/breakouts",
+     "actual": "passive shuffle board in the spine rack and 8 short spine leads",
+     "reason": "CompuTwin panels take only optical connectors, so the shuffle board and spine leads are folded into the trunk legs (COMPUTWIN-NOTES.md notes 20 and 22)"
+    }
+   ]
+  },
+  {
+   "id": "parallac.cmod-a7-35t-clos-spine.v1",
+   "revision": "1",
+   "kind": "switch",
+   "switch_tier": "spine",
+   "source": {
+    "title": "Switch tray: Digilent Cmod A7-35T (XC7A35T running clos_switch_lean) as spine (role set by the fabric manager from the cabling, no straps); microSD card on Pmod JA, not modeled separately. Leaf and spine are the same board and bitstream; CompuTwin fixes switch_tier per specification, so each role has its own entry",
+    "reference": "https://digilent.com/reference/programmable-logic/cmod-a7/reference-manual",
+    "revision": "xc7a35tcpg236-1"
+   },
+   "interfaces": {
+    "down": {
+     "direction": "inout",
+     "granularity": "lane",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p0",
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6",
+       "p7"
+      ]
+     }
+    },
+    "up": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p8",
+       "p9",
+       "p10",
+       "p11",
+       "p12",
+       "p13",
+       "p14",
+       "p15"
+      ]
+     }
+    }
+   },
+   "lane_groups": [
+    {
+     "id": "leg_p0",
+     "terminals": [
+      "p0"
+     ]
+    },
+    {
+     "id": "leg_p1",
+     "terminals": [
+      "p1"
+     ]
+    },
+    {
+     "id": "leg_p2",
+     "terminals": [
+      "p2"
+     ]
+    },
+    {
+     "id": "leg_p3",
+     "terminals": [
+      "p3"
+     ]
+    },
+    {
+     "id": "leg_p4",
+     "terminals": [
+      "p4"
+     ]
+    },
+    {
+     "id": "leg_p5",
+     "terminals": [
+      "p5"
+     ]
+    },
+    {
+     "id": "leg_p6",
+     "terminals": [
+      "p6"
+     ]
+    },
+    {
+     "id": "leg_p7",
+     "terminals": [
+      "p7"
+     ]
+    }
+   ],
+   "port_capacity_partitions": [
+    {
+     "id": "leg_p0",
+     "form_factor": "SFP",
+     "capacity_bps": 5000000,
+     "slices": [
+      {
+       "terminal": "p0",
+       "capacity_bps": 5000000
+      }
+     ],
+     "lane_mapping_unknown": "UART header modeled as an electrical cage; pinout in the draft"
+    },
+    {
+     "id": "leg_p1",
+     "form_factor": "SFP",
+     "capacity_bps": 5000000,
+     "slices": [
+      {
+       "terminal": "p1",
+       "capacity_bps": 5000000
+      }
+     ],
+     "lane_mapping_unknown": "UART header modeled as an electrical cage; pinout in the draft"
+    },
+    {
+     "id": "leg_p2",
+     "form_factor": "SFP",
+     "capacity_bps": 5000000,
+     "slices": [
+      {
+       "terminal": "p2",
+       "capacity_bps": 5000000
+      }
+     ],
+     "lane_mapping_unknown": "UART header modeled as an electrical cage; pinout in the draft"
+    },
+    {
+     "id": "leg_p3",
+     "form_factor": "SFP",
+     "capacity_bps": 5000000,
+     "slices": [
+      {
+       "terminal": "p3",
+       "capacity_bps": 5000000
+      }
+     ],
+     "lane_mapping_unknown": "UART header modeled as an electrical cage; pinout in the draft"
+    },
+    {
+     "id": "leg_p4",
+     "form_factor": "SFP",
+     "capacity_bps": 5000000,
+     "slices": [
+      {
+       "terminal": "p4",
+       "capacity_bps": 5000000
+      }
+     ],
+     "lane_mapping_unknown": "UART header modeled as an electrical cage; pinout in the draft"
+    },
+    {
+     "id": "leg_p5",
+     "form_factor": "SFP",
+     "capacity_bps": 5000000,
+     "slices": [
+      {
+       "terminal": "p5",
+       "capacity_bps": 5000000
+      }
+     ],
+     "lane_mapping_unknown": "UART header modeled as an electrical cage; pinout in the draft"
+    },
+    {
+     "id": "leg_p6",
+     "form_factor": "SFP",
+     "capacity_bps": 5000000,
+     "slices": [
+      {
+       "terminal": "p6",
+       "capacity_bps": 5000000
+      }
+     ],
+     "lane_mapping_unknown": "UART header modeled as an electrical cage; pinout in the draft"
+    },
+    {
+     "id": "leg_p7",
+     "form_factor": "SFP",
+     "capacity_bps": 5000000,
+     "slices": [
+      {
+       "terminal": "p7",
+       "capacity_bps": 5000000
+      }
+     ],
+     "lane_mapping_unknown": "UART header modeled as an electrical cage; pinout in the draft"
+    }
+   ],
+   "terminals": [
+    {
+     "id": "p0",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 0,
+     "connector": "Sfp",
+     "lane_group": "leg_p0"
+    },
+    {
+     "id": "p1",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 1,
+     "connector": "Sfp",
+     "lane_group": "leg_p1"
+    },
+    {
+     "id": "p2",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 2,
+     "connector": "Sfp",
+     "lane_group": "leg_p2"
+    },
+    {
+     "id": "p3",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 3,
+     "connector": "Sfp",
+     "lane_group": "leg_p3"
+    },
+    {
+     "id": "p4",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 4,
+     "connector": "Sfp",
+     "lane_group": "leg_p4"
+    },
+    {
+     "id": "p5",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 5,
+     "connector": "Sfp",
+     "lane_group": "leg_p5"
+    },
+    {
+     "id": "p6",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 6,
+     "connector": "Sfp",
+     "lane_group": "leg_p6"
+    },
+    {
+     "id": "p7",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 7,
+     "connector": "Sfp",
+     "lane_group": "leg_p7"
+    },
+    {
+     "id": "p8",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 8,
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p9",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 9,
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p10",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 10,
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p11",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 11,
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p12",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 12,
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p13",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 13,
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p14",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 14,
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p15",
+     "modes": [
+      "uart5m"
+     ],
+     "logical_index": 15,
+     "connector": "LcDuplex"
+    }
+   ],
+   "modes": [
+    {
+     "id": "uart5m",
+     "protocol": "electrical",
+     "lanes": {
+      "literal": 1
+     },
+     "rate_bps": {
+      "literal": 5000000
+     }
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    },
+    "power": {
+     "value": {
+      "literal": 2830
+     },
+     "unit": "milliwatts"
+    },
+    "power_basis": "configured"
+   },
+   "stand_ins": [
+    {
+     "fact": "/modes[id=uart5m]/protocol",
+     "actual": "UART, 8N1 at 5 Mbaud",
+     "reason": "CompuTwin has no low-speed serial protocol (COMPUTWIN-NOTES.md note 1)"
+    },
+    {
+     "fact": "/terminals[id=p0,p1,p2,p3,p4,p5,p6,p7]/connector",
+     "actual": "34-pin header on the spine tray for ports 0-7, reached from the shuffle board by a short 34-conductor lead",
+     "reason": "CompuTwin panels take only optical connectors, so the shuffle board and spine leads are folded into the trunk legs (COMPUTWIN-NOTES.md notes 20 and 22)"
+    },
+    {
+     "fact": "/terminals[id=p8,p9,p10,p11,p12,p13,p14,p15]/connector",
+     "actual": "spine external port connector (type not chosen yet)",
+     "reason": "CompuTwin has no copper header connector; custom connectors fail route validation (COMPUTWIN-NOTES.md note 5)"
+    },
+    {
+     "fact": "/port_capacity_partitions/*/form_factor",
+     "actual": "34-pin header on the spine tray for ports 0-7, reached from the shuffle board by a short 34-conductor lead",
+     "reason": "CompuTwin panels take only optical connectors, so the shuffle board and spine leads are folded into the trunk legs (COMPUTWIN-NOTES.md notes 20 and 22)"
+    }
+   ],
+   "omissions": [
+    {
+     "part": "microSD card",
+     "quantity": 1,
+     "reason": "a cable assembly must end on a device face, so the card cannot be a component inside the switch (COMPUTWIN-NOTES.md notes 7 and 22); its power is included in this switch's power fact"
+    }
+   ]
+  },
+  {
+   "id": "parallac.striped-plane-rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Plane rack of the striped plane fixture (not a vendor part): one switch tray of one plane",
+    "reference": "docs/designs/742-isolation-contracts.md",
+    "revision": "fixture"
+   },
+   "modes": [
+    {
+     "id": "uart5m",
+     "protocol": "electrical",
+     "lanes": {
+      "literal": 1
+     },
+     "rate_bps": {
+      "literal": 5000000
+     }
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   },
+   "stand_ins": [
+    {
+     "fact": "/modes[id=uart5m]/protocol",
+     "actual": "UART, 8N1 at 5 Mbaud",
+     "reason": "CompuTwin has no low-speed serial protocol (COMPUTWIN-NOTES.md note 1)"
+    }
+   ]
+  },
+  {
+   "id": "parallac.striped-chassis.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Chassis of the striped plane fixture (not a vendor part): the switch trays of all 8 planes in one enclosure",
+    "reference": "docs/designs/742-isolation-contracts.md",
+    "revision": "fixture"
+   },
+   "modes": [
+    {
+     "id": "uart5m",
+     "protocol": "electrical",
+     "lanes": {
+      "literal": 1
+     },
+     "rate_bps": {
+      "literal": 5000000
+     }
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 8
+     },
+     "unit": "rack_units"
+    }
+   },
+   "stand_ins": [
+    {
+     "fact": "/modes[id=uart5m]/protocol",
+     "actual": "UART, 8N1 at 5 Mbaud",
+     "reason": "CompuTwin has no low-speed serial protocol (COMPUTWIN-NOTES.md note 1)"
+    }
+   ]
+  }
+ ]
+}

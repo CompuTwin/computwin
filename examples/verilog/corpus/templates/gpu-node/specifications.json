@@ -1,0 +1,51 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "kind": "structure",
+    "version": "2",
+    "name": "fill-in-gpu-node",
+    "physical_templates": {
+      "racks": {
+        "rack": {
+          "slot_pitch_m": 0.04445,
+          "width_m": 0.6
+        }
+      }
+    },
+    "tray_templates": {},
+    "templates": {},
+    "hierarchy": []
+  },
+  "nodes": {
+    "node_96af8348e2a3": {
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_826cef5f417c": {
+      "nics": 1,
+      "slot_h": 1,
+      "_children_present": false,
+      "_template_nulls": []
+    },
+    "node_36b887523747": {
+      "_children_present": true,
+      "_template_nulls": []
+    },
+    "node_5e907000b3fe": {
+      "_children_present": false,
+      "_template_nulls": []
+    }
+  },
+  "templates": {
+    "templates/gpu_rack": {
+      "rack_type": "rack",
+      "rack_units": 4,
+      "_children_present": true
+    },
+    "tray_templates/gpu": {
+      "_children_present": true
+    }
+  },
+  "connections": {}
+}

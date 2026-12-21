@@ -1,0 +1,8635 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "nvidia.gb200.gpu.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "NVIDIA GB200 NVL72 Delivers Trillion-Parameter LLM Training and Real-Time Inference",
+        "reference": "https://developer.nvidia.com/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/",
+        "revision": "2024-03-18"
+      },
+      "containment": {
+        "allowed_parents": [
+          "computer"
+        ]
+      },
+      "facts": {},
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nvlink0",
+              "nvlink1",
+              "nvlink2",
+              "nvlink3",
+              "nvlink4",
+              "nvlink5",
+              "nvlink6",
+              "nvlink7",
+              "nvlink8",
+              "nvlink9",
+              "nvlink10",
+              "nvlink11",
+              "nvlink12",
+              "nvlink13",
+              "nvlink14",
+              "nvlink15",
+              "nvlink16",
+              "nvlink17"
+            ]
+          },
+          "required": true
+        }
+      },
+      "modes": [
+        {
+          "id": "nvlink5",
+          "protocol": "nvlink",
+          "generation": 5,
+          "rate_bps": {
+            "unknown": "Published aggregate bidirectional bandwidth is not an authored per-direction operating rate"
+          },
+          "lanes": {
+            "unknown": "Electrical lane mapping is not supplied by these sources"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "id": "nvlink0",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink1",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink2",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink3",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink4",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink5",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink6",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink7",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink8",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink9",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink10",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink11",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink12",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink13",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink14",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink15",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink16",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink17",
+          "modes": [
+            "nvlink5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nvidia.gb200.nvswitch.v1",
+      "revision": "1",
+      "kind": "network_asic",
+      "source": {
+        "title": "NVIDIA DGX GB Rack Scale Systems User Guide \u2014 Hardware",
+        "reference": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+        "revision": "2026-09-17"
+      },
+      "containment": {
+        "allowed_parents": [
+          "switch"
+        ]
+      },
+      "facts": {},
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nvlink0",
+              "nvlink1",
+              "nvlink2",
+              "nvlink3",
+              "nvlink4",
+              "nvlink5",
+              "nvlink6",
+              "nvlink7",
+              "nvlink8",
+              "nvlink9",
+              "nvlink10",
+              "nvlink11",
+              "nvlink12",
+              "nvlink13",
+              "nvlink14",
+              "nvlink15",
+              "nvlink16",
+              "nvlink17",
+              "nvlink18",
+              "nvlink19",
+              "nvlink20",
+              "nvlink21",
+              "nvlink22",
+              "nvlink23",
+              "nvlink24",
+              "nvlink25",
+              "nvlink26",
+              "nvlink27",
+              "nvlink28",
+              "nvlink29",
+              "nvlink30",
+              "nvlink31",
+              "nvlink32",
+              "nvlink33",
+              "nvlink34",
+              "nvlink35",
+              "nvlink36",
+              "nvlink37",
+              "nvlink38",
+              "nvlink39",
+              "nvlink40",
+              "nvlink41",
+              "nvlink42",
+              "nvlink43",
+              "nvlink44",
+              "nvlink45",
+              "nvlink46",
+              "nvlink47",
+              "nvlink48",
+              "nvlink49",
+              "nvlink50",
+              "nvlink51",
+              "nvlink52",
+              "nvlink53",
+              "nvlink54",
+              "nvlink55",
+              "nvlink56",
+              "nvlink57",
+              "nvlink58",
+              "nvlink59",
+              "nvlink60",
+              "nvlink61",
+              "nvlink62",
+              "nvlink63",
+              "nvlink64",
+              "nvlink65",
+              "nvlink66",
+              "nvlink67",
+              "nvlink68",
+              "nvlink69",
+              "nvlink70",
+              "nvlink71"
+            ]
+          },
+          "required": true
+        }
+      },
+      "modes": [
+        {
+          "id": "nvlink5",
+          "protocol": "nvlink",
+          "generation": 5,
+          "rate_bps": {
+            "unknown": "Published aggregate bidirectional bandwidth is not an authored per-direction operating rate"
+          },
+          "lanes": {
+            "unknown": "Electrical lane mapping is not supplied by these sources"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "id": "nvlink0",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink1",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink2",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink3",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink4",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink5",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink6",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink7",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink8",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink9",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink10",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink11",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink12",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink13",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink14",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink15",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink16",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink17",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink18",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink19",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink20",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink21",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink22",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink23",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink24",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink25",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink26",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink27",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink28",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink29",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink30",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink31",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink32",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink33",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink34",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink35",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink36",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink37",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink38",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink39",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink40",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink41",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink42",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink43",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink44",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink45",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink46",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink47",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink48",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink49",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink50",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink51",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink52",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink53",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink54",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink55",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink56",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink57",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink58",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink59",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink60",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink61",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink62",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink63",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink64",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink65",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink66",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink67",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink68",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink69",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink70",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink71",
+          "modes": [
+            "nvlink5"
+          ]
+        }
+      ],
+      "forwarding": "all_ports"
+    },
+    {
+      "id": "nvidia.gb200.compute_tray.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "NVIDIA DGX GB Rack Scale Systems User Guide \u2014 Hardware",
+        "reference": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+        "revision": "2026-09-17"
+      },
+      "containment": {
+        "allowed_parents": [
+          "rack"
+        ],
+        "allowed_children": [
+          "gpu_package",
+          "cpu_package",
+          "nic_controller",
+          "board",
+          "storage_device"
+        ]
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {
+            "literal": 4
+          },
+          "unit": "count"
+        },
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "inventory_complete": true,
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nvlink0",
+              "nvlink1",
+              "nvlink2",
+              "nvlink3",
+              "nvlink4",
+              "nvlink5",
+              "nvlink6",
+              "nvlink7",
+              "nvlink8",
+              "nvlink9",
+              "nvlink10",
+              "nvlink11",
+              "nvlink12",
+              "nvlink13",
+              "nvlink14",
+              "nvlink15",
+              "nvlink16",
+              "nvlink17",
+              "nvlink18",
+              "nvlink19",
+              "nvlink20",
+              "nvlink21",
+              "nvlink22",
+              "nvlink23",
+              "nvlink24",
+              "nvlink25",
+              "nvlink26",
+              "nvlink27",
+              "nvlink28",
+              "nvlink29",
+              "nvlink30",
+              "nvlink31",
+              "nvlink32",
+              "nvlink33",
+              "nvlink34",
+              "nvlink35",
+              "nvlink36",
+              "nvlink37",
+              "nvlink38",
+              "nvlink39",
+              "nvlink40",
+              "nvlink41",
+              "nvlink42",
+              "nvlink43",
+              "nvlink44",
+              "nvlink45",
+              "nvlink46",
+              "nvlink47",
+              "nvlink48",
+              "nvlink49",
+              "nvlink50",
+              "nvlink51",
+              "nvlink52",
+              "nvlink53",
+              "nvlink54",
+              "nvlink55",
+              "nvlink56",
+              "nvlink57",
+              "nvlink58",
+              "nvlink59",
+              "nvlink60",
+              "nvlink61",
+              "nvlink62",
+              "nvlink63",
+              "nvlink64",
+              "nvlink65",
+              "nvlink66",
+              "nvlink67",
+              "nvlink68",
+              "nvlink69",
+              "nvlink70",
+              "nvlink71"
+            ]
+          },
+          "required": true
+        }
+      },
+      "modes": [
+        {
+          "id": "nvlink5",
+          "protocol": "nvlink",
+          "generation": 5,
+          "rate_bps": {
+            "unknown": "Published aggregate bidirectional bandwidth is not an authored per-direction operating rate"
+          },
+          "lanes": {
+            "unknown": "Electrical lane mapping is not supplied by these sources"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "id": "nvlink0",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 0,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink1",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 1,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink2",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 2,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink3",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 3,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink4",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 4,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink5",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 5,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink6",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 6,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink7",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 7,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink8",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 8,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink9",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 9,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink10",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 10,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink11",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 11,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink12",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 12,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink13",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 13,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink14",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 14,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink15",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 15,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink16",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 16,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink17",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 17,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        },
+        {
+          "id": "nvlink18",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 18,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink19",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 19,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink20",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 20,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink21",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 21,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink22",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 22,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink23",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 23,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink24",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 24,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink25",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 25,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink26",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 26,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink27",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 27,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink28",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 28,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink29",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 29,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink30",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 30,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink31",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 31,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink32",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 32,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink33",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 33,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink34",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 34,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink35",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 35,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        },
+        {
+          "id": "nvlink36",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 36,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink37",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 37,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink38",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 38,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink39",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 39,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink40",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 40,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink41",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 41,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink42",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 42,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink43",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 43,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink44",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 44,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink45",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 45,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink46",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 46,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink47",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 47,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink48",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 48,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink49",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 49,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink50",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 50,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink51",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 51,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink52",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 52,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink53",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 53,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        },
+        {
+          "id": "nvlink54",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 54,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink55",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 55,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink56",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 56,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink57",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 57,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink58",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 58,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink59",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 59,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink60",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 60,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink61",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 61,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink62",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 62,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink63",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 63,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink64",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 64,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink65",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 65,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink66",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 66,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink67",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 67,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink68",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 68,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink69",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 69,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink70",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 70,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink71",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 71,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "nvidia.gb200.switch_tray.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "NVIDIA DGX GB Rack Scale Systems User Guide \u2014 Hardware",
+        "reference": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+        "revision": "2026-09-17"
+      },
+      "containment": {
+        "allowed_parents": [
+          "rack"
+        ],
+        "allowed_children": [
+          "network_asic",
+          "board"
+        ]
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nvlink0",
+              "nvlink1",
+              "nvlink2",
+              "nvlink3",
+              "nvlink4",
+              "nvlink5",
+              "nvlink6",
+              "nvlink7",
+              "nvlink8",
+              "nvlink9",
+              "nvlink10",
+              "nvlink11",
+              "nvlink12",
+              "nvlink13",
+              "nvlink14",
+              "nvlink15",
+              "nvlink16",
+              "nvlink17",
+              "nvlink18",
+              "nvlink19",
+              "nvlink20",
+              "nvlink21",
+              "nvlink22",
+              "nvlink23",
+              "nvlink24",
+              "nvlink25",
+              "nvlink26",
+              "nvlink27",
+              "nvlink28",
+              "nvlink29",
+              "nvlink30",
+              "nvlink31",
+              "nvlink32",
+              "nvlink33",
+              "nvlink34",
+              "nvlink35",
+              "nvlink36",
+              "nvlink37",
+              "nvlink38",
+              "nvlink39",
+              "nvlink40",
+              "nvlink41",
+              "nvlink42",
+              "nvlink43",
+              "nvlink44",
+              "nvlink45",
+              "nvlink46",
+              "nvlink47",
+              "nvlink48",
+              "nvlink49",
+              "nvlink50",
+              "nvlink51",
+              "nvlink52",
+              "nvlink53",
+              "nvlink54",
+              "nvlink55",
+              "nvlink56",
+              "nvlink57",
+              "nvlink58",
+              "nvlink59",
+              "nvlink60",
+              "nvlink61",
+              "nvlink62",
+              "nvlink63",
+              "nvlink64",
+              "nvlink65",
+              "nvlink66",
+              "nvlink67",
+              "nvlink68",
+              "nvlink69",
+              "nvlink70",
+              "nvlink71",
+              "nvlink72",
+              "nvlink73",
+              "nvlink74",
+              "nvlink75",
+              "nvlink76",
+              "nvlink77",
+              "nvlink78",
+              "nvlink79",
+              "nvlink80",
+              "nvlink81",
+              "nvlink82",
+              "nvlink83",
+              "nvlink84",
+              "nvlink85",
+              "nvlink86",
+              "nvlink87",
+              "nvlink88",
+              "nvlink89",
+              "nvlink90",
+              "nvlink91",
+              "nvlink92",
+              "nvlink93",
+              "nvlink94",
+              "nvlink95",
+              "nvlink96",
+              "nvlink97",
+              "nvlink98",
+              "nvlink99",
+              "nvlink100",
+              "nvlink101",
+              "nvlink102",
+              "nvlink103",
+              "nvlink104",
+              "nvlink105",
+              "nvlink106",
+              "nvlink107",
+              "nvlink108",
+              "nvlink109",
+              "nvlink110",
+              "nvlink111",
+              "nvlink112",
+              "nvlink113",
+              "nvlink114",
+              "nvlink115",
+              "nvlink116",
+              "nvlink117",
+              "nvlink118",
+              "nvlink119",
+              "nvlink120",
+              "nvlink121",
+              "nvlink122",
+              "nvlink123",
+              "nvlink124",
+              "nvlink125",
+              "nvlink126",
+              "nvlink127",
+              "nvlink128",
+              "nvlink129",
+              "nvlink130",
+              "nvlink131",
+              "nvlink132",
+              "nvlink133",
+              "nvlink134",
+              "nvlink135",
+              "nvlink136",
+              "nvlink137",
+              "nvlink138",
+              "nvlink139",
+              "nvlink140",
+              "nvlink141",
+              "nvlink142",
+              "nvlink143"
+            ]
+          },
+          "required": true
+        }
+      },
+      "modes": [
+        {
+          "id": "nvlink5",
+          "protocol": "nvlink",
+          "generation": 5,
+          "rate_bps": {
+            "unknown": "Published aggregate bidirectional bandwidth is not an authored per-direction operating rate"
+          },
+          "lanes": {
+            "unknown": "Electrical lane mapping is not supplied by these sources"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "id": "nvlink0",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 0,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink1",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 1,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink2",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 2,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink3",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 3,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink4",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 4,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink5",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 5,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink6",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 6,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink7",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 7,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink8",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 8,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink9",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 9,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink10",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 10,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink11",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 11,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink12",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 12,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink13",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 13,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink14",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 14,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink15",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 15,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink16",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 16,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink17",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 17,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        },
+        {
+          "id": "nvlink18",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 18,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 18
+          }
+        },
+        {
+          "id": "nvlink19",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 19,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 19
+          }
+        },
+        {
+          "id": "nvlink20",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 20,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 20
+          }
+        },
+        {
+          "id": "nvlink21",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 21,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 21
+          }
+        },
+        {
+          "id": "nvlink22",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 22,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 22
+          }
+        },
+        {
+          "id": "nvlink23",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 23,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 23
+          }
+        },
+        {
+          "id": "nvlink24",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 24,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 24
+          }
+        },
+        {
+          "id": "nvlink25",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 25,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 25
+          }
+        },
+        {
+          "id": "nvlink26",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 26,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 26
+          }
+        },
+        {
+          "id": "nvlink27",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 27,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 27
+          }
+        },
+        {
+          "id": "nvlink28",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 28,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 28
+          }
+        },
+        {
+          "id": "nvlink29",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 29,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 29
+          }
+        },
+        {
+          "id": "nvlink30",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 30,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 30
+          }
+        },
+        {
+          "id": "nvlink31",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 31,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 31
+          }
+        },
+        {
+          "id": "nvlink32",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 32,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 32
+          }
+        },
+        {
+          "id": "nvlink33",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 33,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 33
+          }
+        },
+        {
+          "id": "nvlink34",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 34,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 34
+          }
+        },
+        {
+          "id": "nvlink35",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 35,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 35
+          }
+        },
+        {
+          "id": "nvlink36",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 36,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 36
+          }
+        },
+        {
+          "id": "nvlink37",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 37,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 37
+          }
+        },
+        {
+          "id": "nvlink38",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 38,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 38
+          }
+        },
+        {
+          "id": "nvlink39",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 39,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 39
+          }
+        },
+        {
+          "id": "nvlink40",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 40,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 40
+          }
+        },
+        {
+          "id": "nvlink41",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 41,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 41
+          }
+        },
+        {
+          "id": "nvlink42",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 42,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 42
+          }
+        },
+        {
+          "id": "nvlink43",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 43,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 43
+          }
+        },
+        {
+          "id": "nvlink44",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 44,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 44
+          }
+        },
+        {
+          "id": "nvlink45",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 45,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 45
+          }
+        },
+        {
+          "id": "nvlink46",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 46,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 46
+          }
+        },
+        {
+          "id": "nvlink47",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 47,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 47
+          }
+        },
+        {
+          "id": "nvlink48",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 48,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 48
+          }
+        },
+        {
+          "id": "nvlink49",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 49,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 49
+          }
+        },
+        {
+          "id": "nvlink50",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 50,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 50
+          }
+        },
+        {
+          "id": "nvlink51",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 51,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 51
+          }
+        },
+        {
+          "id": "nvlink52",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 52,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 52
+          }
+        },
+        {
+          "id": "nvlink53",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 53,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 53
+          }
+        },
+        {
+          "id": "nvlink54",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 54,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 54
+          }
+        },
+        {
+          "id": "nvlink55",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 55,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 55
+          }
+        },
+        {
+          "id": "nvlink56",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 56,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 56
+          }
+        },
+        {
+          "id": "nvlink57",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 57,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 57
+          }
+        },
+        {
+          "id": "nvlink58",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 58,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 58
+          }
+        },
+        {
+          "id": "nvlink59",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 59,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 59
+          }
+        },
+        {
+          "id": "nvlink60",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 60,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 60
+          }
+        },
+        {
+          "id": "nvlink61",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 61,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 61
+          }
+        },
+        {
+          "id": "nvlink62",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 62,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 62
+          }
+        },
+        {
+          "id": "nvlink63",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 63,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 63
+          }
+        },
+        {
+          "id": "nvlink64",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 64,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 64
+          }
+        },
+        {
+          "id": "nvlink65",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 65,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 65
+          }
+        },
+        {
+          "id": "nvlink66",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 66,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 66
+          }
+        },
+        {
+          "id": "nvlink67",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 67,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 67
+          }
+        },
+        {
+          "id": "nvlink68",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 68,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 68
+          }
+        },
+        {
+          "id": "nvlink69",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 69,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 69
+          }
+        },
+        {
+          "id": "nvlink70",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 70,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 70
+          }
+        },
+        {
+          "id": "nvlink71",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 71,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 71
+          }
+        },
+        {
+          "id": "nvlink72",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 72,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink73",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 73,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink74",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 74,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink75",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 75,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink76",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 76,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink77",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 77,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink78",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 78,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink79",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 79,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink80",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 80,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink81",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 81,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink82",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 82,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink83",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 83,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink84",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 84,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink85",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 85,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink86",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 86,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink87",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 87,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink88",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 88,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink89",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 89,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        },
+        {
+          "id": "nvlink90",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 90,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 18
+          }
+        },
+        {
+          "id": "nvlink91",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 91,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 19
+          }
+        },
+        {
+          "id": "nvlink92",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 92,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 20
+          }
+        },
+        {
+          "id": "nvlink93",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 93,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 21
+          }
+        },
+        {
+          "id": "nvlink94",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 94,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 22
+          }
+        },
+        {
+          "id": "nvlink95",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 95,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 23
+          }
+        },
+        {
+          "id": "nvlink96",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 96,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 24
+          }
+        },
+        {
+          "id": "nvlink97",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 97,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 25
+          }
+        },
+        {
+          "id": "nvlink98",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 98,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 26
+          }
+        },
+        {
+          "id": "nvlink99",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 99,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 27
+          }
+        },
+        {
+          "id": "nvlink100",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 100,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 28
+          }
+        },
+        {
+          "id": "nvlink101",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 101,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 29
+          }
+        },
+        {
+          "id": "nvlink102",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 102,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 30
+          }
+        },
+        {
+          "id": "nvlink103",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 103,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 31
+          }
+        },
+        {
+          "id": "nvlink104",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 104,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 32
+          }
+        },
+        {
+          "id": "nvlink105",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 105,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 33
+          }
+        },
+        {
+          "id": "nvlink106",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 106,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 34
+          }
+        },
+        {
+          "id": "nvlink107",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 107,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 35
+          }
+        },
+        {
+          "id": "nvlink108",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 108,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 36
+          }
+        },
+        {
+          "id": "nvlink109",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 109,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 37
+          }
+        },
+        {
+          "id": "nvlink110",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 110,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 38
+          }
+        },
+        {
+          "id": "nvlink111",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 111,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 39
+          }
+        },
+        {
+          "id": "nvlink112",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 112,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 40
+          }
+        },
+        {
+          "id": "nvlink113",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 113,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 41
+          }
+        },
+        {
+          "id": "nvlink114",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 114,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 42
+          }
+        },
+        {
+          "id": "nvlink115",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 115,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 43
+          }
+        },
+        {
+          "id": "nvlink116",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 116,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 44
+          }
+        },
+        {
+          "id": "nvlink117",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 117,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 45
+          }
+        },
+        {
+          "id": "nvlink118",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 118,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 46
+          }
+        },
+        {
+          "id": "nvlink119",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 119,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 47
+          }
+        },
+        {
+          "id": "nvlink120",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 120,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 48
+          }
+        },
+        {
+          "id": "nvlink121",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 121,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 49
+          }
+        },
+        {
+          "id": "nvlink122",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 122,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 50
+          }
+        },
+        {
+          "id": "nvlink123",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 123,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 51
+          }
+        },
+        {
+          "id": "nvlink124",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 124,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 52
+          }
+        },
+        {
+          "id": "nvlink125",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 125,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 53
+          }
+        },
+        {
+          "id": "nvlink126",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 126,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 54
+          }
+        },
+        {
+          "id": "nvlink127",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 127,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 55
+          }
+        },
+        {
+          "id": "nvlink128",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 128,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 56
+          }
+        },
+        {
+          "id": "nvlink129",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 129,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 57
+          }
+        },
+        {
+          "id": "nvlink130",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 130,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 58
+          }
+        },
+        {
+          "id": "nvlink131",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 131,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 59
+          }
+        },
+        {
+          "id": "nvlink132",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 132,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 60
+          }
+        },
+        {
+          "id": "nvlink133",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 133,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 61
+          }
+        },
+        {
+          "id": "nvlink134",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 134,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 62
+          }
+        },
+        {
+          "id": "nvlink135",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 135,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 63
+          }
+        },
+        {
+          "id": "nvlink136",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 136,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 64
+          }
+        },
+        {
+          "id": "nvlink137",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 137,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 65
+          }
+        },
+        {
+          "id": "nvlink138",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 138,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 66
+          }
+        },
+        {
+          "id": "nvlink139",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 139,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 67
+          }
+        },
+        {
+          "id": "nvlink140",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 140,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 68
+          }
+        },
+        {
+          "id": "nvlink141",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 141,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 69
+          }
+        },
+        {
+          "id": "nvlink142",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 142,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 70
+          }
+        },
+        {
+          "id": "nvlink143",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 143,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 71
+          }
+        }
+      ],
+      "switch_tier": "nvlink"
+    },
+    {
+      "id": "nvidia.gb200.grace_cpu.v1",
+      "revision": "2",
+      "kind": "cpu_package",
+      "source": {
+        "title": "NVIDIA Grace Performance Tuning Guide \u2014 Introduction",
+        "reference": "https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/index.html",
+        "revision": "2026-10-14"
+      },
+      "containment": {
+        "allowed_parents": [
+          "computer"
+        ]
+      },
+      "facts": {
+        "core_count": {
+          "value": {
+            "literal": 72
+          },
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "nvidia.gb300.gpu.v1",
+      "revision": "1",
+      "kind": "gpu_package",
+      "source": {
+        "title": "NVIDIA NVL72 AI Factory \u2014 System Hardware & Components",
+        "reference": "https://docs.nvidia.com/enterprise-reference-architectures/nvl72-ai-factory/latest/components.html",
+        "revision": "2026-09-15"
+      },
+      "containment": {
+        "allowed_parents": [
+          "computer"
+        ]
+      },
+      "facts": {},
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nvlink0",
+              "nvlink1",
+              "nvlink2",
+              "nvlink3",
+              "nvlink4",
+              "nvlink5",
+              "nvlink6",
+              "nvlink7",
+              "nvlink8",
+              "nvlink9",
+              "nvlink10",
+              "nvlink11",
+              "nvlink12",
+              "nvlink13",
+              "nvlink14",
+              "nvlink15",
+              "nvlink16",
+              "nvlink17"
+            ]
+          },
+          "required": true
+        }
+      },
+      "modes": [
+        {
+          "id": "nvlink5",
+          "protocol": "nvlink",
+          "generation": 5,
+          "rate_bps": {
+            "unknown": "Published aggregate bidirectional bandwidth is not an authored per-direction operating rate"
+          },
+          "lanes": {
+            "unknown": "Electrical lane mapping is not supplied by these sources"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "id": "nvlink0",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink1",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink2",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink3",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink4",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink5",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink6",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink7",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink8",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink9",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink10",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink11",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink12",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink13",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink14",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink15",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink16",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink17",
+          "modes": [
+            "nvlink5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nvidia.gb300.nvswitch.v1",
+      "revision": "1",
+      "kind": "network_asic",
+      "source": {
+        "title": "NVIDIA DGX GB Rack Scale Systems User Guide \u2014 Hardware",
+        "reference": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+        "revision": "2026-09-17"
+      },
+      "containment": {
+        "allowed_parents": [
+          "switch"
+        ]
+      },
+      "facts": {},
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nvlink0",
+              "nvlink1",
+              "nvlink2",
+              "nvlink3",
+              "nvlink4",
+              "nvlink5",
+              "nvlink6",
+              "nvlink7",
+              "nvlink8",
+              "nvlink9",
+              "nvlink10",
+              "nvlink11",
+              "nvlink12",
+              "nvlink13",
+              "nvlink14",
+              "nvlink15",
+              "nvlink16",
+              "nvlink17",
+              "nvlink18",
+              "nvlink19",
+              "nvlink20",
+              "nvlink21",
+              "nvlink22",
+              "nvlink23",
+              "nvlink24",
+              "nvlink25",
+              "nvlink26",
+              "nvlink27",
+              "nvlink28",
+              "nvlink29",
+              "nvlink30",
+              "nvlink31",
+              "nvlink32",
+              "nvlink33",
+              "nvlink34",
+              "nvlink35",
+              "nvlink36",
+              "nvlink37",
+              "nvlink38",
+              "nvlink39",
+              "nvlink40",
+              "nvlink41",
+              "nvlink42",
+              "nvlink43",
+              "nvlink44",
+              "nvlink45",
+              "nvlink46",
+              "nvlink47",
+              "nvlink48",
+              "nvlink49",
+              "nvlink50",
+              "nvlink51",
+              "nvlink52",
+              "nvlink53",
+              "nvlink54",
+              "nvlink55",
+              "nvlink56",
+              "nvlink57",
+              "nvlink58",
+              "nvlink59",
+              "nvlink60",
+              "nvlink61",
+              "nvlink62",
+              "nvlink63",
+              "nvlink64",
+              "nvlink65",
+              "nvlink66",
+              "nvlink67",
+              "nvlink68",
+              "nvlink69",
+              "nvlink70",
+              "nvlink71"
+            ]
+          },
+          "required": true
+        }
+      },
+      "modes": [
+        {
+          "id": "nvlink5",
+          "protocol": "nvlink",
+          "generation": 5,
+          "rate_bps": {
+            "unknown": "Published aggregate bidirectional bandwidth is not an authored per-direction operating rate"
+          },
+          "lanes": {
+            "unknown": "Electrical lane mapping is not supplied by these sources"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "id": "nvlink0",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink1",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink2",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink3",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink4",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink5",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink6",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink7",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink8",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink9",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink10",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink11",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink12",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink13",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink14",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink15",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink16",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink17",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink18",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink19",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink20",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink21",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink22",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink23",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink24",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink25",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink26",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink27",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink28",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink29",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink30",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink31",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink32",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink33",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink34",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink35",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink36",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink37",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink38",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink39",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink40",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink41",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink42",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink43",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink44",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink45",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink46",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink47",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink48",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink49",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink50",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink51",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink52",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink53",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink54",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink55",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink56",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink57",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink58",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink59",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink60",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink61",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink62",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink63",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink64",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink65",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink66",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink67",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink68",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink69",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink70",
+          "modes": [
+            "nvlink5"
+          ]
+        },
+        {
+          "id": "nvlink71",
+          "modes": [
+            "nvlink5"
+          ]
+        }
+      ],
+      "forwarding": "all_ports"
+    },
+    {
+      "id": "nvidia.gb300.compute_tray.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "NVIDIA DGX GB Rack Scale Systems User Guide \u2014 Hardware",
+        "reference": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+        "revision": "2026-09-17"
+      },
+      "containment": {
+        "allowed_parents": [
+          "rack"
+        ],
+        "allowed_children": [
+          "gpu_package",
+          "cpu_package",
+          "nic_controller",
+          "board",
+          "storage_device"
+        ]
+      },
+      "facts": {
+        "gpu_count": {
+          "value": {
+            "literal": 4
+          },
+          "unit": "count"
+        },
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "inventory_complete": true,
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nvlink0",
+              "nvlink1",
+              "nvlink2",
+              "nvlink3",
+              "nvlink4",
+              "nvlink5",
+              "nvlink6",
+              "nvlink7",
+              "nvlink8",
+              "nvlink9",
+              "nvlink10",
+              "nvlink11",
+              "nvlink12",
+              "nvlink13",
+              "nvlink14",
+              "nvlink15",
+              "nvlink16",
+              "nvlink17",
+              "nvlink18",
+              "nvlink19",
+              "nvlink20",
+              "nvlink21",
+              "nvlink22",
+              "nvlink23",
+              "nvlink24",
+              "nvlink25",
+              "nvlink26",
+              "nvlink27",
+              "nvlink28",
+              "nvlink29",
+              "nvlink30",
+              "nvlink31",
+              "nvlink32",
+              "nvlink33",
+              "nvlink34",
+              "nvlink35",
+              "nvlink36",
+              "nvlink37",
+              "nvlink38",
+              "nvlink39",
+              "nvlink40",
+              "nvlink41",
+              "nvlink42",
+              "nvlink43",
+              "nvlink44",
+              "nvlink45",
+              "nvlink46",
+              "nvlink47",
+              "nvlink48",
+              "nvlink49",
+              "nvlink50",
+              "nvlink51",
+              "nvlink52",
+              "nvlink53",
+              "nvlink54",
+              "nvlink55",
+              "nvlink56",
+              "nvlink57",
+              "nvlink58",
+              "nvlink59",
+              "nvlink60",
+              "nvlink61",
+              "nvlink62",
+              "nvlink63",
+              "nvlink64",
+              "nvlink65",
+              "nvlink66",
+              "nvlink67",
+              "nvlink68",
+              "nvlink69",
+              "nvlink70",
+              "nvlink71"
+            ]
+          },
+          "required": true
+        }
+      },
+      "modes": [
+        {
+          "id": "nvlink5",
+          "protocol": "nvlink",
+          "generation": 5,
+          "rate_bps": {
+            "unknown": "Published aggregate bidirectional bandwidth is not an authored per-direction operating rate"
+          },
+          "lanes": {
+            "unknown": "Electrical lane mapping is not supplied by these sources"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "id": "nvlink0",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 0,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink1",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 1,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink2",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 2,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink3",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 3,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink4",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 4,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink5",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 5,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink6",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 6,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink7",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 7,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink8",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 8,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink9",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 9,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink10",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 10,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink11",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 11,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink12",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 12,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink13",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 13,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink14",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 14,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink15",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 15,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink16",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 16,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink17",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 17,
+          "export": {
+            "instance": [
+              "gpus[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        },
+        {
+          "id": "nvlink18",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 18,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink19",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 19,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink20",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 20,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink21",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 21,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink22",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 22,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink23",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 23,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink24",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 24,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink25",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 25,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink26",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 26,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink27",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 27,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink28",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 28,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink29",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 29,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink30",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 30,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink31",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 31,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink32",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 32,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink33",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 33,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink34",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 34,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink35",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 35,
+          "export": {
+            "instance": [
+              "gpus[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        },
+        {
+          "id": "nvlink36",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 36,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink37",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 37,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink38",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 38,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink39",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 39,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink40",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 40,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink41",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 41,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink42",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 42,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink43",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 43,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink44",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 44,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink45",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 45,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink46",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 46,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink47",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 47,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink48",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 48,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink49",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 49,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink50",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 50,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink51",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 51,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink52",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 52,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink53",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 53,
+          "export": {
+            "instance": [
+              "gpus[2]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        },
+        {
+          "id": "nvlink54",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 54,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink55",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 55,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink56",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 56,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink57",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 57,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink58",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 58,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink59",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 59,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink60",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 60,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink61",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 61,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink62",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 62,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink63",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 63,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink64",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 64,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink65",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 65,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink66",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 66,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink67",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 67,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink68",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 68,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink69",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 69,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink70",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 70,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink71",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 71,
+          "export": {
+            "instance": [
+              "gpus[3]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        }
+      ]
+    },
+    {
+      "id": "nvidia.gb300.switch_tray.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "NVIDIA DGX GB Rack Scale Systems User Guide \u2014 Hardware",
+        "reference": "https://docs.nvidia.com/dgx/dgxgb200-user-guide/hardware.html",
+        "revision": "2026-09-17"
+      },
+      "containment": {
+        "allowed_parents": [
+          "rack"
+        ],
+        "allowed_children": [
+          "network_asic",
+          "board"
+        ]
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "interfaces": {
+        "nvlink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nvlink0",
+              "nvlink1",
+              "nvlink2",
+              "nvlink3",
+              "nvlink4",
+              "nvlink5",
+              "nvlink6",
+              "nvlink7",
+              "nvlink8",
+              "nvlink9",
+              "nvlink10",
+              "nvlink11",
+              "nvlink12",
+              "nvlink13",
+              "nvlink14",
+              "nvlink15",
+              "nvlink16",
+              "nvlink17",
+              "nvlink18",
+              "nvlink19",
+              "nvlink20",
+              "nvlink21",
+              "nvlink22",
+              "nvlink23",
+              "nvlink24",
+              "nvlink25",
+              "nvlink26",
+              "nvlink27",
+              "nvlink28",
+              "nvlink29",
+              "nvlink30",
+              "nvlink31",
+              "nvlink32",
+              "nvlink33",
+              "nvlink34",
+              "nvlink35",
+              "nvlink36",
+              "nvlink37",
+              "nvlink38",
+              "nvlink39",
+              "nvlink40",
+              "nvlink41",
+              "nvlink42",
+              "nvlink43",
+              "nvlink44",
+              "nvlink45",
+              "nvlink46",
+              "nvlink47",
+              "nvlink48",
+              "nvlink49",
+              "nvlink50",
+              "nvlink51",
+              "nvlink52",
+              "nvlink53",
+              "nvlink54",
+              "nvlink55",
+              "nvlink56",
+              "nvlink57",
+              "nvlink58",
+              "nvlink59",
+              "nvlink60",
+              "nvlink61",
+              "nvlink62",
+              "nvlink63",
+              "nvlink64",
+              "nvlink65",
+              "nvlink66",
+              "nvlink67",
+              "nvlink68",
+              "nvlink69",
+              "nvlink70",
+              "nvlink71",
+              "nvlink72",
+              "nvlink73",
+              "nvlink74",
+              "nvlink75",
+              "nvlink76",
+              "nvlink77",
+              "nvlink78",
+              "nvlink79",
+              "nvlink80",
+              "nvlink81",
+              "nvlink82",
+              "nvlink83",
+              "nvlink84",
+              "nvlink85",
+              "nvlink86",
+              "nvlink87",
+              "nvlink88",
+              "nvlink89",
+              "nvlink90",
+              "nvlink91",
+              "nvlink92",
+              "nvlink93",
+              "nvlink94",
+              "nvlink95",
+              "nvlink96",
+              "nvlink97",
+              "nvlink98",
+              "nvlink99",
+              "nvlink100",
+              "nvlink101",
+              "nvlink102",
+              "nvlink103",
+              "nvlink104",
+              "nvlink105",
+              "nvlink106",
+              "nvlink107",
+              "nvlink108",
+              "nvlink109",
+              "nvlink110",
+              "nvlink111",
+              "nvlink112",
+              "nvlink113",
+              "nvlink114",
+              "nvlink115",
+              "nvlink116",
+              "nvlink117",
+              "nvlink118",
+              "nvlink119",
+              "nvlink120",
+              "nvlink121",
+              "nvlink122",
+              "nvlink123",
+              "nvlink124",
+              "nvlink125",
+              "nvlink126",
+              "nvlink127",
+              "nvlink128",
+              "nvlink129",
+              "nvlink130",
+              "nvlink131",
+              "nvlink132",
+              "nvlink133",
+              "nvlink134",
+              "nvlink135",
+              "nvlink136",
+              "nvlink137",
+              "nvlink138",
+              "nvlink139",
+              "nvlink140",
+              "nvlink141",
+              "nvlink142",
+              "nvlink143"
+            ]
+          },
+          "required": true
+        }
+      },
+      "modes": [
+        {
+          "id": "nvlink5",
+          "protocol": "nvlink",
+          "generation": 5,
+          "rate_bps": {
+            "unknown": "Published aggregate bidirectional bandwidth is not an authored per-direction operating rate"
+          },
+          "lanes": {
+            "unknown": "Electrical lane mapping is not supplied by these sources"
+          }
+        }
+      ],
+      "terminals": [
+        {
+          "id": "nvlink0",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 0,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink1",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 1,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink2",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 2,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink3",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 3,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink4",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 4,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink5",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 5,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink6",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 6,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink7",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 7,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink8",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 8,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink9",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 9,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink10",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 10,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink11",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 11,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink12",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 12,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink13",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 13,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink14",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 14,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink15",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 15,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink16",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 16,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink17",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 17,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        },
+        {
+          "id": "nvlink18",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 18,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 18
+          }
+        },
+        {
+          "id": "nvlink19",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 19,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 19
+          }
+        },
+        {
+          "id": "nvlink20",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 20,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 20
+          }
+        },
+        {
+          "id": "nvlink21",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 21,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 21
+          }
+        },
+        {
+          "id": "nvlink22",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 22,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 22
+          }
+        },
+        {
+          "id": "nvlink23",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 23,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 23
+          }
+        },
+        {
+          "id": "nvlink24",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 24,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 24
+          }
+        },
+        {
+          "id": "nvlink25",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 25,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 25
+          }
+        },
+        {
+          "id": "nvlink26",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 26,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 26
+          }
+        },
+        {
+          "id": "nvlink27",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 27,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 27
+          }
+        },
+        {
+          "id": "nvlink28",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 28,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 28
+          }
+        },
+        {
+          "id": "nvlink29",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 29,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 29
+          }
+        },
+        {
+          "id": "nvlink30",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 30,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 30
+          }
+        },
+        {
+          "id": "nvlink31",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 31,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 31
+          }
+        },
+        {
+          "id": "nvlink32",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 32,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 32
+          }
+        },
+        {
+          "id": "nvlink33",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 33,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 33
+          }
+        },
+        {
+          "id": "nvlink34",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 34,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 34
+          }
+        },
+        {
+          "id": "nvlink35",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 35,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 35
+          }
+        },
+        {
+          "id": "nvlink36",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 36,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 36
+          }
+        },
+        {
+          "id": "nvlink37",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 37,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 37
+          }
+        },
+        {
+          "id": "nvlink38",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 38,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 38
+          }
+        },
+        {
+          "id": "nvlink39",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 39,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 39
+          }
+        },
+        {
+          "id": "nvlink40",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 40,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 40
+          }
+        },
+        {
+          "id": "nvlink41",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 41,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 41
+          }
+        },
+        {
+          "id": "nvlink42",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 42,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 42
+          }
+        },
+        {
+          "id": "nvlink43",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 43,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 43
+          }
+        },
+        {
+          "id": "nvlink44",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 44,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 44
+          }
+        },
+        {
+          "id": "nvlink45",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 45,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 45
+          }
+        },
+        {
+          "id": "nvlink46",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 46,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 46
+          }
+        },
+        {
+          "id": "nvlink47",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 47,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 47
+          }
+        },
+        {
+          "id": "nvlink48",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 48,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 48
+          }
+        },
+        {
+          "id": "nvlink49",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 49,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 49
+          }
+        },
+        {
+          "id": "nvlink50",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 50,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 50
+          }
+        },
+        {
+          "id": "nvlink51",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 51,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 51
+          }
+        },
+        {
+          "id": "nvlink52",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 52,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 52
+          }
+        },
+        {
+          "id": "nvlink53",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 53,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 53
+          }
+        },
+        {
+          "id": "nvlink54",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 54,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 54
+          }
+        },
+        {
+          "id": "nvlink55",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 55,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 55
+          }
+        },
+        {
+          "id": "nvlink56",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 56,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 56
+          }
+        },
+        {
+          "id": "nvlink57",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 57,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 57
+          }
+        },
+        {
+          "id": "nvlink58",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 58,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 58
+          }
+        },
+        {
+          "id": "nvlink59",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 59,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 59
+          }
+        },
+        {
+          "id": "nvlink60",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 60,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 60
+          }
+        },
+        {
+          "id": "nvlink61",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 61,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 61
+          }
+        },
+        {
+          "id": "nvlink62",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 62,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 62
+          }
+        },
+        {
+          "id": "nvlink63",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 63,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 63
+          }
+        },
+        {
+          "id": "nvlink64",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 64,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 64
+          }
+        },
+        {
+          "id": "nvlink65",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 65,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 65
+          }
+        },
+        {
+          "id": "nvlink66",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 66,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 66
+          }
+        },
+        {
+          "id": "nvlink67",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 67,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 67
+          }
+        },
+        {
+          "id": "nvlink68",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 68,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 68
+          }
+        },
+        {
+          "id": "nvlink69",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 69,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 69
+          }
+        },
+        {
+          "id": "nvlink70",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 70,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 70
+          }
+        },
+        {
+          "id": "nvlink71",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 71,
+          "export": {
+            "instance": [
+              "asics[0]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 71
+          }
+        },
+        {
+          "id": "nvlink72",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 72,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nvlink73",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 73,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 1
+          }
+        },
+        {
+          "id": "nvlink74",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 74,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 2
+          }
+        },
+        {
+          "id": "nvlink75",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 75,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 3
+          }
+        },
+        {
+          "id": "nvlink76",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 76,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 4
+          }
+        },
+        {
+          "id": "nvlink77",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 77,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 5
+          }
+        },
+        {
+          "id": "nvlink78",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 78,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 6
+          }
+        },
+        {
+          "id": "nvlink79",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 79,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 7
+          }
+        },
+        {
+          "id": "nvlink80",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 80,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 8
+          }
+        },
+        {
+          "id": "nvlink81",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 81,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 9
+          }
+        },
+        {
+          "id": "nvlink82",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 82,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 10
+          }
+        },
+        {
+          "id": "nvlink83",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 83,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 11
+          }
+        },
+        {
+          "id": "nvlink84",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 84,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 12
+          }
+        },
+        {
+          "id": "nvlink85",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 85,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 13
+          }
+        },
+        {
+          "id": "nvlink86",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 86,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 14
+          }
+        },
+        {
+          "id": "nvlink87",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 87,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 15
+          }
+        },
+        {
+          "id": "nvlink88",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 88,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 16
+          }
+        },
+        {
+          "id": "nvlink89",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 89,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 17
+          }
+        },
+        {
+          "id": "nvlink90",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 90,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 18
+          }
+        },
+        {
+          "id": "nvlink91",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 91,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 19
+          }
+        },
+        {
+          "id": "nvlink92",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 92,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 20
+          }
+        },
+        {
+          "id": "nvlink93",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 93,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 21
+          }
+        },
+        {
+          "id": "nvlink94",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 94,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 22
+          }
+        },
+        {
+          "id": "nvlink95",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 95,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 23
+          }
+        },
+        {
+          "id": "nvlink96",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 96,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 24
+          }
+        },
+        {
+          "id": "nvlink97",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 97,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 25
+          }
+        },
+        {
+          "id": "nvlink98",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 98,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 26
+          }
+        },
+        {
+          "id": "nvlink99",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 99,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 27
+          }
+        },
+        {
+          "id": "nvlink100",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 100,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 28
+          }
+        },
+        {
+          "id": "nvlink101",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 101,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 29
+          }
+        },
+        {
+          "id": "nvlink102",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 102,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 30
+          }
+        },
+        {
+          "id": "nvlink103",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 103,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 31
+          }
+        },
+        {
+          "id": "nvlink104",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 104,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 32
+          }
+        },
+        {
+          "id": "nvlink105",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 105,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 33
+          }
+        },
+        {
+          "id": "nvlink106",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 106,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 34
+          }
+        },
+        {
+          "id": "nvlink107",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 107,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 35
+          }
+        },
+        {
+          "id": "nvlink108",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 108,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 36
+          }
+        },
+        {
+          "id": "nvlink109",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 109,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 37
+          }
+        },
+        {
+          "id": "nvlink110",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 110,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 38
+          }
+        },
+        {
+          "id": "nvlink111",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 111,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 39
+          }
+        },
+        {
+          "id": "nvlink112",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 112,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 40
+          }
+        },
+        {
+          "id": "nvlink113",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 113,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 41
+          }
+        },
+        {
+          "id": "nvlink114",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 114,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 42
+          }
+        },
+        {
+          "id": "nvlink115",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 115,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 43
+          }
+        },
+        {
+          "id": "nvlink116",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 116,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 44
+          }
+        },
+        {
+          "id": "nvlink117",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 117,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 45
+          }
+        },
+        {
+          "id": "nvlink118",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 118,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 46
+          }
+        },
+        {
+          "id": "nvlink119",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 119,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 47
+          }
+        },
+        {
+          "id": "nvlink120",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 120,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 48
+          }
+        },
+        {
+          "id": "nvlink121",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 121,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 49
+          }
+        },
+        {
+          "id": "nvlink122",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 122,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 50
+          }
+        },
+        {
+          "id": "nvlink123",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 123,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 51
+          }
+        },
+        {
+          "id": "nvlink124",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 124,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 52
+          }
+        },
+        {
+          "id": "nvlink125",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 125,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 53
+          }
+        },
+        {
+          "id": "nvlink126",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 126,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 54
+          }
+        },
+        {
+          "id": "nvlink127",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 127,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 55
+          }
+        },
+        {
+          "id": "nvlink128",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 128,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 56
+          }
+        },
+        {
+          "id": "nvlink129",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 129,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 57
+          }
+        },
+        {
+          "id": "nvlink130",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 130,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 58
+          }
+        },
+        {
+          "id": "nvlink131",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 131,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 59
+          }
+        },
+        {
+          "id": "nvlink132",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 132,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 60
+          }
+        },
+        {
+          "id": "nvlink133",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 133,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 61
+          }
+        },
+        {
+          "id": "nvlink134",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 134,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 62
+          }
+        },
+        {
+          "id": "nvlink135",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 135,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 63
+          }
+        },
+        {
+          "id": "nvlink136",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 136,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 64
+          }
+        },
+        {
+          "id": "nvlink137",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 137,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 65
+          }
+        },
+        {
+          "id": "nvlink138",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 138,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 66
+          }
+        },
+        {
+          "id": "nvlink139",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 139,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 67
+          }
+        },
+        {
+          "id": "nvlink140",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 140,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 68
+          }
+        },
+        {
+          "id": "nvlink141",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 141,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 69
+          }
+        },
+        {
+          "id": "nvlink142",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 142,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 70
+          }
+        },
+        {
+          "id": "nvlink143",
+          "modes": [
+            "nvlink5"
+          ],
+          "logical_index": 143,
+          "export": {
+            "instance": [
+              "asics[1]",
+              "chip"
+            ],
+            "interface": "nvlink",
+            "bit": 71
+          }
+        }
+      ],
+      "switch_tier": "nvlink"
+    },
+    {
+      "id": "nvidia.gb300.grace_cpu.v1",
+      "revision": "2",
+      "kind": "cpu_package",
+      "source": {
+        "title": "NVIDIA Grace Performance Tuning Guide \u2014 Introduction",
+        "reference": "https://docs.nvidia.com/dccpu/grace-perf-tuning-guide/index.html",
+        "revision": "2026-10-14"
+      },
+      "containment": {
+        "allowed_parents": [
+          "computer"
+        ]
+      },
+      "facts": {
+        "core_count": {
+          "value": {
+            "literal": 72
+          },
+          "unit": "count"
+        }
+      }
+    }
+  ]
+}

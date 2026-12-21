@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "id": "unknown-property",
+  "steps": [
+    {"id": "resolve", "tool": "computwin_resolve_machine", "arguments": {"contract_version": 1, "source_uri": "file:///REPLACE_WITH_MACHINE"}, "bind_snapshot": "machine"},
+    {"id": "inspect", "tool": "computwin_inspect_component", "snapshot": "machine", "arguments": {"contract_version": 1, "entity": {"kind": "device", "path": "REPLACE_WITH_ENTITY"}}, "assertions": [{"pointer": "/detail/properties/REPLACE_WITH_PROPERTY/state", "equals": "unknown"}]},
+    {"id": "release", "tool": "computwin_release_machine", "snapshot": "machine", "arguments": {"contract_version": 1}}
+  ]
+}

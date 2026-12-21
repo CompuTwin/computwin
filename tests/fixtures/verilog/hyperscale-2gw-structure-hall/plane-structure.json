@@ -1,0 +1,19 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "hyperscale.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {},
+      "source": {
+        "title": "Exact original structure hall; logical Plane identity was not authored",
+        "reference": "examples/hyperscale/ai_hyperscale_2gw.structure.yaml",
+        "revision": "sha256:275abffd9fa439b556183600cc0910d2b83f5e3b77e4a6620ded87cbe03c4f2b"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

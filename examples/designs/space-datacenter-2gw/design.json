@@ -1,0 +1,8 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": ["design.v", "components.v"],
+  "specifications": ["specifications.json"],
+  "constraints": ["frames.tcl", "constraints.tcl"],
+  "parameters": {"COLUMNS": 10}
+}

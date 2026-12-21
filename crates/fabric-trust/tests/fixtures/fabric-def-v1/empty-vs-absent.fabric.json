@@ -1,0 +1,31 @@
+{
+  "format": "computwin.fabric-def.v1",
+  "source_origins": {
+    "attribution": "producer",
+    "documents": [],
+    "locations": []
+  },
+  "internal_topology": {
+    "instances": [],
+    "fabric_links": [],
+    "fabric": {
+      "resources": [],
+      "transits": [],
+      "links": []
+    },
+    "hierarchy": []
+  },
+  "name": "kat-minimal",
+  "groups": [],
+  "switches": [],
+  "computes": [],
+  "connections": [],
+  "bundles": [],
+  "connectors": [],
+  "racks": [],
+  "panels": [],
+  "transceivers": [],
+  "facility": {
+    "units": "m"
+  }
+}

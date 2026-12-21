@@ -1,0 +1,111 @@
+{
+ "format": "computwin.specifications.v1",
+ "components": [
+  {
+   "id": "fixture.dual-nic-server.v1",
+   "revision": "1",
+   "kind": "computer",
+   "source": {
+    "title": "Test dual-NIC server",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "uplink": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "nic0",
+       "nic1"
+      ]
+     }
+    }
+   },
+   "terminals": [
+    {
+     "id": "nic0",
+     "modes": [
+      "eth100"
+     ],
+     "logical_index": 0,
+     "connector": "LcDuplex",
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic1",
+     "modes": [
+      "eth100"
+     ],
+     "logical_index": 1,
+     "connector": "LcDuplex",
+     "topology_direction": "up"
+    }
+   ],
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "lanes": {
+      "literal": 1
+     },
+     "rate_bps": {
+      "literal": 100000000000
+     }
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 2
+     },
+     "unit": "rack_units"
+    },
+    "gpu_count": {
+     "value": {
+      "literal": 0
+     },
+     "unit": "count"
+    }
+   }
+  },
+  {
+   "id": "fixture.rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Test rack",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 42
+     },
+     "unit": "rack_units"
+    },
+    "power": {
+     "value": {
+      "literal": 1100000000
+     },
+     "unit": "milliwatts"
+    },
+    "power_basis": "configured"
+   },
+   "modes": [
+    {
+     "id": "eth100",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ]
+  }
+ ]
+}

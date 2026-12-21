@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Emit one inventory for a label-selected group of Kubernetes Nodes."""
+import json
+import argparse
+from pathlib import Path
+import subprocess
+import sys
+
+
+def kubectl(*args):
+    return subprocess.check_output(["kubectl", *args], encoding="utf-8").strip()
+
+
+def matching_ports(opts, nodes, mbps):
+    features = json.loads(kubectl(*opts, "get", "nodefeatures.nfd.k8s-sigs.io",
+                                  "--all-namespaces", "-o", "json"))
+    by_name = {n["metadata"]["name"]: n["metadata"]["uid"] for n in nodes}
+    ports = {}
+    for feature in features["items"]:
+        meta = feature["metadata"]
+        host = by_name.get(meta.get("labels", {}).get("nfd.node.kubernetes.io/node-name"))
+        if not host:
+            continue
+        devices = feature["spec"]["features"].get("instances", {}).get("network.device", {})
+        for entry in devices.get("elements", []):
+            attrs = entry["attributes"]
+            if attrs.get("operstate") != "up" or str(attrs.get("speed")) != str(mbps):
+                continue
+            name = attrs["name"]
+            key = f"{host}-if-{name.encode().hex()}"
+            source = f"NodeFeature {meta['namespace']}/{meta['name']} network.device {name}"
+            if key in ports:
+                raise ValueError(f"duplicate interface evidence for {source}")
+            ports[key] = dict(id=key, host=host, name=name, negotiated_bps=mbps * 1_000_000,
+                              provenance=source)
+    return [ports[k] for k in sorted(ports)]
+
+
+def options():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, help="JSON file with provider options")
+    parser.add_argument("-l", "--selector", help="kubectl label selector")
+    parser.add_argument("--context", help="kubectl context (defaults to the current context)")
+    parser.add_argument("--expect-nodes", type=int, help="require exactly this many matching nodes")
+    parser.add_argument("--link-mbps", type=int, help="select interfaces observed up at this speed")
+    args = vars(parser.parse_args())
+    path = args.pop("config")
+    config = json.loads(path.read_text(encoding="utf-8")) if path else {}
+    if not isinstance(config, dict) or config.keys() - args.keys():
+        parser.error("expected a JSON object with selector, context, expect_nodes or link_mbps")
+    config.update({key: value for key, value in args.items() if value is not None})
+    for key in ("selector", "context"):
+        if key in config and not (isinstance(config[key], str) and config[key].strip()):
+            parser.error(f"{key} must be a nonempty string")
+    if "selector" not in config:
+        parser.error("supply --selector or a config file containing selector")
+    for key in ("expect_nodes", "link_mbps"):
+        if key in config and (type(config[key]) is not int or config[key] < 1):
+            parser.error(f"{key} must be a positive integer")
+    return config
+
+
+def collect(config):
+    selector = config["selector"]
+    expected = config.get("expect_nodes")
+    context = config.get("context") or kubectl("config", "current-context")
+    opts = ("--context", context, "--request-timeout=30s")
+    cluster_uid = kubectl(*opts, "get", "namespace", "kube-system", "-o", "jsonpath={.metadata.uid}")
+    if not cluster_uid:
+        raise ValueError("kube-system namespace has no UID")
+    nodes = json.loads(kubectl(*opts, "get", "nodes", "--selector", selector, "-o", "json"))
+    mbps = config.get("link_mbps")
+    ports = []
+    if mbps is not None:
+        ports = matching_ports(opts, nodes["items"], mbps)
+    matched = {p["host"] for p in ports}
+    hosts = []
+    for node in nodes["items"]:
+        meta = node["metadata"]
+        if mbps is not None and meta["uid"] not in matched:
+            continue
+        hosts.append(dict(id=meta["uid"], name=meta["name"],
+                          provenance=f"Kubernetes Node {meta['name']}, selected by {selector}"))
+    hosts.sort(key=lambda h: h["name"])
+    if not hosts or (expected is not None and len(hosts) != expected):
+        names = ", ".join(host["name"] for host in hosts) or "(none)"
+        raise ValueError(f"{context}: {selector} matched {len(hosts)} nodes: {names}; "
+                         f"expected {expected if expected is not None else 'at least one'}")
+    return dict(format="computwin.inventory.v1", source="k8s-" + cluster_uid, hosts=hosts,
+                interfaces=ports, cables=[])
+
+
+if __name__ == "__main__":
+    try:
+        print(json.dumps(collect(options()), indent=2))
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        sys.exit(str(error))

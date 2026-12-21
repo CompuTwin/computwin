@@ -1,0 +1,54 @@
+{
+  "format": "computwin.specifications.v1",
+  "connectors": [
+    {"id": "UsbPlug", "kind": "electrical", "positions": 4, "mates_with": ["UsbReceptacle"], "contacts": [{"position": 0, "function": "vbus"}, {"position": 1, "function": "d_minus"}, {"position": 2, "function": "d_plus"}, {"position": 3, "function": "ground"}]},
+    {"id": "UsbReceptacle", "kind": "electrical", "positions": 4, "mates_with": ["UsbPlug"], "contacts": [{"position": 0, "function": "vbus"}, {"position": 1, "function": "d_minus"}, {"position": 2, "function": "d_plus"}, {"position": 3, "function": "ground"}]}
+  ],
+  "components": [
+    {
+      "id": "fixture.switch.v1", "revision": "1", "kind": "switch", "switch_tier": "leaf",
+      "source": {"title": "Illustrative cord-ends fixture; not a vendor fact", "reference": "fixture", "revision": "1"},
+      "interfaces": {"q": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["t0"]}, "required": true}},
+      "terminals": [
+        {"id": "t0", "logical_index": 0, "modes": ["eth1g"], "connector": "UsbReceptacle"}
+      ],
+      "modes": [{"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}}],
+      "facts": {"rack_units": {"value": {"literal": 1}, "unit": "rack_units"}}
+    },
+    {
+      "id": "fixture.card.v1", "revision": "1", "kind": "component",
+      "source": {"title": "Illustrative cord-ends fixture; not a vendor fact", "reference": "fixture", "revision": "1"},
+      "interfaces": {"q": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["s0"]}, "required": true}},
+      "terminals": [
+        {"id": "s0", "modes": ["eth1g"], "connector": "UsbPlug"}
+      ],
+      "modes": [{"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}}],
+      "facts": {}
+    },
+    {
+      "id": "fixture.computer.v1", "revision": "1", "kind": "computer",
+      "source": {"title": "Illustrative cord-ends fixture; not a vendor fact", "reference": "fixture", "revision": "1"},
+      "interfaces": {"u": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["t0"]}, "required": true}},
+      "terminals": [
+        {"id": "t0", "logical_index": 0, "modes": ["eth1g"], "export": {"instance": ["k"], "interface": "q", "bit": 0}, "connector": "UsbPlug"}
+      ],
+      "modes": [{"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}}],
+      "facts": {"rack_units": {"value": {"literal": 1}, "unit": "rack_units"}}
+    },
+    {
+      "id": "fixture.cord.v1", "revision": "1", "kind": "cable",
+      "source": {"title": "Illustrative cord-ends fixture; not a vendor fact", "reference": "fixture", "revision": "1"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["a"]}, "required": true},
+        "b": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["b"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["eth1g"], "connector": "UsbPlug"},
+        {"id": "b", "modes": ["eth1g"], "connector": "UsbReceptacle"}
+      ],
+      "modes": [{"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}}],
+      "cable": {"medium": "copper", "positions": {"literal": 4}},
+      "facts": {"length": {"value": {"literal": 1000}, "unit": "millimeters"}}
+    }
+  ]
+}

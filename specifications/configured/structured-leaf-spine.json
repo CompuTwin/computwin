@@ -1,0 +1,5503 @@
+{
+ "format": "computwin.specifications.v1",
+ "components": [
+  {
+   "id": "structured_leaf_spine.edge.computer.v1",
+   "revision": "1",
+   "kind": "computer",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "interfaces": {
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "nic0"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "nic0",
+     "modes": [],
+     "logical_index": 0,
+     "topology_direction": "up",
+     "connector": "LcDuplex"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.edge.leaf.v1",
+   "revision": "1",
+   "kind": "switch",
+   "switch_tier": "leaf",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "LEAF-48x25G-4x100G",
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p0",
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6",
+       "p7",
+       "p8",
+       "p9",
+       "p10",
+       "p11",
+       "p12",
+       "p13",
+       "p14",
+       "p15",
+       "p16",
+       "p17",
+       "p18",
+       "p19",
+       "p20",
+       "p21",
+       "p22",
+       "p23",
+       "p24",
+       "p25",
+       "p26",
+       "p27",
+       "p28",
+       "p29",
+       "p30",
+       "p31",
+       "p32",
+       "p33",
+       "p34",
+       "p35",
+       "p36",
+       "p37",
+       "p38",
+       "p39",
+       "p40",
+       "p41",
+       "p42",
+       "p43",
+       "p44",
+       "p45",
+       "p46",
+       "p47",
+       "p48",
+       "p49",
+       "p50",
+       "p51"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "p0",
+     "modes": [],
+     "logical_index": 0,
+     "topology_direction": "fabric",
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p1",
+     "modes": [],
+     "logical_index": 1,
+     "topology_direction": "fabric",
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p2",
+     "modes": [],
+     "logical_index": 2,
+     "topology_direction": "fabric",
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p3",
+     "modes": [],
+     "logical_index": 3,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p4",
+     "modes": [],
+     "logical_index": 4,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p5",
+     "modes": [],
+     "logical_index": 5,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p6",
+     "modes": [],
+     "logical_index": 6,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p7",
+     "modes": [],
+     "logical_index": 7,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p8",
+     "modes": [],
+     "logical_index": 8,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p9",
+     "modes": [],
+     "logical_index": 9,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p10",
+     "modes": [],
+     "logical_index": 10,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p11",
+     "modes": [],
+     "logical_index": 11,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p12",
+     "modes": [],
+     "logical_index": 12,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p13",
+     "modes": [],
+     "logical_index": 13,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p14",
+     "modes": [],
+     "logical_index": 14,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p15",
+     "modes": [],
+     "logical_index": 15,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p16",
+     "modes": [],
+     "logical_index": 16,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p17",
+     "modes": [],
+     "logical_index": 17,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p18",
+     "modes": [],
+     "logical_index": 18,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p19",
+     "modes": [],
+     "logical_index": 19,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p20",
+     "modes": [],
+     "logical_index": 20,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p21",
+     "modes": [],
+     "logical_index": 21,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p22",
+     "modes": [],
+     "logical_index": 22,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p23",
+     "modes": [],
+     "logical_index": 23,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p24",
+     "modes": [],
+     "logical_index": 24,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p25",
+     "modes": [],
+     "logical_index": 25,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p26",
+     "modes": [],
+     "logical_index": 26,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p27",
+     "modes": [],
+     "logical_index": 27,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p28",
+     "modes": [],
+     "logical_index": 28,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p29",
+     "modes": [],
+     "logical_index": 29,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p30",
+     "modes": [],
+     "logical_index": 30,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p31",
+     "modes": [],
+     "logical_index": 31,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p32",
+     "modes": [],
+     "logical_index": 32,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p33",
+     "modes": [],
+     "logical_index": 33,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p34",
+     "modes": [],
+     "logical_index": 34,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p35",
+     "modes": [],
+     "logical_index": 35,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p36",
+     "modes": [],
+     "logical_index": 36,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p37",
+     "modes": [],
+     "logical_index": 37,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p38",
+     "modes": [],
+     "logical_index": 38,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p39",
+     "modes": [],
+     "logical_index": 39,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p40",
+     "modes": [],
+     "logical_index": 40,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p41",
+     "modes": [],
+     "logical_index": 41,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p42",
+     "modes": [],
+     "logical_index": 42,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p43",
+     "modes": [],
+     "logical_index": 43,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p44",
+     "modes": [],
+     "logical_index": 44,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p45",
+     "modes": [],
+     "logical_index": 45,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p46",
+     "modes": [],
+     "logical_index": 46,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p47",
+     "modes": [],
+     "logical_index": 47,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p48",
+     "modes": [],
+     "logical_index": 48,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p49",
+     "modes": [],
+     "logical_index": 49,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p50",
+     "modes": [],
+     "logical_index": 50,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p51",
+     "modes": [],
+     "logical_index": 51,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.edge.spine.v1",
+   "revision": "1",
+   "kind": "switch",
+   "switch_tier": "spine",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "SPINE-32x100G",
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p0",
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6",
+       "p7",
+       "p8",
+       "p9",
+       "p10",
+       "p11",
+       "p12",
+       "p13",
+       "p14",
+       "p15",
+       "p16",
+       "p17",
+       "p18",
+       "p19",
+       "p20",
+       "p21",
+       "p22",
+       "p23",
+       "p24",
+       "p25",
+       "p26",
+       "p27",
+       "p28",
+       "p29",
+       "p30",
+       "p31"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "p0",
+     "modes": [],
+     "logical_index": 0,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p1",
+     "modes": [],
+     "logical_index": 1,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p2",
+     "modes": [],
+     "logical_index": 2,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p3",
+     "modes": [],
+     "logical_index": 3,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p4",
+     "modes": [],
+     "logical_index": 4,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p5",
+     "modes": [],
+     "logical_index": 5,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p6",
+     "modes": [],
+     "logical_index": 6,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p7",
+     "modes": [],
+     "logical_index": 7,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p8",
+     "modes": [],
+     "logical_index": 8,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p9",
+     "modes": [],
+     "logical_index": 9,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p10",
+     "modes": [],
+     "logical_index": 10,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p11",
+     "modes": [],
+     "logical_index": 11,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p12",
+     "modes": [],
+     "logical_index": 12,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p13",
+     "modes": [],
+     "logical_index": 13,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p14",
+     "modes": [],
+     "logical_index": 14,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p15",
+     "modes": [],
+     "logical_index": 15,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p16",
+     "modes": [],
+     "logical_index": 16,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p17",
+     "modes": [],
+     "logical_index": 17,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p18",
+     "modes": [],
+     "logical_index": 18,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p19",
+     "modes": [],
+     "logical_index": 19,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p20",
+     "modes": [],
+     "logical_index": 20,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p21",
+     "modes": [],
+     "logical_index": 21,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p22",
+     "modes": [],
+     "logical_index": 22,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p23",
+     "modes": [],
+     "logical_index": 23,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p24",
+     "modes": [],
+     "logical_index": 24,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p25",
+     "modes": [],
+     "logical_index": 25,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p26",
+     "modes": [],
+     "logical_index": 26,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p27",
+     "modes": [],
+     "logical_index": 27,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p28",
+     "modes": [],
+     "logical_index": 28,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p29",
+     "modes": [],
+     "logical_index": 29,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p30",
+     "modes": [],
+     "logical_index": 30,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p31",
+     "modes": [],
+     "logical_index": 31,
+     "topology_direction": "fabric"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.edge.down_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "FEXLCLC42-MXM003",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "LcDuplex"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 2},
+    "medium": "fiber",
+    "positions": {
+     "literal": 2
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 3000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.edge.up_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "ADDMPOMPO12M5OM4",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "Mpo12"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 12},
+    "medium": "fiber",
+    "positions": {
+     "literal": 12
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 12000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.edge.trunk_mmr_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "MPO24-TRUNK-30M",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "Mpo24"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 24},
+    "medium": "fiber",
+    "positions": {
+     "literal": 24
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 30000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.edge.trunk_row_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "MPO24-TRUNK-40M",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "Mpo24"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 24},
+    "medium": "fiber",
+    "positions": {
+     "literal": 24
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 40000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.edge.mmr_panel.v1",
+   "revision": "1",
+   "kind": "panel",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "MPO-1U-CHASSIS",
+   "interfaces": {
+    "front": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "f0",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5"
+      ]
+     },
+     "required": false
+    },
+    "back": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0",
+       "b1",
+       "b2",
+       "b3",
+       "b4",
+       "b5"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "f0",
+     "modes": [],
+     "logical_index": 0,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f1",
+     "modes": [],
+     "logical_index": 1,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f2",
+     "modes": [],
+     "logical_index": 2,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f3",
+     "modes": [],
+     "logical_index": 3,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f4",
+     "modes": [],
+     "logical_index": 4,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f5",
+     "modes": [],
+     "logical_index": 5,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b0",
+     "modes": [],
+     "logical_index": 6,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b1",
+     "modes": [],
+     "logical_index": 7,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b2",
+     "modes": [],
+     "logical_index": 8,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b3",
+     "modes": [],
+     "logical_index": 9,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b4",
+     "modes": [],
+     "logical_index": 10,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b5",
+     "modes": [],
+     "logical_index": 11,
+     "connector": "Mpo24"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   },
+   "panel": {
+    "modules": [
+     {
+      "part_number": "MPO24-ADAPTER",
+      "quantity": 6
+     }
+    ],
+    "front": [
+     "f0",
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f5"
+    ],
+    "back": [
+     "b0",
+     "b1",
+     "b2",
+     "b3",
+     "b4",
+     "b5"
+    ],
+    "wiring": "straight_through",
+    "strand_continuity": "identity"
+   }
+  },
+  {
+   "id": "structured_leaf_spine.edge.row_panel.v1",
+   "revision": "1",
+   "kind": "panel",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "MPO-1U-CHASSIS",
+   "interfaces": {
+    "front": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "f0",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5"
+      ]
+     },
+     "required": false
+    },
+    "back": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0",
+       "b1",
+       "b2",
+       "b3",
+       "b4",
+       "b5"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "f0",
+     "modes": [],
+     "logical_index": 0,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f1",
+     "modes": [],
+     "logical_index": 1,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f2",
+     "modes": [],
+     "logical_index": 2,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f3",
+     "modes": [],
+     "logical_index": 3,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f4",
+     "modes": [],
+     "logical_index": 4,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f5",
+     "modes": [],
+     "logical_index": 5,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b0",
+     "modes": [],
+     "logical_index": 6,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b1",
+     "modes": [],
+     "logical_index": 7,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b2",
+     "modes": [],
+     "logical_index": 8,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b3",
+     "modes": [],
+     "logical_index": 9,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b4",
+     "modes": [],
+     "logical_index": 10,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b5",
+     "modes": [],
+     "logical_index": 11,
+     "connector": "Mpo24"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   },
+   "panel": {
+    "modules": [
+     {
+      "part_number": "MPO24-ADAPTER",
+      "quantity": 6
+     }
+    ],
+    "front": [
+     "f0",
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f5"
+    ],
+    "back": [
+     "b0",
+     "b1",
+     "b2",
+     "b3",
+     "b4",
+     "b5"
+    ],
+    "wiring": "straight_through",
+    "strand_continuity": "identity"
+   }
+  },
+  {
+   "id": "structured_leaf_spine.edge.compute_rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "ORV3-21IN-RACK"
+  },
+  {
+   "id": "structured_leaf_spine.edge.mmr_frame.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "PANEL-FRAME"
+  },
+  {
+   "id": "structured_leaf_spine.edge.hda_frame.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "PANEL-FRAME"
+  },
+  {
+   "id": "structured_leaf_spine.edge.eda_frame.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/edge/edge_modular_90kw.star",
+    "revision": "sha256:f69b309c256c758a067f5d28afb3d73fdf27b9402cb641055b9f457d0d8e8337"
+   },
+   "part_number": "PANEL-FRAME"
+  },
+  {
+   "id": "structured_leaf_spine.pod.computer.v1",
+   "revision": "1",
+   "kind": "computer",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "nic0",
+       "nic1",
+       "nic2",
+       "nic3"
+      ]
+     },
+     "required": false
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "nic0_c0",
+       "nic0_c1",
+       "nic1_c0",
+       "nic1_c1",
+       "nic2_c0",
+       "nic2_c1",
+       "nic3_c0",
+       "nic3_c1"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "nic0",
+     "modes": [],
+     "logical_index": 0,
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic1",
+     "modes": [],
+     "logical_index": 1,
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic2",
+     "modes": [],
+     "logical_index": 2,
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic3",
+     "modes": [],
+     "logical_index": 3,
+     "topology_direction": "up"
+    },
+    {
+     "id": "nic0_c0",
+     "modes": [],
+     "logical_index": 4,
+     "topology_direction": "up",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "nic0_c1",
+     "modes": [],
+     "logical_index": 5,
+     "topology_direction": "up",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "nic1_c0",
+     "modes": [],
+     "logical_index": 6,
+     "topology_direction": "up",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "nic1_c1",
+     "modes": [],
+     "logical_index": 7,
+     "topology_direction": "up",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "nic2_c0",
+     "modes": [],
+     "logical_index": 8,
+     "topology_direction": "up",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "nic2_c1",
+     "modes": [],
+     "logical_index": 9,
+     "topology_direction": "up",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "nic3_c0",
+     "modes": [],
+     "logical_index": 10,
+     "topology_direction": "up",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "nic3_c1",
+     "modes": [],
+     "logical_index": 11,
+     "topology_direction": "up",
+     "connector": "Mpo8"
+    }
+   ],
+   "breakouts": [
+    {
+     "id": "nic0",
+     "upstream": "nic0",
+     "downstream": [
+      "nic0_c0",
+      "nic0_c1"
+     ]
+    },
+    {
+     "id": "nic1",
+     "upstream": "nic1",
+     "downstream": [
+      "nic1_c0",
+      "nic1_c1"
+     ]
+    },
+    {
+     "id": "nic2",
+     "upstream": "nic2",
+     "downstream": [
+      "nic2_c0",
+      "nic2_c1"
+     ]
+    },
+    {
+     "id": "nic3",
+     "upstream": "nic3",
+     "downstream": [
+      "nic3_c0",
+      "nic3_c1"
+     ]
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.pod.leaf.v1",
+   "revision": "1",
+   "kind": "switch",
+   "switch_tier": "leaf",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "LEAF-64x800G",
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p0",
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6",
+       "p7",
+       "p8",
+       "p9",
+       "p10",
+       "p11",
+       "p12",
+       "p13",
+       "p14",
+       "p15",
+       "p16",
+       "p17",
+       "p18",
+       "p19",
+       "p20",
+       "p21",
+       "p22",
+       "p23",
+       "p24",
+       "p25",
+       "p26",
+       "p27",
+       "p28",
+       "p29",
+       "p30",
+       "p31",
+       "p32",
+       "p33",
+       "p34",
+       "p35",
+       "p36",
+       "p37",
+       "p38",
+       "p39",
+       "p40",
+       "p41",
+       "p42",
+       "p43",
+       "p44",
+       "p45",
+       "p46",
+       "p47",
+       "p48",
+       "p49",
+       "p50",
+       "p51",
+       "p52",
+       "p53",
+       "p54",
+       "p55",
+       "p56",
+       "p57",
+       "p58",
+       "p59",
+       "p60",
+       "p61",
+       "p62",
+       "p63"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "p0",
+     "modes": [],
+     "logical_index": 0,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p1",
+     "modes": [],
+     "logical_index": 1,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p2",
+     "modes": [],
+     "logical_index": 2,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p3",
+     "modes": [],
+     "logical_index": 3,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p4",
+     "modes": [],
+     "logical_index": 4,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p5",
+     "modes": [],
+     "logical_index": 5,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p6",
+     "modes": [],
+     "logical_index": 6,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p7",
+     "modes": [],
+     "logical_index": 7,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p8",
+     "modes": [],
+     "logical_index": 8,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p9",
+     "modes": [],
+     "logical_index": 9,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p10",
+     "modes": [],
+     "logical_index": 10,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p11",
+     "modes": [],
+     "logical_index": 11,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p12",
+     "modes": [],
+     "logical_index": 12,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p13",
+     "modes": [],
+     "logical_index": 13,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p14",
+     "modes": [],
+     "logical_index": 14,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p15",
+     "modes": [],
+     "logical_index": 15,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p16",
+     "modes": [],
+     "logical_index": 16,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p17",
+     "modes": [],
+     "logical_index": 17,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p18",
+     "modes": [],
+     "logical_index": 18,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p19",
+     "modes": [],
+     "logical_index": 19,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p20",
+     "modes": [],
+     "logical_index": 20,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p21",
+     "modes": [],
+     "logical_index": 21,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p22",
+     "modes": [],
+     "logical_index": 22,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p23",
+     "modes": [],
+     "logical_index": 23,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p24",
+     "modes": [],
+     "logical_index": 24,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p25",
+     "modes": [],
+     "logical_index": 25,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p26",
+     "modes": [],
+     "logical_index": 26,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p27",
+     "modes": [],
+     "logical_index": 27,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p28",
+     "modes": [],
+     "logical_index": 28,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p29",
+     "modes": [],
+     "logical_index": 29,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p30",
+     "modes": [],
+     "logical_index": 30,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p31",
+     "modes": [],
+     "logical_index": 31,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p32",
+     "modes": [],
+     "logical_index": 32,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p33",
+     "modes": [],
+     "logical_index": 33,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p34",
+     "modes": [],
+     "logical_index": 34,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p35",
+     "modes": [],
+     "logical_index": 35,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p36",
+     "modes": [],
+     "logical_index": 36,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p37",
+     "modes": [],
+     "logical_index": 37,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p38",
+     "modes": [],
+     "logical_index": 38,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p39",
+     "modes": [],
+     "logical_index": 39,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p40",
+     "modes": [],
+     "logical_index": 40,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p41",
+     "modes": [],
+     "logical_index": 41,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p42",
+     "modes": [],
+     "logical_index": 42,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p43",
+     "modes": [],
+     "logical_index": 43,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p44",
+     "modes": [],
+     "logical_index": 44,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p45",
+     "modes": [],
+     "logical_index": 45,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p46",
+     "modes": [],
+     "logical_index": 46,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p47",
+     "modes": [],
+     "logical_index": 47,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p48",
+     "modes": [],
+     "logical_index": 48,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p49",
+     "modes": [],
+     "logical_index": 49,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p50",
+     "modes": [],
+     "logical_index": 50,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p51",
+     "modes": [],
+     "logical_index": 51,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p52",
+     "modes": [],
+     "logical_index": 52,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p53",
+     "modes": [],
+     "logical_index": 53,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p54",
+     "modes": [],
+     "logical_index": 54,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p55",
+     "modes": [],
+     "logical_index": 55,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p56",
+     "modes": [],
+     "logical_index": 56,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p57",
+     "modes": [],
+     "logical_index": 57,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p58",
+     "modes": [],
+     "logical_index": 58,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p59",
+     "modes": [],
+     "logical_index": 59,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p60",
+     "modes": [],
+     "logical_index": 60,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p61",
+     "modes": [],
+     "logical_index": 61,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p62",
+     "modes": [],
+     "logical_index": 62,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p63",
+     "modes": [],
+     "logical_index": 63,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.pod.spine.v1",
+   "revision": "1",
+   "kind": "switch",
+   "switch_tier": "spine",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "SPINE-64x800G",
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p0",
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6",
+       "p7",
+       "p8",
+       "p9",
+       "p10",
+       "p11",
+       "p12",
+       "p13",
+       "p14",
+       "p15",
+       "p16",
+       "p17",
+       "p18",
+       "p19",
+       "p20",
+       "p21",
+       "p22",
+       "p23",
+       "p24",
+       "p25",
+       "p26",
+       "p27",
+       "p28",
+       "p29",
+       "p30",
+       "p31",
+       "p32",
+       "p33",
+       "p34",
+       "p35",
+       "p36",
+       "p37",
+       "p38",
+       "p39",
+       "p40",
+       "p41",
+       "p42",
+       "p43",
+       "p44",
+       "p45",
+       "p46",
+       "p47",
+       "p48",
+       "p49",
+       "p50",
+       "p51",
+       "p52",
+       "p53",
+       "p54",
+       "p55",
+       "p56",
+       "p57",
+       "p58",
+       "p59",
+       "p60",
+       "p61",
+       "p62",
+       "p63"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "p0",
+     "modes": [],
+     "logical_index": 0,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p1",
+     "modes": [],
+     "logical_index": 1,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p2",
+     "modes": [],
+     "logical_index": 2,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p3",
+     "modes": [],
+     "logical_index": 3,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p4",
+     "modes": [],
+     "logical_index": 4,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p5",
+     "modes": [],
+     "logical_index": 5,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p6",
+     "modes": [],
+     "logical_index": 6,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p7",
+     "modes": [],
+     "logical_index": 7,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p8",
+     "modes": [],
+     "logical_index": 8,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p9",
+     "modes": [],
+     "logical_index": 9,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p10",
+     "modes": [],
+     "logical_index": 10,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p11",
+     "modes": [],
+     "logical_index": 11,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p12",
+     "modes": [],
+     "logical_index": 12,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p13",
+     "modes": [],
+     "logical_index": 13,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p14",
+     "modes": [],
+     "logical_index": 14,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p15",
+     "modes": [],
+     "logical_index": 15,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p16",
+     "modes": [],
+     "logical_index": 16,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p17",
+     "modes": [],
+     "logical_index": 17,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p18",
+     "modes": [],
+     "logical_index": 18,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p19",
+     "modes": [],
+     "logical_index": 19,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p20",
+     "modes": [],
+     "logical_index": 20,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p21",
+     "modes": [],
+     "logical_index": 21,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p22",
+     "modes": [],
+     "logical_index": 22,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p23",
+     "modes": [],
+     "logical_index": 23,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p24",
+     "modes": [],
+     "logical_index": 24,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p25",
+     "modes": [],
+     "logical_index": 25,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p26",
+     "modes": [],
+     "logical_index": 26,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p27",
+     "modes": [],
+     "logical_index": 27,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p28",
+     "modes": [],
+     "logical_index": 28,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p29",
+     "modes": [],
+     "logical_index": 29,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p30",
+     "modes": [],
+     "logical_index": 30,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p31",
+     "modes": [],
+     "logical_index": 31,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p32",
+     "modes": [],
+     "logical_index": 32,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p33",
+     "modes": [],
+     "logical_index": 33,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p34",
+     "modes": [],
+     "logical_index": 34,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p35",
+     "modes": [],
+     "logical_index": 35,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p36",
+     "modes": [],
+     "logical_index": 36,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p37",
+     "modes": [],
+     "logical_index": 37,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p38",
+     "modes": [],
+     "logical_index": 38,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p39",
+     "modes": [],
+     "logical_index": 39,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p40",
+     "modes": [],
+     "logical_index": 40,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p41",
+     "modes": [],
+     "logical_index": 41,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p42",
+     "modes": [],
+     "logical_index": 42,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p43",
+     "modes": [],
+     "logical_index": 43,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p44",
+     "modes": [],
+     "logical_index": 44,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p45",
+     "modes": [],
+     "logical_index": 45,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p46",
+     "modes": [],
+     "logical_index": 46,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p47",
+     "modes": [],
+     "logical_index": 47,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p48",
+     "modes": [],
+     "logical_index": 48,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p49",
+     "modes": [],
+     "logical_index": 49,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p50",
+     "modes": [],
+     "logical_index": 50,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p51",
+     "modes": [],
+     "logical_index": 51,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p52",
+     "modes": [],
+     "logical_index": 52,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p53",
+     "modes": [],
+     "logical_index": 53,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p54",
+     "modes": [],
+     "logical_index": 54,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p55",
+     "modes": [],
+     "logical_index": 55,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p56",
+     "modes": [],
+     "logical_index": 56,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p57",
+     "modes": [],
+     "logical_index": 57,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p58",
+     "modes": [],
+     "logical_index": 58,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p59",
+     "modes": [],
+     "logical_index": 59,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p60",
+     "modes": [],
+     "logical_index": 60,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p61",
+     "modes": [],
+     "logical_index": 61,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p62",
+     "modes": [],
+     "logical_index": 62,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    },
+    {
+     "id": "p63",
+     "modes": [],
+     "logical_index": 63,
+     "topology_direction": "fabric",
+     "connector": "Mpo8"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.pod.down_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "MPO8-PATCH-4M",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "Mpo8"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 8},
+    "medium": "fiber",
+    "positions": {
+     "literal": 8
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 4000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.pod.up_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "MPO8-PATCH-20M",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "Mpo8"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "Mpo8"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 8},
+    "medium": "fiber",
+    "positions": {
+     "literal": 8
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 20000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.pod.trunk_mmr_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "MPO24-TRUNK-120M",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "Mpo24"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 24},
+    "medium": "fiber",
+    "positions": {
+     "literal": 24
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 120000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.pod.trunk_row_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "MPO24-TRUNK-60M",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "Mpo24"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 24},
+    "medium": "fiber",
+    "positions": {
+     "literal": 24
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 60000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.pod.mmr_panel.v1",
+   "revision": "1",
+   "kind": "panel",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "MPO-CHASSIS",
+   "interfaces": {
+    "front": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "f0",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "f8",
+       "f9",
+       "f10",
+       "f11",
+       "f12",
+       "f13",
+       "f14",
+       "f15",
+       "f16",
+       "f17",
+       "f18",
+       "f19",
+       "f20",
+       "f21",
+       "f22",
+       "f23",
+       "f24",
+       "f25",
+       "f26",
+       "f27",
+       "f28",
+       "f29",
+       "f30",
+       "f31",
+       "f32",
+       "f33",
+       "f34",
+       "f35"
+      ]
+     },
+     "required": false
+    },
+    "back": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0",
+       "b1",
+       "b2",
+       "b3",
+       "b4",
+       "b5",
+       "b6",
+       "b7",
+       "b8",
+       "b9",
+       "b10",
+       "b11",
+       "b12",
+       "b13",
+       "b14",
+       "b15",
+       "b16",
+       "b17",
+       "b18",
+       "b19",
+       "b20",
+       "b21",
+       "b22",
+       "b23",
+       "b24",
+       "b25",
+       "b26",
+       "b27",
+       "b28",
+       "b29",
+       "b30",
+       "b31",
+       "b32",
+       "b33",
+       "b34",
+       "b35"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "f0",
+     "modes": [],
+     "logical_index": 0,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f1",
+     "modes": [],
+     "logical_index": 1,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f2",
+     "modes": [],
+     "logical_index": 2,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f3",
+     "modes": [],
+     "logical_index": 3,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f4",
+     "modes": [],
+     "logical_index": 4,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f5",
+     "modes": [],
+     "logical_index": 5,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f6",
+     "modes": [],
+     "logical_index": 6,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f7",
+     "modes": [],
+     "logical_index": 7,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f8",
+     "modes": [],
+     "logical_index": 8,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f9",
+     "modes": [],
+     "logical_index": 9,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f10",
+     "modes": [],
+     "logical_index": 10,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f11",
+     "modes": [],
+     "logical_index": 11,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f12",
+     "modes": [],
+     "logical_index": 12,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f13",
+     "modes": [],
+     "logical_index": 13,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f14",
+     "modes": [],
+     "logical_index": 14,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f15",
+     "modes": [],
+     "logical_index": 15,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f16",
+     "modes": [],
+     "logical_index": 16,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f17",
+     "modes": [],
+     "logical_index": 17,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f18",
+     "modes": [],
+     "logical_index": 18,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f19",
+     "modes": [],
+     "logical_index": 19,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f20",
+     "modes": [],
+     "logical_index": 20,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f21",
+     "modes": [],
+     "logical_index": 21,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f22",
+     "modes": [],
+     "logical_index": 22,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f23",
+     "modes": [],
+     "logical_index": 23,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f24",
+     "modes": [],
+     "logical_index": 24,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f25",
+     "modes": [],
+     "logical_index": 25,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f26",
+     "modes": [],
+     "logical_index": 26,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f27",
+     "modes": [],
+     "logical_index": 27,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f28",
+     "modes": [],
+     "logical_index": 28,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f29",
+     "modes": [],
+     "logical_index": 29,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f30",
+     "modes": [],
+     "logical_index": 30,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f31",
+     "modes": [],
+     "logical_index": 31,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f32",
+     "modes": [],
+     "logical_index": 32,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f33",
+     "modes": [],
+     "logical_index": 33,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f34",
+     "modes": [],
+     "logical_index": 34,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f35",
+     "modes": [],
+     "logical_index": 35,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b0",
+     "modes": [],
+     "logical_index": 36,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b1",
+     "modes": [],
+     "logical_index": 37,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b2",
+     "modes": [],
+     "logical_index": 38,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b3",
+     "modes": [],
+     "logical_index": 39,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b4",
+     "modes": [],
+     "logical_index": 40,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b5",
+     "modes": [],
+     "logical_index": 41,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b6",
+     "modes": [],
+     "logical_index": 42,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b7",
+     "modes": [],
+     "logical_index": 43,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b8",
+     "modes": [],
+     "logical_index": 44,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b9",
+     "modes": [],
+     "logical_index": 45,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b10",
+     "modes": [],
+     "logical_index": 46,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b11",
+     "modes": [],
+     "logical_index": 47,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b12",
+     "modes": [],
+     "logical_index": 48,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b13",
+     "modes": [],
+     "logical_index": 49,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b14",
+     "modes": [],
+     "logical_index": 50,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b15",
+     "modes": [],
+     "logical_index": 51,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b16",
+     "modes": [],
+     "logical_index": 52,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b17",
+     "modes": [],
+     "logical_index": 53,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b18",
+     "modes": [],
+     "logical_index": 54,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b19",
+     "modes": [],
+     "logical_index": 55,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b20",
+     "modes": [],
+     "logical_index": 56,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b21",
+     "modes": [],
+     "logical_index": 57,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b22",
+     "modes": [],
+     "logical_index": 58,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b23",
+     "modes": [],
+     "logical_index": 59,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b24",
+     "modes": [],
+     "logical_index": 60,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b25",
+     "modes": [],
+     "logical_index": 61,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b26",
+     "modes": [],
+     "logical_index": 62,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b27",
+     "modes": [],
+     "logical_index": 63,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b28",
+     "modes": [],
+     "logical_index": 64,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b29",
+     "modes": [],
+     "logical_index": 65,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b30",
+     "modes": [],
+     "logical_index": 66,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b31",
+     "modes": [],
+     "logical_index": 67,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b32",
+     "modes": [],
+     "logical_index": 68,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b33",
+     "modes": [],
+     "logical_index": 69,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b34",
+     "modes": [],
+     "logical_index": 70,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b35",
+     "modes": [],
+     "logical_index": 71,
+     "connector": "Mpo24"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 2
+     },
+     "unit": "rack_units"
+    }
+   },
+   "panel": {
+    "modules": [
+     {
+      "part_number": "MPO24-ADAPTER",
+      "quantity": 36
+     }
+    ],
+    "front": [
+     "f0",
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11",
+     "f12",
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17",
+     "f18",
+     "f19",
+     "f20",
+     "f21",
+     "f22",
+     "f23",
+     "f24",
+     "f25",
+     "f26",
+     "f27",
+     "f28",
+     "f29",
+     "f30",
+     "f31",
+     "f32",
+     "f33",
+     "f34",
+     "f35"
+    ],
+    "back": [
+     "b0",
+     "b1",
+     "b2",
+     "b3",
+     "b4",
+     "b5",
+     "b6",
+     "b7",
+     "b8",
+     "b9",
+     "b10",
+     "b11",
+     "b12",
+     "b13",
+     "b14",
+     "b15",
+     "b16",
+     "b17",
+     "b18",
+     "b19",
+     "b20",
+     "b21",
+     "b22",
+     "b23",
+     "b24",
+     "b25",
+     "b26",
+     "b27",
+     "b28",
+     "b29",
+     "b30",
+     "b31",
+     "b32",
+     "b33",
+     "b34",
+     "b35"
+    ],
+    "wiring": "straight_through",
+    "strand_continuity": "identity"
+   }
+  },
+  {
+   "id": "structured_leaf_spine.pod.row_panel.v1",
+   "revision": "1",
+   "kind": "panel",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "MPO-CHASSIS",
+   "interfaces": {
+    "front": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "f0",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "f8",
+       "f9",
+       "f10",
+       "f11",
+       "f12",
+       "f13",
+       "f14",
+       "f15",
+       "f16",
+       "f17"
+      ]
+     },
+     "required": false
+    },
+    "back": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0",
+       "b1",
+       "b2",
+       "b3",
+       "b4",
+       "b5",
+       "b6",
+       "b7",
+       "b8",
+       "b9",
+       "b10",
+       "b11",
+       "b12",
+       "b13",
+       "b14",
+       "b15",
+       "b16",
+       "b17"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "f0",
+     "modes": [],
+     "logical_index": 0,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f1",
+     "modes": [],
+     "logical_index": 1,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f2",
+     "modes": [],
+     "logical_index": 2,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f3",
+     "modes": [],
+     "logical_index": 3,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f4",
+     "modes": [],
+     "logical_index": 4,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f5",
+     "modes": [],
+     "logical_index": 5,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f6",
+     "modes": [],
+     "logical_index": 6,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f7",
+     "modes": [],
+     "logical_index": 7,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f8",
+     "modes": [],
+     "logical_index": 8,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f9",
+     "modes": [],
+     "logical_index": 9,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f10",
+     "modes": [],
+     "logical_index": 10,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f11",
+     "modes": [],
+     "logical_index": 11,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f12",
+     "modes": [],
+     "logical_index": 12,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f13",
+     "modes": [],
+     "logical_index": 13,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f14",
+     "modes": [],
+     "logical_index": 14,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f15",
+     "modes": [],
+     "logical_index": 15,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f16",
+     "modes": [],
+     "logical_index": 16,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f17",
+     "modes": [],
+     "logical_index": 17,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b0",
+     "modes": [],
+     "logical_index": 18,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b1",
+     "modes": [],
+     "logical_index": 19,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b2",
+     "modes": [],
+     "logical_index": 20,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b3",
+     "modes": [],
+     "logical_index": 21,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b4",
+     "modes": [],
+     "logical_index": 22,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b5",
+     "modes": [],
+     "logical_index": 23,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b6",
+     "modes": [],
+     "logical_index": 24,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b7",
+     "modes": [],
+     "logical_index": 25,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b8",
+     "modes": [],
+     "logical_index": 26,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b9",
+     "modes": [],
+     "logical_index": 27,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b10",
+     "modes": [],
+     "logical_index": 28,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b11",
+     "modes": [],
+     "logical_index": 29,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b12",
+     "modes": [],
+     "logical_index": 30,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b13",
+     "modes": [],
+     "logical_index": 31,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b14",
+     "modes": [],
+     "logical_index": 32,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b15",
+     "modes": [],
+     "logical_index": 33,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b16",
+     "modes": [],
+     "logical_index": 34,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b17",
+     "modes": [],
+     "logical_index": 35,
+     "connector": "Mpo24"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   },
+   "panel": {
+    "modules": [
+     {
+      "part_number": "MPO24-ADAPTER",
+      "quantity": 18
+     }
+    ],
+    "front": [
+     "f0",
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11",
+     "f12",
+     "f13",
+     "f14",
+     "f15",
+     "f16",
+     "f17"
+    ],
+    "back": [
+     "b0",
+     "b1",
+     "b2",
+     "b3",
+     "b4",
+     "b5",
+     "b6",
+     "b7",
+     "b8",
+     "b9",
+     "b10",
+     "b11",
+     "b12",
+     "b13",
+     "b14",
+     "b15",
+     "b16",
+     "b17"
+    ],
+    "wiring": "straight_through",
+    "strand_continuity": "identity"
+   }
+  },
+  {
+   "id": "structured_leaf_spine.pod.compute_rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "ORV3-21IN-RACK"
+  },
+  {
+   "id": "structured_leaf_spine.pod.mmr_frame.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "PANEL-FRAME"
+  },
+  {
+   "id": "structured_leaf_spine.pod.hda_frame.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "PANEL-FRAME"
+  },
+  {
+   "id": "structured_leaf_spine.pod.eda_frame.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/reference/nvidia/gb200-nvl72/ai_pod_960kw_16racks_liquid.star",
+    "revision": "sha256:6bed96709dc2ae0e56881f12bf77aaa152f4bb4010690431c7c21a4f153f1bd6"
+   },
+   "part_number": "PANEL-FRAME"
+  },
+  {
+   "id": "structured_leaf_spine.ent.computer.v1",
+   "revision": "1",
+   "kind": "computer",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "interfaces": {
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "nic0"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "nic0",
+     "modes": [],
+     "logical_index": 0,
+     "topology_direction": "up",
+     "connector": "LcDuplex"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.ent.leaf.v1",
+   "revision": "1",
+   "kind": "switch",
+   "switch_tier": "leaf",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "LEAF-48x25G-8x100G",
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p0",
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6",
+       "p7",
+       "p8",
+       "p9",
+       "p10",
+       "p11",
+       "p12",
+       "p13",
+       "p14",
+       "p15",
+       "p16",
+       "p17",
+       "p18",
+       "p19",
+       "p20",
+       "p21",
+       "p22",
+       "p23",
+       "p24",
+       "p25",
+       "p26",
+       "p27",
+       "p28",
+       "p29",
+       "p30",
+       "p31",
+       "p32",
+       "p33",
+       "p34",
+       "p35",
+       "p36",
+       "p37",
+       "p38",
+       "p39",
+       "p40",
+       "p41",
+       "p42",
+       "p43",
+       "p44",
+       "p45",
+       "p46",
+       "p47",
+       "p48",
+       "p49",
+       "p50",
+       "p51",
+       "p52",
+       "p53",
+       "p54",
+       "p55"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "p0",
+     "modes": [],
+     "logical_index": 0,
+     "topology_direction": "fabric",
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p1",
+     "modes": [],
+     "logical_index": 1,
+     "topology_direction": "fabric",
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p2",
+     "modes": [],
+     "logical_index": 2,
+     "topology_direction": "fabric",
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p3",
+     "modes": [],
+     "logical_index": 3,
+     "topology_direction": "fabric",
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p4",
+     "modes": [],
+     "logical_index": 4,
+     "topology_direction": "fabric",
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "p5",
+     "modes": [],
+     "logical_index": 5,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p6",
+     "modes": [],
+     "logical_index": 6,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p7",
+     "modes": [],
+     "logical_index": 7,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p8",
+     "modes": [],
+     "logical_index": 8,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p9",
+     "modes": [],
+     "logical_index": 9,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p10",
+     "modes": [],
+     "logical_index": 10,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p11",
+     "modes": [],
+     "logical_index": 11,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p12",
+     "modes": [],
+     "logical_index": 12,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p13",
+     "modes": [],
+     "logical_index": 13,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p14",
+     "modes": [],
+     "logical_index": 14,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p15",
+     "modes": [],
+     "logical_index": 15,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p16",
+     "modes": [],
+     "logical_index": 16,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p17",
+     "modes": [],
+     "logical_index": 17,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p18",
+     "modes": [],
+     "logical_index": 18,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p19",
+     "modes": [],
+     "logical_index": 19,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p20",
+     "modes": [],
+     "logical_index": 20,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p21",
+     "modes": [],
+     "logical_index": 21,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p22",
+     "modes": [],
+     "logical_index": 22,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p23",
+     "modes": [],
+     "logical_index": 23,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p24",
+     "modes": [],
+     "logical_index": 24,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p25",
+     "modes": [],
+     "logical_index": 25,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p26",
+     "modes": [],
+     "logical_index": 26,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p27",
+     "modes": [],
+     "logical_index": 27,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p28",
+     "modes": [],
+     "logical_index": 28,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p29",
+     "modes": [],
+     "logical_index": 29,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p30",
+     "modes": [],
+     "logical_index": 30,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p31",
+     "modes": [],
+     "logical_index": 31,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p32",
+     "modes": [],
+     "logical_index": 32,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p33",
+     "modes": [],
+     "logical_index": 33,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p34",
+     "modes": [],
+     "logical_index": 34,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p35",
+     "modes": [],
+     "logical_index": 35,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p36",
+     "modes": [],
+     "logical_index": 36,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p37",
+     "modes": [],
+     "logical_index": 37,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p38",
+     "modes": [],
+     "logical_index": 38,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p39",
+     "modes": [],
+     "logical_index": 39,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p40",
+     "modes": [],
+     "logical_index": 40,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p41",
+     "modes": [],
+     "logical_index": 41,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p42",
+     "modes": [],
+     "logical_index": 42,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p43",
+     "modes": [],
+     "logical_index": 43,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p44",
+     "modes": [],
+     "logical_index": 44,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p45",
+     "modes": [],
+     "logical_index": 45,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p46",
+     "modes": [],
+     "logical_index": 46,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p47",
+     "modes": [],
+     "logical_index": 47,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p48",
+     "modes": [],
+     "logical_index": 48,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p49",
+     "modes": [],
+     "logical_index": 49,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p50",
+     "modes": [],
+     "logical_index": 50,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p51",
+     "modes": [],
+     "logical_index": 51,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p52",
+     "modes": [],
+     "logical_index": 52,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p53",
+     "modes": [],
+     "logical_index": 53,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p54",
+     "modes": [],
+     "logical_index": 54,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p55",
+     "modes": [],
+     "logical_index": 55,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.ent.spine.v1",
+   "revision": "1",
+   "kind": "switch",
+   "switch_tier": "spine",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "SPINE-64x100G",
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p0",
+       "p1",
+       "p2",
+       "p3",
+       "p4",
+       "p5",
+       "p6",
+       "p7",
+       "p8",
+       "p9",
+       "p10",
+       "p11",
+       "p12",
+       "p13",
+       "p14",
+       "p15",
+       "p16",
+       "p17",
+       "p18",
+       "p19",
+       "p20",
+       "p21",
+       "p22",
+       "p23",
+       "p24",
+       "p25",
+       "p26",
+       "p27",
+       "p28",
+       "p29",
+       "p30",
+       "p31",
+       "p32",
+       "p33",
+       "p34",
+       "p35",
+       "p36",
+       "p37",
+       "p38",
+       "p39",
+       "p40",
+       "p41",
+       "p42",
+       "p43",
+       "p44",
+       "p45",
+       "p46",
+       "p47",
+       "p48",
+       "p49",
+       "p50",
+       "p51",
+       "p52",
+       "p53",
+       "p54",
+       "p55",
+       "p56",
+       "p57",
+       "p58",
+       "p59",
+       "p60",
+       "p61",
+       "p62",
+       "p63"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "p0",
+     "modes": [],
+     "logical_index": 0,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p1",
+     "modes": [],
+     "logical_index": 1,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p2",
+     "modes": [],
+     "logical_index": 2,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p3",
+     "modes": [],
+     "logical_index": 3,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p4",
+     "modes": [],
+     "logical_index": 4,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p5",
+     "modes": [],
+     "logical_index": 5,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p6",
+     "modes": [],
+     "logical_index": 6,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p7",
+     "modes": [],
+     "logical_index": 7,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p8",
+     "modes": [],
+     "logical_index": 8,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p9",
+     "modes": [],
+     "logical_index": 9,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p10",
+     "modes": [],
+     "logical_index": 10,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p11",
+     "modes": [],
+     "logical_index": 11,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p12",
+     "modes": [],
+     "logical_index": 12,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p13",
+     "modes": [],
+     "logical_index": 13,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p14",
+     "modes": [],
+     "logical_index": 14,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p15",
+     "modes": [],
+     "logical_index": 15,
+     "topology_direction": "fabric",
+     "connector": "Mpo12"
+    },
+    {
+     "id": "p16",
+     "modes": [],
+     "logical_index": 16,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p17",
+     "modes": [],
+     "logical_index": 17,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p18",
+     "modes": [],
+     "logical_index": 18,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p19",
+     "modes": [],
+     "logical_index": 19,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p20",
+     "modes": [],
+     "logical_index": 20,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p21",
+     "modes": [],
+     "logical_index": 21,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p22",
+     "modes": [],
+     "logical_index": 22,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p23",
+     "modes": [],
+     "logical_index": 23,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p24",
+     "modes": [],
+     "logical_index": 24,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p25",
+     "modes": [],
+     "logical_index": 25,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p26",
+     "modes": [],
+     "logical_index": 26,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p27",
+     "modes": [],
+     "logical_index": 27,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p28",
+     "modes": [],
+     "logical_index": 28,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p29",
+     "modes": [],
+     "logical_index": 29,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p30",
+     "modes": [],
+     "logical_index": 30,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p31",
+     "modes": [],
+     "logical_index": 31,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p32",
+     "modes": [],
+     "logical_index": 32,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p33",
+     "modes": [],
+     "logical_index": 33,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p34",
+     "modes": [],
+     "logical_index": 34,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p35",
+     "modes": [],
+     "logical_index": 35,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p36",
+     "modes": [],
+     "logical_index": 36,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p37",
+     "modes": [],
+     "logical_index": 37,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p38",
+     "modes": [],
+     "logical_index": 38,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p39",
+     "modes": [],
+     "logical_index": 39,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p40",
+     "modes": [],
+     "logical_index": 40,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p41",
+     "modes": [],
+     "logical_index": 41,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p42",
+     "modes": [],
+     "logical_index": 42,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p43",
+     "modes": [],
+     "logical_index": 43,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p44",
+     "modes": [],
+     "logical_index": 44,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p45",
+     "modes": [],
+     "logical_index": 45,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p46",
+     "modes": [],
+     "logical_index": 46,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p47",
+     "modes": [],
+     "logical_index": 47,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p48",
+     "modes": [],
+     "logical_index": 48,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p49",
+     "modes": [],
+     "logical_index": 49,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p50",
+     "modes": [],
+     "logical_index": 50,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p51",
+     "modes": [],
+     "logical_index": 51,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p52",
+     "modes": [],
+     "logical_index": 52,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p53",
+     "modes": [],
+     "logical_index": 53,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p54",
+     "modes": [],
+     "logical_index": 54,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p55",
+     "modes": [],
+     "logical_index": 55,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p56",
+     "modes": [],
+     "logical_index": 56,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p57",
+     "modes": [],
+     "logical_index": 57,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p58",
+     "modes": [],
+     "logical_index": 58,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p59",
+     "modes": [],
+     "logical_index": 59,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p60",
+     "modes": [],
+     "logical_index": 60,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p61",
+     "modes": [],
+     "logical_index": 61,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p62",
+     "modes": [],
+     "logical_index": 62,
+     "topology_direction": "fabric"
+    },
+    {
+     "id": "p63",
+     "modes": [],
+     "logical_index": 63,
+     "topology_direction": "fabric"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.ent.down_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "LC-DUPLEX-3.5M",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "LcDuplex"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 2},
+    "medium": "fiber",
+    "positions": {
+     "literal": 2
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 3500
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.ent.up_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "PRO-MPOMPO-15M5OM4",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "Mpo12"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "Mpo12"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 12},
+    "medium": "fiber",
+    "positions": {
+     "literal": 12
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 15000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.ent.trunk_mmr_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "MPO24-TRUNK-80M",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "Mpo24"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 24},
+    "medium": "fiber",
+    "positions": {
+     "literal": 24
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 80000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.ent.trunk_row_cable.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "MPO24-TRUNK-60M",
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [],
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b",
+     "modes": [],
+     "connector": "Mpo24"
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 24},
+    "medium": "fiber",
+    "positions": {
+     "literal": 24
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 60000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "structured_leaf_spine.ent.mmr_panel.v1",
+   "revision": "1",
+   "kind": "panel",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "MPO-CHASSIS",
+   "interfaces": {
+    "front": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "f0",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5",
+       "f6",
+       "f7",
+       "f8",
+       "f9",
+       "f10",
+       "f11"
+      ]
+     },
+     "required": false
+    },
+    "back": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0",
+       "b1",
+       "b2",
+       "b3",
+       "b4",
+       "b5",
+       "b6",
+       "b7",
+       "b8",
+       "b9",
+       "b10",
+       "b11"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "f0",
+     "modes": [],
+     "logical_index": 0,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f1",
+     "modes": [],
+     "logical_index": 1,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f2",
+     "modes": [],
+     "logical_index": 2,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f3",
+     "modes": [],
+     "logical_index": 3,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f4",
+     "modes": [],
+     "logical_index": 4,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f5",
+     "modes": [],
+     "logical_index": 5,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f6",
+     "modes": [],
+     "logical_index": 6,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f7",
+     "modes": [],
+     "logical_index": 7,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f8",
+     "modes": [],
+     "logical_index": 8,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f9",
+     "modes": [],
+     "logical_index": 9,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f10",
+     "modes": [],
+     "logical_index": 10,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f11",
+     "modes": [],
+     "logical_index": 11,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b0",
+     "modes": [],
+     "logical_index": 12,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b1",
+     "modes": [],
+     "logical_index": 13,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b2",
+     "modes": [],
+     "logical_index": 14,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b3",
+     "modes": [],
+     "logical_index": 15,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b4",
+     "modes": [],
+     "logical_index": 16,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b5",
+     "modes": [],
+     "logical_index": 17,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b6",
+     "modes": [],
+     "logical_index": 18,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b7",
+     "modes": [],
+     "logical_index": 19,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b8",
+     "modes": [],
+     "logical_index": 20,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b9",
+     "modes": [],
+     "logical_index": 21,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b10",
+     "modes": [],
+     "logical_index": 22,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b11",
+     "modes": [],
+     "logical_index": 23,
+     "connector": "Mpo24"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 2
+     },
+     "unit": "rack_units"
+    }
+   },
+   "panel": {
+    "modules": [
+     {
+      "part_number": "MPO24-ADAPTER",
+      "quantity": 12
+     }
+    ],
+    "front": [
+     "f0",
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f5",
+     "f6",
+     "f7",
+     "f8",
+     "f9",
+     "f10",
+     "f11"
+    ],
+    "back": [
+     "b0",
+     "b1",
+     "b2",
+     "b3",
+     "b4",
+     "b5",
+     "b6",
+     "b7",
+     "b8",
+     "b9",
+     "b10",
+     "b11"
+    ],
+    "wiring": "straight_through",
+    "strand_continuity": "identity"
+   }
+  },
+  {
+   "id": "structured_leaf_spine.ent.row_panel.v1",
+   "revision": "1",
+   "kind": "panel",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "MPO-CHASSIS",
+   "interfaces": {
+    "front": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "f0",
+       "f1",
+       "f2",
+       "f3",
+       "f4",
+       "f5"
+      ]
+     },
+     "required": false
+    },
+    "back": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0",
+       "b1",
+       "b2",
+       "b3",
+       "b4",
+       "b5"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "f0",
+     "modes": [],
+     "logical_index": 0,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f1",
+     "modes": [],
+     "logical_index": 1,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f2",
+     "modes": [],
+     "logical_index": 2,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f3",
+     "modes": [],
+     "logical_index": 3,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f4",
+     "modes": [],
+     "logical_index": 4,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "f5",
+     "modes": [],
+     "logical_index": 5,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b0",
+     "modes": [],
+     "logical_index": 6,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b1",
+     "modes": [],
+     "logical_index": 7,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b2",
+     "modes": [],
+     "logical_index": 8,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b3",
+     "modes": [],
+     "logical_index": 9,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b4",
+     "modes": [],
+     "logical_index": 10,
+     "connector": "Mpo24"
+    },
+    {
+     "id": "b5",
+     "modes": [],
+     "logical_index": 11,
+     "connector": "Mpo24"
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   },
+   "panel": {
+    "modules": [
+     {
+      "part_number": "MPO24-ADAPTER",
+      "quantity": 6
+     }
+    ],
+    "front": [
+     "f0",
+     "f1",
+     "f2",
+     "f3",
+     "f4",
+     "f5"
+    ],
+    "back": [
+     "b0",
+     "b1",
+     "b2",
+     "b3",
+     "b4",
+     "b5"
+    ],
+    "wiring": "straight_through",
+    "strand_continuity": "identity"
+   }
+  },
+  {
+   "id": "structured_leaf_spine.ent.compute_rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "EIA-19IN-42U-RACK"
+  },
+  {
+   "id": "structured_leaf_spine.ent.mmr_frame.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "PANEL-FRAME"
+  },
+  {
+   "id": "structured_leaf_spine.ent.hda_frame.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "PANEL-FRAME"
+  },
+  {
+   "id": "structured_leaf_spine.ent.eda_frame.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Legacy Starlark source and its cited parts reference (examples/references/parts/parts_reference.yaml); protocol, rates, vendor facts and geometry remain unknown",
+    "reference": "examples/enterprise/enterprise_240kw_20racks_air.star",
+    "revision": "sha256:9a1d159791da5d5d9426d442a48c1fcdec21eb826e582e95f5b33d6dcda1627f"
+   },
+   "part_number": "PANEL-FRAME"
+  }
+ ]
+}

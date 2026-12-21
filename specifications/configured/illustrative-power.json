@@ -1,0 +1,717 @@
+{
+  "format": "computwin.specifications.v1",
+  "connectors": [
+    {
+      "id": "IecC13",
+      "kind": "electrical",
+      "positions": 3,
+      "contacts": [
+        {
+          "position": 0,
+          "function": "line"
+        },
+        {
+          "position": 1,
+          "function": "neutral"
+        },
+        {
+          "position": 2,
+          "function": "earth"
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "illustrative.power.feed.v1",
+      "revision": "1",
+      "kind": "component",
+      "forwarding": "all_ports",
+      "source": {
+        "title": "Configured illustrative power equipment, not a vendor fact; the voltage ranges, limits and draws are authored example values",
+        "reference": "specifications/README.md#illustrative-power-v1",
+        "revision": "1"
+      },
+      "interfaces": {
+        "out": {
+          "direction": "output",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "out0",
+              "out1",
+              "out2",
+              "out3"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "out0",
+          "modes": [
+            "feed_out"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "out1",
+          "modes": [
+            "feed_out"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "out2",
+          "modes": [
+            "feed_out"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "out3",
+          "modes": [
+            "feed_out"
+          ],
+          "connector": "IecC13"
+        }
+      ],
+      "modes": [
+        {
+          "id": "feed_out",
+          "protocol": "power",
+          "voltage_min_mv": 207000,
+          "voltage_max_mv": 253000,
+          "current_limit_ma": 63000
+        }
+      ],
+      "facts": {}
+    },
+    {
+      "id": "illustrative.power.pdu.v1",
+      "revision": "1",
+      "kind": "component",
+      "forwarding": "all_ports",
+      "source": {
+        "title": "Configured illustrative power equipment, not a vendor fact; the voltage ranges, limits and draws are authored example values",
+        "reference": "specifications/README.md#illustrative-power-v1",
+        "revision": "1"
+      },
+      "interfaces": {
+        "feed": {
+          "direction": "input",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "feed"
+            ]
+          },
+          "required": true
+        },
+        "out": {
+          "direction": "output",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "out0",
+              "out1",
+              "out2",
+              "out3",
+              "out4",
+              "out5"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "feed",
+          "modes": [
+            "pdu_in"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "out0",
+          "modes": [
+            "pdu_out"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "out1",
+          "modes": [
+            "pdu_out"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "out2",
+          "modes": [
+            "pdu_out"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "out3",
+          "modes": [
+            "pdu_out"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "out4",
+          "modes": [
+            "pdu_out"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "out5",
+          "modes": [
+            "pdu_out"
+          ],
+          "connector": "IecC13"
+        }
+      ],
+      "modes": [
+        {
+          "id": "pdu_in",
+          "protocol": "power",
+          "voltage_min_mv": 207000,
+          "voltage_max_mv": 253000,
+          "current_limit_ma": 32000
+        },
+        {
+          "id": "pdu_out",
+          "protocol": "power",
+          "voltage_min_mv": 207000,
+          "voltage_max_mv": 253000,
+          "current_limit_ma": 10000
+        }
+      ],
+      "facts": {}
+    },
+    {
+      "id": "illustrative.power.server-psu.v1",
+      "revision": "1",
+      "kind": "component",
+      "forwarding": "all_ports",
+      "source": {
+        "title": "Configured illustrative power equipment, not a vendor fact; the voltage ranges, limits and draws are authored example values",
+        "reference": "specifications/README.md#illustrative-power-v1",
+        "revision": "1"
+      },
+      "interfaces": {
+        "ac": {
+          "direction": "input",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "ac"
+            ]
+          },
+          "required": true
+        },
+        "dc": {
+          "direction": "output",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "dc"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "ac",
+          "modes": [
+            "psu_ac_in"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "dc",
+          "modes": [
+            "psu_dc_out"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "psu_ac_in",
+          "protocol": "power",
+          "voltage_min_mv": 207000,
+          "voltage_max_mv": 253000,
+          "current_limit_ma": 6000
+        },
+        {
+          "id": "psu_dc_out",
+          "protocol": "power",
+          "voltage_min_mv": 11400,
+          "voltage_max_mv": 12600,
+          "current_limit_ma": 70000
+        }
+      ],
+      "facts": {}
+    },
+    {
+      "id": "illustrative.power.cord.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured illustrative power equipment, not a vendor fact; the voltage ranges, limits and draws are authored example values",
+        "reference": "specifications/README.md#illustrative-power-v1",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "ac_conductor"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "ac_conductor"
+          ],
+          "connector": "IecC13"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ac_conductor",
+          "protocol": "power",
+          "voltage_min_mv": 207000,
+          "voltage_max_mv": 253000
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        },
+        "current_rating": {
+          "value": {
+            "literal": 32000
+          },
+          "unit": "milliamps"
+        }
+      },
+      "cable": {
+        "medium": "copper",
+        "positions": {
+          "literal": 3
+        }
+      }
+    },
+    {
+      "id": "illustrative.power.server.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured illustrative power equipment, not a vendor fact; the voltage ranges, limits and draws are authored example values",
+        "reference": "specifications/README.md#illustrative-power-v1",
+        "revision": "1"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0",
+              "nic1"
+            ]
+          }
+        },
+        "ac": {
+          "direction": "input",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "ac0",
+              "ac1"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "nic1",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 1,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "ac0",
+          "modes": [
+            "server_ac_in"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "ac1",
+          "modes": [
+            "server_ac_in"
+          ],
+          "connector": "IecC13"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "lanes": {
+            "literal": 1
+          },
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        },
+        {
+          "id": "server_ac_in",
+          "protocol": "power",
+          "voltage_min_mv": 207000,
+          "voltage_max_mv": 253000,
+          "current_limit_ma": 6000
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        },
+        "power": {
+          "value": {
+            "literal": 800000
+          },
+          "unit": "milliwatts"
+        },
+        "power_basis": "configured"
+      }
+    },
+    {
+      "id": "illustrative.power.leaf16.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured illustrative power equipment, not a vendor fact; the voltage ranges, limits and draws are authored example values",
+        "reference": "specifications/README.md#illustrative-power-v1",
+        "revision": "1"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13",
+              "p14",
+              "p15"
+            ]
+          }
+        },
+        "ac": {
+          "direction": "input",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "ac0",
+              "ac1"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 0,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 1,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 2,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 3,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 4,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 5,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 6,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 7,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 8,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 9,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 10,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 11,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 12,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 13,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p14",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 14,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p15",
+          "modes": [
+            "eth100"
+          ],
+          "logical_index": 15,
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "ac0",
+          "modes": [
+            "switch_ac_in"
+          ],
+          "connector": "IecC13"
+        },
+        {
+          "id": "ac1",
+          "modes": [
+            "switch_ac_in"
+          ],
+          "connector": "IecC13"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "lanes": {
+            "literal": 1
+          },
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        },
+        {
+          "id": "switch_ac_in",
+          "protocol": "power",
+          "voltage_min_mv": 207000,
+          "voltage_max_mv": 253000,
+          "current_limit_ma": 4000
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        },
+        "power": {
+          "value": {
+            "literal": 150000
+          },
+          "unit": "milliwatts"
+        },
+        "power_basis": "configured"
+      },
+      "switch_tier": "leaf"
+    },
+    {
+      "id": "illustrative.power.rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured illustrative power equipment, not a vendor fact; the voltage ranges, limits and draws are authored example values",
+        "reference": "specifications/README.md#illustrative-power-v1",
+        "revision": "1"
+      },
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "lanes": {
+            "literal": 1
+          },
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        },
+        {
+          "id": "rack_feed_in",
+          "protocol": "power",
+          "voltage_min_mv": 207000,
+          "voltage_max_mv": 253000,
+          "current_limit_ma": 32000
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 42
+          },
+          "unit": "rack_units"
+        }
+      },
+      "containment": {
+        "allowed_children": [
+          "computer",
+          "switch",
+          "component",
+          "cable"
+        ]
+      }
+    }
+  ]
+}

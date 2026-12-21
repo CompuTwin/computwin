@@ -1,0 +1,292 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "cm2-sketch.router.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured CM-2-style corpus sketch, not a historical product specification",
+        "reference": "README.md#authored-corpus-sketch-facts",
+        "revision": "1"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3",
+              "p4",
+              "p5",
+              "p6",
+              "p7",
+              "p8",
+              "p9",
+              "p10",
+              "p11",
+              "p12",
+              "p13"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 1
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 2
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 3
+        },
+        {
+          "id": "p4",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 4
+        },
+        {
+          "id": "p5",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 5
+        },
+        {
+          "id": "p6",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 6
+        },
+        {
+          "id": "p7",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 7
+        },
+        {
+          "id": "p8",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 8
+        },
+        {
+          "id": "p9",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 9
+        },
+        {
+          "id": "p10",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 10
+        },
+        {
+          "id": "p11",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 11
+        },
+        {
+          "id": "p12",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 12
+        },
+        {
+          "id": "p13",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 13
+        }
+      ],
+      "modes": [
+        {
+          "id": "optical1g",
+          "protocol": "optical",
+          "rate_bps": {
+            "literal": 1000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "processor"
+    },
+    {
+      "id": "cm2-sketch.endpoint.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured CM-2-style corpus sketch, not a historical product specification",
+        "reference": "README.md#authored-corpus-sketch-facts",
+        "revision": "1"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex",
+          "logical_index": 0
+        }
+      ],
+      "modes": [
+        {
+          "id": "optical1g",
+          "protocol": "optical",
+          "rate_bps": {
+            "literal": 1000000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "cm2-sketch.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured CM-2-style corpus sketch, not a historical product specification",
+        "reference": "README.md#authored-corpus-sketch-facts",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          }
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "optical1g"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "optical1g",
+          "protocol": "optical",
+          "rate_bps": {
+            "literal": 1000000000
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "site-to-die.package.v1",
+      "revision": "1",
+      "kind": "cpu_package",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "clk": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["A1"]}, "required": true},
+        "rst_n": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["A2"]}, "required": true},
+        "rx": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["B1"]}, "required": true},
+        "tx": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["B2"]}, "required": true},
+        "tck": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["C1"]}},
+        "tms": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["C2"]}},
+        "tdi": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["C3"]}},
+        "tdo": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["C4"]}},
+        "vdd": {"direction": "input", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["D1"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "A1", "modes": ["clock"], "export": {"instance": ["die"], "interface": "clk", "bit": 0}},
+        {"id": "A2", "modes": ["reset"], "export": {"instance": ["die"], "interface": "rst_n", "bit": 0}},
+        {"id": "B1", "modes": ["eth1g"], "export": {"instance": ["die"], "interface": "rx", "bit": 0}},
+        {"id": "B2", "modes": ["eth1g"], "export": {"instance": ["die"], "interface": "tx", "bit": 0}},
+        {"id": "C1", "modes": ["jtag"], "export": {"instance": ["die"], "interface": "tck", "bit": 0}},
+        {"id": "C2", "modes": ["jtag"], "export": {"instance": ["die"], "interface": "tms", "bit": 0}},
+        {"id": "C3", "modes": ["jtag"], "export": {"instance": ["die"], "interface": "tdi", "bit": 0}},
+        {"id": "C4", "modes": ["jtag"], "export": {"instance": ["die"], "interface": "tdo", "bit": 0}},
+        {"id": "D1", "modes": ["core_rail_in"], "export": {"instance": ["die"], "interface": "vdd", "bit": 0}}
+      ],
+      "modes": [
+        {"id": "clock", "protocol": "electrical"},
+        {"id": "reset", "protocol": "electrical"},
+        {"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}},
+        {"id": "jtag", "protocol": "jtag"},
+        {"id": "core_rail_in", "protocol": "power", "voltage_min_mv": 855, "voltage_max_mv": 945, "current_limit_ma": 16000}
+      ],
+      "facts": {"width": {"value": {"literal": 15}, "unit": "millimeters"}, "height": {"value": {"literal": 2}, "unit": "millimeters"}, "depth": {"value": {"literal": 15}, "unit": "millimeters"}},
+      "containment": {"allowed_parents": ["board"], "allowed_children": ["die", "internal_link"]}
+    },
+    {
+      "id": "site-to-die.core.v1",
+      "revision": "1",
+      "kind": "die",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "clk": {"direction": "input", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["clk"]}, "required": true},
+        "rst_n": {"direction": "input", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["rst_n"]}, "required": true},
+        "rx": {"direction": "input", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["rx"]}, "required": true},
+        "tx": {"direction": "output", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["tx"]}, "required": true},
+        "tck": {"direction": "input", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["tck"]}},
+        "tms": {"direction": "input", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["tms"]}},
+        "tdi": {"direction": "input", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["tdi"]}},
+        "tdo": {"direction": "output", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["tdo"]}},
+        "vdd": {"direction": "input", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["vdd"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "clk", "modes": ["clock"]},
+        {"id": "rst_n", "modes": ["reset"]},
+        {"id": "rx", "modes": ["eth1g"]},
+        {"id": "tx", "modes": ["eth1g"]},
+        {"id": "tck", "modes": ["jtag"]},
+        {"id": "tms", "modes": ["jtag"]},
+        {"id": "tdi", "modes": ["jtag"]},
+        {"id": "tdo", "modes": ["jtag"]},
+        {"id": "vdd", "modes": ["core_rail_in"]}
+      ],
+      "modes": [
+        {"id": "clock", "protocol": "electrical"},
+        {"id": "reset", "protocol": "electrical"},
+        {"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}},
+        {"id": "jtag", "protocol": "jtag"},
+        {"id": "core_rail_in", "protocol": "power", "voltage_min_mv": 855, "voltage_max_mv": 945, "current_limit_ma": 16000}
+      ],
+      "facts": {"power": {"value": {"literal": 13500}, "unit": "milliwatts"}, "power_basis": "configured"},
+      "containment": {"allowed_parents": ["cpu_package"], "allowed_children": []}
+    }
+  ]
+}

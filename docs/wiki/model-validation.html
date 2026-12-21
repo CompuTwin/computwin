@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Map each CompuTwin use case to its numerical tests, model changes, failure cases and reproduction commands."><title>Use cases and validation · CompuTwin</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a><header><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">▦</span>CompuTwin<span class="brand-detail">Machine-aware development</span></a><nav aria-label="Main"><a href="index.html">Overview</a><a href="getting-started.html">Get started</a><a href="llm-examples.html">Inference</a><a href="hardware-runs.html">Hardware runs</a><a href="datacenter.html">Datacenter</a><a href="how-it-works.html">How it works</a><a href="case-studies.html">Case studies</a><a href="contributing.html">Contribute</a></nav></header>
+<main id="main">
+<h1>Validate against machines we do not own</h1>
+<p>A <a href="design-language.html">configured system model</a> lets us ask whether a software decision fits its topology before we own the hardware. We can prove a defined cost, execute the numerical algorithm locally and later measure physical performance.</p>
+<p>For the limits of bounded formal models and native refinement, see <a href="status.html#formal-coverage">formal coverage and its limits</a>.</p>
+<h2 id="use-case-tests">Which tests support each use case?</h2>
+<p>All three reference scales remain useful: NUMA partition placement, NVL72 communication and replica layout, and rack-local aggregation within the 200 MW datacenter design. The tests below exercise decisions that consume their facts. An optimal baseline, explicit unavailable result or slower counterexample can be the correct outcome.</p>
+<div class="table-scroll"><table><thead><tr><th>Use case</th><th>Useful comparison</th><th>Controls and test entry points</th></tr></thead><tbody>
+<tr><td>Machine facts for coding agents</td><td>Resolve, inspect and release a real definition; return source bindings and static Python intent through the editor tool.</td><td>Pagination, conflicting captures, source scopes, canceled selection and shutdown are covered in the client/editor suites. Actual host checks exercise <code>memdev_get_code_context</code>; other assistant hosts need their own integration check.</td></tr>
+<tr><td><a href="portable-stencil.html">Python, Chapel and Julia stencil</a></td><td>Each implementation derives its own plan, applies worker/locale assignment and checks every output against the reference for three input vectors.</td><td>Five shapes/membership cases and six invalid inputs per language. <code>scripts/verify_portable_stencil.py</code>; Python API tests in <code>python/computwin_topology/tests</code>.</td></tr>
+<tr><td><a href="hpcg-placement.html">Upstream HPCG placement</a></td><td>Compile unchanged upstream C++; compare 18 numerical cases, exact halo counts and all 70 balanced cuts.</td><td>Original and interleaved membership exchange which elongated shape improves. <code>tests/acceptance/hpcg-placement</code> includes actual-kernel execution with zero savings accepted.</td></tr>
+<tr><td><a href="case-fused-norm.html">Fused residual/norm</a></td><td>Compare the fused kernel with upstream WAXPBY plus DOT, retaining accumulation order and bitwise outputs.</td><td>No requested norm uses the original update. Run the <code>fused-norm</code> case; its compiled harness performs the numerical and timing checks.</td></tr>
+<tr><td><a href="case-block-spmv.html">Batched sparse multiplication</a></td><td>Compare multiple RHS outputs with unchanged SpMV; record coefficient requests and input packing separately.</td><td>One RHS uses upstream; generic three-RHS batching can be slower. Run <code>block-spmv</code>. Output unpacking is outside its timings.</td></tr>
+<tr><td><a href="case-ring-reduce.html">Topology-aware ring</a></td><td>The recorded run compared eight Gloo processes. The current runner starts one local process per planned placement unit. Send traces check payload.</td><td>Already-local order, uneven/empty chunks and floating-point association. Run <code>ring-reduce</code> plus <code>tests/acceptance/case-studies</code>.</td></tr>
+<tr><td><a href="case-cached-inference.html">minGPT cache reuse</a></td><td>Use upstream weights; compare logits and greedy tokens with full-prefix generation and reconstruct cache-head views.</td><td>Zero/one token, rolling-window rebuilds and unsupported training/dropout. Run <code>cached-inference</code> plus the source-backed case-study tests.</td></tr>
+<tr><td><a href="case-rack-aggregation.html">Rack-local aggregation</a></td><td>Compare exact integer output and serialized cross-rack bytes after the baseline's existing map-side combine.</td><td>Unique keys and a single rack save no external payload; the extra stage is counted. Run <code>rack-aggregation</code> plus the case-study tests.</td></tr>
+<tr><td><a href="case-transpose.html">CUDA transpose selection</a></td><td>Analyze the reviewed indexing and compare a CPU semantic adapter with rectangular transpose.</td><td>Broadcast, special float bit patterns and an alternate bank model where padding loses. Run <code>transpose</code> plus the case-study tests; CUDA execution remains unfinished.</td></tr>
+<tr><td><a href="llm-examples.html">LLM training and inference</a></td><td>Validate topology groups and full-size metadata traces; compare small CPU/Gloo training and cached inference with a reference.</td><td>Disconnected domains, contradictory cables, bad tensor shapes and wrong gradient groups. <code>tests/acceptance/llm-topology</code> and its model-validation runner cover these paths.</td></tr>
+</tbody></table></div>
+<p>The <a href="case-studies.html">seven-study portfolio</a> preserves its recorded timings. Fusion, batched SpMV and KV reuse are general optimizations; their local gains are not evidence of a topology-induced target speedup. The <a href="hpcg-explorer.html">browser explorer</a> is independently checked against the source planner across 45 shapes, including integers beyond ordinary floating-point precision.</p>
+<h2>LLM validation depth</h2>
+<div class="table-scroll"><table><thead><tr><th>Check</th><th>Established</th><th>Example</th></tr></thead><tbody>
+<tr><td>Model contracts</td><td>Assignments, tensor shapes and communication groups agree with captured configured topology.</td><td>TP groups stay inside connected NVLink domains; training DP groups join corresponding shards; each exact GPU component is assigned once or explicitly unused.</td></tr>
+<tr><td>Full-size code shapes</td><td>Actual decoder operations accept the declared dimensions.</td><td>70B-class forward/backward and 405B-class prefill/cached decode on metadata-only tensors.</td></tr>
+<tr><td>Reduced numerical execution</td><td>The parallel implementation matches a reference for a real small problem.</td><td>Four CPU processes at TP=1/2 check loss, every updated parameter and cached decoding.</td></tr>
+</tbody></table></div>
+<h2>Start with an executable model-sensitive example</h2><p>The <a href="portable-stencil.html">Python, Chapel and Julia stencil</a> runs five cases in each language. Changing membership changes the mapping, while the numerical results stay equal. The optimal cut is proven by enumerating all 70 balanced assignments.</p><h2>Validate LLM plans and tensor shapes</h2>
+<p>See <a href="hpcg-placement.html">HPCG placement</a> for an existing-code example with an exact communication-cost improvement and actual upstream C++ execution.</p>
+<pre><code>python3 -B examples/llm-topology/validate.py topology.json \
+  --plan plan.json --code-shapes</code></pre>
+<p>Run from the source checkout with a captured topology and generated plan. The optional code-shape check requires PyTorch. The repeatable suite and capture commands are in <code>examples/llm-topology/README.md</code>.</p>
+<h2>Recorded LLM qualification</h2>
+<p>Recorded qualification: eight configured training/inference plans at TP=1/2/4/8 passed on the captures used then. Current clients require exact GPU components, typed bindings, logical connections and explicit ASIC forwarding. Rebuild the native one- and two-rack projects and capture their system models with components before planning. A device count alone cannot recreate the required identities. The current capture and runtime receipts are linked from <code>examples/llm-topology/README.md</code>; historical results do not qualify a new candidate. A requested degree that fits in no domain returns <code>unsupported</code>. Two full-size metadata traces and four small distributed numerical comparisons passed. Mutation tests detected deliberately broken placement, tensor and gradient-group assignments.</p>
+<p>PyTorch's <a href="https://docs.pytorch.org/docs/2.10/meta.html">meta device</a> records tensor shapes without tensor data. The full-size traces are unpartitioned and do not establish numerical values. TP=4/8 numerical execution, arbitrary application correctness, external forwarding, observed placement, effective bandwidth, peak memory and target performance remain unverified.</p>
+<p>Each planned GPU retains its exact <code>owner_path</code> and <code>component_id</code>. Its configured memory balance stays null until that GPU component supplies <code>capacity_bytes</code>; an estimate input cannot establish this hardware fact. A known capacity can report a negative balance. These are offline validation results. They do not admit or reject a run.</p>
+<p>Physical <a href="hardware-runs.html">hardware experiments</a> can add measurements later. They are not needed to repeat the model-based checks.</p>
+<h2 id="repeat-checks">Repeat the checks relevant to your change</h2>
+<p>Run from the repository root. Start with the <a href="getting-started.html">Python installation</a>; the package has no runtime dependencies. These checks exercise the installed API and the comparison driver's failure reporting:</p>
+<pre><code>.venv/bin/python -m unittest discover -s python/computwin_topology/tests -v
+python3 -m unittest discover -s tests/unit/portable-stencil -v</code></pre>
+<p>For the independent languages, first prepare Julia's project and compile the multi-locale Chapel example as documented in <code>examples/portable-stencil/README.md</code>. Then run all five valid and six invalid cases in each language:</p>
+<pre><code>python3 scripts/verify_portable_stencil.py \
+  --python /absolute/path/to/.venv/bin/python \
+  --julia /absolute/path/to/julia \
+  --chapel /absolute/path/to/compiled/chapel-stencil</code></pre>
+<p>The broader case suite needs NumPy and PyTorch; upstream kernel runs also need Git and a C++17 compiler. Prepare reviewed sources once with <code>python3 -m examples.case_studies.fetch_sources</code>, then use the printed manifest. The run commands do not download code:</p>
+<pre><code>MEMDEV_CASE_STUDY_SOURCES=/absolute/path/to/sources.json \
+  python3 -m unittest discover -s tests/acceptance/case-studies -v
+MEMDEV_CASE_STUDY_SOURCES=/absolute/path/to/sources.json \
+  python3 -m unittest discover -s tests/acceptance/hpcg-placement -v
+python3 -m examples.case_studies.run --sources /absolute/path/to/sources.json</code></pre>
+<p>Without that manifest, the source-backed unit tests report skips. A skipped test is not an executed kernel comparison. Use <code>--cases</code> to run one portfolio case; <code>rack-aggregation</code> needs only Python and no source manifest.</p>
+<p>The LLM tests need PyTorch. The complete offline runner additionally needs the training and inference captures described in <code>examples/llm-topology/README.md</code>:</p>
+<pre><code>python3 -m unittest discover -s tests/acceptance/llm-topology -v
+node tests/acceptance/llm-topology/model-validation.mjs \
+  --training-capture /absolute/path/to/training-topology.json \
+  --inference-capture /absolute/path/to/inference-topology.json</code></pre>
+<p>Client/editor checks and native fixture paths are documented in <code>CONTRIBUTING.md</code>. For wiki changes, Node 22.19 or later and Python run the explorer comparison; browser checks use local Chrome (<code>CHROME_BIN</code> can select it). The video renderer additionally uses local ffmpeg/ffprobe.</p>
+<pre><code>node --test tests/acceptance/case-studies/explorer.test.mjs tests/unit/wiki/browser.test.mjs</code></pre>
+<p>Keep successful outputs, useful no-benefit controls and actual failures distinct. These are correctness and interpretation checks, with no runtime resource thresholds or required timing speedup. See <a href="status.html">current capabilities</a> for the recorded qualification and unfinished features.</p>
+</main><footer><div><strong>CompuTwin</strong><p>Machine facts. Explainable choices. Executable code.</p></div><nav aria-label="More"><a href="status.html">Capabilities &amp; evidence</a><a href="playthrough.html">Follow the walkthrough</a><a href="contributing.html#license">MIT OR Apache-2.0</a></nav><p class="fine">Documentation and examples for topology-aware software development.</p></footer>
+</body></html>

@@ -1,0 +1,244 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.fill-in.cpu-node.source-envelope.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Configured source display envelope of the fill-in template: Lab datacenter, 4U FillIn rack at the origin and 1U tray/device slots, copied from the original's authored structure; the original states these rack dimensions are a display envelope the resolver requires, not hardware facts",
+        "reference": "examples/templates/cpu-node.yaml",
+        "revision": "sha256:876f19296bb212702ef379dc712f4716ccbaffc6ea10e1f6cadfa0c4d786f6a3"
+      }
+    },
+    {
+      "id": "configured.fill-in.cpu-node.source-envelope.rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured source display envelope of the fill-in template: Lab datacenter, 4U FillIn rack at the origin and 1U tray/device slots, copied from the original's authored structure; the original states these rack dimensions are a display envelope the resolver requires, not hardware facts",
+        "reference": "examples/templates/cpu-node.yaml",
+        "revision": "sha256:876f19296bb212702ef379dc712f4716ccbaffc6ea10e1f6cadfa0c4d786f6a3"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 4
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.fill-in.cpu-node.source-envelope.tray.v1",
+      "revision": "1",
+      "kind": "tray",
+      "source": {
+        "title": "Configured source display envelope of the fill-in template: Lab datacenter, 4U FillIn rack at the origin and 1U tray/device slots, copied from the original's authored structure; the original states these rack dimensions are a display envelope the resolver requires, not hardware facts",
+        "reference": "examples/templates/cpu-node.yaml",
+        "revision": "sha256:876f19296bb212702ef379dc712f4716ccbaffc6ea10e1f6cadfa0c4d786f6a3"
+      }
+    },
+    {
+      "id": "configured.fill-in.cpu-node.source-envelope.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured source display envelope of the fill-in template: Lab datacenter, 4U FillIn rack at the origin and 1U tray/device slots, copied from the original's authored structure; the original states these rack dimensions are a display envelope the resolver requires, not hardware facts",
+        "reference": "examples/templates/cpu-node.yaml",
+        "revision": "sha256:876f19296bb212702ef379dc712f4716ccbaffc6ea10e1f6cadfa0c4d786f6a3"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "logical_index": 0,
+          "modes": [],
+          "export": {
+            "instance": [
+              "nic"
+            ],
+            "interface": "fabric",
+            "bit": 0
+          },
+          "topology_direction": "up"
+        }
+      ],
+      "numa": {
+        "sockets": [
+          {
+            "id": "socket_a"
+          },
+          {
+            "id": "socket_b"
+          }
+        ],
+        "domains": [
+          {
+            "id": "domain_a",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_a"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_a"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_b",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_b"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_b"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_c",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_c"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_c"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_d",
+            "socket_id": "socket_a",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_d"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_d"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_e",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_e"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_e"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_f",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_f"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_f"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_g",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_g"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_g"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "domain_h",
+            "socket_id": "socket_b",
+            "cpu": [
+              {
+                "path": [
+                  "cpu_h"
+                ]
+              }
+            ],
+            "memory": [
+              {
+                "path": [
+                  "memory_h"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      }
+    }
+  ]
+}

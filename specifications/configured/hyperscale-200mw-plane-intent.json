@@ -1,0 +1,26 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "hyperscale_200mw.scope.plane.v1",
+      "revision": "1",
+      "kind": "plane",
+      "facts": {
+        "logical_plane_ordinal": {
+          "value": {
+            "parameter": "PLANE_ORDINAL"
+          },
+          "unit": "ordinal"
+        }
+      },
+      "source": {
+        "title": "Configured named-200MW hyperscale original (intent and hand-authored structure); no vendor SKU, panel product, cartridge, power or deployment claim",
+        "reference": "examples/hyperscale/ai_hyperscale_200mw.intent.yaml",
+        "revision": "sha256:d153cc5a8a642cb4a0609e69298ae2aba6daa72ecf986e15a0fc0fc0bfa5f21c"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    }
+  ]
+}

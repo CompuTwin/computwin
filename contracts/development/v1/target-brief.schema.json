@@ -1,0 +1,667 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/target-brief.schema.json",
+  "title": "computwin.target-programming-brief.v1 (target brief and session brief)",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "computwin.target-programming-brief.v1"
+    },
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "snapshot": {
+      "$ref": "common.schema.json#/$defs/SnapshotRefOutput"
+    },
+    "source": {
+      "$ref": "common.schema.json#/$defs/Source"
+    },
+    "hardware_groups": {
+      "type": "array",
+      "items": {
+        "$ref": "target-brief.schema.json#/$defs/HardwareGroup"
+      }
+    },
+    "runtime": {
+      "$ref": "target-brief.schema.json#/$defs/Runtime"
+    },
+    "stand_ins": {
+      "$ref": "target-brief.schema.json#/$defs/StandIns"
+    },
+    "omissions": {
+      "$ref": "target-brief.schema.json#/$defs/Omissions"
+    },
+    "isolation_findings": {
+      "$ref": "#/$defs/IsolationFindings"
+    },
+    "power_budgets": {
+      "$ref": "#/$defs/PowerBudgets"
+    },
+    "evidence": {
+      "description": "Present when `target brief --evidence-output` preserved the evidence.",
+      "$ref": "target-evidence-receipt.schema.json"
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "snapshot",
+    "source",
+    "hardware_groups",
+    "runtime"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "Specification": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "enum": [
+                "known",
+                "stand_in"
+              ]
+            },
+            "id": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "sha256": {
+              "$ref": "common.schema.json#/$defs/Sha256"
+            },
+            "definition": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "state",
+            "id",
+            "sha256",
+            "definition"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "unknown"
+            },
+            "id": {
+              "oneOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/Identifier"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "reason": {
+              "const": "not_modeled"
+            }
+          },
+          "required": [
+            "state",
+            "id",
+            "reason"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "DeviceGroup": {
+      "type": "object",
+      "properties": {
+        "entity_kind": {
+          "const": "device"
+        },
+        "facts": {
+          "type": "object",
+          "properties": {
+            "node_kind": {
+              "$ref": "common.schema.json#/$defs/NodeKind"
+            },
+            "configured_gpu_count": {
+              "oneOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/SafeCount"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "capacity_bytes": {
+              "oneOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/SafeCount"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "node_kind",
+            "configured_gpu_count",
+            "capacity_bytes"
+          ],
+          "additionalProperties": false
+        },
+        "specification": {
+          "$ref": "#/$defs/Specification"
+        },
+        "count": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        },
+        "example": {
+          "$ref": "entity.schema.json#/$defs/EntitySummary"
+        }
+      },
+      "required": [
+        "entity_kind",
+        "facts",
+        "specification",
+        "count",
+        "example"
+      ],
+      "additionalProperties": false
+    },
+    "InternalComponentGroup": {
+      "type": "object",
+      "properties": {
+        "entity_kind": {
+          "const": "internal_component"
+        },
+        "facts": {
+          "type": "object",
+          "properties": {
+            "component_kind": {
+              "$ref": "common.schema.json#/$defs/ComponentKind"
+            },
+            "core_count": {
+              "oneOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/SafeCount"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "capacity_bytes": {
+              "oneOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/SafeCount"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "pcie": {
+              "oneOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "logical_forwarding": {
+              "enum": [
+                "all_ports",
+                null
+              ]
+            },
+            "port_count": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "port_modes": {
+              "type": "object"
+            }
+          },
+          "required": [
+            "component_kind",
+            "core_count",
+            "capacity_bytes",
+            "pcie",
+            "logical_forwarding",
+            "port_count",
+            "port_modes"
+          ],
+          "additionalProperties": false
+        },
+        "specification": {
+          "$ref": "#/$defs/Specification"
+        },
+        "count": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        },
+        "example": {
+          "$ref": "entity.schema.json#/$defs/EntitySummary"
+        }
+      },
+      "required": [
+        "entity_kind",
+        "facts",
+        "specification",
+        "count",
+        "example"
+      ],
+      "additionalProperties": false
+    },
+    "HardwareGroup": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/DeviceGroup"
+        },
+        {
+          "$ref": "#/$defs/InternalComponentGroup"
+        }
+      ]
+    },
+    "Runtime": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "const": "unknown"
+        },
+        "reason": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "state",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "StandIns": {
+      "type": "object",
+      "properties": {
+        "entries": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "instance_facts": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "components": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "specifications": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "specification_id": {
+                "$ref": "common.schema.json#/$defs/Identifier"
+              },
+              "instances": {
+                "$ref": "common.schema.json#/$defs/SafeCount"
+              },
+              "example_instance": {
+                "$ref": "common.schema.json#/$defs/Identifier"
+              },
+              "entries": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "selector": {
+                      "type": "string"
+                    },
+                    "facts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "fact": {
+                            "type": "string"
+                          },
+                          "display": {
+                            "type": "string"
+                          },
+                          "authored": {}
+                        },
+                        "required": [
+                          "fact",
+                          "display",
+                          "authored"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "actual": {
+                      "$ref": "common.schema.json#/$defs/Identifier"
+                    },
+                    "reason": {
+                      "$ref": "common.schema.json#/$defs/Identifier"
+                    }
+                  },
+                  "required": [
+                    "selector",
+                    "facts",
+                    "actual",
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "specification_id",
+              "instances",
+              "example_instance",
+              "entries"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "entries",
+        "instance_facts",
+        "components",
+        "specifications"
+      ],
+      "additionalProperties": false
+    },
+    "Omissions": {
+      "type": "object",
+      "properties": {
+        "parts": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "components": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "specifications": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "specification_id": {
+                "$ref": "common.schema.json#/$defs/Identifier"
+              },
+              "instances": {
+                "$ref": "common.schema.json#/$defs/SafeCount"
+              },
+              "example_instance": {
+                "$ref": "common.schema.json#/$defs/Identifier"
+              },
+              "entries": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "part": {
+                      "$ref": "common.schema.json#/$defs/Identifier"
+                    },
+                    "quantity": {
+                      "$ref": "common.schema.json#/$defs/SafeCount"
+                    },
+                    "total": {
+                      "$ref": "common.schema.json#/$defs/SafeCount"
+                    },
+                    "reason": {
+                      "$ref": "common.schema.json#/$defs/Identifier"
+                    }
+                  },
+                  "required": [
+                    "part",
+                    "quantity",
+                    "total",
+                    "reason"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "specification_id",
+              "instances",
+              "example_instance",
+              "entries"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "totals": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "part": {
+                "$ref": "common.schema.json#/$defs/Identifier"
+              },
+              "quantity": {
+                "$ref": "common.schema.json#/$defs/SafeCount"
+              }
+            },
+            "required": [
+              "part",
+              "quantity"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "parts",
+        "components",
+        "specifications",
+        "totals"
+      ],
+      "additionalProperties": false
+    },
+    "IsolationFindings": {
+      "description": "Plane contract violations accepted with RT_CONTRACT_SEVERITY warning (RT-ARCH-742, RT-ARCH-765) and wiring rule violations accepted with RT_WIRING_SEVERITY warning (RT-ARCH-812), as validate --format json reports them.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "contract": {
+            "$ref": "common.schema.json#/$defs/Identifier"
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "warning"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "shared_element",
+              "crossing_link",
+              "pair_below_min",
+              "single_failure",
+              "wiring_mismatch",
+              "wiring_missing"
+            ]
+          },
+          "planes": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            }
+          },
+          "message": {
+            "type": "string"
+          },
+          "element": {
+            "$ref": "common.schema.json#/$defs/Identifier"
+          },
+          "element_kind": {
+            "enum": [
+              "switch",
+              "crossbar",
+              "cable",
+              "assembly",
+              "lane",
+              "rack"
+            ]
+          },
+          "parent": {
+            "$ref": "common.schema.json#/$defs/Identifier"
+          },
+          "via": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            }
+          },
+          "link": {
+            "type": "string"
+          },
+          "ports": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            }
+          },
+          "assembly": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            }
+          },
+          "sample_pair": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            }
+          },
+          "connected_planes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "plane_count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "min_planes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "max_planes_lost": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "count_of_pairs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "pairs_affected": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "planes_lost": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            }
+          },
+          "remaining_planes": {
+            "type": "array",
+            "items": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            }
+          },
+          "from_port": {
+            "$ref": "common.schema.json#/$defs/Identifier"
+          },
+          "expected_port": {
+            "$ref": "common.schema.json#/$defs/Identifier"
+          },
+          "actual_port": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "contract",
+          "severity",
+          "kind",
+          "planes",
+          "message"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "PowerBudgets": {
+      "description": "Authored power budgets with the near-cap verdict (RT-ARCH-765): near_cap is used * 100 > cap * near_cap_threshold_percent; percent_of_cap_tenths is rounded up. A reporting heuristic, not a hardware rating.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "$ref": "common.schema.json#/$defs/Identifier"
+          },
+          "basis": {
+            "enum": [
+              "configured",
+              "rated"
+            ]
+          },
+          "used_milliwatts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "effective_cap_milliwatts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "headroom_milliwatts": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "percent_of_cap_tenths": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1000
+          },
+          "near_cap_threshold_percent": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "near_cap": {
+            "type": "boolean"
+          },
+          "placements": {
+            "description": "Number of placements sharing this budget. Scope names the first. Omitted for one placement.",
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "scope",
+          "basis",
+          "used_milliwatts",
+          "effective_cap_milliwatts",
+          "headroom_milliwatts",
+          "percent_of_cap_tenths",
+          "near_cap_threshold_percent",
+          "near_cap"
+        ],
+        "additionalProperties": false
+      }
+    }
+  }
+}

@@ -1,0 +1,664 @@
+{
+  "format": "racktwin.hardware-reference-provenance.v1",
+  "basis": {
+    "path": "examples/reference/hardware/conformance/product-profiles.yaml",
+    "sha256": "7120923b3e224b8c4e7b8d9f5360610c7b8b6cdfeace0b921a15292dc8670969",
+    "meaning": "Migration of retained primary-source claims; not a new source verification receipt or checked authority"
+  },
+  "sources": [
+    {
+      "id": "nvidia-sn5000-hardware-manual",
+      "publisher": "NVIDIA",
+      "document": {
+        "title": "NVIDIA Spectrum-4 SN5000 2U Switch Systems Hardware User Manual",
+        "edition": "Revision 1.6, March 2026"
+      },
+      "landing_url": "https://networking-docs.nvidia.com/sn5000hw",
+      "artifact_url": "https://docs.nvidia.com/networking/display/nvidia-spectrum-4-sn5000-2u-switch-systems-hardware-user-manual.pdf",
+      "retrieved_at": "2026-07-20",
+      "content_length_bytes": 29833678,
+      "content_sha256": "388a556dc16d8a79d99626582ce25dce9e2926138b812b3ccfe3785e6496ead2",
+      "extraction": {
+        "method": "Manual transcription of the exact SN5600 product and chassis table followed by typed-output comparison",
+        "extracted_by": "OpenAI Codex",
+        "declared_review_status": "pending_human_review"
+      }
+    },
+    {
+      "id": "nvidia-sn5000-hardware-manual-faceplate",
+      "publisher": "NVIDIA",
+      "document": {
+        "title": "NVIDIA Spectrum-4 SN5000 2U Switch Systems Hardware User Manual",
+        "edition": "Rev. 1.0 as printed on the cover; PDF created 2026-08-25. The copy of Revision 1.6, March 2026 above is no longer served at its artifact URL (HTTP 404), so this is the published manual as of the retrieval date, used only for faceplate numbering"
+      },
+      "landing_url": "https://networking-docs.nvidia.com/sn5000hw",
+      "artifact_url": "https://networking-docs.nvidia.com/sn5000hw/__attachments/a_cdb7437eda048b7c3a63e7bbc7a6f6ce42511689c7856a76c0089c536c80f452/NVIDIA%20Spectrum-4%20SN5000%202U%20Switch%20Systems%20Hardware%20User%20Manual.pdf",
+      "retrieved_at": "2026-11-14",
+      "content_length_bytes": 34446838,
+      "content_sha256": "ecdc34ac8c3befff7fac7ce8ca6cbd5941dbb7730f5c6a8d5b0b20a098090092",
+      "extraction": {
+        "method": "Text and page images of sections 6.7.2 and 6.7.2.1 (PDF pages 32-34) read against the typed faceplate_numbering output",
+        "extracted_by": "Claude",
+        "declared_review_status": "pending_human_review"
+      }
+    },
+    {
+      "id": "nvidia-qm9700-hardware-manual",
+      "publisher": "NVIDIA",
+      "document": {
+        "title": "QM9700 and QM9790 1U NDR 400Gbps InfiniBand Switch Systems User Manual",
+        "edition": "Revision 1.6, November 2024"
+      },
+      "landing_url": "https://networking-docs.nvidia.com/qm97x0hw",
+      "artifact_url": "https://docs.nvidia.com/networking/display/qm9700-and-qm9790-1u-ndr-400gbps-infiniband-switch-systems-user-manual.pdf",
+      "retrieved_at": "2026-07-20",
+      "content_length_bytes": 11811994,
+      "content_sha256": "5cf46ebbf9c6ba6c27067ebbba0c9e39872754ecb5c7eecee7000ffe9e6b0ebf",
+      "extraction": {
+        "method": "Manual transcription of the exact QM9700 OPN and platform tables followed by typed-output comparison",
+        "extracted_by": "OpenAI Codex",
+        "declared_review_status": "pending_human_review"
+      }
+    },
+    {
+      "id": "arista-7060x6-datasheet",
+      "publisher": "Arista Networks",
+      "document": {
+        "title": "7060X6 Series 800G Data Center Switches Data Sheet",
+        "edition": "04-0053-09, December 4, 2025",
+        "published_at": "2025-12-04"
+      },
+      "landing_url": "https://www.arista.com/en/products/7060x6-series",
+      "artifact_url": "https://www.arista.com/assets/data/pdf/Datasheets/7060X6-Datasheet.pdf",
+      "retrieved_at": "2026-07-20",
+      "content_length_bytes": 1053225,
+      "content_sha256": "dfe689f4898a04b27b4e9b8270ab691a7ac38a4454b5af1b496b780bc4141fb1",
+      "extraction": {
+        "method": "Manual transcription of the platform overview and ordering tables followed by typed-output comparison",
+        "extracted_by": "OpenAI Codex",
+        "declared_review_status": "pending_human_review"
+      }
+    },
+    {
+      "id": "cisco-n9364e-sg2-datasheet",
+      "publisher": "Cisco",
+      "document": {
+        "title": "Cisco N9364E-SG2 Switches Data Sheet",
+        "edition": "C78-4685351-01, April 2026",
+        "publisher_page_last_updated": "2026-04-08"
+      },
+      "landing_url": "https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/nexus-9364e-sg2-switch-ds.html",
+      "artifact_url": "https://www.cisco.com/c/en/us/products/collateral/switches/nexus-9000-series-switches/nexus-9364e-sg2-switch-ds.pdf",
+      "retrieved_at": "2026-07-20",
+      "content_length_bytes": 323024,
+      "content_sha256": "3c64d21ece88d7e733d66b58d689e13c5eb0766d0c0e09a72e4a9f8532e3c0b2",
+      "extraction": {
+        "method": "Manual transcription of the product specification and ordering tables followed by typed-output comparison",
+        "extracted_by": "OpenAI Codex",
+        "declared_review_status": "pending_human_review"
+      }
+    },
+    {
+      "id": "nvidia-linkx-mma4z00-ns-product-specification",
+      "publisher": "NVIDIA",
+      "document": {
+        "title": "MMA4Z00-NS 800Gb/s Twin-port OSFP, 2x400Gb/s Multimode 2xSR4, 50m",
+        "edition": "Revision 1.6, February 2025"
+      },
+      "landing_url": "https://docs.nvidia.com/networking/display/mma4z00-ns-800gb-s-twin-port-osfp-2x400gb-s-multimode-2xsr4-50m.pdf",
+      "artifact_url": "https://docs.nvidia.com/networking/display/mma4z00-ns-800gb-s-twin-port-osfp-2x400gb-s-multimode-2xsr4-50m.pdf",
+      "retrieved_at": "2026-07-20",
+      "content_length_bytes": 4286607,
+      "content_sha256": "fe893e0b436cae17abf2706e0aa01dbc97f17b5f16137054c24e639786a5e9d4",
+      "extraction": {
+        "method": "Manual transcription of the product overview, connector details, and finned/flat-top OPN table including MMA4Z00-NS and MMA4Z00-NS-FLT followed by typed-output comparison",
+        "extracted_by": "OpenAI Codex",
+        "declared_review_status": "pending_human_review"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "id": "nvidia-sn5600-switch-profile",
+      "measurement_profile": "exact_product_bound_switch_v1",
+      "intent": {
+        "path": "examples/reference/hardware/nvidia-sn5600.intent.yaml",
+        "sha256": "f99c9ff38c8eaf732645fb3aa453e85cffa6f15976e72aa8aef71c265c0c4cdf"
+      },
+      "citation": {
+        "source": "nvidia-sn5000-hardware-manual",
+        "locator": "PDF file pages 5, 7, and 10, SN5600 lifecycle, system, and ordering tables for OPN 920-9N42F-00RI-7C0"
+      },
+      "faceplate_numbering_citation": {
+        "source": "nvidia-sn5000-hardware-manual-faceplate",
+        "locator": "PDF pages 33-34, sections 6.7.2 and 6.7.2.1: port swp<N>, 2x400G subinterfaces swp<N>s0 (C1) and swp<N>s1 (C2), examples swp1s0 to swp64s1; swp1 to swp8 shown on the first two rows, column by column"
+      },
+      "selectors": {
+        "switch_tiers": [
+          "leaf",
+          "spine"
+        ],
+        "authored_switch_part_number": "920-9N42F-00RI-7C0"
+      },
+      "official_product_identities": [
+        {
+          "id": "sn5600_exact_switch_opn",
+          "kind": "switch_part_number",
+          "value": "920-9N42F-00RI-7C0",
+          "meaning": "NVIDIA's exact ordering part number for the source-backed SN5600 fixture."
+        }
+      ],
+      "limitations": [
+        {
+          "claim": "configured_capacity_not_established_by_switch_source",
+          "status": "unknown_due_to_capability_configuration_distinction",
+          "locators": [
+            "PDF file page 7, SN5600 supported port configurations"
+          ],
+          "explanation": "The switch manual establishes platform capability, not which 800G optic is installed in this fixture."
+        },
+        {
+          "claim": "configured_optic_geometry_not_selected_by_switch_source",
+          "status": "unknown_due_to_unverified_physical_geometry",
+          "locators": [
+            "PDF file pages 7 and 10, SN5600 OSFP cage descriptions"
+          ],
+          "explanation": "The switch source does not select MMA4Z00-NS or establish the configured optical face geometry."
+        },
+        {
+          "claim": "auxiliary_port_inventory_outside_profile",
+          "status": "unknown_due_to_unmodeled_field",
+          "locators": [
+            "PDF file page 10, SN5600 ordering description includes an auxiliary SFP28 port"
+          ],
+          "explanation": "This profile measures the 64 high-speed OSFP cages and does not claim complete auxiliary-port inventory."
+        },
+        {
+          "claim": "historical_eol_sku_not_current_orderability",
+          "status": "unknown_due_to_capability_configuration_distinction",
+          "locators": [
+            "PDF file page 5, lifecycle phase for 920-9N42F-00RI-7C0 is EoL"
+          ],
+          "explanation": "The exact authored part is a source-established historical NVIDIA SKU, but this evidence makes no claim that it remains currently orderable."
+        }
+      ],
+      "unverified_metrics": {
+        "configured_cage_capacity_gbps": "configured_capacity_not_established_by_switch_source",
+        "configured_face_capacity_gbps": "configured_optic_geometry_not_selected_by_switch_source",
+        "breakout_faces_per_cage": "configured_optic_geometry_not_selected_by_switch_source",
+        "active_tx_rx_pairs_per_face": "configured_optic_geometry_not_selected_by_switch_source",
+        "derived_lane_rate_gbps": "configured_optic_geometry_not_selected_by_switch_source"
+      },
+      "expected": [
+        {
+          "official_source_fact": {
+            "id": "sn5600_high_speed_osfp_cages",
+            "kind": "physical_switch_cage_count",
+            "meaning": "The exact SN5600 OPN has 64 high-speed OSFP cages."
+          },
+          "racktwin_metric": "physical_cages_per_switch",
+          "official_value": 64,
+          "comparison_unit": "count_per_switch",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        },
+        {
+          "official_source_fact": {
+            "id": "sn5600_logical_400g_ports_per_cage",
+            "kind": "logical_ports_per_physical_cage",
+            "meaning": "The SN5600 128x400GbE mode exposes two logical 400G ports per one of 64 OSFP cages."
+          },
+          "racktwin_metric": "logical_ports_per_cage",
+          "official_value": 2,
+          "comparison_unit": "count_per_cage",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        },
+        {
+          "official_source_fact": {
+            "id": "sn5600_chassis_height",
+            "kind": "switch_chassis_height",
+            "meaning": "The SN5600 chassis is 2U."
+          },
+          "racktwin_metric": "switch_height_u",
+          "official_value": 2,
+          "comparison_unit": "rack_units",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-qm9700-switch-profile",
+      "measurement_profile": "exact_product_bound_switch_v1",
+      "intent": {
+        "path": "examples/reference/hardware/nvidia-qm9700.intent.yaml",
+        "sha256": "011262200508647c6011049b63474b11e5fe92b77fd94584944bbc2eed7223ed"
+      },
+      "citation": {
+        "source": "nvidia-qm9700-hardware-manual",
+        "locator": "PDF file pages 3, 9-10, 84, and 87, QM9700 OPN and 32-OSFP/64-NDR-port platform tables"
+      },
+      "faceplate_numbering_citation": {
+        "source": "nvidia-qm9700-hardware-manual",
+        "locator": "PDF pages 85-86 (manual pages 84-85), Splitter (Breakout) Cables and Port Notation Schematics: ASIC/Cage/Port, cage numbers global 1-32, cage n holds ports n/1 and n/2 written 1/n/1 and 1/n/2 on the schematic; split ports add a trailing /i"
+      },
+      "selectors": {
+        "switch_tiers": [
+          "leaf",
+          "spine"
+        ],
+        "authored_switch_part_number": "920-9B210-00FN-0M0"
+      },
+      "official_product_identities": [
+        {
+          "id": "qm9700_exact_switch_opn",
+          "kind": "switch_part_number",
+          "value": "920-9B210-00FN-0M0",
+          "meaning": "NVIDIA's exact ordering part number for the source-backed QM9700 fixture."
+        }
+      ],
+      "limitations": [
+        {
+          "claim": "configured_capacity_not_established_by_switch_source",
+          "status": "unknown_due_to_capability_configuration_distinction",
+          "locators": [
+            "PDF file pages 9-10 and 84, QM9700 NDR platform descriptions"
+          ],
+          "explanation": "The switch manual establishes NDR platform capability, not the exact configured cage optic in this fixture."
+        },
+        {
+          "claim": "configured_optic_geometry_not_selected_by_switch_source",
+          "status": "unknown_due_to_unverified_physical_geometry",
+          "locators": [
+            "PDF file pages 84 and 87, QM9700 OSFP connector descriptions"
+          ],
+          "explanation": "The switch source establishes two NDR ports per OSFP cage but does not select or identify the configured connector shell."
+        }
+      ],
+      "unverified_metrics": {
+        "configured_cage_capacity_gbps": "configured_capacity_not_established_by_switch_source",
+        "configured_face_capacity_gbps": "configured_optic_geometry_not_selected_by_switch_source",
+        "breakout_faces_per_cage": "configured_optic_geometry_not_selected_by_switch_source",
+        "active_tx_rx_pairs_per_face": "configured_optic_geometry_not_selected_by_switch_source",
+        "derived_lane_rate_gbps": "configured_optic_geometry_not_selected_by_switch_source"
+      },
+      "expected": [
+        {
+          "official_source_fact": {
+            "id": "qm9700_osfp_cages",
+            "kind": "physical_switch_cage_count",
+            "meaning": "Exact QM9700 OPN 920-9B210-00FN-0M0 has 32 OSFP cages."
+          },
+          "racktwin_metric": "physical_cages_per_switch",
+          "official_value": 32,
+          "comparison_unit": "count_per_switch",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        },
+        {
+          "official_source_fact": {
+            "id": "qm9700_ndr_ports_per_cage",
+            "kind": "logical_ports_per_physical_cage",
+            "meaning": "The QM9700 has 64 NDR logical ports across 32 OSFP cages."
+          },
+          "racktwin_metric": "logical_ports_per_cage",
+          "official_value": 2,
+          "comparison_unit": "count_per_cage",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        },
+        {
+          "official_source_fact": {
+            "id": "qm9700_chassis_height",
+            "kind": "switch_chassis_height",
+            "meaning": "The QM9700 is a 1U switch system."
+          },
+          "racktwin_metric": "switch_height_u",
+          "official_value": 1,
+          "comparison_unit": "rack_units",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        }
+      ]
+    },
+    {
+      "id": "arista-7060x6-64pe-switch-profile",
+      "measurement_profile": "exact_product_bound_switch_v1",
+      "intent": {
+        "path": "examples/reference/hardware/arista-7060x6-64pe.intent.yaml",
+        "sha256": "67db126795464e33bf21a6b73f0708838ae69036a34b7c2caada321504357942"
+      },
+      "citation": {
+        "source": "arista-7060x6-datasheet",
+        "locator": "PDF pp. 2 and 12, 7060X6-64PE platform overview and DCS-7060X6-64PE-F ordering row"
+      },
+      "selectors": {
+        "switch_tiers": [
+          "leaf",
+          "spine"
+        ],
+        "authored_switch_part_number": "DCS-7060X6-64PE-F"
+      },
+      "official_product_identities": [
+        {
+          "id": "arista_7060x6_64pe_exact_switch_part",
+          "kind": "switch_part_number",
+          "value": "DCS-7060X6-64PE-F",
+          "meaning": "Arista's exact ordering part number for the source-backed 7060X6-64PE fixture."
+        }
+      ],
+      "limitations": [
+        {
+          "claim": "configured_capacity_not_established_by_switch_source",
+          "status": "unknown_due_to_capability_configuration_distinction",
+          "locators": [
+            "PDF p. 2, supported interface speeds"
+          ],
+          "explanation": "Published 800G capability does not identify the optic installed in this configured fixture."
+        },
+        {
+          "claim": "logical_breakout_configuration_not_selected",
+          "status": "unknown_due_to_capability_configuration_distinction",
+          "locators": [
+            "PDF p. 3, support for 2x400 GbE optics"
+          ],
+          "explanation": "The source establishes breakout support, not that this exact product fixture is deployed in that mode."
+        },
+        {
+          "claim": "configured_connector_shell_unknown",
+          "status": "unknown_due_to_unverified_physical_geometry",
+          "locators": [
+            "PDF pp. 2-3, OSFP and 2x400 capability descriptions"
+          ],
+          "explanation": "No installed optic is selected, so connector shell, active-pair geometry, face capacity, and lane rate remain Unknown."
+        },
+        {
+          "claim": "auxiliary_port_inventory_outside_profile",
+          "status": "unknown_due_to_unmodeled_field",
+          "locators": [
+            "PDF p. 2, two additional SFP+ ports"
+          ],
+          "explanation": "This profile measures the 64 high-speed OSFP cages and does not claim complete auxiliary-port inventory."
+        }
+      ],
+      "unverified_metrics": {
+        "logical_ports_per_cage": "logical_breakout_configuration_not_selected",
+        "configured_cage_capacity_gbps": "configured_capacity_not_established_by_switch_source",
+        "configured_face_capacity_gbps": "configured_connector_shell_unknown",
+        "breakout_faces_per_cage": "configured_connector_shell_unknown",
+        "active_tx_rx_pairs_per_face": "configured_connector_shell_unknown",
+        "derived_lane_rate_gbps": "configured_connector_shell_unknown"
+      },
+      "expected": [
+        {
+          "official_source_fact": {
+            "id": "arista_7060x6_64pe_osfp_cages",
+            "kind": "physical_switch_cage_count",
+            "meaning": "DCS-7060X6-64PE-F has 64 high-speed OSFP cages."
+          },
+          "racktwin_metric": "physical_cages_per_switch",
+          "official_value": 64,
+          "comparison_unit": "count_per_switch",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        },
+        {
+          "official_source_fact": {
+            "id": "arista_7060x6_64pe_chassis_height",
+            "kind": "switch_chassis_height",
+            "meaning": "The 7060X6-64PE chassis is 2RU."
+          },
+          "racktwin_metric": "switch_height_u",
+          "official_value": 2,
+          "comparison_unit": "rack_units",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        }
+      ]
+    },
+    {
+      "id": "cisco-n9364e-sg2-o-switch-profile",
+      "measurement_profile": "exact_product_bound_switch_v1",
+      "intent": {
+        "path": "examples/reference/hardware/cisco-n9364e-sg2-o.intent.yaml",
+        "sha256": "36b422e7d524be6baa8ac77dbda8a841a68759d468d817c26136ac1898092d92"
+      },
+      "citation": {
+        "source": "cisco-n9364e-sg2-datasheet",
+        "locator": "PDF pp. 3, 5, and 7, N9364E-SG2-O platform specification and ordering row"
+      },
+      "selectors": {
+        "switch_tiers": [
+          "leaf",
+          "spine"
+        ],
+        "authored_switch_part_number": "N9364E-SG2-O"
+      },
+      "official_product_identities": [
+        {
+          "id": "cisco_n9364e_sg2_o_exact_switch_part",
+          "kind": "switch_part_number",
+          "value": "N9364E-SG2-O",
+          "meaning": "Cisco's exact ordering part number for the source-backed N9364E-SG2-O fixture."
+        }
+      ],
+      "limitations": [
+        {
+          "claim": "configured_capacity_not_established_by_switch_source",
+          "status": "unknown_due_to_capability_configuration_distinction",
+          "locators": [
+            "PDF pp. 3 and 5, 800G platform capability"
+          ],
+          "explanation": "Published 800G capability does not identify the optic installed in this configured fixture."
+        },
+        {
+          "claim": "logical_breakout_configuration_not_selected",
+          "status": "unknown_due_to_capability_configuration_distinction",
+          "locators": [
+            "PDF p. 5, support for 2x400 breakout"
+          ],
+          "explanation": "The source establishes breakout support, not that this exact product fixture is deployed in that mode."
+        },
+        {
+          "claim": "configured_connector_shell_unknown",
+          "status": "unknown_due_to_unverified_physical_geometry",
+          "locators": [
+            "PDF p. 5, OSFP and breakout capability descriptions"
+          ],
+          "explanation": "No installed optic is selected, so connector shell, active-pair geometry, face capacity, and lane rate remain Unknown."
+        }
+      ],
+      "unverified_metrics": {
+        "logical_ports_per_cage": "logical_breakout_configuration_not_selected",
+        "configured_cage_capacity_gbps": "configured_capacity_not_established_by_switch_source",
+        "configured_face_capacity_gbps": "configured_connector_shell_unknown",
+        "breakout_faces_per_cage": "configured_connector_shell_unknown",
+        "active_tx_rx_pairs_per_face": "configured_connector_shell_unknown",
+        "derived_lane_rate_gbps": "configured_connector_shell_unknown"
+      },
+      "expected": [
+        {
+          "official_source_fact": {
+            "id": "cisco_n9364e_sg2_o_osfp_cages",
+            "kind": "physical_switch_cage_count",
+            "meaning": "Exact product N9364E-SG2-O has 64 high-speed OSFP cages."
+          },
+          "racktwin_metric": "physical_cages_per_switch",
+          "official_value": 64,
+          "comparison_unit": "count_per_switch",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        },
+        {
+          "official_source_fact": {
+            "id": "cisco_n9364e_sg2_o_chassis_height",
+            "kind": "switch_chassis_height",
+            "meaning": "The N9364E-SG2-O chassis is 2RU."
+          },
+          "racktwin_metric": "switch_height_u",
+          "official_value": 2,
+          "comparison_unit": "rack_units",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        }
+      ]
+    },
+    {
+      "id": "nvidia-mma4z00-ns-optic-profile",
+      "measurement_profile": "exact_product_bound_switch_v1",
+      "intent": {
+        "path": "examples/reference/hardware/nvidia-sn5600.intent.yaml",
+        "sha256": "f99c9ff38c8eaf732645fb3aa453e85cffa6f15976e72aa8aef71c265c0c4cdf"
+      },
+      "citation": {
+        "source": "nvidia-linkx-mma4z00-ns-product-specification",
+        "locator": "PDF pp. 2-5, 26-27, and 32, product overview, MPO-12 connector details, and MMA4Z00-NS OPN row"
+      },
+      "selectors": {
+        "switch_tiers": [
+          "leaf",
+          "spine"
+        ],
+        "authored_switch_part_number": "920-9N42F-00RI-7C0",
+        "transceiver_catalog_to_official_product_binding": {
+          "authored_catalog_ref": "NVIDIA-MMA4Z00-NS",
+          "official_product_identity_id": "mma4z00_ns_exact_transceiver_opn"
+        }
+      },
+      "official_product_identities": [
+        {
+          "id": "mma4z00_ns_exact_transceiver_opn",
+          "kind": "transceiver_part_number",
+          "value": "MMA4Z00-NS",
+          "meaning": "NVIDIA's exact MMA4Z00-NS product identity, explicitly bound to RackTwin catalog key NVIDIA-MMA4Z00-NS."
+        }
+      ],
+      "limitations": [
+        {
+          "claim": "host_switch_chassis_not_established_by_optic_source",
+          "status": "unknown_due_to_unverified_identity",
+          "locators": [
+            "PDF pp. 2-5, supported Spectrum-4 and Quantum-2 host families"
+          ],
+          "explanation": "The optic product specification does not establish this fixture's exact host-switch cage inventory or chassis height."
+        },
+        {
+          "claim": "connector_polish_pin_keying_not_modeled",
+          "status": "unknown_due_to_unmodeled_field",
+          "locators": [
+            "PDF pp. 26-27, MPO-12/APC polish, positioning key, and alignment pin/hole descriptions"
+          ],
+          "explanation": "RackTwin types the Mpo12 shell and active pairs but does not yet represent APC/UPC polish, key orientation, or pin-versus-hole role."
+        },
+        {
+          "claim": "installed_fiber_subset_not_modeled",
+          "status": "unknown_due_to_unmodeled_field",
+          "locators": [
+            "PDF p. 27, 12-fiber ribbon with only eight fibers used"
+          ],
+          "explanation": "RackTwin's Mpo12 cable model retains all 12 shell positions; it does not separately type the eight installed/used fibers."
+        },
+        {
+          "claim": "optical_medium_and_reach_not_typed",
+          "status": "unknown_due_to_unmodeled_field",
+          "locators": [
+            "PDF pp. 2-4, 2xSR4 multimode operation and 50-meter maximum reach"
+          ],
+          "explanation": "The intent types only generic fiber and route lengths; it does not type SR4 multimode optical medium, OM3/OM4 class, or the optic's qualified reach."
+        }
+      ],
+      "unverified_metrics": {
+        "physical_cages_per_switch": "host_switch_chassis_not_established_by_optic_source",
+        "switch_height_u": "host_switch_chassis_not_established_by_optic_source"
+      },
+      "expected": [
+        {
+          "official_source_fact": {
+            "id": "mma4z00_ns_logical_ports_per_cage",
+            "kind": "logical_ports_per_physical_cage",
+            "meaning": "MMA4Z00-NS exposes two independent 400Gbps optical ports from one twin-port OSFP."
+          },
+          "racktwin_metric": "logical_ports_per_cage",
+          "official_value": 2,
+          "comparison_unit": "count_per_cage",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        },
+        {
+          "official_source_fact": {
+            "id": "mma4z00_ns_aggregate_capacity",
+            "kind": "configured_cage_capacity",
+            "meaning": "MMA4Z00-NS has 800Gbps aggregate capacity across its two optical ports."
+          },
+          "racktwin_metric": "configured_cage_capacity_gbps",
+          "official_value": 800,
+          "comparison_unit": "gigabits_per_second_per_cage",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        },
+        {
+          "official_source_fact": {
+            "id": "mma4z00_ns_face_capacity",
+            "kind": "configured_face_capacity",
+            "meaning": "Each of the two MMA4Z00-NS optical connector faces carries 400Gbps."
+          },
+          "racktwin_metric": "configured_face_capacity_gbps",
+          "official_value": 400,
+          "comparison_unit": "gigabits_per_second_per_connector_face",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        },
+        {
+          "official_source_fact": {
+            "id": "mma4z00_ns_breakout_faces",
+            "kind": "breakout_faces_per_cage",
+            "meaning": "MMA4Z00-NS has two MPO-12 optical connector faces."
+          },
+          "racktwin_metric": "breakout_faces_per_cage",
+          "official_value": 2,
+          "comparison_unit": "count_per_cage",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        },
+        {
+          "official_source_fact": {
+            "id": "mma4z00_ns_active_pairs_per_face",
+            "kind": "active_tx_rx_pairs_per_face",
+            "meaning": "Each MMA4Z00-NS MPO-12 face uses four transmit and four receive fibers for four active channels."
+          },
+          "racktwin_metric": "active_tx_rx_pairs_per_face",
+          "official_value": 4,
+          "comparison_unit": "count_per_connector_face",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        },
+        {
+          "official_source_fact": {
+            "id": "mma4z00_ns_lane_rate",
+            "kind": "derived_lane_rate_per_active_tx_rx_pair",
+            "meaning": "MMA4Z00-NS uses 100G-PAM4 on each active optical channel."
+          },
+          "racktwin_metric": "derived_lane_rate_gbps",
+          "official_value": 100,
+          "comparison_unit": "gigabits_per_second_per_active_tx_rx_pair",
+          "relation": "exact",
+          "comparison_basis": "same_semantics"
+        }
+      ]
+    }
+  ],
+  "native_scope": {
+    "identity": "Exact authored switch part numbers are retained; original catalog keys are not inferred official OPN aliases.",
+    "configuration": "Two configured400G optical faces per800G OSFP parent andMPO12shells reproduce the authored fixture, not an installed optics recommendation.",
+    "protocol": "QM9700 is InfiniBand; other fixtures are Ethernet. Legacy generic fabric records lacked protocol identity.",
+    "unknowns": [
+      "Complete auxiliary-port and chip inventory",
+      "Configured power",
+      "Electrical lane mapping, optical keying/polish/pin-hole role",
+      "Current availability of historical SKUs"
+    ],
+    "geometry_delta": "Source rack coordinates and top-downU placement are retained; source-generated device XYZ display offsets are omitted.",
+    "topology_direction": "The independently expanded original fixtures give both host NIC ports the Up topology hint; configured host terminals preserve it explicitly. Switch ports retain Fabric. These are topology hints, independent of HDL I/O and vendor pin direction."
+  }
+}

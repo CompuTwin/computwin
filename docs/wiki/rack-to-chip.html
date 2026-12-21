@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore a configured eight-server rack through CPU cores, memory chips, PCIe switches, NIC controllers and network connections."><title>A rack, down to its chips · CompuTwin</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip-link" href="#main">Skip to content</a><header><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">▦</span>CompuTwin<span class="brand-detail">Machine-aware development</span></a><nav aria-label="Main"><a href="index.html">Overview</a><a href="getting-started.html">Get started</a><a href="llm-examples.html">Inference</a><a href="hardware-runs.html">Hardware runs</a><a href="datacenter.html">Datacenter</a><a href="design-language.html">Design language</a><a href="how-it-works.html">How it works</a><a href="case-studies.html">Case studies</a><a href="contributing.html">Contribute</a></nav></header><main id="main">
+
+<p class="eyebrow">Rack-to-chip example</p><h1>One rack. Eight computers. Explicit internals.</h1>
+<p class="lead">The design in <code>examples/designs/rack-to-chip/</code> composes a 42U rack with eight dual-socket servers and two top-of-rack switches. Four servers are CPU-only; four contain two GPU packages each.</p>
+<p>This is an explicitly configured illustrative system. Its values define the example; they are not claims about a vendor motherboard. Chip-level means structural packages, interfaces and declared internals, rather than transistor-level CPU RTL.</p>
+<section id="hierarchy"><h2>Follow the module hierarchy.</h2><pre><code>rack
+  computers[0..7]
+    cpu[0..1]
+      die
+        cores[0..7]
+      memory_channels[0..3]
+    dimms[0..7]
+      dram_packages[0..7]
+    pcie_switch[0..1]
+    nic_controller[0..1]
+    nvme[0..1].controller
+    gpu[0..1]                 // GPU-equipped instances only
+  tor[0..1].switch_asic
+external_fabric
+  spines[0..1].switch_asic</code></pre><p>The same computer module supplies both variants. A parameter controls GPU composition; each instance has independent constraints. CPU-only means a known zero GPU population. Unspecified GPU memory or die details remain unknown.</p></section>
+<section id="inventory"><h2>Check the inventory.</h2><div class="table-scroll"><table><thead><tr><th>Component</th><th>Rack total</th></tr></thead><tbody>
+<tr><td>CPU packages / dies / cores</td><td>16 / 16 / 128</td></tr><tr><td>DIMMs / DRAM packages</td><td>64 / 512</td></tr><tr><td>Configured memory</td><td>512 GiB: 64 explicitly configured 8 GiB DIMMs</td></tr><tr><td>PCIe switch chips / NIC controllers / NVMe controllers</td><td>16 / 16 / 16</td></tr><tr><td>GPU packages</td><td>8</td></tr><tr><td>ToR ASICs / external spine ASICs</td><td>2 / 2</td></tr><tr><td>PCIe links / external cables</td><td>56 / 24</td></tr></tbody></table></div>
+<p>Each socket has an explicitly configured NUMA domain containing its CPU cores, four DIMMs, NIC, storage and optional GPU. The example declares 16 domains; the component model does not assume that every CPU package always corresponds to one NUMA domain.</p></section>
+<section id="connections"><h2>Trace a connection across the boundaries.</h2><p>Each CPU connects to a PCIe switch through an x16 link. That switch connects to an x8 NIC controller and an x4 NVMe controller; the GPU-equipped variant adds an x16 GPU link. Downstream widths do not imply matching simultaneous upstream bandwidth.</p><p>A NIC controller's external 100 Gb/s port connects to a ToR. Socket-0 NICs use ToR A ports 0–7; socket-1 NICs use ToR B ports 0–7. Each ToR has two links to each of two spines, using ports 8–11. That gives 16 server cables and eight uplinks.</p><p>Within memory, CPU-channel connections and DIMM-to-DRAM attachments preserve their bus and fanout semantics. They are not expanded into fictitious external patch cables. The complete path keeps physical links, containment and configured locality distinguishable.</p></section>
+<section id="constraints"><h2>Constrain one instance without changing the module.</h2><p>The eight 2U servers start at U1, U3, U5, U7, U9, U11, U13 and U15. The two 1U ToRs occupy U39 and U40: 18U in total. The spines belong to the external fixture and consume no slots in this rack.</p><p>Pin a port or position on one instance, then rebuild. A valid override affects that instance only. An overlapping slot, duplicate port, incompatible lane mode or conflicting hard requirement produces a diagnostic identifying the affected instance and source.</p></section>
+<section id="verify"><h2>Verify identity as well as totals.</h2><p>Compare every component owner and connection endpoint. Moving a NIC to the wrong socket can preserve every inventory count while changing locality. A missing capacity must remain unknown or fail a consumer's requirement; it must never receive an inferred default.</p><p>Inspect the resulting system model through the viewer or memdev. Applications consume its facts and apply their own workload policies. <a href="how-it-works.html">Follow the model into software</a> or <a href="getting-started.html">build the example</a>.</p></section>
+
+</main><footer><div><strong>CompuTwin</strong><p>Machine facts. Explainable choices. Executable code.</p></div><nav aria-label="More"><a href="status.html">Capabilities &amp; evidence</a><a href="playthrough.html">Follow the walkthrough</a><a href="contributing.html#license">MIT OR Apache-2.0</a></nav><p class="fine">Documentation and examples for topology-aware software development.</p></footer></body></html>

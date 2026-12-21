@@ -1,0 +1,8 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": ["design.v"],
+  "library_dirs": ["bundled:libraries/devices", "bundled:libraries/topologies"],
+  "specifications": ["bundled:specifications/illustrative.json"],
+  "constraints": ["constraints.tcl"]
+}

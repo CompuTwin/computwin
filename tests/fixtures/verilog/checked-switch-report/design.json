@@ -1,0 +1,7 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": ["design.v"],
+  "library_dirs": ["../../../../libraries/devices"],
+  "specifications": ["../../../../specifications/illustrative.json"]
+}

@@ -1,0 +1,3576 @@
+{
+  "version": 1,
+  "strategy": "rack",
+  "scope": {
+    "owner": "DC.HALL.ROW_0"
+  },
+  "source": {
+    "uri": "examples/python-intent/machines/datacenter.yaml"
+  },
+  "snapshot": {
+    "fingerprint": "sha256:71230df167fa778ed88b49810ce537cc9d9e0cd60aea4a769302e769ba2e126a"
+  },
+  "coverage": {
+    "internal_topology": "not_modeled",
+    "runtime": "not_observed"
+  },
+  "details": [
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.LEAF_PLANE_0.LEAF_RACK_0.leaf"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.LEAF_PLANE_0.LEAF_RACK_0"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.LEAF_PLANE_0.LEAF_RACK_1.leaf"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.LEAF_PLANE_0.LEAF_RACK_1"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.LEAF_PLANE_0.LEAF_RACK_2.leaf"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.LEAF_PLANE_0.LEAF_RACK_2"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.LEAF_PLANE_1.LEAF_RACK_0.leaf"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.LEAF_PLANE_1.LEAF_RACK_0"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.LEAF_PLANE_1.LEAF_RACK_1.leaf"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.LEAF_PLANE_1.LEAF_RACK_1"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.LEAF_PLANE_1.LEAF_RACK_2.leaf"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.LEAF_PLANE_1.LEAF_RACK_2"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_0.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_0"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_0.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_0"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_0.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_0"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_0.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_0"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_0.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_0"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_0.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_0"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_0.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_0"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_0.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_0"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_0.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_0"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_1.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_1"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_1.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_1"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_1.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_1"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_1.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_1"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_1.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_1"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_1.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_1"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_1.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_1"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_1.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_1"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_1.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_1"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_10.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_10"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_10.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_10"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_10.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_10"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_10.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_10"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_10.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_10"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_10.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_10"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_10.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_10"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_10.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_10"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_10.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_10"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_11.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_11"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_11.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_11"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_11.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_11"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_11.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_11"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_11.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_11"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_11.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_11"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_11.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_11"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_11.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_11"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_11.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_11"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_12.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_12"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_12.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_12"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_12.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_12"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_12.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_12"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_12.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_12"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_12.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_12"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_12.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_12"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_12.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_12"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_12.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_12"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_13.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_13"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_13.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_13"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_13.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_13"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_13.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_13"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_13.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_13"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_13.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_13"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_13.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_13"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_13.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_13"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_13.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_13"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_14.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_14"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_14.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_14"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_14.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_14"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_14.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_14"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_14.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_14"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_14.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_14"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_14.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_14"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_14.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_14"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_14.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_14"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_15.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_15"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_15.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_15"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_15.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_15"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_15.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_15"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_15.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_15"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_15.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_15"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_15.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_15"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_15.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_15"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_15.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_15"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_16.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_16"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_16.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_16"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_16.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_16"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_16.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_16"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_16.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_16"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_16.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_16"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_16.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_16"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_16.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_16"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_16.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_16"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_17.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_17"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_17.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_17"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_17.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_17"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_17.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_17"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_17.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_17"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_17.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_17"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_17.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_17"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_17.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_17"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_17.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_17"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_18.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_18"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_18.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_18"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_18.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_18"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_18.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_18"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_18.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_18"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_18.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_18"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_18.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_18"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_18.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_18"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_18.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_18"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_19.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_19"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_19.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_19"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_19.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_19"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_19.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_19"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_19.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_19"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_19.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_19"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_19.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_19"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_19.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_19"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_19.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_19"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_2.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_2"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_2.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_2"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_2.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_2"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_2.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_2"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_2.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_2"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_2.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_2"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_2.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_2"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_2.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_2"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_2.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_2"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_20.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_20"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_20.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_20"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_20.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_20"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_20.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_20"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_20.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_20"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_20.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_20"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_20.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_20"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_20.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_20"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_20.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_20"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_21.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_21"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_21.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_21"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_21.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_21"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_21.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_21"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_21.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_21"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_21.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_21"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_21.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_21"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_21.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_21"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_21.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_21"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_22.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_22"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_22.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_22"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_22.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_22"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_22.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_22"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_22.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_22"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_22.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_22"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_22.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_22"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_22.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_22"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_22.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_22"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_23.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_23"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_23.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_23"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_23.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_23"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_23.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_23"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_23.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_23"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_23.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_23"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_23.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_23"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_23.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_23"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_23.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_23"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_3.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_3"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_3.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_3"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_3.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_3"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_3.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_3"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_3.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_3"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_3.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_3"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_3.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_3"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_3.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_3"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_3.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_3"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_4.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_4"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_4.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_4"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_4.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_4"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_4.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_4"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_4.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_4"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_4.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_4"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_4.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_4"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_4.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_4"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_4.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_4"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_5.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_5"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_5.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_5"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_5.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_5"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_5.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_5"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_5.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_5"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_5.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_5"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_5.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_5"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_5.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_5"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_5.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_5"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_6.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_6"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_6.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_6"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_6.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_6"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_6.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_6"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_6.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_6"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_6.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_6"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_6.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_6"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_6.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_6"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_6.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_6"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_7.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_7"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_7.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_7"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_7.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_7"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_7.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_7"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_7.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_7"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_7.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_7"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_7.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_7"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_7.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_7"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_7.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_7"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_8.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_8"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_8.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_8"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_8.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_8"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_8.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_8"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_8.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_8"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_8.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_8"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_8.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_8"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_8.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_8"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_8.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_8"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_9.gpu_node_s0_0"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_9"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_9.gpu_node_s0_1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_9"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_9.gpu_node_s0_2"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_9"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_9.gpu_node_s0_3"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_9"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_9.gpu_node_s0_4"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_9"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_9.gpu_node_s0_5"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_9"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_9.gpu_node_s0_6"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_9"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_9.gpu_node_s0_7"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_9"
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "device",
+        "path": "DC.HALL.ROW_0.RACK_9.nvswitch_tray_s1"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "nv_switch"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "DC.HALL.ROW_0.RACK_9"
+        }
+      }
+    }
+  ],
+  "fixture": {
+    "kind": "Passive replay of captured configured facts; not a live session or observation",
+    "capture_receipt": "build/case-study-inputs-ir74k2qj/datacenter.json",
+    "fields": "Only entity identities and properties used by the studies; native cables retained for NVLink topology"
+  }
+}

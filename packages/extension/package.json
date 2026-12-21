@@ -1,0 +1,266 @@
+{
+  "name": "memdev",
+  "displayName": "CompuTwin Development",
+  "description": "Source-linked architecture and captured C observation history.",
+  "publisher": "racktwin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "vscode": "^1.102.0",
+    "node": ">=22.19.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./bootstrap.cjs",
+  "activationEvents": [
+    "workspaceContains:memdev.json"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "views": {
+      "explorer": [
+        {
+          "id": "memdev.hardware",
+          "name": "CompuTwin Hardware"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "memdev.openMachineDetails",
+          "when": "false"
+        },
+        {
+          "command": "memdev.openMachineSource",
+          "when": "resourceScheme == memdev-machine || resourceScheme == memdev-relations"
+        },
+        {
+          "command": "memdev.openMachineRelations",
+          "when": "resourceScheme == memdev-machine"
+        },
+        {
+          "command": "memdev.nextMachineRelations",
+          "when": "resourceScheme == memdev-relations"
+        },
+        {
+          "command": "memdev.openRelatedMachineEntity",
+          "when": "resourceScheme == memdev-relations"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "memdev.openMachineSource",
+          "when": "resourceScheme == memdev-machine || resourceScheme == memdev-relations",
+          "group": "navigation"
+        },
+        {
+          "command": "memdev.openMachineRelations",
+          "when": "resourceScheme == memdev-machine",
+          "group": "navigation"
+        },
+        {
+          "command": "memdev.nextMachineRelations",
+          "when": "resourceScheme == memdev-relations",
+          "group": "navigation"
+        },
+        {
+          "command": "memdev.openRelatedMachineEntity",
+          "when": "resourceScheme == memdev-relations",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "CompuTwin",
+      "properties": {
+        "memdev.computwin.executable": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "restricted": true,
+          "description": "Absolute CompuTwin CLI executable on the workspace extension host. Empty disables native machine resolution. No PATH lookup, tilde or variable interpolation."
+        },
+        "memdev.computwin.args": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "restricted": true,
+          "description": "Optional leading literal arguments for the CompuTwin CLI executable. No shell or variable interpolation."
+        },
+        "memdev.computwin.environment": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "scope": "resource",
+          "restricted": true,
+          "description": "Environment overrides for the target CLI process. Values are literal strings."
+        },
+        "memdev.viewer.executable": {
+          "type": "string",
+          "default": "computwin",
+          "scope": "resource",
+          "restricted": true,
+          "description": "CompuTwin CLI executable for the native machine viewer. Uses PATH by default; an absolute path is also supported."
+        },
+        "memdev.viewer.environment": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "default": {},
+          "scope": "resource",
+          "restricted": true,
+          "description": "Environment overrides for the viewer, such as COMPUTWIN_GODOT for a development runtime."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "memdev.selectTarget",
+        "title": "CompuTwin: Select Target"
+      },
+      {
+        "command": "memdev.resolveMachine",
+        "title": "CompuTwin: Resolve Machine"
+      },
+      {
+        "command": "memdev.openMachineDetails",
+        "title": "CompuTwin: Open Entity Details"
+      },
+      {
+        "command": "memdev.openMachineSource",
+        "title": "CompuTwin: Open Source Reference",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "memdev.openMachineRelations",
+        "title": "CompuTwin: Browse Relations",
+        "icon": "$(references)"
+      },
+      {
+        "command": "memdev.nextMachineRelations",
+        "title": "CompuTwin: Next Relation Page",
+        "icon": "$(arrow-right)"
+      },
+      {
+        "command": "memdev.openRelatedMachineEntity",
+        "title": "CompuTwin: Open Related Entity",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "memdev.openObservationHistory",
+        "title": "CompuTwin: Open Observation History"
+      },
+      {
+        "command": "memdev.goToHardware",
+        "title": "CompuTwin: Go to Hardware from Code"
+      },
+      {
+        "command": "memdev.findCodeReferences",
+        "title": "CompuTwin: Find Code References"
+      },
+      {
+        "command": "memdev.openDetachedMachineViewer",
+        "title": "CompuTwin: Open Detached Machine Viewer"
+      },
+      {
+        "command": "memdev.openMachineViewer",
+        "title": "CompuTwin: Open Machine Viewer"
+      }
+    ],
+    "languageModelTools": [
+      {
+        "name": "memdev_get_code_context",
+        "displayName": "CompuTwin Code Context",
+        "toolReferenceName": "computwinCodeContext",
+        "canBeReferencedInPrompt": true,
+        "modelDescription": "Read current file intent and architecture bindings from the selected, resolved CompuTwin machine. Supply an explicit source file URI. Results identify exact source revision, configured hardware facts, unknowns and unavailable language extraction; they do not establish observed placement or performance. Other profiles are unavailable until selected and resolved.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "contract_version": {
+              "type": "integer",
+              "const": 1
+            },
+            "source_uri": {
+              "type": "string",
+              "pattern": "^file://(?:localhost)?/(?:[A-Za-z0-9._~!$&'()*+,;=:@/-]|%[0-9A-Fa-f]{2})*(?![\\s\\S])"
+            },
+            "expected_source_sha256": {
+              "type": "string",
+              "minLength": 71,
+              "maxLength": 71,
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            },
+            "profile": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "range": {
+              "type": "object",
+              "properties": {
+                "unit": {
+                  "const": "utf16_code_units"
+                },
+                "start": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "end": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "unit",
+                "start",
+                "end"
+              ],
+              "additionalProperties": false
+            },
+            "page_size": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "cursor": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          },
+          "required": [
+            "contract_version",
+            "source_uri"
+          ],
+          "additionalProperties": false
+        }
+      }
+    ]
+  },
+  "dependencies": {
+    "@memdev/core": "0.1.0",
+    "@memdev/contracts": "0.1.0",
+    "@memdev/python-adapter": "0.1.0"
+  },
+  "license": "MIT OR Apache-2.0"
+}

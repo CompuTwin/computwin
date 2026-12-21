@@ -1,0 +1,696 @@
+{
+  "format": "computwin.specifications.v1",
+  "connectors": [
+    {
+      "id": "UsbC4Plug",
+      "kind": "electrical",
+      "positions": 4,
+      "mates_with": [
+        "UsbC4Receptacle"
+      ],
+      "contacts": [
+        {
+          "position": 0,
+          "function": "vbus"
+        },
+        {
+          "position": 1,
+          "function": "d_minus"
+        },
+        {
+          "position": 2,
+          "function": "d_plus"
+        },
+        {
+          "position": 3,
+          "function": "ground"
+        }
+      ]
+    },
+    {
+      "id": "UsbC4Receptacle",
+      "kind": "electrical",
+      "positions": 4,
+      "mates_with": [
+        "UsbC4Plug"
+      ],
+      "contacts": [
+        {
+          "position": 0,
+          "function": "vbus"
+        },
+        {
+          "position": 1,
+          "function": "d_minus"
+        },
+        {
+          "position": 2,
+          "function": "d_plus"
+        },
+        {
+          "position": 3,
+          "function": "ground"
+        }
+      ]
+    },
+    {
+      "id": "BenchUart3Plug",
+      "kind": "electrical",
+      "positions": 3,
+      "mates_with": [
+        "BenchUart3Socket"
+      ],
+      "contacts": [
+        {
+          "position": 0,
+          "function": "tx"
+        },
+        {
+          "position": 1,
+          "function": "rx"
+        },
+        {
+          "position": 2,
+          "function": "ground"
+        }
+      ]
+    },
+    {
+      "id": "BenchUart3Socket",
+      "kind": "electrical",
+      "positions": 3,
+      "mates_with": [
+        "BenchUart3Plug"
+      ],
+      "contacts": [
+        {
+          "position": 0,
+          "function": "tx"
+        },
+        {
+          "position": 1,
+          "function": "rx"
+        },
+        {
+          "position": 2,
+          "function": "ground"
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "nanodc-mixed-media.bench-rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Illustrative mixed-media bench part",
+        "reference": "examples/designs/nanodc-mixed-media/design.v",
+        "revision": "1"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 11
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "nanodc-mixed-media.compute-tray.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Illustrative mixed-media bench part",
+        "reference": "examples/designs/nanodc-mixed-media/design.v",
+        "revision": "1"
+      },
+      "interfaces": {
+        "uart_a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "uart_a"
+            ]
+          }
+        },
+        "uart_b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "uart_b"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "uart_a",
+          "modes": [
+            "uart"
+          ],
+          "connector": "BenchUart3Socket",
+          "logical_index": 0
+        },
+        {
+          "id": "uart_b",
+          "modes": [
+            "uart"
+          ],
+          "connector": "BenchUart3Socket",
+          "logical_index": 1
+        }
+      ],
+      "modes": [
+        {
+          "id": "uart",
+          "protocol": "uart",
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "nanodc-mixed-media.serial-switch.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Illustrative mixed-media bench part",
+        "reference": "examples/designs/nanodc-mixed-media/design.v",
+        "revision": "1"
+      },
+      "switch_tier": "leaf",
+      "interfaces": {
+        "down": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "uart"
+          ],
+          "connector": "BenchUart3Socket",
+          "logical_index": 0
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "uart"
+          ],
+          "connector": "BenchUart3Socket",
+          "logical_index": 1
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "uart"
+          ],
+          "connector": "BenchUart3Socket",
+          "logical_index": 2
+        }
+      ],
+      "modes": [
+        {
+          "id": "uart",
+          "protocol": "uart",
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "nanodc-mixed-media.uart-lead.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Illustrative mixed-media bench part",
+        "reference": "examples/designs/nanodc-mixed-media/design.v",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "uart"
+          ],
+          "connector": "BenchUart3Plug"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "uart"
+          ],
+          "connector": "BenchUart3Plug"
+        }
+      ],
+      "modes": [
+        {
+          "id": "uart",
+          "protocol": "uart",
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {
+        "medium": "copper",
+        "positions": {
+          "literal": 3
+        }
+      }
+    },
+    {
+      "id": "nanodc-mixed-media.recovery-station.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Illustrative mixed-media bench part",
+        "reference": "examples/designs/nanodc-mixed-media/design.v",
+        "revision": "1"
+      },
+      "interfaces": {
+        "usb": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "usb"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "usb",
+          "modes": [
+            "usb2"
+          ],
+          "connector": "UsbC4Receptacle"
+        }
+      ],
+      "modes": [
+        {
+          "id": "usb2",
+          "protocol": "usb",
+          "rate_bps": {
+            "literal": 480000000
+          }
+        }
+      ],
+      "containment": {
+        "allowed_parents": [
+          "hall"
+        ],
+        "allowed_children": []
+      }
+    },
+    {
+      "id": "site-to-die.mgmt.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured illustrative part for the site-to-die reference design; not a vendor fact",
+        "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "usb": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "usb0",
+              "usb1",
+              "usb2",
+              "usb3"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "usb0",
+          "modes": [
+            "usb2"
+          ],
+          "export": {
+            "instance": [
+              "hub"
+            ],
+            "interface": "usb",
+            "bit": 0
+          },
+          "connector": "UsbC4Receptacle"
+        },
+        {
+          "id": "usb1",
+          "modes": [
+            "usb2"
+          ],
+          "export": {
+            "instance": [
+              "hub"
+            ],
+            "interface": "usb",
+            "bit": 1
+          },
+          "connector": "UsbC4Receptacle"
+        },
+        {
+          "id": "usb2",
+          "modes": [
+            "usb2"
+          ],
+          "export": {
+            "instance": [
+              "hub"
+            ],
+            "interface": "usb",
+            "bit": 2
+          },
+          "connector": "UsbC4Receptacle"
+        },
+        {
+          "id": "usb3",
+          "modes": [
+            "usb2"
+          ],
+          "export": {
+            "instance": [
+              "hub"
+            ],
+            "interface": "usb",
+            "bit": 3
+          },
+          "connector": "UsbC4Receptacle"
+        }
+      ],
+      "modes": [
+        {
+          "id": "usb2",
+          "protocol": "usb",
+          "rate_bps": {
+            "literal": 480000000
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 440
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 40
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 400
+          },
+          "unit": "millimeters"
+        }
+      },
+      "containment": {
+        "allowed_parents": [
+          "hall"
+        ],
+        "allowed_children": [
+          "component"
+        ]
+      }
+    },
+    {
+      "id": "site-to-die.usb-hub.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {
+        "title": "Configured illustrative part for the site-to-die reference design; not a vendor fact",
+        "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md",
+        "revision": "1"
+      },
+      "forwarding": "all_ports",
+      "interfaces": {
+        "usb": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0",
+              "p1",
+              "p2",
+              "p3"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "usb2"
+          ],
+          "connector": "UsbC4Receptacle"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "usb2"
+          ],
+          "connector": "UsbC4Receptacle"
+        },
+        {
+          "id": "p2",
+          "modes": [
+            "usb2"
+          ],
+          "connector": "UsbC4Receptacle"
+        },
+        {
+          "id": "p3",
+          "modes": [
+            "usb2"
+          ],
+          "connector": "UsbC4Receptacle"
+        }
+      ],
+      "modes": [
+        {
+          "id": "usb2",
+          "protocol": "usb",
+          "rate_bps": {
+            "literal": 480000000
+          }
+        }
+      ],
+      "facts": {},
+      "containment": {
+        "allowed_parents": [
+          "computer"
+        ],
+        "allowed_children": []
+      }
+    },
+    {
+      "id": "site-to-die.usb-cable.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured illustrative part for the site-to-die reference design; not a vendor fact",
+        "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "usb2"
+          ],
+          "connector": "UsbC4Plug"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "usb2"
+          ],
+          "connector": "UsbC4Plug"
+        }
+      ],
+      "modes": [
+        {
+          "id": "usb2",
+          "protocol": "usb",
+          "rate_bps": {
+            "literal": 480000000
+          }
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "parameter": "LENGTH_MM"
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {
+        "medium": "copper",
+        "positions": {
+          "literal": 4
+        }
+      }
+    },
+    {
+      "id": "nanodc-mixed-media.site.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Illustrative bench placement scope",
+        "reference": "examples/designs/nanodc-mixed-media/design.v",
+        "revision": "1"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {},
+      "containment": {
+        "allowed_parents": [],
+        "allowed_children": [
+          "hall"
+        ]
+      }
+    },
+    {
+      "id": "nanodc-mixed-media.hall.v1",
+      "revision": "1",
+      "kind": "hall",
+      "source": {
+        "title": "Illustrative bench placement scope",
+        "reference": "examples/designs/nanodc-mixed-media/design.v",
+        "revision": "1"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {},
+      "containment": {
+        "allowed_parents": [
+          "datacenter"
+        ],
+        "allowed_children": [
+          "row",
+          "computer",
+          "cable"
+        ]
+      }
+    },
+    {
+      "id": "nanodc-mixed-media.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Illustrative bench placement scope",
+        "reference": "examples/designs/nanodc-mixed-media/design.v",
+        "revision": "1"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {},
+      "containment": {
+        "allowed_parents": [
+          "hall"
+        ],
+        "allowed_children": [
+          "rack"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+ "format": "computwin.design.v1",
+ "top": "design",
+ "sources": [
+  "design.v"
+ ],
+ "include_dirs": [],
+ "library_dirs": [],
+ "defines": {},
+ "specifications": [
+  "devices.json"
+ ],
+ "constraints": [
+  "constraints.tcl"
+ ],
+ "parameters": {},
+ "parameter_domains": {},
+ "objectives": []
+}

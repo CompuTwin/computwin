@@ -1,0 +1,15 @@
+{
+  "format": "computwin.design.v1",
+  "top": "source_envelope",
+  "sources": [
+    "source-envelope.v",
+    "../../../libraries/devices/machine_templates.v"
+  ],
+  "specifications": [
+    "../../../specifications/configured/machine-templates.json",
+    "source-envelope.specifications.json"
+  ],
+  "constraints": [
+    "source-envelope.tcl"
+  ]
+}

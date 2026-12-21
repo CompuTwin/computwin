@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/memdev/v1/common.schema.json",
+  "title": "Memdev application values",
+  "$defs": {
+    "Identifier": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/Identifier"},
+    "FileUri": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/FileUri"},
+    "Sha256": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/Sha256"},
+    "SafeCount": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/SafeCount"},
+    "Span": {"$ref": "https://computwin.invalid/contracts/development/v1/common.schema.json#/$defs/SourceSpan"},
+    "InputSpan": {
+      "type": "object",
+      "properties": {
+        "unit": {"const": "utf16_code_units"},
+        "start": {"$ref": "#/$defs/SafeCount"},
+        "end": {"$ref": "#/$defs/SafeCount"}
+      },
+      "required": ["unit", "start", "end"],
+      "additionalProperties": false
+    },
+    "RelativeFilePath": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?![A-Za-z][A-Za-z0-9+.-]*:)[^\\\\\\u0000-\\u001f]+(?![\\s\\S])"
+    },
+    "Revision": {
+      "type": "object",
+      "properties": {
+        "uri": {"$ref": "#/$defs/FileUri"},
+        "sha256": {"$ref": "#/$defs/Sha256"}
+      },
+      "required": ["uri", "sha256"],
+      "additionalProperties": true
+    },
+    "Document": {
+      "type": "object",
+      "properties": {
+        "uri": {"$ref": "#/$defs/FileUri"},
+        "sha256": {"$ref": "#/$defs/Sha256"},
+        "buffer_origin": {"enum": ["disk", "editor"]},
+        "document_version": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/SafeCount"}]},
+        "utf16_length": {"$ref": "#/$defs/SafeCount"},
+        "language": {"$ref": "#/$defs/Identifier"}
+      },
+      "required": ["uri", "sha256", "buffer_origin", "document_version", "utf16_length", "language"],
+      "additionalProperties": true,
+      "oneOf": [
+        {"properties": {"buffer_origin": {"const": "disk"}, "document_version": {"type": "null"}}},
+        {"properties": {"buffer_origin": {"const": "editor"}, "document_version": {"$ref": "#/$defs/SafeCount"}}}
+      ]
+    },
+    "Location": {
+      "type": "object",
+      "properties": {
+        "uri": {"$ref": "#/$defs/FileUri"},
+        "sha256": {"$ref": "#/$defs/Sha256"},
+        "span": {"$ref": "#/$defs/Span"},
+        "selector": {
+          "type": "object",
+          "properties": {
+            "collection": {"const": "bindings"},
+            "index": {"$ref": "#/$defs/SafeCount"}
+          },
+          "required": ["collection", "index"],
+          "additionalProperties": true
+        }
+      },
+      "required": ["uri", "sha256"],
+      "anyOf": [{"required": ["span"]}, {"required": ["selector"]}],
+      "additionalProperties": true
+    },
+    "IntentField": {"enum": ["target_role", "memory_role", "access", "objective"]},
+    "IntentInput": {
+      "type": "object",
+      "properties": {
+        "target_role": {"$ref": "#/$defs/Identifier"},
+        "memory_role": {"$ref": "#/$defs/Identifier"},
+        "access": {"enum": ["sequential", "random", "unspecified"]},
+        "objective": {"enum": ["throughput", "latency", "unspecified"]}
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    },
+    "IntentOutput": {
+      "type": "object",
+      "properties": {
+        "target_role": {"$ref": "#/$defs/Identifier"},
+        "memory_role": {"$ref": "#/$defs/Identifier"},
+        "access": {"enum": ["sequential", "random", "unspecified"]},
+        "objective": {"enum": ["throughput", "latency", "unspecified"]}
+      },
+      "additionalProperties": true
+    },
+    "Scope": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {"kind": {"const": "file"}},
+          "required": ["kind"],
+          "not": {"anyOf": [{"required": ["symbol"]}, {"required": ["parameter"]}, {"required": ["span"]}]},
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {"const": "symbol"},
+            "symbol": {"$ref": "#/$defs/Identifier"},
+            "span": {"$ref": "#/$defs/Span"}
+          },
+          "required": ["kind", "symbol", "span"],
+          "not": {"required": ["parameter"]},
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "kind": {"const": "parameter"},
+            "symbol": {"$ref": "#/$defs/Identifier"},
+            "parameter": {"$ref": "#/$defs/Identifier"},
+            "span": {"$ref": "#/$defs/Span"}
+          },
+          "required": ["kind", "symbol", "parameter", "span"],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "Diagnostic": {
+      "type": "object",
+      "properties": {
+        "id": {"$ref": "#/$defs/Identifier"},
+        "code": {"$ref": "#/$defs/Identifier"},
+        "severity": {"enum": ["error", "warning", "info"]},
+        "message": {"$ref": "#/$defs/Identifier"},
+        "location": {"$ref": "#/$defs/Location"},
+        "field": {"$ref": "#/$defs/IntentField"},
+        "declaration_ids": {"type": "array", "items": {"$ref": "#/$defs/Identifier"}, "minItems": 1, "uniqueItems": true}
+      },
+      "required": ["id", "code", "severity", "message"],
+      "additionalProperties": true
+    },
+    "Limits": {
+      "type": "object",
+      "properties": {
+        "default_page_size": {"$ref": "#/$defs/SafeCount", "minimum": 1},
+        "max_page_size": {"$ref": "#/$defs/SafeCount", "minimum": 1},
+        "max_payload_bytes": {"$ref": "#/$defs/SafeCount", "minimum": 1}
+      },
+      "required": ["default_page_size", "max_page_size", "max_payload_bytes"],
+      "additionalProperties": true
+    }
+  }
+}

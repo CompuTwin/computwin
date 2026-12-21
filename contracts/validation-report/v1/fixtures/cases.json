@@ -1,0 +1,5714 @@
+[
+  {
+    "id": "producer_boundary",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "9007199254740993",
+      "summary": {
+        "total": "18446744073709551615",
+        "passed": "0",
+        "failed_errors": "9007199254740993",
+        "failed_warnings": "9007199254740992",
+        "failed_informational": "18428729675200069630",
+        "grouped_findings": "9007199254740991",
+        "owned_findings": "18437736874454810624"
+      },
+      "display_filter": null,
+      "omitted_findings": "18446744073709551615",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "9007199254740993",
+          "first_sequence": "0"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "9007199254740992",
+          "first_sequence": "9007199254740991"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "18428729675200069630",
+          "first_sequence": "9007199254740993"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "9007199254740992",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "2",
+          "first_sequence": "9007199254740991",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "9007199254740993",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "9007199254740992",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connection_ordinal"
+          }
+        },
+        {
+          "group_id": "18446744073709551615",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "9007199254740986",
+          "first_sequence": "9007199254740993",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "small_mixed",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "filtered_subset",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": [
+        "CableLength"
+      ],
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "passing_empty",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "0",
+      "summary": {
+        "total": "0",
+        "passed": "0",
+        "failed_errors": "0",
+        "failed_warnings": "0",
+        "failed_informational": "0",
+        "grouped_findings": "0",
+        "owned_findings": "0"
+      },
+      "display_filter": null,
+      "omitted_findings": "0",
+      "finding_categories": [],
+      "finding_groups": []
+    }
+  },
+  {
+    "id": "u64_negative",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "-1",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_fraction",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "1.0",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_exponent",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "1e3",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_leading_zero",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "01",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_whitespace",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": " 1",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_plus",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "+1",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_hex",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "0x10",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_empty",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_overflow",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "18446744073709551616",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_long_overflow",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "100000000000000000000",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_unicode_digit",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "\u0661",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_json_number",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": 10,
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_null",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": null,
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "u64_rounded_json_number",
+    "valid": false,
+    "error": "u64",
+    "json": "{\"schema\": \"computwin.validation-report/v1\", \"passed\": false, \"checks_passed\": false, \"authority\": {\"policy\": \"diagnostic_review\", \"evidence_level\": \"diagnostic_only\", \"policy_satisfied\": true}, \"warning_denial\": null, \"duration_ms\": \"12\", \"summary\": {\"total\": \"10\", \"passed\": \"4\", \"failed_errors\": \"1\", \"failed_warnings\": \"3\", \"failed_informational\": \"2\", \"grouped_findings\": \"5\", \"owned_findings\": \"5\"}, \"display_filter\": null, \"omitted_findings\": \"6\", \"finding_categories\": [{\"check_name\": \"verify.LinkCapacity\", \"severity\": \"error\", \"count\": \"1\", \"first_sequence\": \"4\"}, {\"check_name\": \"verify.CableLengthFeasibility\", \"severity\": \"warning\", \"count\": \"3\", \"first_sequence\": \"5\"}, {\"check_name\": \"verify.OversubRatio\", \"severity\": \"info\", \"count\": \"2\", \"first_sequence\": \"8\"}], \"finding_groups\": [{\"group_id\": 9007199254740993, \"check_name\": \"verify.CableLengthFeasibility\", \"severity\": \"warning\", \"count\": \"3\", \"first_sequence\": \"5\", \"evidence\": {\"kind\": \"cable_length_exceeded\", \"source\": \"exact_connector_ordinal\"}}, {\"group_id\": \"1\", \"check_name\": \"verify.OversubRatio\", \"severity\": \"info\", \"count\": \"2\", \"first_sequence\": \"8\", \"evidence\": {\"kind\": \"under_subscribed\", \"source\": \"exact_switch_ordinal\", \"parameters\": \"reconstructed_per_instance\"}}]}"
+  },
+  {
+    "id": "schema_unknown_version",
+    "valid": false,
+    "error": "unknown_schema",
+    "value": {
+      "schema": "computwin.validation-report/v2",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "schema_missing",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "unknown_top_field",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ],
+      "cursor": "x"
+    }
+  },
+  {
+    "id": "unknown_summary_field",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5",
+        "extra": "0"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing_display_filter",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing_summary_field",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "severity_unknown",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "fatal",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "passed_not_bool",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": "false",
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evidence_unknown_kind",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "test"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evidence_extra_field",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal",
+            "ordinal": "3"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evidence_wrong_domain",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_connector_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "evidence_untagged",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "duplicate_key",
+    "valid": false,
+    "error": "structure",
+    "json": "{\"schema\": \"computwin.validation-report/v1\", \"passed\": false, \"checks_passed\": false, \"authority\": {\"policy\": \"diagnostic_review\", \"evidence_level\": \"diagnostic_only\", \"policy_satisfied\": true}, \"warning_denial\": null, \"passed\": false, \"duration_ms\": \"12\", \"summary\": {\"total\": \"10\", \"passed\": \"4\", \"failed_errors\": \"1\", \"failed_warnings\": \"3\", \"failed_informational\": \"2\", \"grouped_findings\": \"5\", \"owned_findings\": \"5\"}, \"display_filter\": null, \"omitted_findings\": \"6\", \"finding_categories\": [{\"check_name\": \"verify.LinkCapacity\", \"severity\": \"error\", \"count\": \"1\", \"first_sequence\": \"4\"}, {\"check_name\": \"verify.CableLengthFeasibility\", \"severity\": \"warning\", \"count\": \"3\", \"first_sequence\": \"5\"}, {\"check_name\": \"verify.OversubRatio\", \"severity\": \"info\", \"count\": \"2\", \"first_sequence\": \"8\"}], \"finding_groups\": [{\"group_id\": \"0\", \"check_name\": \"verify.CableLengthFeasibility\", \"severity\": \"warning\", \"count\": \"3\", \"first_sequence\": \"5\", \"evidence\": {\"kind\": \"cable_length_exceeded\", \"source\": \"exact_connector_ordinal\"}}, {\"group_id\": \"1\", \"check_name\": \"verify.OversubRatio\", \"severity\": \"info\", \"count\": \"2\", \"first_sequence\": \"8\", \"evidence\": {\"kind\": \"under_subscribed\", \"source\": \"exact_switch_ordinal\", \"parameters\": \"reconstructed_per_instance\"}}]}"
+  },
+  {
+    "id": "malformed_json",
+    "valid": false,
+    "error": "structure",
+    "json": "{\"schema\": \"computwin.validation-report/v1\", \"passed\": false, \"checks_passed\": false, \"authority\": {\"policy\": \"diagnostic_review\", \"evidence_level\": \"diagnostic_only\", \"policy_satisfied\": true}, \"warning_denial\": null, \"duration_ms\": \"12\", \"summary\": {\"total\": \"10\", \"passed\": \"4\", \"failed_errors\": \"1\", \"failed_warnings\": \"3\", \"failed_informational\": \"2\", \"grouped_findings\": \"5\", \"owned_findings\": \"5\"}, \"display_filter\": null, \"omitted_findings\": \"6\", \"finding_categories\": [{\"check_name\": \"verify.LinkCapacity\", \"severity\": \"error\", \"count\": \"1\", \"first_sequence\": \"4\"}, {\"check_name\": \"verify.CableLengthFeasibility\", \"severity\": \"warning\", \"count\": \"3\", \"first_sequence\": \"5\"}, {\"check_name\": \"verify.OversubRatio\", \"severity\": \"info\", \"count\": \"2\", \"first_sequence\": \"8\"}], \"finding_groups\": [{\"group_id\": \"0\", \"check_name\": \"verify.CableLengthFeasibility\", \"severity\": \"warning\", \"count\": \"3\", \"first_sequence\": \"5\", \"evidence\": {\"kind\": \"cable_length_exceeded\", \"source\": \"exact_connector_ordinal\"}}, {\"group_id\": \"1\", \"check_name\": \"verify.OversubRatio\", \"severity\": \"info\", \"count\": \"2\", \"first_sequence\": \"8\", \"evidence\": {\"kind\": \"under_subscribed\", \"source\": \"exact_switch_ordinal\", \"parameters\": \"reconstructed_per_instance\"}}]"
+  },
+  {
+    "id": "summary_classification",
+    "valid": false,
+    "error": "summary_classification",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "2",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "summary_representation",
+    "valid": false,
+    "error": "summary_representation",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "6"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "verdict_passed_with_errors",
+    "valid": false,
+    "error": "verdict",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "verdict_failed_without_errors",
+    "valid": false,
+    "error": "verdict",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "5",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "omitted_exceeds_failures",
+    "valid": false,
+    "error": "omitted",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "7",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "category_empty",
+    "valid": false,
+    "error": "empty_category",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "0",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "category_duplicate",
+    "valid": false,
+    "error": "duplicate_category",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        },
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "category_sequence",
+    "valid": false,
+    "error": "category_sequence",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "10"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "category_severity_total",
+    "valid": false,
+    "error": "category_severity_total",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "4",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "group_empty",
+    "valid": false,
+    "error": "empty_group",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "0",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "group_duplicate_id",
+    "valid": false,
+    "error": "duplicate_group",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "0",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "group_sequence",
+    "valid": false,
+    "error": "group_sequence",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "10",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "group_severity_mismatch",
+    "valid": false,
+    "error": "evidence_binding",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "error",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "group_check_mismatch",
+    "valid": false,
+    "error": "evidence_binding",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "group_exceeds_category",
+    "valid": false,
+    "error": "group_category",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "4",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "group_total",
+    "valid": false,
+    "error": "group_total",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "4",
+        "owned_findings": "6"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "boundary_duplicate_exact_id",
+    "valid": false,
+    "error": "duplicate_group",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "9007199254740993",
+      "summary": {
+        "total": "18446744073709551615",
+        "passed": "0",
+        "failed_errors": "9007199254740993",
+        "failed_warnings": "9007199254740992",
+        "failed_informational": "18428729675200069630",
+        "grouped_findings": "9007199254740991",
+        "owned_findings": "18437736874454810624"
+      },
+      "display_filter": null,
+      "omitted_findings": "18446744073709551615",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "9007199254740993",
+          "first_sequence": "0"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "9007199254740992",
+          "first_sequence": "9007199254740991"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "18428729675200069630",
+          "first_sequence": "9007199254740993"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "9007199254740992",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "2",
+          "first_sequence": "9007199254740991",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "9007199254740992",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "9007199254740992",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connection_ordinal"
+          }
+        },
+        {
+          "group_id": "18446744073709551615",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "9007199254740986",
+          "first_sequence": "9007199254740993",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks_clean_passing",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "authority_require_checked_met",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "require_checked",
+        "evidence_level": "checked",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "authority_require_checked_unmet",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "require_checked",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": false
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "authority_unclassified_review",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "unclassified",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_violated",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "3"
+          }
+        ],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_satisfied",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.LinkCapacity"
+        ],
+        "violations": [],
+        "policy_satisfied": true
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_two_names_one_violation",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.OversubRatio",
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "3"
+          }
+        ],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "verdict_policy_with_errors",
+    "valid": true,
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "require_checked",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": false
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "3"
+          }
+        ],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "verdict_passed_despite_authority",
+    "valid": false,
+    "error": "verdict",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "require_checked",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": false
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "verdict_passed_despite_denial",
+    "valid": false,
+    "error": "verdict",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "3"
+          }
+        ],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "verdict_failed_with_every_policy_met",
+    "valid": false,
+    "error": "verdict",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "require_checked",
+        "evidence_level": "checked",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks_verdict_passed_with_errors",
+    "valid": false,
+    "error": "checks_verdict",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "10",
+        "passed": "4",
+        "failed_errors": "1",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "5"
+      },
+      "display_filter": null,
+      "omitted_findings": "6",
+      "finding_categories": [
+        {
+          "check_name": "verify.LinkCapacity",
+          "severity": "error",
+          "count": "1",
+          "first_sequence": "4"
+        },
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks_verdict_failed_without_errors",
+    "valid": false,
+    "error": "checks_verdict",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": false,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "authority_require_checked_claims_diagnostic",
+    "valid": false,
+    "error": "authority",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "require_checked",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "authority_require_checked_refuses_checked",
+    "valid": false,
+    "error": "authority",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "require_checked",
+        "evidence_level": "checked",
+        "policy_satisfied": false
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "authority_review_refuses_unchecked",
+    "valid": false,
+    "error": "authority",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "unchecked",
+        "policy_satisfied": false
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_no_names",
+    "valid": false,
+    "error": "warning_denial",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [],
+        "violations": [],
+        "policy_satisfied": true
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_duplicate_names",
+    "valid": false,
+    "error": "warning_denial",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility",
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "3"
+          }
+        ],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_violation_not_denied",
+    "valid": false,
+    "error": "warning_denial",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.OversubRatio"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "3"
+          }
+        ],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_violations_out_of_order",
+    "valid": false,
+    "error": "warning_denial",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility",
+          "verify.OversubRatio"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.OversubRatio",
+            "count": "1"
+          },
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "2"
+          }
+        ],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_repeated_violation",
+    "valid": false,
+    "error": "warning_denial",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "1"
+          },
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "2"
+          }
+        ],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_zero_count",
+    "valid": false,
+    "error": "warning_denial",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "0"
+          }
+        ],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_count_above_failed_warnings",
+    "valid": false,
+    "error": "warning_denial",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "4"
+          }
+        ],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_satisfied_with_violations",
+    "valid": false,
+    "error": "warning_denial",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "3"
+          }
+        ],
+        "policy_satisfied": true
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_unsatisfied_without_violations",
+    "valid": false,
+    "error": "warning_denial",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing_checks_passed",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "missing_warning_denial",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "authority_unknown_policy",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "require_everything",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "authority_unknown_evidence",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "certified",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "authority_extra_field",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true,
+        "reason": "x"
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_extra_field",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": "3"
+          }
+        ],
+        "policy_satisfied": false,
+        "note": "x"
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "warning_denial_count_json_number",
+    "valid": false,
+    "error": "u64",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": false,
+      "checks_passed": true,
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": {
+        "denied_check_names": [
+          "verify.CableLengthFeasibility"
+        ],
+        "violations": [
+          {
+            "check_name": "verify.CableLengthFeasibility",
+            "count": 3
+          }
+        ],
+        "policy_satisfied": false
+      },
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "checks_passed_not_bool",
+    "valid": false,
+    "error": "structure",
+    "value": {
+      "schema": "computwin.validation-report/v1",
+      "passed": true,
+      "checks_passed": "true",
+      "authority": {
+        "policy": "diagnostic_review",
+        "evidence_level": "diagnostic_only",
+        "policy_satisfied": true
+      },
+      "warning_denial": null,
+      "duration_ms": "12",
+      "summary": {
+        "total": "9",
+        "passed": "4",
+        "failed_errors": "0",
+        "failed_warnings": "3",
+        "failed_informational": "2",
+        "grouped_findings": "5",
+        "owned_findings": "4"
+      },
+      "display_filter": null,
+      "omitted_findings": "5",
+      "finding_categories": [
+        {
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5"
+        },
+        {
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8"
+        }
+      ],
+      "finding_groups": [
+        {
+          "group_id": "0",
+          "check_name": "verify.CableLengthFeasibility",
+          "severity": "warning",
+          "count": "3",
+          "first_sequence": "5",
+          "evidence": {
+            "kind": "cable_length_exceeded",
+            "source": "exact_connector_ordinal"
+          }
+        },
+        {
+          "group_id": "1",
+          "check_name": "verify.OversubRatio",
+          "severity": "info",
+          "count": "2",
+          "first_sequence": "8",
+          "evidence": {
+            "kind": "under_subscribed",
+            "source": "exact_switch_ordinal",
+            "parameters": "reconstructed_per_instance"
+          }
+        }
+      ]
+    }
+  }
+]

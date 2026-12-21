@@ -1,0 +1,37 @@
+Cable ID,A Device,A Port,B Device,B Port,Connector A,Connector B,Strands,Length M,Medium,A Label,B Label,A Rack,A U,B Rack,B U,Status,Owner,Notes,Install Date
+C-032,leaf-4,swp34s1,spine-2,swp4s1,Mpo12,Mpo12,12,13,Fiber,H1-B04-U41-swp34s1,H1-C02-U41-swp4s1,H1-B04,41,H1-C02,41,Active,fabric,,2026-01-10
+C-031,leaf-4,swp34s0,spine-2,swp4s0,Mpo12,Mpo12,12,13,Fiber,H1-B04-U41-swp34s0,H1-C02-U41-swp4s0,H1-B04,41,H1-C02,41,ACTIVE,fabric,,2026-02-11
+ C-030 , leaf-4 , swp33s1 , spine-1 , swp4s1 , Mpo12 , Mpo12 , 12 , 12 , Fiber , H1-B04-U41-swp33s1 , H1-C01-U41-swp4s1 , H1-B04 , 41 , H1-C01 , 41 , active  , fabric ,  , 2026-03-12 
+OLD-017,leaf-2,swp40s0,spine-1,swp9s0,Mpo12,Mpo12,12,12,fiber,,,H1-B02,41,H1-C01,41,Decommissioned,fabric,removed 2026-03,2024-11-02
+C-029,leaf-4,swp33s0,spine-1,swp4s0,Mpo12,Mpo12,12,12,Fiber,H1-B04-U41-swp33s0,H1-C01-U41-swp4s0,H1-B04,41,H1-C01,41,Active,fabric,,2026-04-13
+C-028,leaf-3,swp34s1,spine-2,swp3s1,Mpo12,Mpo12,12,13,Fiber,H1-B03-U41-swp34s1,H1-C02-U41-swp3s1,H1-B03,41,H1-C02,41,ACTIVE,fabric,,2026-05-14
+C-027,leaf-3,swp34s0,spine-2,swp3s0,Mpo12,Mpo12,12,13,Fiber,H1-B03-U41-swp34s0,H1-C02-U41-swp3s0,H1-B03,41,H1-C02,41,active ,fabric,,2026-06-15
+C-026,leaf-3,swp33s1,spine-1,swp3s1,Mpo12,Mpo12,12,12,Fiber,H1-B03-U41-swp33s1,H1-C01-U41-swp3s1,H1-B03,41,H1-C01,41,Active,fabric,,2026-07-16
+,,,,,,,,,,,,,,,,,,,
+ C-025 , leaf-3 , swp33s0 , spine-1 , swp3s0 , Mpo12 , Mpo12 , 12 , 12 , Fiber , H1-B03-U41-swp33s0 , H1-C01-U41-swp3s0 , H1-B03 , 41 , H1-C01 , 41 , ACTIVE , fabric ,  , 2026-08-17 
+C-024,leaf-2,swp34s1,spine-2,swp2s1,Mpo12,Mpo12,12,13,Fiber,H1-B02-U41-swp34s1,H1-C02-U41-swp2s1,H1-B02,41,H1-C02,41,active ,fabric,,2026-09-18
+C-023,leaf-2,swp34s0,spine-2,swp2s0,Mpo12,Mpo12,12,13,Fiber,H1-B02-U41-swp34s0,H1-C02-U41-swp2s0,H1-B02,41,H1-C02,41,Active,fabric,,2026-01-19
+NEW-001,leaf-4,swp35s0,spine-1,swp5s0,Mpo12,Mpo12,12,12,fiber,,,H1-B04,41,H1-C01,41,Planned,fabric,ticket 4411,
+C-022,leaf-2,swp33s1,spine-1,swp2s1,Mpo12,Mpo12,12,12,Fiber,H1-B02-U41-swp33s1,H1-C01-U41-swp2s1,H1-B02,41,H1-C01,41,ACTIVE,fabric,,2026-02-10
+C-021,leaf-2,swp33s0,spine-1,swp2s0,Mpo12,Mpo12,12,12,Fiber,H1-B02-U41-swp33s0,H1-C01-U41-swp2s0,H1-B02,41,H1-C01,41,active ,fabric,,2026-03-11
+ C-020 , leaf-1 , swp34s1 , spine-2 , swp1s1 , Mpo12 , Mpo12 , 12 , 13 , Fiber , H1-B01-U41-swp34s1 , H1-C02-U41-swp1s1 , H1-B01 , 41 , H1-C02 , 41 , Active , fabric ,  , 2026-04-12 
+C-019,leaf-1,swp34s0,spine-2,swp1s0,Mpo12,Mpo12,12,13,Fiber,H1-B01-U41-swp34s0,H1-C02-U41-swp1s0,H1-B01,41,H1-C02,41,ACTIVE,fabric,,2026-05-13
+C-018,leaf-1,swp33s1,spine-1,swp1s1,Mpo12,Mpo12,12,12,Fiber,H1-B01-U41-swp33s1,H1-C01-U41-swp1s1,H1-B01,41,H1-C01,41,active ,fabric,,2026-06-14
+C-017,leaf-1,swp33s0,spine-1,swp1s0,Mpo12,Mpo12,12,12,Fiber,H1-B01-U41-swp33s0,H1-C01-U41-swp1s0,H1-B01,41,H1-C01,41,Active,fabric,,2026-07-15
+C-016,host-08,eth1,leaf-2,swp2s1,Mpo12,Mpo12,12,7.5,Fiber,H1-A08-U42-eth1,H1-B02-U41-swp2s1,H1-A08,42,H1-B02,41,ACTIVE,netops,,2026-08-16
+ C-015 , host-08 , eth0 , leaf-4 , swp1s1 , Mpo12 , Mpo12 , 12 , 7.5 , Fiber , H1-A08-U42-eth0 , H1-B04-U41-swp1s1 , H1-A08 , 42 , H1-B04 , 41 , active  , netops ,  , 2026-09-17 
+,,,,,,,,,,,,,,,,,,,
+C-014,host-07,eth1,leaf-2,swp2s0,Mpo12,Mpo12,12,7,Fiber,H1-A07-U42-eth1,H1-B02-U41-swp2s0,H1-A07,42,H1-B02,41,Active,netops,,2026-01-18
+C-013,host-07,eth0,leaf-4,swp1s0,Mpo12,Mpo12,12,7,Fiber,H1-A07-U42-eth0,H1-B04-U41-swp1s0,H1-A07,42,H1-B04,41,ACTIVE,netops,,2026-02-19
+C-012,host-06,eth1,leaf-1,swp2s1,Mpo12,Mpo12,12,7.5,Fiber,H1-A06-U42-eth1,H1-B01-U41-swp2s1,H1-A06,42,H1-B01,41,active ,netops,,2026-03-10
+C-011,host-06,eth0,leaf-3,swp1s1,Mpo12,Mpo12,12,7.5,Fiber,H1-A06-U42-eth0,H1-B03-U41-swp1s1,H1-A06,42,H1-B03,41,Active,netops,,2026-04-11
+ C-010 , host-05 , eth1 , leaf-1 , swp2s0 , Mpo12 , Mpo12 , 12 , 7 , Fiber , H1-A05-U42-eth1 , H1-B01-U41-swp2s0 , H1-A05 , 42 , H1-B01 , 41 , ACTIVE , netops ,  , 2026-05-12 
+C-009,host-05,eth0,leaf-3,swp1s0,Mpo12,Mpo12,12,7,Fiber,H1-A05-U42-eth0,H1-B03-U41-swp1s0,H1-A05,42,H1-B03,41,active ,netops,,2026-06-13
+C-008,host-04,eth1,leaf-4,swp2s1,Mpo12,Mpo12,12,7.5,Fiber,H1-A04-U42-eth1,H1-B04-U41-swp2s1,H1-A04,42,H1-B04,41,Active,netops,,2026-07-14
+C-007,host-04,eth0,leaf-2,swp1s1,Mpo12,Mpo12,12,7.5,Fiber,H1-A04-U42-eth0,H1-B02-U41-swp1s1,H1-A04,42,H1-B02,41,ACTIVE,netops,,2026-08-15
+C-006,host-03,eth1,leaf-4,swp2s0,Mpo12,Mpo12,12,7,Fiber,H1-A03-U42-eth1,H1-B04-U41-swp2s0,H1-A03,42,H1-B04,41,active ,netops,,2026-09-16
+ C-005 , host-03 , eth0 , leaf-2 , swp1s0 , Mpo12 , Mpo12 , 12 , 7 , Fiber , H1-A03-U42-eth0 , H1-B02-U41-swp1s0 , H1-A03 , 42 , H1-B02 , 41 , Active , netops ,  , 2026-01-17 
+C-004,host-02,eth1,leaf-3,swp2s1,Mpo12,Mpo12,12,7.5,Fiber,H1-A02-U42-eth1,H1-B03-U41-swp2s1,H1-A02,42,H1-B03,41,ACTIVE,netops,,2026-02-18
+C-003,host-02,eth0,leaf-1,swp1s1,Mpo12,Mpo12,12,7.5,Fiber,H1-A02-U42-eth0,H1-B01-U41-swp1s1,H1-A02,42,H1-B01,41,active ,netops,,2026-03-19
+C-002,host-01,eth1,leaf-3,swp2s0,Mpo12,Mpo12,12,7,Fiber,H1-A01-U42-eth1,H1-B03-U41-swp2s0,H1-A01,42,H1-B03,41,Active,netops,,2026-04-10
+C-001,host-01,eth0,leaf-1,swp1s0,Mpo12,Mpo12,12,7,Fiber,H1-A01-U42-eth0,H1-B01-U41-swp1s0,H1-A01,42,H1-B01,41,ACTIVE,netops,,2026-05-11

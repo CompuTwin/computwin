@@ -1,0 +1,23 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../../../libraries/devices/nvidia_gb300_factory.v",
+    "../../../libraries/devices/nvidia_nvl72.v",
+    "../../../libraries/topologies/nvidia_gb300_factory_fabric.v",
+    "../../../libraries/topologies/rotating_tier.v"
+  ],
+  "specifications": [
+    "../../../specifications/configured/nvidia-gb300-ai-factory.json",
+    "../../../specifications/nvidia/nvl72.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {},
+  "resource_budgets": {
+    "constraint_seconds": 300,
+    "resolution_seconds": 600
+  }
+}

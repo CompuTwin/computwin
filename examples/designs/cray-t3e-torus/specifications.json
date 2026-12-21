@@ -1,0 +1,78 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "t3e.pe.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Scott and Thorson, Cray Research, The Cray T3E Network, Figure 1",
+        "reference": "https://courses.grainger.illinois.edu/cs533/sp2025/reading_list/t3e.pdf",
+        "revision": "Hot Interconnects IV, 1996 (retrieved 2026-12-13)"
+      },
+      "stand_ins": [
+        {
+          "fact": "/modes/0/protocol",
+          "actual": "Processor injection point",
+          "reason": "Abstract reachability only. The original interconnect is not a catalogued cable system."
+        },
+        {
+          "fact": "/terminals/0/connector",
+          "actual": "No external connector at processor injection",
+          "reason": "Abstract reachability only. The original interconnect is not a catalogued cable system."
+        }
+      ],
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["local"]},
+          "required": false
+        }
+      },
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "terminals": [
+        {"id": "local", "connector": "LcDuplex", "modes": ["optical"], "logical_index": 0}
+      ]
+    },
+    {
+      "id": "t3e.alpha21164.v1",
+      "revision": "1",
+      "kind": "cpu_package",
+      "source": {
+        "title": "Scott and Thorson, Cray Research, The Cray T3E Network, Figure 1",
+        "reference": "https://courses.grainger.illinois.edu/cs533/sp2025/reading_list/t3e.pdf",
+        "revision": "Hot Interconnects IV, 1996 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "core_count": {
+          "value": {"literal": 1},
+          "unit": "count"
+        }
+      }
+    },
+    {
+      "id": "t3e.memory.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Scott and Thorson, Cray Research, The Cray T3E Network, Figure 1",
+        "reference": "https://courses.grainger.illinois.edu/cs533/sp2025/reading_list/t3e.pdf",
+        "revision": "Hot Interconnects IV, 1996 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"unknown": "Depends on machine configuration"},
+          "unit": "bytes"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "../../../../../libraries/topologies/full_bipartite.v",
+    "design.v"
+  ],
+  "include_dirs": [],
+  "library_dirs": [],
+  "defines": {},
+  "specifications": [
+    "specifications.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "parameters": {},
+  "parameter_domains": {},
+  "objectives": []
+}

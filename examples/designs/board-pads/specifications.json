@@ -1,0 +1,448 @@
+{
+ "format": "computwin.specifications.v1",
+ "components": [
+  {
+   "id": "bp.board.v1",
+   "revision": "1",
+   "kind": "computer",
+   "source": {
+    "title": "Board pads fixture",
+    "reference": "Illustrative fixture, not a vendor fact (RT-ARCH-812)",
+    "revision": "1"
+   },
+   "interfaces": {},
+   "terminals": [],
+   "modes": [
+    {
+     "id": "e",
+     "protocol": "electrical"
+    }
+   ],
+   "facts": {}
+  },
+  {
+   "id": "bp.fp.c_0402_1005metric.v1",
+   "revision": "1",
+   "kind": "component",
+   "source": {
+    "title": "Fixture part with footprint C_0402_1005Metric",
+    "reference": "Illustrative fixture part, not a vendor fact (RT-ARCH-812)",
+    "revision": "1"
+   },
+   "interfaces": {
+    "p1": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "1"
+      ]
+     }
+    },
+    "p2": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "2"
+      ]
+     }
+    }
+   },
+   "terminals": [
+    {
+     "id": "1",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "2",
+     "modes": [
+      "e"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "e",
+     "protocol": "electrical"
+    }
+   ],
+   "facts": {},
+   "package": {
+    "footprint": "Capacitor_SMD:C_0402_1005Metric"
+   }
+  },
+  {
+   "id": "bp.fp.mountinghole_2_2mm_m2.v1",
+   "revision": "1",
+   "kind": "component",
+   "source": {
+    "title": "Fixture part with footprint MountingHole_2.2mm_M2",
+    "reference": "Illustrative fixture part, not a vendor fact (RT-ARCH-812)",
+    "revision": "1"
+   },
+   "interfaces": {},
+   "terminals": [],
+   "modes": [
+    {
+     "id": "e",
+     "protocol": "electrical"
+    }
+   ],
+   "facts": {},
+   "package": {
+    "footprint": "MountingHole:MountingHole_2.2mm_M2"
+   }
+  },
+  {
+   "id": "bp.fp.qfn_8_1ep_3x3mm_p0_5mm.v1",
+   "revision": "1",
+   "kind": "component",
+   "source": {
+    "title": "Fixture part with footprint QFN-8-1EP_3x3mm_P0.5mm",
+    "reference": "Illustrative fixture part, not a vendor fact (RT-ARCH-812)",
+    "revision": "1"
+   },
+   "interfaces": {
+    "p1": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "1"
+      ]
+     }
+    },
+    "p2": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "2"
+      ]
+     }
+    },
+    "p3": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "3"
+      ]
+     }
+    },
+    "p4": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "4"
+      ]
+     }
+    },
+    "p5": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "5"
+      ]
+     }
+    },
+    "pEP": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "EP"
+      ]
+     }
+    }
+   },
+   "terminals": [
+    {
+     "id": "1",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "2",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "3",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "4",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "5",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "EP",
+     "modes": [
+      "e"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "e",
+     "protocol": "electrical"
+    }
+   ],
+   "facts": {},
+   "package": {
+    "footprint": "Package_DFN_QFN:QFN-8-1EP_3x3mm_P0.5mm"
+   }
+  },
+  {
+   "id": "bp.fp.r_0402_1005metric.v1",
+   "revision": "1",
+   "kind": "component",
+   "source": {
+    "title": "Fixture part with footprint R_0402_1005Metric",
+    "reference": "Illustrative fixture part, not a vendor fact (RT-ARCH-812)",
+    "revision": "1"
+   },
+   "interfaces": {
+    "p1": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "1"
+      ]
+     }
+    },
+    "p2": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "2"
+      ]
+     }
+    }
+   },
+   "terminals": [
+    {
+     "id": "1",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "2",
+     "modes": [
+      "e"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "e",
+     "protocol": "electrical"
+    }
+   ],
+   "facts": {},
+   "package": {
+    "footprint": "Resistor_SMD:R_0402_1005Metric"
+   }
+  },
+  {
+   "id": "bp.net3.v1",
+   "revision": "1",
+   "kind": "component",
+   "source": {
+    "title": "Copper net joining 3 pads",
+    "reference": "Illustrative fixture, not a vendor fact (RT-ARCH-812)",
+    "revision": "1"
+   },
+   "interfaces": {
+    "t": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "t0",
+       "t1",
+       "t2"
+      ]
+     }
+    }
+   },
+   "terminals": [
+    {
+     "id": "t0",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "t1",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "t2",
+     "modes": [
+      "e"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "e",
+     "protocol": "electrical"
+    }
+   ],
+   "facts": {},
+   "forwarding": "all_ports"
+  },
+  {
+   "id": "bp.net4.v1",
+   "revision": "1",
+   "kind": "component",
+   "source": {
+    "title": "Copper net joining 4 pads",
+    "reference": "Illustrative fixture, not a vendor fact (RT-ARCH-812)",
+    "revision": "1"
+   },
+   "interfaces": {
+    "t": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "t0",
+       "t1",
+       "t2",
+       "t3"
+      ]
+     }
+    }
+   },
+   "terminals": [
+    {
+     "id": "t0",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "t1",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "t2",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "t3",
+     "modes": [
+      "e"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "e",
+     "protocol": "electrical"
+    }
+   ],
+   "facts": {},
+   "forwarding": "all_ports"
+  },
+  {
+   "id": "bp.copper.v1",
+   "revision": "1",
+   "kind": "internal_link",
+   "source": {
+    "title": "A pad's copper into its net",
+    "reference": "Illustrative fixture, not a vendor fact (RT-ARCH-812)",
+    "revision": "1"
+   },
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     }
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "pin",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     }
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [
+      "e"
+     ]
+    },
+    {
+     "id": "b",
+     "modes": [
+      "e"
+     ]
+    }
+   ],
+   "modes": [
+    {
+     "id": "e",
+     "protocol": "electrical"
+    }
+   ],
+   "facts": {},
+   "internal_link": {
+    "protocol": "electrical",
+    "mode": "e",
+    "topology": "point_to_point",
+    "bidirectional": true
+   }
+  }
+ ]
+}

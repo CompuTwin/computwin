@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.000
+Make architecture an explicit input to software engineering: inspect it, use it, then verify the result.
+
+00:00:09.000 --> 00:00:23.000
+The CLI target session inspects the built system model. CPU and memory membership is configured; physical OS placement remains unknown.
+
+00:00:23.000 --> 00:00:36.000
+The model tells us which domains share a socket. The stencil dimensions tell us how much halo data each partition exchanges.
+
+00:00:36.000 --> 00:00:50.000
+The application loads the model, asks for a plan and executes it. The chosen mapping is inspectable and actually assigns work to processes.
+
+00:00:50.000 --> 00:01:05.000
+This is the recorded local result: every output matches the reference across three input vectors. The payload reduction is modeled, not a target speedup.
+
+00:01:05.000 --> 00:01:20.000
+Change the membership and keep the same program. The selected domain mapping changes; numerical results remain equal. This baseline is already optimal.
+
+00:01:20.000 --> 00:01:33.000
+Three languages derive and apply their own plans. Five numerical cases and five invalid-input checks pass in each; no-benefit controls stay valid.
+
+00:01:33.000 --> 00:01:44.000
+Start with the local example. Bring your machine, workload or language—and make the next software decision something you can explain and verify.

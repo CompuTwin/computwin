@@ -1,0 +1,406 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "example.server.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Illustrative server",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "logical_index": 0,
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 2
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "example.stock-a.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Illustrative cable",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "cable": {
+        "fiber_strands": {
+          "literal": 2
+        },
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      },
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 105
+          },
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "example.site.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Explicit configured geometry",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "physical_context": {
+        "facility": {
+          "units": "m",
+          "rooms": [
+            {
+              "id": "room",
+              "bounds": {
+                "min": [
+                  0,
+                  0,
+                  0
+                ],
+                "max": [
+                  10,
+                  4,
+                  10
+                ]
+              }
+            }
+          ]
+        },
+        "pathways": [
+          {
+            "id": "tray",
+            "name": "Tray",
+            "room": "room",
+            "segments": [
+              {
+                "id": "a0x",
+                "from": "l0",
+                "to": "ma0",
+                "polyline": [
+                  [
+                    1,
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    2,
+                    1
+                  ]
+                ]
+              },
+              {
+                "id": "a0y",
+                "from": "ma0",
+                "to": "r0",
+                "polyline": [
+                  [
+                    3,
+                    2,
+                    1
+                  ],
+                  [
+                    5,
+                    2,
+                    1
+                  ]
+                ]
+              },
+              {
+                "id": "b0x",
+                "from": "l0",
+                "to": "mb0",
+                "polyline": [
+                  [
+                    1,
+                    2,
+                    1
+                  ],
+                  [
+                    1,
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "id": "b0y",
+                "from": "mb0",
+                "to": "nb0",
+                "polyline": [
+                  [
+                    1,
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    2,
+                    3
+                  ]
+                ]
+              },
+              {
+                "id": "b0z",
+                "from": "nb0",
+                "to": "r0",
+                "polyline": [
+                  [
+                    5,
+                    2,
+                    3
+                  ],
+                  [
+                    5,
+                    2,
+                    1
+                  ]
+                ]
+              }
+            ]
+          }
+        ],
+        "route_policies": [
+          {
+            "id": "fixed",
+            "objective": "manual"
+          }
+        ]
+      }
+    },
+    {
+      "id": "face.switch.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Illustrative rack and terminal geometry",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "pool",
+            "width": 1,
+            "allowed": [
+              "p0",
+              "p1"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "logical_index": 0,
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p1",
+          "logical_index": 1,
+          "modes": [
+            "eth100"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "switch_tier": "leaf",
+      "port_geometry": [
+        {
+          "face": "front",
+          "terminals": [
+            "p0"
+          ],
+          "x_mm": "0",
+          "y_mm": "10",
+          "x_pitch_mm": "0"
+        },
+        {
+          "face": "front",
+          "terminals": [
+            "p1"
+          ],
+          "x_mm": "0",
+          "y_mm": "40",
+          "x_pitch_mm": "0"
+        }
+      ]
+    },
+    {
+      "id": "face.rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Illustrative rack and terminal geometry",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "modes": [],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 6
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 300
+          },
+          "unit": "millimeters"
+        }
+      },
+      "rack_geometry": {
+        "u_pitch_mm": "44.45",
+        "u_origin_mm": "0"
+      }
+    },
+    {
+      "id": "face.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "Illustrative rack and terminal geometry",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "modes": [],
+      "rack_facing": "+z"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+[package]
+name = "fabric-validate"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Validation helpers for CompuTwin fabric graphs"
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[[test]]
+name = "graph_tests"
+path = "tests/graph_tests.rs"
+
+[[test]]
+name = "integration_tests"
+path = "tests/integration_tests.rs"
+
+[features]
+default = ["graph"]
+graph = ["dep:fabric-analysis", "dep:roaring"]
+
+[dependencies]
+fabric-model = { path = "../fabric-model", version = "0.1.0" }
+fabric-graph = { path = "../fabric-graph", version = "0.1.0" }
+fabric-analysis = { path = "../fabric-analysis", version = "0.1.0", optional = true }
+fabric-report-wire = { path = "../fabric-report-wire", version = "0.1.0" }
+anyhow.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+roaring = { version = "0.10", optional = true }
+rustc-hash.workspace = true
+
+[dev-dependencies]
+fabric-engine = { path = "../fabric-engine", version = "0.1.0", default-features = false, features = ["verilog"] }
+tempfile = "3"

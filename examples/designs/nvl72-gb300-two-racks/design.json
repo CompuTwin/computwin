@@ -1,0 +1,13 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../../../libraries/devices/nvidia_nvl72.v",
+    "../../../libraries/topologies/nvidia_nvl72_logical.v"
+  ],
+  "specifications": [
+    "../../../specifications/nvidia/nvl72.json",
+    "../../../specifications/illustrative/nvl72-logical.json"
+  ]
+}

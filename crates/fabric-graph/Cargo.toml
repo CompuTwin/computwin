@@ -1,0 +1,40 @@
+[package]
+name = "fabric-graph"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Core graph data structures and file format for datacenter fabric modeling"
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[[test]]
+name = "typed_identity"
+path = "tests/typed_identity.rs"
+
+[dependencies]
+fabric-model = { path = "../fabric-model", version = "0.1.0" }
+anyhow.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+roaring.workspace = true
+rustc-hash.workspace = true
+memmap2.workspace = true
+bytemuck.workspace = true
+parking_lot.workspace = true
+rayon = "1.8"
+sha2 = "0.10"
+libc = "0.2"
+rustix = { version = "1.1", features = ["fs"] }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+
+[dev-dependencies]
+tempfile.workspace = true
+rand.workspace = true

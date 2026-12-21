@@ -1,0 +1,253 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "space.site.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Configured system boundary for the spherical space study, no vendor or flight rating",
+        "reference": "examples/designs/space-datacenter-2gw/README.md",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "space.bank_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured bank envelope including auxiliaries for the spherical space study, no vendor or flight rating",
+        "reference": "examples/designs/space-datacenter-2gw/README.md",
+        "revision": "1"
+      },
+      "facts": {
+        "power": {
+          "value": {"literal": 1100000000},
+          "unit": "milliwatts"
+        },
+        "power_basis": "configured"
+      }
+    },
+    {
+      "id": "space.edge_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured edge envelope including auxiliaries for the spherical space study, no vendor or flight rating",
+        "reference": "examples/designs/space-datacenter-2gw/README.md",
+        "revision": "1"
+      },
+      "facts": {
+        "power": {
+          "value": {"literal": 2000000000},
+          "unit": "milliwatts"
+        },
+        "power_basis": "configured"
+      }
+    },
+    {
+      "id": "space.spine_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured spine envelope including auxiliaries for the spherical space study, no vendor or flight rating",
+        "reference": "examples/designs/space-datacenter-2gw/README.md",
+        "revision": "1"
+      },
+      "facts": {
+        "power": {
+          "value": {"literal": 3000000000},
+          "unit": "milliwatts"
+        },
+        "power_basis": "configured"
+      }
+    },
+    {
+      "id": "space.endpoint.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured endpoint for the spherical space study, no vendor or flight rating",
+        "reference": "examples/designs/space-datacenter-2gw/README.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "p"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "p",
+          "ports": {"literal": 2},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ]
+    },
+    {
+      "id": "space.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured leaf for the spherical space study, no vendor or flight rating",
+        "reference": "examples/designs/space-datacenter-2gw/README.md",
+        "revision": "1"
+      },
+      "switch_tier": "leaf",
+      "interfaces": {
+        "down": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "down"},
+          "required": false
+        },
+        "up": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "up"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "down",
+          "ports": {"literal": 60},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "up",
+          "ports": {"literal": 4},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"},
+          "forwarding_latency": {
+            "value": {"literal": 1000000},
+            "unit": "picoseconds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "space.spine.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured spine for the spherical space study, no vendor or flight rating",
+        "reference": "examples/designs/space-datacenter-2gw/README.md",
+        "revision": "1"
+      },
+      "switch_tier": "spine",
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "p"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "p",
+          "ports": {"literal": 32},
+          "modes": ["ethernet"],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"},
+          "forwarding_latency": {
+            "value": {"literal": 1000000},
+            "unit": "picoseconds"
+          }
+        }
+      ]
+    },
+    {
+      "id": "space.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured fiber stock and propagation delay for the spherical space study, no vendor or flight rating",
+        "reference": "examples/designs/space-datacenter-2gw/README.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["a"]},
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["b"]},
+          "required": true
+        }
+      },
+      "terminals": [
+        {"id": "a", "modes": ["ethernet"], "connector": "LcDuplex"},
+        {"id": "b", "modes": ["ethernet"], "connector": "LcDuplex"}
+      ],
+      "modes": [
+        {
+          "id": "ethernet",
+          "protocol": "ethernet",
+          "rate_bps": {"literal": 800000000000},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "cable": {
+        "fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {"literal": 2},
+        "propagation_delay": {
+          "value": {"literal": 5000},
+          "unit": "picoseconds_per_meter"
+        }
+      },
+      "facts": {
+        "length": {
+          "value": {"parameter": "LENGTH_MM"},
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "space.radiator.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {"title": "Configured passive heat rejection surface", "reference": "examples/designs/space-datacenter-2gw/README.md", "revision": "1"}
+    },
+    {
+      "id": "space.sector.v1",
+      "revision": "1",
+      "kind": "component",
+      "source": {"title": "Configured passive heat rejection surface", "reference": "examples/designs/space-datacenter-2gw/README.md", "revision": "1"}
+    }
+  ]
+}

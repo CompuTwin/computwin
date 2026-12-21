@@ -1,0 +1,372 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "facility": {
+      "units": "m",
+      "rooms": [
+        {
+          "id": "hall_a",
+          "name": "Hall A",
+          "bounds": {
+            "min": [
+              -1.2,
+              0.0,
+              -0.6
+            ],
+            "max": [
+              7.2,
+              6.6,
+              4.2
+            ]
+          },
+          "height_m": 4.2
+        }
+      ],
+      "obstacles": [
+        {
+          "id": "column-a3",
+          "room": "hall_a",
+          "kind": "column",
+          "shape": {
+            "type": "circle",
+            "center": [
+              2.8,
+              1.2
+            ],
+            "radius_m": 0.12
+          },
+          "keepout_m": 0.35,
+          "blocks_pathways": true,
+          "description": "Structural column in the aisle gap between compute racks 3 and 4",
+          "source": "hall-a-cad:structural-columns"
+        }
+      ],
+      "imports": [
+        {
+          "id": "hall-a-cad",
+          "type": "dxf",
+          "path": "floorplans/hall-a-floorplan.dxf",
+          "layer": "structural-columns",
+          "source": "facilities-team"
+        }
+      ]
+    },
+    "pathways": [
+      {
+        "id": "compute-to-leaf-trunks",
+        "name": "Compute-to-leaf trunk corridors with column bypass",
+        "type": "tray",
+        "room": "hall_a",
+        "max_kg_per_m": 52.0,
+        "max_fill_ratio": 0.45,
+        "segments": [
+          {
+            "id": "straight-column-conflict",
+            "from": "compute-row-drop",
+            "to": "leaf-row-drop",
+            "polyline": [
+              [
+                2.8,
+                2.175,
+                0.8
+              ],
+              [
+                2.8,
+                2.175,
+                3.2
+              ]
+            ],
+            "blocked": true,
+            "blocked_by": [
+              "column-a3"
+            ],
+            "route_cost": 1.0
+          },
+          {
+            "id": "west-compute-to-leaf",
+            "from": "compute-west-drop",
+            "to": "leaf-west-drop",
+            "polyline": [
+              [
+                1.2,
+                2.175,
+                0.8
+              ],
+              [
+                1.2,
+                2.175,
+                3.2
+              ]
+            ],
+            "max_kg_per_m": 52.0,
+            "max_fill_ratio": 0.42,
+            "blocked": false,
+            "route_cost": 1.0
+          },
+          {
+            "id": "east-compute-to-leaf-bypass",
+            "from": "compute-east-drop",
+            "to": "leaf-east-drop",
+            "polyline": [
+              [
+                2.8,
+                2.175,
+                0.55
+              ],
+              [
+                3.8,
+                2.175,
+                0.55
+              ],
+              [
+                3.8,
+                2.175,
+                3.2
+              ],
+              [
+                2.8,
+                2.175,
+                3.2
+              ]
+            ],
+            "max_kg_per_m": 40.0,
+            "max_fill_ratio": 0.35,
+            "blocked": false,
+            "route_cost": 1.15
+          }
+        ]
+      },
+      {
+        "id": "leaf-to-spine-uplinks",
+        "name": "Leaf-to-spine uplink corridor",
+        "type": "tray",
+        "room": "hall_a",
+        "max_kg_per_m": 40.0,
+        "max_fill_ratio": 0.4,
+        "segments": [
+          {
+            "id": "leaf-row-to-spine-row",
+            "from": "leaf-row-uplink-drop",
+            "to": "spine-row-uplink-drop",
+            "polyline": [
+              [
+                1.2,
+                2.175,
+                3.2
+              ],
+              [
+                1.2,
+                2.175,
+                5.6
+              ],
+              [
+                0.0,
+                2.175,
+                5.6
+              ]
+            ],
+            "max_kg_per_m": 40.0,
+            "max_fill_ratio": 0.35,
+            "blocked": false,
+            "route_cost": 1.0
+          }
+        ]
+      }
+    ],
+    "route_policies": [
+      {
+        "id": "avoid-columns",
+        "objective": "shortest_valid",
+        "avoid_obstacles": true,
+        "avoid_blocked_segments": true,
+        "max_length_m": 22.0,
+        "preferred_pathways": [
+          "compute-to-leaf-trunks",
+          "leaf-to-spine-uplinks"
+        ]
+      }
+    ],
+    "cable_classes": {
+      "mpo8_400g_fiber": {
+        "strands": 8,
+        "connector_type": "Mpo8",
+        "media": "fiber",
+        "weight_kg_per_m": 0.38,
+        "diameter_mm": 8.0,
+        "bend_radius_m": 0.08,
+        "source": "demo-vendor-trunk-spec"
+      }
+    },
+    "cable_overrides": [
+      {
+        "selector": "trunk.*",
+        "cable_class": "mpo8_400g_fiber",
+        "source": "default-compute-fabric-trunk"
+      }
+    ],
+    "trunk_overrides": [
+      {
+        "selector": "trunk:DC.HALL.LEAF_ROW.LEAF_RACK_2->DC.HALL.SPINE_ROW.SPINE_RACK_0",
+        "weight_kg_per_m": 3.2,
+        "source": "measured-vendor-bundle"
+      }
+    ],
+    "wiring_domains": [
+      {
+        "leg": "compute-to-leaf",
+        "topology_leg": "compute_to_leaf",
+        "topology_scope": "hall",
+        "plane_assignment_scope": "hall",
+        "src": "DC/HALL/ROW_*/RACK_*/*.compute",
+        "dst": "DC/HALL/LEAF_ROW/LEAF_RACK_*/*.switch",
+        "src_port_range": null,
+        "dst_port_range": [
+          0,
+          7
+        ],
+        "src_mate_key_fn": "stdlib:clos/compute_to_leaf_hall",
+        "dst_mate_key_fn": "stdlib:clos/leaf_downlink_hall",
+        "planes": null,
+        "nics_per_plane": null,
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": [
+          "pp1",
+          "pp1"
+        ],
+        "patch_length_m": 1.0,
+        "trunk_length_m": 3.0,
+        "cable_length_m": null,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      },
+      {
+        "leg": "leaf-to-spine",
+        "topology_leg": "leaf_to_spine",
+        "topology_scope": "global",
+        "plane_assignment_scope": "hall",
+        "src": "DC/HALL/LEAF_ROW/LEAF_RACK_*/*.switch",
+        "dst": "DC/HALL/SPINE_ROW/SPINE_RACK_*/*.switch",
+        "src_port_range": [
+          8,
+          15
+        ],
+        "dst_port_range": [
+          0,
+          31
+        ],
+        "src_mate_key_fn": "stdlib:clos/leaf_uplink",
+        "dst_mate_key_fn": "stdlib:clos/spine_port",
+        "planes": null,
+        "nics_per_plane": null,
+        "connector_type": null,
+        "connector_type_source": "endpoint_faces",
+        "medium": "fiber",
+        "through_panels": null,
+        "patch_length_m": null,
+        "trunk_length_m": null,
+        "cable_length_m": 6.0,
+        "family": "clos",
+        "pairing_mode": "one_to_one",
+        "physical_isolation": "none"
+      }
+    ]
+  },
+  "nodes": {
+    "node_bda535d9f77d": {},
+    "node_d347ed98cba2": {},
+    "node_b213e0668ae9": {},
+    "node_4c80a4c492f1": {},
+    "node_59db96720e0a": {},
+    "node_2fa722b50397": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_94cd98644be4": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_d7137fdf071f": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.0,
+        0.0,
+        2.4
+      ]
+    },
+    "node_930e45fecf31": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.8,
+        0.0,
+        0.0
+      ]
+    },
+    "node_84d35c60b269": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_4614faea72f5": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": [
+        0.8,
+        0.0,
+        0.0
+      ]
+    },
+    "node_0e2c5b1aa44b": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_9d0852df3858": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.8,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

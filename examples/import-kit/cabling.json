@@ -1,0 +1,49 @@
+{
+  "format": "computwin.inventory.v1",
+  "source": "wiring",
+  "hosts": [
+    {
+      "id": "node1",
+      "name": "host1",
+      "provenance": "Synthetic rack record"
+    },
+    {
+      "id": "node2",
+      "name": "host2",
+      "provenance": "Synthetic rack record"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "left",
+      "host": "node1",
+      "name": "eth0",
+      "connector": "LcDuplex",
+      "provenance": "Synthetic installation record"
+    },
+    {
+      "id": "right",
+      "host": "node2",
+      "name": "eth0",
+      "connector": "LcDuplex",
+      "provenance": "Synthetic installation record"
+    }
+  ],
+  "cables": [
+    {
+      "id": "patch1",
+      "endpoints": [
+        "left",
+        "right"
+      ],
+      "medium": "fiber",
+      "connector": "LcDuplex",
+      "positions": 2,
+      "protocol": "ethernet",
+      "supported_bps": [
+        100000000000
+      ],
+      "provenance": "Synthetic installation and cable capability record"
+    }
+  ]
+}

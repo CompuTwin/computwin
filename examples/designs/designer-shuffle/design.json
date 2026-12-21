@@ -1,0 +1,24 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../../../libraries/devices/designer_shuffle_parts.v",
+    "../../../libraries/devices/designer_shuffle_support.v"
+  ],
+  "library_dirs": [],
+  "specifications": [
+    "../../../specifications/configured/designer-shuffle-parts.json",
+    "../../../specifications/configured/designer-shuffle-support.json"
+  ],
+  "constraints": [],
+  "generation_locks": [
+    {
+      "path": "generation.lock.json",
+      "root": "../../.."
+    }
+  ],
+  "parameters": {},
+  "parameter_domains": {},
+  "objectives": []
+}

@@ -1,0 +1,406 @@
+{
+ "format": "computwin.specifications.v1",
+ "components": [
+  {
+   "id": "spr.computer.v1",
+   "revision": "1",
+   "kind": "computer",
+   "source": {
+    "title": "Illustrative native viewer test fixture; no vendor facts",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "nic0"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "nic0",
+     "logical_index": 0,
+     "modes": [
+      "ethernet"
+     ],
+     "connector": "LcDuplex"
+    }
+   ],
+   "modes": [
+    {
+     "id": "ethernet",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "spr.switch.v1",
+   "revision": "1",
+   "kind": "switch",
+   "switch_tier": "leaf",
+   "source": {
+    "title": "Illustrative native viewer test fixture; no vendor facts",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "p": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "p0"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "p0",
+     "logical_index": 0,
+     "modes": [
+      "ethernet"
+     ],
+     "connector": "LcDuplex"
+    }
+   ],
+   "modes": [
+    {
+     "id": "ethernet",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   }
+  },
+  {
+   "id": "spr.panel.v1",
+   "revision": "1",
+   "kind": "panel",
+   "source": {
+    "title": "Illustrative native viewer test fixture; no vendor facts",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "front": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "f0"
+      ]
+     },
+     "required": false
+    },
+    "back": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b0"
+      ]
+     },
+     "required": false
+    }
+   },
+   "terminals": [
+    {
+     "id": "f0",
+     "logical_index": 0,
+     "modes": [
+      "ethernet"
+     ],
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "b0",
+     "logical_index": 1,
+     "modes": [
+      "ethernet"
+     ],
+     "connector": "LcDuplex"
+    }
+   ],
+   "modes": [
+    {
+     "id": "ethernet",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 1
+     },
+     "unit": "rack_units"
+    }
+   },
+   "panel": {
+    "front": [
+     "f0"
+    ],
+    "back": [
+     "b0"
+    ],
+    "wiring": "straight_through",
+    "strand_continuity": "identity"
+   }
+  },
+  {
+   "id": "spr.patch.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Illustrative native viewer test fixture; no vendor facts",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [
+      "ethernet"
+     ],
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "b",
+     "modes": [
+      "ethernet"
+     ],
+     "connector": "LcDuplex"
+    }
+   ],
+   "modes": [
+    {
+     "id": "ethernet",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 2},
+    "medium": "fiber",
+    "positions": {
+     "literal": 2
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 1000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "spr.trunk.v1",
+   "revision": "1",
+   "kind": "cable",
+   "source": {
+    "title": "Illustrative native viewer test fixture; no vendor facts",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "interfaces": {
+    "a": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "a"
+      ]
+     },
+     "required": true
+    },
+    "b": {
+     "direction": "inout",
+     "granularity": "link",
+     "binding": {
+      "kind": "fixed",
+      "terminals": [
+       "b"
+      ]
+     },
+     "required": true
+    }
+   },
+   "terminals": [
+    {
+     "id": "a",
+     "modes": [
+      "ethernet"
+     ],
+     "connector": "LcDuplex"
+    },
+    {
+     "id": "b",
+     "modes": [
+      "ethernet"
+     ],
+     "connector": "LcDuplex"
+    }
+   ],
+   "modes": [
+    {
+     "id": "ethernet",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ],
+   "cable": {"fiber_strands": {"literal": 2},
+    "medium": "fiber",
+    "positions": {
+     "literal": 2
+    }
+   },
+   "facts": {
+    "length": {
+     "value": {
+      "literal": 5000
+     },
+     "unit": "millimeters"
+    }
+   }
+  },
+  {
+   "id": "spr.src_rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Illustrative native viewer test fixture; no vendor facts",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 42
+     },
+     "unit": "rack_units"
+    }
+   },
+   "modes": [
+    {
+     "id": "ethernet",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "spr.dst_rack.v1",
+   "revision": "1",
+   "kind": "rack",
+   "source": {
+    "title": "Illustrative native viewer test fixture; no vendor facts",
+    "reference": "fixture",
+    "revision": "1"
+   },
+   "facts": {
+    "rack_units": {
+     "value": {
+      "literal": 42
+     },
+     "unit": "rack_units"
+    }
+   },
+   "modes": [
+    {
+     "id": "ethernet",
+     "protocol": "ethernet",
+     "rate_bps": {
+      "literal": 100000000000
+     },
+     "lanes": {
+      "literal": 1
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,155 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "parallel.router.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {"title": "Configured connectivity proxy for the parallel machine studies", "reference": "examples/showcase/README.md", "revision": "1"},
+      "stand_ins": [
+        {
+          "fact": "",
+          "actual": "Router function inside a processing element, not a separate switch",
+          "reason": "Abstract reachability only. The original interconnect is not a catalogued cable system."
+        }
+      ],
+      "switch_tier": "compute",
+      "interfaces": {
+        "local_port": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "local_port"},
+          "required": false
+        },
+        "neighbor": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "template", "template": "neighbor"},
+          "required": false
+        }
+      },
+      "terminal_templates": [
+        {
+          "id": "local_port",
+          "ports": {"literal": 1},
+          "modes": ["optical"],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "neighbor",
+          "ports": {"parameter": "DEGREE"},
+          "modes": ["optical"],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ]
+    },
+    {
+      "id": "parallel.injection.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {"title": "Configured connectivity proxy for the parallel machine studies", "reference": "examples/showcase/README.md", "revision": "1"},
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["a"]},
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["b"]},
+          "required": true
+        }
+      },
+      "terminals": [
+        {"id": "a", "modes": ["optical"], "connector": "LcDuplex"},
+        {"id": "b", "modes": ["optical"], "connector": "LcDuplex"}
+      ],
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "cable": {
+        "fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {"literal": 2}
+      },
+      "facts": {
+        "length": {
+          "value": {"literal": 1},
+          "unit": "millimeters"
+        }
+      },
+      "stand_ins": [
+        {
+          "fact": "",
+          "actual": "Local processor to router injection",
+          "reason": "Abstract reachability only. The original interconnect is not a catalogued cable system."
+        }
+      ]
+    },
+    {
+      "id": "parallel.adjacency.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {"title": "Configured connectivity proxy for the parallel machine studies", "reference": "examples/showcase/README.md", "revision": "1"},
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["a"]},
+          "required": true
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {"kind": "fixed", "terminals": ["b"]},
+          "required": true
+        }
+      },
+      "terminals": [
+        {"id": "a", "modes": ["optical"], "connector": "LcDuplex"},
+        {"id": "b", "modes": ["optical"], "connector": "LcDuplex"}
+      ],
+      "modes": [
+        {
+          "id": "optical",
+          "protocol": "optical",
+          "rate_bps": {"unknown": "No per-direction bit rate specified"},
+          "lanes": {"unknown": "No electrical lane mapping assumed"}
+        }
+      ],
+      "cable": {
+        "fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {"literal": 2}
+      },
+      "facts": {
+        "length": {
+          "value": {"literal": 1},
+          "unit": "millimeters"
+        }
+      },
+      "stand_ins": [
+        {
+          "fact": "",
+          "actual": "One bidirectional neighbor relationship",
+          "reason": "Abstract reachability only. The original interconnect is not a catalogued cable system."
+        }
+      ]
+    }
+  ]
+}

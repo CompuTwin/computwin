@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Create an HPC project in VS Code, connect a CompuTwin target, give a coding agent machine context and run a topology-aware Python program."><title>Start an HPC project in VS Code · CompuTwin</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip-link" href="#main">Skip to content</a><header><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">▦</span>CompuTwin<span class="brand-detail">Machine-aware development</span></a><nav aria-label="Main"><a href="index.html">Overview</a><a href="getting-started.html">Get started</a><a href="llm-examples.html">Inference</a><a href="hardware-runs.html">Hardware runs</a><a href="datacenter.html">Datacenter</a><a href="how-it-works.html">How it works</a><a href="case-studies.html">Case studies</a><a href="contributing.html">Contribute</a></nav></header><main id="main">
+<p class="eyebrow">Build your own project · VS Code</p><h1>Put the target machine beside your code.</h1><p class="lead">Create a normal project, give the agent explicit hardware context, and make the application consume the same machine facts.</p>
+<p>This walkthrough starts a Python stencil project for a configured two-socket NUMA machine. It runs on your local computer. The hardware design describes the target; the local workers exercise the chosen logical mapping and verify the numerical results.</p>
+<p>You need the prepared macOS arm64 toolkit directory, Python 3.11+, Node 22.19+ and VS Code. The toolkit contains <code>extension/</code>, <code>native/</code>, <code>producer/</code>, <code>wheels/</code> and <code>examples/</code>; <code>producer/bin/computwin</code> supplies the authoring CLI and its pinned HDL tools. The toolkit manifest records the supplied producer provenance in <code>producer/metadata.json</code>. This guide loads the development extension from the toolkit. See <a href="status.html#release">installation availability</a>, the checkout's <code>docs/install.md</code> for toolkit preparation. The <a href="design-language.html">design language guide</a> explains modules, specifications and constraints.</p>
+<section id="project"><h2>1. Create the project</h2><p>Set the toolkit path to your extracted directory and choose a new project directory. Run these commands in one terminal:</p>
+<pre id="setup"><code>export COMPUTWIN_TOOLKIT="/absolute/path/to/computwin-toolkit-0.1.0-darwin-arm64"
+export COMPUTWIN_CLI="$COMPUTWIN_TOOLKIT/producer/bin/computwin"
+export HPC_PROJECT="$HOME/scm/hpc-stencil"
+mkdir -p "$HPC_PROJECT/machines" "$HPC_PROJECT/.vscode" "$HPC_PROJECT/build"
+cp -R "$COMPUTWIN_TOOLKIT/examples/designs/numa" \
+   "$COMPUTWIN_TOOLKIT/examples/designs/numa-interleaved" "$HPC_PROJECT/machines/"
+mkdir -p "$HPC_PROJECT/examples"
+cp "$COMPUTWIN_TOOLKIT/examples/__init__.py" "$HPC_PROJECT/examples/"
+cp -R "$COMPUTWIN_TOOLKIT/examples/workloads" "$HPC_PROJECT/examples/"
+cd "$HPC_PROJECT"
+python3 -m venv .venv
+.venv/bin/python -m pip install --no-index "$COMPUTWIN_TOOLKIT/wheels/computwin_topology-0.1.0-py3-none-any.whl"</code></pre>
+<p>Build both editable designs into system models:</p>
+<pre id="build"><code>"$COMPUTWIN_CLI" build machines/numa/design.v -o build/numa.graph &amp;&amp;
+"$COMPUTWIN_CLI" build machines/numa-interleaved/design.v -o build/numa-interleaved.graph</code></pre>
+<p>The engine reads the Verilog modules and specification and constraint bindings. The editor and other clients read <code>model.sqlite</code> with its integrity sidecar, <code>trust/model.sqlite.json</code>. Keep both files together. The seal verifies captured bytes and the ordinary build reports <code>diagnostic_only</code> authority. Rebuild the model and regenerate application facts when you change the design.</p>
+<p>Create a <code>.gitignore</code> for the local environment, generated output and machine-specific CLI settings:</p>
+<pre id="ignore"><code>.venv/
+build/
+.computwin-scratch/
+.computwin-capture-scratch/
+.vscode/settings.json</code></pre></section>
+<section id="binding"><h2>2. Bind the application to a target</h2><p>Save this as <code>memdev.json</code> in the project root. Both built models contain the device <code>host</code>; the profiles let you compare their different domain membership.</p>
+<pre id="manifest"><code>{
+  "version": 1,
+  "default_profile": "numa",
+  "profiles": {
+    "numa": {
+      "machine": "build/numa.graph/model.sqlite",
+      "roles": {"worker": {"kind": "device", "path": "host"}}
+    },
+    "interleaved": {
+      "machine": "build/numa-interleaved.graph/model.sqlite",
+      "roles": {"worker": {"kind": "device", "path": "host"}}
+    }
+  },
+  "bindings": [{
+    "id": "stencil",
+    "source": {"file": "main.py"},
+    "intent": {"target_role": "worker", "access": "sequential", "objective": "throughput"}
+  }]
+}</code></pre>
+<p>This binding tells the agent which target role the file serves. Python annotations can add finer source intent later; they are optional for this example.</p></section>
+<section id="application"><h2>3. Add an executable starting point</h2><p>Save this as <code>main.py</code>. The copied example client reads machine facts, chooses placement using the block dimensions, and executes its plan in local worker processes. The CompuTwin package supplies facts; the example owns this workload policy.</p>
+<pre id="program"><code>import argparse
+import json
+from computwin_topology import load_machine
+from examples.workloads import plan_stencil, execute_stencil
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("machine")
+    args = parser.parse_args()
+    machine = load_machine(args.machine)
+    plan = plan_stencil(machine, [64, 8, 8])
+    result = execute_stencil(plan)
+    print(json.dumps({
+        "status": result["status"],
+        "all_outputs_equal": result["all_outputs_equal"],
+        "baseline_cross_socket_bytes": result["baseline_cross_socket_bytes"],
+        "optimized_cross_socket_bytes": result["optimized_cross_socket_bytes"],
+        "placement": plan["optimized"]["placement"]
+    }, indent=2))</code></pre></section>
+<section id="editor"><h2>4. Connect VS Code to the CompuTwin CLI</h2><p>From the project terminal, configure the extension to start a target session with the toolkit’s CLI:</p>
+<pre id="settings"><code>python3 - &lt;&lt;'PYTHON'
+import json
+import os
+from pathlib import Path
+Path(".vscode/settings.json").write_text(json.dumps({
+    "memdev.computwin.executable": os.environ["COMPUTWIN_CLI"]
+}, indent=2) + "\n")
+PYTHON</code></pre>
+<pre id="launch"><code>code --new-window --extensionDevelopmentPath="$COMPUTWIN_TOOLKIT/extension" "$HPC_PROJECT"</code></pre>
+<p>If the <code>code</code> command is not on PATH on macOS, use <code>"/Applications/Visual Studio Code.app/Contents/MacOS/Code"</code> in its place. Open the project as a trusted workspace so the extension can start the configured local service.</p>
+<ol><li>Run <strong>CompuTwin: Select Target</strong> and select <code>numa</code>.</li><li>Run <strong>CompuTwin: Resolve Machine</strong>.</li><li>Expand <strong>CompuTwin Hardware</strong> to inspect the machine, its CPU/memory membership and source references.</li><li>Open <code>main.py</code>. The file's <code>worker</code> role now resolves to the selected target.</li></ol>
+<p>Use the absolute path to the CLI. Each selected model opens in its own local target session.</p></section>
+<section id="viewer"><h2>View the machine while editing it</h2>
+<p>Run <strong>CompuTwin: Open Machine Viewer</strong> after selecting a target and configuring the CompuTwin CLI. Opening either viewer resolves the built system model and watches its captured dependencies, including the integrity sidecar, before launching.
+The shared Godot scene renders inside VS Code. Rebuild the model or select another profile
+to update it. Invalid or incomplete model updates are explicit; any retained geometry is labeled as the previous saved definition.</p>
+<p>Click <strong>Pop Out ↗</strong> above the scene to move the same viewer into a detached VS Code window.
+It keeps its engine session and continues following saves from the main editor.
+Use VS Code's tab/window controls to move it back. Close the viewer tab to stop its owned engine.</p>
+<p><strong>CompuTwin: Open Detached Machine Viewer</strong> opens the standalone Godot desktop app
+with a separate backend. The embedded renderer uses WebGL; the native app retains its desktop rendering profile.</p>
+<p>Use a CLI and extension from the same revision. Set <code>memdev.viewer.executable</code> to the CLI path
+if it is not on PATH. A source build also needs the matching Godot web export; see
+<code>apps/desktop/README.md</code> in the checkout for build and launch instructions.
+Older toolkit bundles must be rebuilt to include the embedded assets and commands.</p>
+<p>The viewer and coding agent follow the same selected definition through separate native sessions.
+Compose the hardware in Verilog, inspect its layout, and use its topology to inform application code.
+After saving design inputs, run the engine build below to update the model. An application using an exported JSON fact file also needs that file regenerated.
+Selection synchronization with editor hardware views remains future work.</p>
+</section>
+<section id="agent"><h2>5. Give the agent a concrete task</h2><p>In an agent that supports VS Code language-model tools, enable <strong>CompuTwin Code Context</strong> (<code>memdev_get_code_context</code>, prompt alias <code>computwinCodeContext</code>). Start with:</p>
+<blockquote>Retrieve machine context for main.py and inspect the selected machine's CPU/memory domain and socket membership. Explain the placement chosen for 64×8×8 blocks and add a way to vary the block dimensions. Keep the numerical comparison, show which machine facts drive the decision, and repeat with the interleaved target. Report modeled communication costs separately from measured performance.</blockquote>
+<p>The context tool provides current source intent, bindings and machine identity. Detailed topology comes from CLI target queries or the captured facts. If your agent cannot invoke VS Code tools, give it the JSON facts and <code>memdev.json</code>, or run <code>computwin target brief</code> on the saved model.</p></section>
+<section id="compare"><h2>6. Run the program against both definitions</h2>
+<p>First capture the configured NUMA facts from both built models. These commands read the saved model through a CLI target session:</p>
+<pre id="capture-initial"><code>node "$COMPUTWIN_TOOLKIT/capture_machine.mjs" \
+  --bundle "$COMPUTWIN_TOOLKIT/producer" \
+  --machine "$HPC_PROJECT/build/numa.graph/model.sqlite" \
+  --root "$HPC_PROJECT" --owner host \
+  --scratch "$HPC_PROJECT/.computwin-capture-scratch" \
+  --out "$HPC_PROJECT/machines/numa.json" --numa-facts &amp;&amp;
+node "$COMPUTWIN_TOOLKIT/capture_machine.mjs" \
+  --bundle "$COMPUTWIN_TOOLKIT/producer" \
+  --machine "$HPC_PROJECT/build/numa-interleaved.graph/model.sqlite" \
+  --root "$HPC_PROJECT" --owner host \
+  --scratch "$HPC_PROJECT/.computwin-capture-scratch" \
+  --out "$HPC_PROJECT/machines/numa-interleaved.json" --numa-facts</code></pre>
+<pre id="run"><code>.venv/bin/python main.py machines/numa.json
+.venv/bin/python main.py machines/numa-interleaved.json</code></pre>
+<p>Both runs should report <code>status: passed</code> and <code>all_outputs_equal: true</code>. The first changes defined cross-socket payload from <strong>37,440 to 5,184 bytes per multiply</strong>. The interleaved model starts at 5,184 bytes, so it reports no additional improvement and uses a different domain placement.</p>
+<p>Use <strong>CompuTwin: Select Target</strong> and <strong>CompuTwin: Resolve Machine</strong> when changing the editor's profile. The profile controls editor context; the program's machine argument selects its runtime facts. Choose the matching pair.</p></section>
+<section id="iterate"><h2>7. Iterate on your own machine design</h2><p>Edit and save the Verilog, component specifications or instance constraints, then rebuild the system model. Capture the program's fact file only after that build succeeds:</p>
+<pre id="capture"><code>"$COMPUTWIN_CLI" build machines/numa/design.v -o build/numa.graph &amp;&amp;
+node "$COMPUTWIN_TOOLKIT/capture_machine.mjs" \
+  --bundle "$COMPUTWIN_TOOLKIT/producer" \
+  --machine "$HPC_PROJECT/build/numa.graph/model.sqlite" \
+  --root "$HPC_PROJECT" \
+  --owner host \
+  --scratch "$HPC_PROJECT/.computwin-capture-scratch" \
+  --out "$HPC_PROJECT/machines/numa.json" --numa-facts &amp;&amp;
+.venv/bin/python main.py machines/numa.json</code></pre>
+<p>Resolve the target and request current code context after a successful rebuild. If a build fails, the previous output describes the previous successful design; do not treat it as the edited design. Rerun the numerical comparison after changing the model or program. Keep a baseline and a case where the change does not help.</p>
+<p>The supplied executor covers this local CPU stencil. Its workers apply logical placement; physical CPU/memory affinity remains unbound. For a new workload, use the same facts to implement its own domain operation and execution path. <a href="portable-stencil.html">Chapel and Julia</a> demonstrate independent consumers, and <a href="getting-started.html#mappings">C/MPI</a> consumes an exported mapping. <a href="llm-examples.html">GPU training and inference</a> currently provides planning and recipes with separately stated execution scope.</p></section>
+</main><footer><div><strong>CompuTwin</strong><p>Machine facts. Explainable choices. Executable code.</p></div><nav aria-label="More"><a href="status.html">Capabilities &amp; evidence</a><a href="playthrough.html">Follow the walkthrough</a><a href="contributing.html#license">MIT OR Apache-2.0</a></nav><p class="fine">Documentation and examples for topology-aware software development.</p></footer></body></html>

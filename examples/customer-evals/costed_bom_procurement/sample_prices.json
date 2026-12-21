@@ -1,0 +1,60 @@
+{
+  "parts": [
+    {
+      "key": "EIA-19IN-42U-RACK",
+      "manufacturer": "Generic",
+      "part_number": "EIA-19IN-42U-RACK",
+      "description": "Standard 42U 19in server rack",
+      "unit_price": "2850.00",
+      "currency": "USD"
+    },
+    {
+      "key": "LEAF-48x100G",
+      "manufacturer": "Arista",
+      "part_number": "DCS-7050CX3-48",
+      "description": "Leaf switch 48x100G QSFP28",
+      "unit_price": "18500.00",
+      "currency": "USD"
+    },
+    {
+      "key": "SPINE-64x100G",
+      "manufacturer": "Arista",
+      "part_number": "DCS-7060CX2-64",
+      "description": "Spine switch 64x100G QSFP28",
+      "unit_price": "32000.00",
+      "currency": "USD"
+    },
+    {
+      "key": "MPO12-5M",
+      "manufacturer": "Corning",
+      "part_number": "EDGE-MP12-05M",
+      "description": "MPO-12 OM4 trunk cable 5m",
+      "unit_price": "85.00",
+      "currency": "USD"
+    },
+    {
+      "key": "MPO12-15M",
+      "manufacturer": "Corning",
+      "part_number": "EDGE-MP12-15M",
+      "description": "MPO-12 OM4 trunk cable 15m",
+      "unit_price": "165.00",
+      "currency": "USD"
+    },
+    {
+      "key": "PATCH-PANEL-MPO12-24",
+      "manufacturer": "Corning",
+      "part_number": "CCH-04U",
+      "description": "4U patch panel 24-port MPO-12",
+      "unit_price": "1200.00",
+      "currency": "USD"
+    },
+    {
+      "key": "SERVER-1U-2NIC",
+      "manufacturer": "Generic",
+      "part_number": "SRV-1U-2x100G",
+      "description": "1U server with 2x 100G NICs",
+      "unit_price": "8500.00",
+      "currency": "USD"
+    }
+  ]
+}

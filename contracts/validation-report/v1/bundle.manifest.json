@@ -1,0 +1,11 @@
+{
+  "bundle_version": 1,
+  "contract_version": 1,
+  "schema": "computwin.validation-report/v1",
+  "files": {
+    "fixtures/cases.json": "sha256:a3b808c7b4eda876e85e6a883585cc3b52f32de7a90b1007b5ab122d76c7af51",
+    "fixtures/cli-bounded-grouped.json": "sha256:848171cfd6a34d2d463c5c4b4f3b74fa945e65b51c33db0a0957e3b062563d14",
+    "report.schema.json": "sha256:d304923f8ee69f2c3df162f6338442395f6d2b5d6ad88d8679b14802a1e5f9db"
+  },
+  "bundle_sha256": "sha256:612f81d23bfff0511779ac742e6223693beab57a173e0c9ffbe0605a8887a7c3"
+}

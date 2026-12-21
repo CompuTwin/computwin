@@ -1,0 +1,684 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.c-layout-machine.component.cpu.v1",
+      "revision": "1",
+      "kind": "cpu",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "memory": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "memory"
+            ]
+          },
+          "required": false
+        },
+        "io": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "io"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "memory",
+          "modes": []
+        },
+        {
+          "id": "io",
+          "modes": []
+        }
+      ],
+      "modes": []
+    },
+    {
+      "id": "configured.c-layout-machine.component.memory.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "dram": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "dram"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "dram",
+          "modes": []
+        }
+      ],
+      "modes": []
+    },
+    {
+      "id": "configured.c-layout-machine.component.nic.v1",
+      "revision": "1",
+      "kind": "nic",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "pcie": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "pcie"
+            ]
+          },
+          "required": false
+        },
+        "fabric": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "fabric"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "pcie",
+          "modes": []
+        },
+        {
+          "id": "fabric",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ],
+      "pcie": {
+        "generation": 4,
+        "lanes": 8
+      }
+    },
+    {
+      "id": "configured.c-layout-machine.stage.cpu_memory.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "cpu_memory",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "memory",
+        "bidirectional": true,
+        "resources": [
+          "memory_service"
+        ]
+      }
+    },
+    {
+      "id": "configured.c-layout-machine.stage.cpu_nic.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "cpu_nic",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "pcie",
+        "bidirectional": true,
+        "resources": []
+      }
+    },
+    {
+      "id": "configured.c-layout-machine.stage.nic_forwarding.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "nic_forwarding",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "internal",
+        "bidirectional": true,
+        "resources": [
+          "nic_service"
+        ]
+      }
+    },
+    {
+      "id": "configured.c-layout-machine.host.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "nic0": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "logical_index": 0,
+          "topology_direction": "up",
+          "export": {
+            "instance": [
+              "nic"
+            ],
+            "interface": "fabric",
+            "bit": 0
+          },
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "service_resources": [
+        {
+          "id": "memory_service",
+          "capacity": {
+            "value": {
+              "literal": 800000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "nic_service",
+          "capacity": {
+            "value": {
+              "unknown": "source deliberately leaves service capacity unspecified"
+            },
+            "unit": "bytes_per_second"
+          }
+        }
+      ]
+    },
+    {
+      "id": "configured.c-layout-machine.tray.v1",
+      "revision": "1",
+      "kind": "tray",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    },
+    {
+      "id": "configured.c-layout-machine.compute_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 4
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "configured.c-layout-machine.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "p0": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0"
+            ]
+          },
+          "required": false
+        },
+        "p1": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p1"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "logical_index": 0,
+          "topology_direction": "fabric",
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "logical_index": 1,
+          "topology_direction": "fabric",
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ],
+      "switch_tier": "leaf",
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.c-layout-machine.network_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 4
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "configured.c-layout-machine.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 10000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      },
+      "fabric_service_resources": [
+        "shared_fabric"
+      ]
+    },
+    {
+      "id": "configured.c-layout-machine.fabric_transit.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "leaf_forwarding",
+        "scope": "fabric_transit",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "bidirectional": true,
+        "resources": [
+          "shared_fabric"
+        ]
+      }
+    },
+    {
+      "id": "configured.c-layout-machine.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/c-layout/machine.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "service_resources": [
+        {
+          "id": "shared_fabric",
+          "capacity": {
+            "value": {
+              "literal": 1000000000
+            },
+            "unit": "bytes_per_second"
+          }
+        }
+      ]
+    }
+  ]
+}

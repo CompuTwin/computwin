@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "id": "native-query-fixture",
+  "steps": [
+    {"id": "capabilities", "tool": "computwin_capabilities", "arguments": {"contract_version": 1}, "assertions": [{"pointer": "/features/test_fixture", "equals": true}]},
+    {"id": "resolve-before", "tool": "computwin_resolve_machine", "arguments": {"contract_version": 1, "source_uri": "file:///REPLACED_BY_NATIVE_FIXTURE_RUNNER"}, "bind_snapshot": "before", "assertions": [{"pointer": "/summary/devices", "equals": 2}, {"pointer": "/summary/internal_components", "equals": 5}, {"pointer": "/validation/full_report", "equals": "not_run"}]},
+    {"id": "dependencies-before", "tool": "computwin_list_dependencies", "snapshot": "before", "arguments": {"contract_version": 1, "page_size": 1}, "page_all": {}, "check_scratch_dependency": true},
+    {"id": "entities", "tool": "computwin_list_components", "snapshot": "before", "arguments": {"contract_version": 1, "kinds": ["device", "fabric_port", "internal_component", "internal_port", "cable", "service_resource"], "page_size": 2}, "page_all": {}, "assertions": [{"pointer": "/returned_count", "equals": 23}]},
+    {"id": "inspect", "tool": "computwin_inspect_component", "snapshot": "before", "arguments": {"contract_version": 1, "entity": {"kind": "internal_component", "owner_path": "alpha.host", "component_id": "memory"}}, "assertions": [{"pointer": "/detail/entity/component_id", "equals": "memory"}]},
+    {"id": "connections", "tool": "computwin_query_connections", "snapshot": "before", "arguments": {"contract_version": 1, "entity": {"kind": "device", "path": "alpha.host"}, "direction": "both", "page_size": 1}, "page_all": {}},
+    {"id": "validation-scope", "tool": "computwin_validate_machine", "snapshot": "before", "arguments": {"contract_version": 1, "policy": "diagnostic_review"}, "expect_error": "CAPABILITY_UNSUPPORTED", "assertions": [{"pointer": "/error/capability", "equals": "fixture_validation"}]},
+    {"id": "edit", "scratch_edit": "model.sqlite", "snapshot": "before"},
+    {"id": "stale", "tool": "computwin_list_components", "snapshot": "before", "arguments": {"contract_version": 1}, "expect_error": "STALE_SNAPSHOT"},
+    {"id": "resolve-after", "tool": "computwin_resolve_machine", "arguments": {"contract_version": 1, "source_uri": "file:///REPLACED_BY_NATIVE_FIXTURE_RUNNER"}, "bind_snapshot": "after", "expect_fingerprint_changed_from": "before", "assertions": [{"pointer": "/summary/devices", "equals": 3}]},
+    {"id": "dependencies-after", "tool": "computwin_list_dependencies", "snapshot": "after", "arguments": {"contract_version": 1, "page_size": 1}, "page_all": {}, "check_scratch_dependency": true},
+    {"id": "inspect-after", "tool": "computwin_inspect_component", "snapshot": "after", "arguments": {"contract_version": 1, "entity": {"kind": "device", "path": "alpha.host"}}},
+    {"id": "release", "tool": "computwin_release_machine", "snapshot": "after", "arguments": {"contract_version": 1}, "assertions": [{"pointer": "/release_state", "equals": "released"}]},
+    {"id": "release-again", "tool": "computwin_release_machine", "snapshot": "after", "arguments": {"contract_version": 1}, "assertions": [{"pointer": "/release_state", "equals": "already_released"}]}
+  ]
+}

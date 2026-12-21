@@ -1,0 +1,95 @@
+{
+  "format": "computwin-numa-facts-v1",
+  "source_uri": "numa-interleaved.yaml",
+  "runtime_observed": false,
+  "domains": [
+    {
+      "id": "domain_a",
+      "socket": "socket_a",
+      "owner": "Lab.A.machine.host",
+      "cpus": [
+        "cpu_a"
+      ],
+      "memory": [
+        "memory_a"
+      ]
+    },
+    {
+      "id": "domain_b",
+      "socket": "socket_b",
+      "owner": "Lab.A.machine.host",
+      "cpus": [
+        "cpu_b"
+      ],
+      "memory": [
+        "memory_b"
+      ]
+    },
+    {
+      "id": "domain_c",
+      "socket": "socket_a",
+      "owner": "Lab.A.machine.host",
+      "cpus": [
+        "cpu_c"
+      ],
+      "memory": [
+        "memory_c"
+      ]
+    },
+    {
+      "id": "domain_d",
+      "socket": "socket_b",
+      "owner": "Lab.A.machine.host",
+      "cpus": [
+        "cpu_d"
+      ],
+      "memory": [
+        "memory_d"
+      ]
+    },
+    {
+      "id": "domain_e",
+      "socket": "socket_a",
+      "owner": "Lab.A.machine.host",
+      "cpus": [
+        "cpu_e"
+      ],
+      "memory": [
+        "memory_e"
+      ]
+    },
+    {
+      "id": "domain_f",
+      "socket": "socket_b",
+      "owner": "Lab.A.machine.host",
+      "cpus": [
+        "cpu_f"
+      ],
+      "memory": [
+        "memory_f"
+      ]
+    },
+    {
+      "id": "domain_g",
+      "socket": "socket_a",
+      "owner": "Lab.A.machine.host",
+      "cpus": [
+        "cpu_g"
+      ],
+      "memory": [
+        "memory_g"
+      ]
+    },
+    {
+      "id": "domain_h",
+      "socket": "socket_b",
+      "owner": "Lab.A.machine.host",
+      "cpus": [
+        "cpu_h"
+      ],
+      "memory": [
+        "memory_h"
+      ]
+    }
+  ]
+}

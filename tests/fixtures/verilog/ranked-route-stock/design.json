@@ -1,0 +1,21 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "specifications": [
+    "devices.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "objectives": [
+    "RT_PREFERRED_ROUTE",
+    "RT_PREFERRED_CABLE_STOCK"
+  ],
+  "resource_budgets": {
+    "constraint_seconds": 120,
+    "elaboration_seconds": 300
+  }
+}

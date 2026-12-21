@@ -1,0 +1,81 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.fill-in.compute-boundary.source-envelope.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Configured source display envelope of the fill-in template: Lab datacenter, 4U FillIn rack at the origin and 1U tray/device slots, copied from the original's authored structure; the original states these rack dimensions are a display envelope the resolver requires, not hardware facts",
+        "reference": "examples/templates/gpu-node.yaml",
+        "revision": "sha256:ea5b26558b537407a5b83b579e416f0e0afc5af89e4c5568f10cf6d4b6f2e7f5"
+      }
+    },
+    {
+      "id": "configured.fill-in.compute-boundary.source-envelope.rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured source display envelope of the fill-in template: Lab datacenter, 4U FillIn rack at the origin and 1U tray/device slots, copied from the original's authored structure; the original states these rack dimensions are a display envelope the resolver requires, not hardware facts",
+        "reference": "examples/templates/gpu-node.yaml",
+        "revision": "sha256:ea5b26558b537407a5b83b579e416f0e0afc5af89e4c5568f10cf6d4b6f2e7f5"
+      },
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 4
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.fill-in.compute-boundary.source-envelope.tray.v1",
+      "revision": "1",
+      "kind": "tray",
+      "source": {
+        "title": "Configured source display envelope of the fill-in template: Lab datacenter, 4U FillIn rack at the origin and 1U tray/device slots, copied from the original's authored structure; the original states these rack dimensions are a display envelope the resolver requires, not hardware facts",
+        "reference": "examples/templates/gpu-node.yaml",
+        "revision": "sha256:ea5b26558b537407a5b83b579e416f0e0afc5af89e4c5568f10cf6d4b6f2e7f5"
+      }
+    },
+    {
+      "id": "configured.fill-in.compute-boundary.source-envelope.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured source display envelope of the fill-in template: Lab datacenter, 4U FillIn rack at the origin and 1U tray/device slots, copied from the original's authored structure; the original states these rack dimensions are a display envelope the resolver requires, not hardware facts",
+        "reference": "examples/templates/gpu-node.yaml",
+        "revision": "sha256:ea5b26558b537407a5b83b579e416f0e0afc5af89e4c5568f10cf6d4b6f2e7f5"
+      },
+      "interfaces": {
+        "uplink": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "logical_index": 0,
+          "modes": [],
+          "topology_direction": "up"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      }
+    }
+  ]
+}

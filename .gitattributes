@@ -1,0 +1,9 @@
+# Keep the pinned upstream OCP CSV byte-for-byte, including its CRLF endings.
+examples/reference/ocp/connectivity-map.csv -text whitespace=cr-at-eol
+
+# The mesh128 source contract hashes the original Verilog bytes on every platform.
+specifications/riscv/mesh128/rtl/*.v -text
+specifications/riscv/vendor/picorv32/picorv32.v -text
+
+# FabricDef identity vectors are exact bytes with no trailing newline.
+crates/fabric-trust/tests/fixtures/fabric-def-v7/*.canonical.json -text -whitespace

@@ -1,0 +1,244 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "site-to-die-fursoy.pmic.v1",
+      "revision": "1",
+      "kind": "component",
+      "forwarding": "all_ports",
+      "source": {
+        "title": "Configured illustrative part for the site-to-die-fursoy variant; not a vendor fact",
+        "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "vin": {
+          "direction": "input",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "vin"
+            ]
+          },
+          "required": true
+        },
+        "vout_core": {
+          "direction": "output",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "vout_core"
+            ]
+          }
+        },
+        "vout_dram": {
+          "direction": "output",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "vout_dram"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "vin",
+          "modes": [
+            "pmic_in"
+          ]
+        },
+        {
+          "id": "vout_core",
+          "modes": [
+            "pmic_core_out"
+          ]
+        },
+        {
+          "id": "vout_dram",
+          "modes": [
+            "pmic_dram_out"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "pmic_in",
+          "protocol": "power",
+          "voltage_min_mv": 10800,
+          "voltage_max_mv": 13200,
+          "current_limit_ma": 3000
+        },
+        {
+          "id": "pmic_core_out",
+          "protocol": "power",
+          "voltage_min_mv": 855,
+          "voltage_max_mv": 945,
+          "current_limit_ma": 20000
+        },
+        {
+          "id": "pmic_dram_out",
+          "protocol": "power",
+          "voltage_min_mv": 855,
+          "voltage_max_mv": 945,
+          "current_limit_ma": 6000
+        }
+      ],
+      "facts": {},
+      "containment": {
+        "allowed_parents": [
+          "board"
+        ],
+        "allowed_children": []
+      }
+    },
+    {
+      "id": "site-to-die-fursoy.board.v1",
+      "revision": "1",
+      "kind": "board",
+      "source": {
+        "title": "Configured illustrative part for the site-to-die-fursoy variant; not a vendor fact",
+        "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md",
+        "revision": "1"
+      },
+      "interfaces": {
+        "p12v": {
+          "direction": "input",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p12v"
+            ]
+          },
+          "required": true
+        },
+        "nic": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic"
+            ]
+          }
+        },
+        "usb": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "usb"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {
+          "id": "p12v",
+          "modes": [
+            "board_12v_in"
+          ],
+          "export": {
+            "instance": [
+              "pmic"
+            ],
+            "interface": "vin",
+            "bit": 0
+          }
+        },
+        {
+          "id": "nic",
+          "modes": [
+            "eth1g"
+          ],
+          "logical_index": 0,
+          "export": {
+            "instance": [
+              "cage"
+            ],
+            "interface": "face",
+            "bit": 0
+          },
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "usb",
+          "modes": [
+            "usb2"
+          ],
+          "export": {
+            "instance": [
+              "bridge"
+            ],
+            "interface": "usb",
+            "bit": 0
+          },
+          "connector": "UsbC4Receptacle"
+        }
+      ],
+      "modes": [
+        {
+          "id": "board_12v_in",
+          "protocol": "power",
+          "voltage_min_mv": 11400,
+          "voltage_max_mv": 12600,
+          "current_limit_ma": 12000
+        },
+        {
+          "id": "eth1g",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 1000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        },
+        {
+          "id": "usb2",
+          "protocol": "usb",
+          "rate_bps": {
+            "literal": 480000000
+          }
+        }
+      ],
+      "facts": {
+        "width": {
+          "value": {
+            "literal": 200
+          },
+          "unit": "millimeters"
+        },
+        "height": {
+          "value": {
+            "literal": 20
+          },
+          "unit": "millimeters"
+        },
+        "depth": {
+          "value": {
+            "literal": 150
+          },
+          "unit": "millimeters"
+        }
+      },
+      "containment": {
+        "allowed_parents": [
+          "computer"
+        ],
+        "allowed_children": [
+          "cpu_package",
+          "internal_link",
+          "component",
+          "connector_cage",
+          "panel"
+        ]
+      }
+    }
+  ]
+}

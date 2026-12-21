@@ -1,0 +1,339 @@
+{
+  "version": 1,
+  "cases": {
+    "topology-absent": {
+      "sha256": "8d8ff5d7735996ae3e3695beea0c28e66cfd3d4718d57e50ff08dc9878f06ad0",
+      "expected": {
+        "devices": [
+          {
+            "path": "Lab.A.machine.host",
+            "kind": "compute",
+            "ports": [
+              "Lab.A.machine.host.nic0"
+            ],
+            "nvlink_ports": []
+          }
+        ],
+        "cable_count": 0,
+        "internal_topology": null
+      }
+    },
+    "topology-empty": {
+      "sha256": "24b71200b343c99f82cea0fbb035b7de1747acbef4cb3912eb139b8971098c18",
+      "expected": {
+        "devices": [
+          {
+            "path": "Lab.A.machine.host",
+            "kind": "compute",
+            "ports": [
+              "Lab.A.machine.host.nic0"
+            ],
+            "nvlink_ports": []
+          }
+        ],
+        "cable_count": 0,
+        "internal_topology": {
+          "instances": [],
+          "fabric": {
+            "resources": [],
+            "transits": [],
+            "links": []
+          },
+          "fabric_links": []
+        }
+      }
+    },
+    "two-host": {
+      "sha256": "ff53b094b5220a3cf5f48c912a92d902e8976d706cd6ee5f8a42892720093526",
+      "expected": {
+        "devices": [
+          {
+            "path": "Lab.A.machine.host",
+            "kind": "compute",
+            "ports": [
+              "Lab.A.machine.host.nic0"
+            ],
+            "nvlink_ports": []
+          },
+          {
+            "path": "Lab.B.machine.host",
+            "kind": "compute",
+            "ports": [
+              "Lab.B.machine.host.nic0"
+            ],
+            "nvlink_ports": []
+          },
+          {
+            "path": "Lab.N.leaf",
+            "kind": "switch",
+            "ports": [
+              "Lab.N.leaf.p0",
+              "Lab.N.leaf.p1"
+            ],
+            "nvlink_ports": []
+          }
+        ],
+        "cable_count": 2,
+        "internal_topology": {
+          "instances": [
+            {
+              "owner_path": "Lab.A.machine.host",
+              "template": "host",
+              "topology": {
+                "components": [
+                  {
+                    "id": "cpu",
+                    "kind": "cpu",
+                    "ports": [
+                      "memory",
+                      "io"
+                    ]
+                  },
+                  {
+                    "id": "memory",
+                    "kind": "memory",
+                    "ports": [
+                      "dram"
+                    ]
+                  },
+                  {
+                    "id": "nic",
+                    "kind": "nic",
+                    "ports": [
+                      "pcie",
+                      "fabric"
+                    ],
+                    "pcie": {
+                      "generation": 4,
+                      "lanes": 8
+                    }
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": "memory_service",
+                    "capacity_bytes_per_second": 800000000
+                  },
+                  {
+                    "id": "nic_service"
+                  }
+                ],
+                "links": [
+                  {
+                    "id": "cpu_memory",
+                    "from": {
+                      "component": "cpu",
+                      "port": "memory"
+                    },
+                    "to": {
+                      "component": "memory",
+                      "port": "dram"
+                    },
+                    "medium": "memory",
+                    "bidirectional": true,
+                    "resources": [
+                      "memory_service"
+                    ]
+                  },
+                  {
+                    "id": "cpu_nic",
+                    "from": {
+                      "component": "cpu",
+                      "port": "io"
+                    },
+                    "to": {
+                      "component": "nic",
+                      "port": "pcie"
+                    },
+                    "medium": "pcie",
+                    "bidirectional": true,
+                    "resources": []
+                  },
+                  {
+                    "id": "nic_forwarding",
+                    "from": {
+                      "component": "nic",
+                      "port": "pcie"
+                    },
+                    "to": {
+                      "component": "nic",
+                      "port": "fabric"
+                    },
+                    "medium": "internal",
+                    "bidirectional": true,
+                    "resources": [
+                      "nic_service"
+                    ]
+                  }
+                ]
+              },
+              "bindings": [
+                {
+                  "endpoint": {
+                    "component": "nic",
+                    "port": "fabric"
+                  },
+                  "fabric_port_path": "Lab.A.machine.host.nic0"
+                }
+              ]
+            },
+            {
+              "owner_path": "Lab.B.machine.host",
+              "template": "host",
+              "topology": {
+                "components": [
+                  {
+                    "id": "cpu",
+                    "kind": "cpu",
+                    "ports": [
+                      "memory",
+                      "io"
+                    ]
+                  },
+                  {
+                    "id": "memory",
+                    "kind": "memory",
+                    "ports": [
+                      "dram"
+                    ]
+                  },
+                  {
+                    "id": "nic",
+                    "kind": "nic",
+                    "ports": [
+                      "pcie",
+                      "fabric"
+                    ],
+                    "pcie": {
+                      "generation": 4,
+                      "lanes": 8
+                    }
+                  }
+                ],
+                "resources": [
+                  {
+                    "id": "memory_service",
+                    "capacity_bytes_per_second": 800000000
+                  },
+                  {
+                    "id": "nic_service"
+                  }
+                ],
+                "links": [
+                  {
+                    "id": "cpu_memory",
+                    "from": {
+                      "component": "cpu",
+                      "port": "memory"
+                    },
+                    "to": {
+                      "component": "memory",
+                      "port": "dram"
+                    },
+                    "medium": "memory",
+                    "bidirectional": true,
+                    "resources": [
+                      "memory_service"
+                    ]
+                  },
+                  {
+                    "id": "cpu_nic",
+                    "from": {
+                      "component": "cpu",
+                      "port": "io"
+                    },
+                    "to": {
+                      "component": "nic",
+                      "port": "pcie"
+                    },
+                    "medium": "pcie",
+                    "bidirectional": true,
+                    "resources": []
+                  },
+                  {
+                    "id": "nic_forwarding",
+                    "from": {
+                      "component": "nic",
+                      "port": "pcie"
+                    },
+                    "to": {
+                      "component": "nic",
+                      "port": "fabric"
+                    },
+                    "medium": "internal",
+                    "bidirectional": true,
+                    "resources": [
+                      "nic_service"
+                    ]
+                  }
+                ]
+              },
+              "bindings": [
+                {
+                  "endpoint": {
+                    "component": "nic",
+                    "port": "fabric"
+                  },
+                  "fabric_port_path": "Lab.B.machine.host.nic0"
+                }
+              ]
+            }
+          ],
+          "fabric": {
+            "resources": [
+              {
+                "id": "shared_fabric",
+                "capacity_bytes_per_second": 1000000000
+              }
+            ],
+            "transits": [
+              {
+                "id": "leaf_forwarding",
+                "from_port": "Lab.N.leaf.p0",
+                "to_port": "Lab.N.leaf.p1",
+                "bidirectional": true,
+                "resources": [
+                  "shared_fabric"
+                ]
+              }
+            ],
+            "links": [
+              {
+                "from_port": "Lab.A.machine.host.nic0",
+                "to_port": "Lab.N.leaf.p0",
+                "resources": [
+                  "shared_fabric"
+                ]
+              },
+              {
+                "from_port": "Lab.B.machine.host.nic0",
+                "to_port": "Lab.N.leaf.p1",
+                "resources": [
+                  "shared_fabric"
+                ]
+              }
+            ]
+          },
+          "fabric_links": [
+            {
+              "from_port": "Lab.A.machine.host.nic0",
+              "to_port": "Lab.N.leaf.p0",
+              "medium": "fiber",
+              "resources": [
+                "shared_fabric"
+              ]
+            },
+            {
+              "from_port": "Lab.B.machine.host.nic0",
+              "to_port": "Lab.N.leaf.p1",
+              "medium": "fiber",
+              "resources": [
+                "shared_fabric"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "constraints": [],
+  "defines": {},
+  "format": "computwin.design.v1",
+  "include_dirs": [],
+  "library_dirs": [],
+  "objectives": [],
+  "parameter_domains": {},
+  "parameters": {},
+  "sources": [
+    "design.v"
+  ],
+  "specifications": [
+    "parts.json"
+  ],
+  "top": "design"
+}

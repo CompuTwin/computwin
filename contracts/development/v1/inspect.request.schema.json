@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/inspect.request.schema.json",
+  "title": "inspect request",
+  "type": "object",
+  "properties": {
+    "contract_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "snapshot": {
+      "$ref": "common.schema.json#/$defs/SnapshotRef"
+    },
+    "entity": {
+      "$ref": "entity-ref.schema.json"
+    },
+    "context": {
+      "$ref": "common.schema.json#/$defs/CallerContext"
+    }
+  },
+  "required": [
+    "contract_version",
+    "snapshot",
+    "entity"
+  ],
+  "additionalProperties": false
+}

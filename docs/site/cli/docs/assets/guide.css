@@ -1,0 +1,91 @@
+/* Keep the source, prompts and examples legible at narrow widths. */
+.wy-nav-side {
+  background: #142936;
+}
+
+.wy-side-nav-search,
+.wy-nav-top {
+  background: #075864;
+}
+
+.wy-menu-vertical .caption-text {
+  color: #7ed7ce;
+}
+
+.wy-menu-vertical a {
+  color: #e1eef2;
+  scroll-margin-top: 11rem;
+}
+
+.wy-menu-vertical a:hover {
+  background-color: #294454;
+}
+
+.wy-nav-content {
+  max-width: 58rem;
+}
+
+.rst-content h1,
+.rst-content h2 {
+  color: #122f40;
+  line-height: 1.25;
+}
+
+.rst-content h2 {
+  margin-top: 1.6em;
+}
+
+.rst-content a:not(.btn, .headerlink) {
+  color: #056475;
+  text-decoration: underline;
+  text-underline-offset: 0.14em;
+}
+
+.rst-content p,
+.rst-content li,
+.rst-content code {
+  overflow-wrap: anywhere;
+}
+
+.rst-content code {
+  color: #274658;
+}
+
+.rst-content pre {
+  background: #f3f7f9;
+  border: 1px solid #d9e4e9;
+  border-radius: 0.4rem;
+  margin-bottom: 1.5rem;
+  white-space: pre-wrap;
+}
+
+.rst-content pre code {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  white-space: inherit;
+}
+
+.rst-content pre code.language-text {
+  white-space: pre-line;
+}
+
+.copy-example {
+  display: block;
+  margin: 0 0 0.35rem auto;
+  padding: 0.4rem 0.75rem;
+  color: #075864;
+  background: #edf8f6;
+  border: 1px solid #9fccc7;
+  border-radius: 0.3rem;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.copy-example:is(:hover, :focus-visible) {
+  background: #075864;
+  color: white;
+}

@@ -1,0 +1,218 @@
+{
+  "format": "computwin.netbox-map/v1",
+  "devices": [
+    {
+      "netbox_id": 1,
+      "design_path": "hosts[0]/server"
+    },
+    {
+      "netbox_id": 2,
+      "design_path": "hosts[1]/server"
+    },
+    {
+      "netbox_id": 3,
+      "design_path": "hosts[2]/server"
+    },
+    {
+      "netbox_id": 4,
+      "design_path": "hosts[3]/server"
+    },
+    {
+      "netbox_id": 5,
+      "design_path": "hosts[4]/server"
+    },
+    {
+      "netbox_id": 6,
+      "design_path": "hosts[5]/server"
+    },
+    {
+      "netbox_id": 7,
+      "design_path": "hosts[6]/server"
+    },
+    {
+      "netbox_id": 8,
+      "design_path": "hosts[7]/server"
+    },
+    {
+      "netbox_id": 9,
+      "design_path": "leaf_a"
+    },
+    {
+      "netbox_id": 10,
+      "design_path": "leaf_b"
+    },
+    {
+      "netbox_id": 11,
+      "design_path": "spine"
+    }
+  ],
+  "ports": [
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1001,
+      "design_path": "leaf_a/p8"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1002,
+      "design_path": "spine/p0"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1003,
+      "design_path": "leaf_a/p9"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1004,
+      "design_path": "spine/p1"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1005,
+      "design_path": "leaf_a/p10"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1006,
+      "design_path": "spine/p2"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1007,
+      "design_path": "leaf_a/p11"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1008,
+      "design_path": "spine/p3"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1009,
+      "design_path": "leaf_b/p8"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1010,
+      "design_path": "spine/p4"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1011,
+      "design_path": "leaf_b/p9"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1012,
+      "design_path": "spine/p5"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1013,
+      "design_path": "leaf_b/p10"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1014,
+      "design_path": "spine/p6"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1015,
+      "design_path": "leaf_b/p11"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1016,
+      "design_path": "spine/p7"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1017,
+      "design_path": "hosts[0]/server/nic0"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1018,
+      "design_path": "leaf_a/p0"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1019,
+      "design_path": "hosts[1]/server/nic0"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1020,
+      "design_path": "leaf_a/p1"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1021,
+      "design_path": "hosts[2]/server/nic0"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1022,
+      "design_path": "leaf_a/p2"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1023,
+      "design_path": "hosts[3]/server/nic0"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1024,
+      "design_path": "leaf_a/p3"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1025,
+      "design_path": "hosts[4]/server/nic0"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1026,
+      "design_path": "leaf_b/p0"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1027,
+      "design_path": "hosts[5]/server/nic0"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1028,
+      "design_path": "leaf_b/p1"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1029,
+      "design_path": "hosts[6]/server/nic0"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1030,
+      "design_path": "leaf_b/p2"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1031,
+      "design_path": "hosts[7]/server/nic0"
+    },
+    {
+      "object_type": "dcim.interface",
+      "netbox_id": 1032,
+      "design_path": "leaf_b/p3"
+    }
+  ],
+  "cable_types": [
+    {
+      "cable_type": "mmf-om4",
+      "connector_type": "LcDuplex",
+      "medium": "fiber"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "format": "computwin-verilog-physical-v1",
+  "top": "gpu_node",
+  "source": "examples/templates/gpu-node.yaml",
+  "bindings": [
+    {
+      "target": "gpu_node.Lab.FillIn",
+      "facts": {
+        "rack_type": "rack",
+        "rack_units": 4,
+        "position_m": [
+          0,
+          0,
+          0
+        ],
+        "slot_pitch_m": 0.04445,
+        "width_m": 0.6
+      }
+    }
+  ]
+}

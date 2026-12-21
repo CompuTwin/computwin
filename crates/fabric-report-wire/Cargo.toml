@@ -1,0 +1,12 @@
+[package]
+name = "fabric-report-wire"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Lossless computwin.validation-report/v1 wire codec shared by native and Wasm consumers"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

@@ -1,0 +1,219 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "site-to-die.site.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {},
+      "containment": {"allowed_parents": [], "allowed_children": ["hall", "component", "cable"]}
+    },
+    {
+      "id": "site-to-die.hall.v1",
+      "revision": "1",
+      "kind": "hall",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {},
+      "containment": {"allowed_parents": ["datacenter"], "allowed_children": ["row", "computer", "cable"]}
+    },
+    {
+      "id": "site-to-die.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "facts": {},
+      "containment": {"allowed_parents": ["hall"], "allowed_children": ["rack", "cable"]}
+    },
+    {
+      "id": "site-to-die.rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "modes": [
+        {"id": "ac_in", "protocol": "power", "voltage_min_mv": 207000, "voltage_max_mv": 253000, "current_limit_ma": 32000},
+        {"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}},
+        {"id": "usb2", "protocol": "usb", "rate_bps": {"literal": 480000000}}
+      ],
+      "facts": {"rack_units": {"value": {"literal": 42}, "unit": "rack_units"}, "width": {"value": {"literal": 600}, "unit": "millimeters"}, "height": {"value": {"literal": 2000}, "unit": "millimeters"}, "depth": {"value": {"literal": 1000}, "unit": "millimeters"}},
+      "containment": {"allowed_parents": ["row"], "allowed_children": ["computer", "switch", "component", "cable"]}
+    },
+    {
+      "id": "site-to-die.tor.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "p": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["p0", "p1", "p2"]}},
+        "ac": {"direction": "input", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["ac"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "p0", "modes": ["eth1g"], "logical_index": 0, "connector": "LcDuplex"},
+        {"id": "p1", "modes": ["eth1g"], "logical_index": 1, "connector": "LcDuplex"},
+        {"id": "p2", "modes": ["eth1g"], "logical_index": 2, "connector": "LcDuplex"},
+        {"id": "ac", "modes": ["tor_ac_in"], "connector": "IecC14"}
+      ],
+      "modes": [
+        {"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}},
+        {"id": "tor_ac_in", "protocol": "power", "voltage_min_mv": 100000, "voltage_max_mv": 240000, "current_limit_ma": 2000}
+      ],
+      "facts": {"rack_units": {"value": {"literal": 1}, "unit": "rack_units"}, "width": {"value": {"literal": 440}, "unit": "millimeters"}, "height": {"value": {"literal": 40}, "unit": "millimeters"}, "depth": {"value": {"literal": 400}, "unit": "millimeters"}, "power": {"value": {"literal": 60000}, "unit": "milliwatts"}, "power_basis": "configured"},
+      "switch_tier": "access"
+    },
+    {
+      "id": "site-to-die.node.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "ac": {"direction": "input", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["ac"]}, "required": true},
+        "nic": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["nic"]}},
+        "usb": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["usb"]}}
+      },
+      "terminals": [
+        {"id": "ac", "modes": ["node_ac_in"], "export": {"instance": ["psu"], "interface": "ac", "bit": 0}, "connector": "IecC14"},
+        {"id": "nic", "modes": ["eth1g"], "logical_index": 0, "export": {"instance": ["board"], "interface": "nic", "bit": 0}, "connector": "LcDuplex"},
+        {"id": "usb", "modes": ["usb2"], "export": {"instance": ["board"], "interface": "usb", "bit": 0}, "connector": "UsbC4Receptacle"}
+      ],
+      "modes": [
+        {"id": "node_ac_in", "protocol": "power", "voltage_min_mv": 100000, "voltage_max_mv": 240000, "current_limit_ma": 10500},
+        {"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}},
+        {"id": "usb2", "protocol": "usb", "rate_bps": {"literal": 480000000}}
+      ],
+      "facts": {"rack_units": {"value": {"literal": 2}, "unit": "rack_units"}, "width": {"value": {"literal": 440}, "unit": "millimeters"}, "height": {"value": {"literal": 90}, "unit": "millimeters"}, "depth": {"value": {"literal": 600}, "unit": "millimeters"}},
+      "containment": {"allowed_parents": ["rack"], "allowed_children": ["board", "component", "internal_link"]}
+    },
+    {
+      "id": "site-to-die.board.v1",
+      "revision": "1",
+      "kind": "board",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "p12v": {"direction": "input", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["p12v"]}, "required": true},
+        "nic": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["nic"]}},
+        "usb": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["usb"]}}
+      },
+      "terminals": [
+        {"id": "p12v", "modes": ["board_12v_in"], "export": {"instance": ["buck"], "interface": "vin", "bit": 0}},
+        {"id": "nic", "modes": ["eth1g"], "logical_index": 0, "export": {"instance": ["cage"], "interface": "face", "bit": 0}, "connector": "LcDuplex"},
+        {"id": "usb", "modes": ["usb2"], "export": {"instance": ["bridge"], "interface": "usb", "bit": 0}, "connector": "UsbC4Receptacle"}
+      ],
+      "modes": [
+        {"id": "board_12v_in", "protocol": "power", "voltage_min_mv": 11400, "voltage_max_mv": 12600, "current_limit_ma": 12000},
+        {"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}},
+        {"id": "usb2", "protocol": "usb", "rate_bps": {"literal": 480000000}}
+      ],
+      "facts": {"width": {"value": {"literal": 200}, "unit": "millimeters"}, "height": {"value": {"literal": 20}, "unit": "millimeters"}, "depth": {"value": {"literal": 150}, "unit": "millimeters"}},
+      "containment": {"allowed_parents": ["computer"], "allowed_children": ["cpu_package", "internal_link", "component", "connector_cage", "panel"]}
+    },
+    {
+      "id": "site-to-die.cage.v1",
+      "revision": "1",
+      "kind": "connector_cage",
+      "forwarding": "all_ports",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "host": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["host_tx", "host_rx"]}, "required": true},
+        "face": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["face"]}}
+      },
+      "terminals": [
+        {"id": "host_tx", "modes": ["eth1g"]},
+        {"id": "host_rx", "modes": ["eth1g"]},
+        {"id": "face", "modes": ["eth1g"], "connector": "LcDuplex"}
+      ],
+      "modes": [
+        {"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}}
+      ],
+      "facts": {},
+      "containment": {"allowed_parents": ["board"], "allowed_children": []}
+    },
+    {
+      "id": "site-to-die.cap.v1",
+      "revision": "1",
+      "kind": "panel",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "chip": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["f0", "f1"]}, "required": true},
+        "line": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["b0", "b1"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "f0", "modes": ["eth1g"], "connector": "Smd0402"},
+        {"id": "f1", "modes": ["eth1g"], "connector": "Smd0402"},
+        {"id": "b0", "modes": ["eth1g"], "connector": "Smd0402"},
+        {"id": "b1", "modes": ["eth1g"], "connector": "Smd0402"}
+      ],
+      "modes": [
+        {"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}}
+      ],
+      "facts": {},
+      "panel": {"front": ["f0", "f1"], "back": ["b0", "b1"], "wiring": "straight_through", "strand_continuity": "identity"},
+      "containment": {"allowed_parents": ["board"], "allowed_children": []}
+    },
+    {
+      "id": "site-to-die.trace-signal.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["a"]}, "required": true},
+        "b": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["b"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["eth1g"]},
+        {"id": "b", "modes": ["eth1g"]}
+      ],
+      "modes": [
+        {"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}}
+      ],
+      "facts": {"length": {"value": {"parameter": "TRACE_MM"}, "unit": "millimeters"}},
+      "internal_link": {"protocol": "ethernet", "mode": "eth1g", "topology": "point_to_point", "bidirectional": true}
+    },
+    {
+      "id": "site-to-die.trace-control.v1",
+      "revision": "1",
+      "kind": "internal_link",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["a"]}, "required": true},
+        "b": {"direction": "inout", "granularity": "pin", "binding": {"kind": "fixed", "terminals": ["b"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["control"]},
+        {"id": "b", "modes": ["control"]}
+      ],
+      "modes": [
+        {"id": "control", "protocol": "electrical"}
+      ],
+      "facts": {},
+      "internal_link": {"protocol": "electrical", "mode": "control", "topology": "point_to_point", "bidirectional": true}
+    },
+    {
+      "id": "site-to-die.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {"title": "Configured illustrative part for the site-to-die reference design; not a vendor fact", "reference": "docs/tickets/799-one-physical-model-from-site-to-die.md", "revision": "1"},
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["a"]}, "required": true},
+        "b": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["b"]}, "required": true}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["eth1g"], "connector": "LcDuplex"},
+        {"id": "b", "modes": ["eth1g"], "connector": "LcDuplex"}
+      ],
+      "modes": [
+        {"id": "eth1g", "protocol": "ethernet", "rate_bps": {"literal": 1000000000}, "lanes": {"literal": 1}}
+      ],
+      "facts": {"length": {"value": {"parameter": "LENGTH_MM"}, "unit": "millimeters"}},
+      "cable": {"medium": "fiber", "positions": {"literal": 2}, "fiber_strands": {"literal": 2}}
+    }
+  ]
+}

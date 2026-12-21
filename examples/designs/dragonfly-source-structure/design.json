@@ -1,0 +1,21 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/dragonfly-source.json",
+    "scope.json"
+  ],
+  "constraints": [
+    "../dragonfly-source/constraints.tcl"
+  ],
+  "parameters": {
+    "RACKS_PER_GROUP": 4
+  }
+}

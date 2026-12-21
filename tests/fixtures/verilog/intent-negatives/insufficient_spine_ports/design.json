@@ -1,0 +1,23 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../two_tier.v",
+    "../devices.v"
+  ],
+  "specifications": [
+    "../specifications.json"
+  ],
+  "parameters": {
+    "LEAVES": 16,
+    "SPINES": 2,
+    "LEAF_PORTS": 48,
+    "SPINE_PORTS": 8,
+    "ENDPOINTS": 64,
+    "LEAF_ID": "leaf",
+    "SPINE_ID": "spine",
+    "OVERSUB_NUM": 1,
+    "OVERSUB_DEN": 1
+  }
+}

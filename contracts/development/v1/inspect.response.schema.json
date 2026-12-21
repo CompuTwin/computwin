@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/inspect.response.schema.json",
+  "title": "inspect structured result",
+  "type": "object",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "status": {
+          "const": "ok"
+        },
+        "snapshot": {
+          "$ref": "common.schema.json#/$defs/SnapshotRefOutput"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/Source"
+        },
+        "authority": {
+          "$ref": "common.schema.json#/$defs/Authority"
+        },
+        "coverage": {
+          "$ref": "common.schema.json#/$defs/Coverage"
+        },
+        "detail": {
+          "$ref": "entity.schema.json#/$defs/EntityDetail"
+        },
+        "caller_context": {
+          "$ref": "common.schema.json#/$defs/CallerContextReport"
+        },
+        "error": false
+      },
+      "required": [
+        "contract_version",
+        "status",
+        "snapshot",
+        "source",
+        "authority",
+        "coverage",
+        "detail"
+      ],
+      "additionalProperties": true
+    },
+    {
+      "$ref": "common.schema.json#/$defs/ErrorResult"
+    }
+  ]
+}

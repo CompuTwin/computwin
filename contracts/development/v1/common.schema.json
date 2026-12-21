@@ -1,0 +1,2146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/development/v1/common.schema.json",
+  "title": "CompuTwin development v1 common values",
+  "$defs": {
+    "Identifier": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "Sha256": {
+      "type": "string",
+      "minLength": 71,
+      "maxLength": 71,
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "FileUri": {
+      "type": "string",
+      "pattern": "^file://(?:localhost)?/(?:[A-Za-z0-9._~!$&'()*+,;=:@/-]|%[0-9A-Fa-f]{2})*(?![\\s\\S])"
+    },
+    "SafeCount": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "Unsigned64": {
+      "type": "string",
+      "maxLength": 20,
+      "pattern": "^(?:0|[1-9][0-9]{0,18}|1[0-7][0-9]{18}|18[0-3][0-9]{17}|184[0-3][0-9]{16}|1844[0-5][0-9]{15}|18446[0-6][0-9]{14}|184467[0-3][0-9]{13}|1844674[0-3][0-9]{12}|184467440[0-6][0-9]{10}|1844674407[0-2][0-9]{9}|18446744073[0-6][0-9]{8}|1844674407370[0-8][0-9]{6}|18446744073709[0-4][0-9]{5}|184467440737095[0-4][0-9]{4}|18446744073709550[0-9]{3}|18446744073709551[0-5][0-9]{2}|1844674407370955160[0-9]{1}|1844674407370955161[0-4]|18446744073709551615)(?![\\s\\S])"
+    },
+    "SnapshotRef": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "snapshot_id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "fingerprint": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "session_id",
+        "snapshot_id",
+        "fingerprint"
+      ],
+      "additionalProperties": false
+    },
+    "SnapshotRefOutput": {
+      "type": "object",
+      "properties": {
+        "session_id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "snapshot_id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "fingerprint": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "session_id",
+        "snapshot_id",
+        "fingerprint"
+      ],
+      "additionalProperties": true
+    },
+    "EngineIdentity": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "build_id": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "version",
+        "build_id"
+      ],
+      "additionalProperties": true
+    },
+    "Source": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "$ref": "common.schema.json#/$defs/FileUri"
+        },
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "kind": {
+          "enum": [
+            "system_model"
+          ]
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "uri",
+        "sha256",
+        "kind",
+        "version"
+      ],
+      "additionalProperties": true,
+      "oneOf": [
+        {
+          "properties": {
+            "kind": {
+              "const": "system_model"
+            },
+            "version": {
+              "const": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SourceReference": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "$ref": "common.schema.json#/$defs/FileUri"
+        },
+        "evidence": {
+          "description": "Location-free reference to the snapshot's materialized evidence, identified by sha256; replaces uri where no durable copy is named.",
+          "const": "materialized"
+        },
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "selector": {
+          "type": "object",
+          "properties": {
+            "collection": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "index": {
+              "description": "A flat record's position in its collection, or a term row's key (collection term.<table>, with the address in path).",
+              "oneOf": [
+                {
+                  "$ref": "common.schema.json#/$defs/SafeCount"
+                },
+                {
+                  "$ref": "common.schema.json#/$defs/Identifier"
+                }
+              ]
+            },
+            "path": {
+              "description": "The instance address whose term holds the row, for a term.<table> collection.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "collection",
+            "index"
+          ],
+          "additionalProperties": true
+        },
+        "span": {
+          "$ref": "common.schema.json#/$defs/SourceSpan"
+        }
+      },
+      "required": [
+        "sha256",
+        "selector"
+      ],
+      "if": {
+        "required": [
+          "uri"
+        ]
+      },
+      "then": {
+        "not": {
+          "required": [
+            "evidence"
+          ]
+        }
+      },
+      "else": {
+        "required": [
+          "evidence"
+        ]
+      },
+      "additionalProperties": true
+    },
+    "Diagnostic": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "severity": {
+          "enum": [
+            "error",
+            "warning",
+            "info"
+          ]
+        },
+        "message": {
+          "$ref": "common.schema.json#/$defs/Identifier"
+        },
+        "source": {
+          "$ref": "common.schema.json#/$defs/DiagnosticLocation"
+        }
+      },
+      "required": [
+        "code",
+        "severity",
+        "message"
+      ],
+      "additionalProperties": true
+    },
+    "EntityKind": {
+      "enum": [
+        "device",
+        "fabric_port",
+        "internal_component",
+        "internal_port",
+        "cable",
+        "service_resource",
+        "panel",
+        "panel_port",
+        "rack_equipment",
+        "rack",
+        "reachability_domain"
+      ]
+    },
+    "ComponentKind": {
+      "enum": [
+        "hdd",
+        "storage_controller",
+        "pcie_root_complex",
+        "pcie_bridge",
+        "cpu",
+        "memory_controller",
+        "memory",
+        "nic",
+        "gpu",
+        "switch",
+        "crossbar",
+        "nv_switch",
+        "socket",
+        "cpu_package",
+        "die",
+        "core",
+        "memory_module",
+        "memory_chip",
+        "pcie_switch",
+        "nic_controller",
+        "storage_device",
+        "network_asic",
+        "gpu_package",
+        "board",
+        "connector_cage",
+        "transceiver",
+        "connector",
+        "internal_link",
+        "shared_bus",
+        "component",
+        "computer"
+      ]
+    },
+    "NodeKind": {
+      "enum": [
+        "region",
+        "campus",
+        "datacenter",
+        "floor",
+        "hall",
+        "plane",
+        "row",
+        "topology_scope",
+        "rack",
+        "tray",
+        "switch",
+        "compute",
+        "patch_panel",
+        "panel_frame",
+        "nic",
+        "transceiver",
+        "connector",
+        "gpu",
+        "nv_switch",
+        "rack_equipment"
+      ]
+    },
+    "AssemblyTerminalRole": {
+      "description": "Role of one cable-assembly terminal: the shared trunk end, a fanout leg, a merge input, a bare pigtail end, a splice end, or one end of a many-to-many assembly.",
+      "enum": [
+        "common",
+        "branch",
+        "merge_input",
+        "pigtail",
+        "splice",
+        "peer"
+      ]
+    },
+    "AssemblyCommonLane": {
+      "type": "object",
+      "description": "The lane of the common end that a branch or merge input carries: its zero-based index in the common terminal's ordered lane list and, when that terminal is mated, the lane port path at that index.",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lane_port_path": {
+          "$ref": "#/$defs/Identifier"
+        }
+      },
+      "required": [
+        "index"
+      ],
+      "additionalProperties": false
+    },
+    "CableMedium": {
+      "description": "Physical conductor of a cable or fabric link, using the fabric-design specification media. copper is any copper-conductor cable or assembly (DAC, AEC, NVLink cabling, board or harness wiring); it implies no protocol, signalling or role. NVLink is identified by the nvlink_ports bank or a logical_internal_link mode, not by the medium.",
+      "enum": [
+        "fiber",
+        "copper"
+      ]
+    },
+    "SourceSpan": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "const": "utf16_code_units"
+        },
+        "start": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "end": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        }
+      },
+      "required": [
+        "unit",
+        "start",
+        "end"
+      ],
+      "additionalProperties": true
+    },
+    "DiagnosticLocation": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "$ref": "common.schema.json#/$defs/FileUri"
+        },
+        "sha256": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "selector": {
+          "type": "object",
+          "properties": {
+            "collection": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "index": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            }
+          },
+          "required": [
+            "collection",
+            "index"
+          ],
+          "additionalProperties": true
+        },
+        "span": {
+          "$ref": "common.schema.json#/$defs/SourceSpan"
+        }
+      },
+      "required": [
+        "uri",
+        "sha256"
+      ],
+      "additionalProperties": true,
+      "anyOf": [
+        {
+          "required": [
+            "selector"
+          ]
+        },
+        {
+          "required": [
+            "span"
+          ]
+        }
+      ]
+    },
+    "Coverage": {
+      "type": "object",
+      "properties": {
+        "internal_topology": {
+          "enum": [
+            "modeled",
+            "not_modeled"
+          ]
+        },
+        "runtime": {
+          "const": "not_observed"
+        }
+      },
+      "required": [
+        "internal_topology",
+        "runtime"
+      ],
+      "additionalProperties": true
+    },
+    "Authority": {
+      "type": "object",
+      "properties": {
+        "policy": {
+          "enum": [
+            "diagnostic_review",
+            "require_checked"
+          ]
+        },
+        "evidence_level": {
+          "enum": [
+            "checked",
+            "diagnostic_only",
+            "unchecked",
+            "unclassified"
+          ]
+        },
+        "policy_satisfied": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "policy",
+        "evidence_level",
+        "policy_satisfied"
+      ],
+      "additionalProperties": true,
+      "oneOf": [
+        {
+          "properties": {
+            "policy": {
+              "const": "diagnostic_review"
+            },
+            "policy_satisfied": {
+              "const": true
+            }
+          }
+        },
+        {
+          "properties": {
+            "policy": {
+              "const": "require_checked"
+            },
+            "evidence_level": {
+              "const": "checked"
+            },
+            "policy_satisfied": {
+              "const": true
+            }
+          }
+        },
+        {
+          "properties": {
+            "policy": {
+              "const": "require_checked"
+            },
+            "evidence_level": {
+              "enum": [
+                "diagnostic_only",
+                "unchecked",
+                "unclassified"
+              ]
+            },
+            "policy_satisfied": {
+              "const": false
+            }
+          }
+        }
+      ]
+    },
+    "Evidence": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "category": {
+              "const": "modeled"
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/SourceReference"
+              },
+              "minItems": 1,
+              "uniqueItems": false
+            }
+          },
+          "required": [
+            "category",
+            "source_refs"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "category": {
+              "const": "derived"
+            },
+            "method": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "source_refs": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/SourceReference"
+              },
+              "minItems": 1,
+              "uniqueItems": false
+            }
+          },
+          "required": [
+            "category",
+            "method",
+            "source_refs"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "UnknownProperty": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "const": "unknown"
+        },
+        "reason": {
+          "enum": [
+            "not_modeled",
+            "not_observed",
+            "unsupported"
+          ]
+        },
+        "value": false,
+        "unit": false,
+        "evidence_index": false
+      },
+      "required": [
+        "state",
+        "reason"
+      ],
+      "additionalProperties": true
+    },
+    "StandIn": {
+      "type": "object",
+      "description": "The authored stand-in that supplies a property's value: the specification selector and expanded JSON pointer it covers, the real part the value substitutes for, and why. A stand-in value is never a known hardware fact.",
+      "properties": {
+        "selector": {
+          "type": "string"
+        },
+        "fact": {
+          "type": "string"
+        },
+        "actual": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "selector",
+        "fact",
+        "actual",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "Property": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "type": [
+                "string",
+                "boolean",
+                "number"
+              ],
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "type": [
+                "string",
+                "boolean",
+                "number"
+              ],
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "CountProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "ByteCapacityProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/Unsigned64"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "const": "bytes"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "unit"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/Unsigned64"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "const": "bytes"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "unit",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "ServiceCapacityProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/Unsigned64",
+              "not": {
+                "const": "0"
+              }
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "const": "bytes_per_second"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "unit"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/Unsigned64",
+              "not": {
+                "const": "0"
+              }
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "const": "bytes_per_second"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "unit",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "ComponentKindProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/ComponentKind"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/ComponentKind"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "NodeKindProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/NodeKind"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/NodeKind"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "PcieGenerationProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 255
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 255
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "PcieLanesProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "enum": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                32
+              ]
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "enum": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                32
+              ]
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "LengthProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "const": "m"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "unit"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "const": "m"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "unit",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "Limits": {
+      "type": "object",
+      "properties": {
+        "default_page_size": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        },
+        "max_page_size": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        },
+        "max_payload_bytes": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        },
+        "max_input_bytes": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        },
+        "max_indexed_records": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        },
+        "max_cached_snapshots": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        },
+        "max_cache_bytes": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        },
+        "idle_expiry_ms": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        },
+        "active_workers": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        },
+        "queue_size": {
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        },
+        "deadline_ms": {
+          "$ref": "common.schema.json#/$defs/SafeCount",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "default_page_size",
+        "max_page_size",
+        "max_payload_bytes",
+        "max_input_bytes",
+        "max_indexed_records",
+        "max_cached_snapshots",
+        "max_cache_bytes",
+        "idle_expiry_ms",
+        "active_workers",
+        "queue_size",
+        "deadline_ms"
+      ],
+      "additionalProperties": true
+    },
+    "InputFormat": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "const": "system_model"
+            },
+            "version": {
+              "const": "1"
+            }
+          },
+          "required": [
+            "kind",
+            "version"
+          ],
+          "additionalProperties": true
+        }
+      ]
+    },
+    "ChangedSource": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "$ref": "common.schema.json#/$defs/FileUri"
+        },
+        "change": {
+          "enum": [
+            "modified",
+            "added",
+            "removed",
+            "directory_membership"
+          ]
+        },
+        "previous_sha256": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        },
+        "current_sha256": {
+          "$ref": "common.schema.json#/$defs/Sha256"
+        }
+      },
+      "required": [
+        "uri",
+        "change"
+      ],
+      "additionalProperties": true
+    },
+    "ErrorResult": {
+      "type": "object",
+      "properties": {
+        "contract_version": {
+          "type": "integer",
+          "const": 1
+        },
+        "status": {
+          "const": "error"
+        },
+        "error": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "enum": [
+                "INVALID_ARGUMENT",
+                "ROOT_DENIED",
+                "SOURCE_NOT_FOUND",
+                "DECODE_FAILED",
+                "DEPENDENCY_UNTRACKED",
+                "INPUT_CHANGED",
+                "CAPABILITY_UNSUPPORTED",
+                "ENTITY_NOT_FOUND",
+                "BINDING_INVALID",
+                "STALE_SNAPSHOT",
+                "SNAPSHOT_EXPIRED",
+                "INVALID_CURSOR",
+                "RESULT_TOO_LARGE",
+                "RESOURCE_LIMIT",
+                "CANCELLED",
+                "TIMEOUT",
+                "RESOLUTION_FAILED",
+                "CONTRACT_UNSUPPORTED",
+                "INTERNAL"
+              ]
+            },
+            "message": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "retryable": {
+              "type": "boolean"
+            },
+            "diagnostics": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/Diagnostic"
+              }
+            },
+            "changed_sources": {
+              "type": "array",
+              "items": {
+                "$ref": "common.schema.json#/$defs/ChangedSource"
+              },
+              "minItems": 1,
+              "uniqueItems": false
+            },
+            "suggestion": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "capability": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            }
+          },
+          "required": [
+            "code",
+            "message",
+            "retryable",
+            "diagnostics"
+          ],
+          "additionalProperties": true,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "code": {
+                    "const": "STALE_SNAPSHOT"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "changed_sources"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "code": {
+                    "const": "RESULT_TOO_LARGE"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "suggestion"
+                ]
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "code": {
+                    "const": "CAPABILITY_UNSUPPORTED"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "capability"
+                ]
+              }
+            }
+          ]
+        },
+        "request": {
+          "type": "object",
+          "properties": {
+            "source_uri": {
+              "$ref": "common.schema.json#/$defs/FileUri"
+            },
+            "source_sha256": {
+              "$ref": "common.schema.json#/$defs/Sha256"
+            },
+            "snapshot": {
+              "$ref": "common.schema.json#/$defs/SnapshotRefOutput"
+            },
+            "entity": {
+              "$ref": "entity.schema.json#/$defs/EntityRefOutput"
+            }
+          },
+          "required": [],
+          "additionalProperties": true,
+          "anyOf": [
+            {
+              "required": [
+                "source_uri"
+              ]
+            },
+            {
+              "required": [
+                "snapshot"
+              ]
+            }
+          ],
+          "dependentRequired": {
+            "source_sha256": [
+              "source_uri"
+            ],
+            "entity": [
+              "snapshot"
+            ]
+          }
+        },
+        "snapshot": false
+      },
+      "required": [
+        "contract_version",
+        "status",
+        "error"
+      ],
+      "additionalProperties": true
+    },
+    "ProducerSourceOrigin": {
+      "type": "object",
+      "description": "Producer-attributed original source location retained in captured native output. This does not assert the original file is available, current, or independently checked.",
+      "properties": {
+        "attribution": {
+          "const": "producer"
+        },
+        "document": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "additionalProperties": true
+        },
+        "span": {
+          "type": "object",
+          "properties": {
+            "start_line": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "start_column": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "end_line": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            },
+            "end_column": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 4294967295
+            }
+          },
+          "required": [
+            "start_line",
+            "start_column",
+            "end_line",
+            "end_column"
+          ],
+          "additionalProperties": true
+        },
+        "evidence_index": {
+          "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+          "$ref": "common.schema.json#/$defs/SafeCount"
+        }
+      },
+      "required": [
+        "attribution",
+        "document",
+        "evidence_index"
+      ],
+      "additionalProperties": true
+    },
+    "LogicalForwardingProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "enum": [
+                "all_ports"
+              ]
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "enum": [
+                "all_ports"
+              ]
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "HierarchyAncestryProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "$ref": "#/$defs/Identifier"
+                  },
+                  "parent_path": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/$defs/Identifier"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "kind": {
+                    "$ref": "#/$defs/NodeKind"
+                  }
+                },
+                "required": [
+                  "path",
+                  "parent_path",
+                  "kind"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "$ref": "#/$defs/Identifier"
+                  },
+                  "parent_path": {
+                    "oneOf": [
+                      {
+                        "$ref": "#/$defs/Identifier"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "kind": {
+                    "$ref": "#/$defs/NodeKind"
+                  }
+                },
+                "required": [
+                  "path",
+                  "parent_path",
+                  "kind"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "TerminalModesProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "description": "One mode of a terminal as its specification states it: the mode's id and its protocol, both open identifiers (for example uart, i2c, spi, i2s, sd, jtag, usb, power, pcie, ethernet, nvlink). A protocol is never an enum of this contract.",
+                "properties": {
+                  "name": {
+                    "$ref": "#/$defs/Identifier"
+                  },
+                  "protocol": {
+                    "$ref": "#/$defs/Identifier"
+                  }
+                },
+                "required": [
+                  "name",
+                  "protocol"
+                ],
+                "additionalProperties": false
+              },
+              "uniqueItems": true
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "description": "One mode of a terminal as its specification states it: the mode's id and its protocol, both open identifiers (for example uart, i2c, spi, i2s, sd, jtag, usb, power, pcie, ethernet, nvlink). A protocol is never an enum of this contract.",
+                "properties": {
+                  "name": {
+                    "$ref": "#/$defs/Identifier"
+                  },
+                  "protocol": {
+                    "$ref": "#/$defs/Identifier"
+                  }
+                },
+                "required": [
+                  "name",
+                  "protocol"
+                ],
+                "additionalProperties": false
+              },
+              "uniqueItems": true
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "PanelPortBank": {
+      "type": "string",
+      "enum": [
+        "front",
+        "back"
+      ]
+    },
+    "RackEquipmentRole": {
+      "enum": [
+        "cooling",
+        "power"
+      ]
+    },
+    "RackEquipmentRoleProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/RackEquipmentRole"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "$ref": "common.schema.json#/$defs/RackEquipmentRole"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "RackEquipmentPart": {
+      "type": "object",
+      "description": "Explicit captured BOM part fields for passive equipment; nullable fields and an empty manufacturer retain unavailable facts. No product facts are inferred from names.",
+      "properties": {
+        "manufacturer": {
+          "type": "string"
+        },
+        "part_number": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "sku": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vendor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "uom": {
+          "$ref": "#/$defs/Identifier"
+        },
+        "qty": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unit_price": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "currency": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "manufacturer",
+        "part_number",
+        "sku",
+        "vendor",
+        "model",
+        "description",
+        "uom",
+        "qty",
+        "tags",
+        "unit_price",
+        "currency"
+      ],
+      "additionalProperties": false
+    },
+    "RackEquipmentPartProperty": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "known"
+            },
+            "value": {
+              "$ref": "#/$defs/RackEquipmentPart"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": false
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "state": {
+              "const": "stand_in"
+            },
+            "value": {
+              "$ref": "#/$defs/RackEquipmentPart"
+            },
+            "evidence_index": {
+              "description": "Index of this property's Evidence in the enclosing record's evidence array.",
+              "$ref": "common.schema.json#/$defs/SafeCount"
+            },
+            "unit": {
+              "$ref": "common.schema.json#/$defs/Identifier"
+            },
+            "reason": false,
+            "stand_in": {
+              "$ref": "common.schema.json#/$defs/StandIn"
+            }
+          },
+          "required": [
+            "state",
+            "value",
+            "evidence_index",
+            "stand_in"
+          ],
+          "additionalProperties": true
+        },
+        {
+          "$ref": "common.schema.json#/$defs/UnknownProperty"
+        }
+      ]
+    },
+    "CallerContext": {
+      "description": "Runtime facts the caller knows and supplies with a request, as one JSON document of format computwin.caller-context.v1. Unknown fields are rejected. The answer returns the document under caller_context, marked as supplied by the caller and unverified; it is never merged into model facts.",
+      "type": "object",
+      "properties": {
+        "format": {
+          "const": "computwin.caller-context.v1"
+        },
+        "isa": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Instruction set the program is built for, as the caller states it."
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Operating system the program runs on, as the caller states it."
+        },
+        "toolchain": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "Compiler and build toolchain the caller will use."
+        },
+        "memory_interface": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "How the program reaches memory, as the caller states it."
+        },
+        "communication": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512,
+          "description": "How nodes of the program communicate, as the caller states it."
+        }
+      },
+      "required": [
+        "format"
+      ],
+      "additionalProperties": false
+    },
+    "CallerContextContradiction": {
+      "description": "A caller claim that disagrees with a model fact. The model fact stands.",
+      "type": "object",
+      "properties": {
+        "field": {
+          "enum": [
+            "isa",
+            "os",
+            "toolchain",
+            "memory_interface",
+            "communication"
+          ]
+        },
+        "caller_value": {
+          "type": "string"
+        },
+        "model_value": {
+          "type": "string"
+        },
+        "model_fact": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Where the model states the fact."
+        },
+        "resolution": {
+          "const": "model_fact_stands"
+        }
+      },
+      "required": [
+        "field",
+        "caller_value",
+        "model_value",
+        "model_fact",
+        "resolution"
+      ],
+      "additionalProperties": false
+    },
+    "CallerContextReport": {
+      "description": "A request's caller context as returned: marked caller-supplied and unverified, with the sha256 of its JSON (keys sorted, no whitespace), and every claim that contradicts a model fact.",
+      "type": "object",
+      "properties": {
+        "supplied_by": {
+          "const": "caller"
+        },
+        "verified": {
+          "const": false
+        },
+        "format": {
+          "const": "computwin.caller-context.v1"
+        },
+        "sha256": {
+          "$ref": "#/$defs/Sha256"
+        },
+        "document": {
+          "$ref": "#/$defs/CallerContext"
+        },
+        "contradictions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/CallerContextContradiction"
+          },
+          "minItems": 0,
+          "uniqueItems": false
+        }
+      },
+      "required": [
+        "supplied_by",
+        "verified",
+        "format",
+        "sha256",
+        "document",
+        "contradictions"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

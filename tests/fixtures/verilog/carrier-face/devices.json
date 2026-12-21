@@ -1,0 +1,1154 @@
+{
+  "components": [
+    {
+      "facts": {},
+      "id": "fixture.rack.v1",
+      "interfaces": {},
+      "kind": "rack",
+      "modes": [],
+      "revision": "1",
+      "source": {
+        "reference": "fixture",
+        "revision": "1",
+        "title": "Illustrative carrier face fixture"
+      },
+      "terminals": []
+    },
+    {
+      "facts": {
+        "rack_units": {
+          "unit": "rack_units",
+          "value": {
+            "literal": 1
+          }
+        }
+      },
+      "id": "fixture.node4.v1",
+      "interfaces": {
+        "p": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "n0",
+              "n1",
+              "n2",
+              "n3"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "link",
+          "required": false
+        },
+        "x": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "x"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "link",
+          "required": false
+        }
+      },
+      "kind": "switch",
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "revision": "1",
+      "source": {
+        "reference": "fixture",
+        "revision": "1",
+        "title": "Illustrative carrier face fixture"
+      },
+      "switch_tier": "leaf",
+      "terminals": [
+        {
+          "id": "n0",
+          "logical_index": 0,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "id": "n1",
+          "logical_index": 1,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "id": "n2",
+          "logical_index": 2,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "id": "n3",
+          "logical_index": 3,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "id": "x",
+          "logical_index": 4,
+          "modes": [
+            "eth100"
+          ]
+        }
+      ]
+    },
+    {
+      "facts": {},
+      "id": "fixture.trace.v1",
+      "interfaces": {
+        "a": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "link",
+          "required": true
+        },
+        "b": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "link",
+          "required": true
+        }
+      },
+      "internal_link": {
+        "bidirectional": true,
+        "mode": "eth100",
+        "protocol": "ethernet",
+        "topology": "point_to_point"
+      },
+      "kind": "internal_link",
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "revision": "1",
+      "source": {
+        "reference": "fixture",
+        "revision": "1",
+        "title": "Illustrative carrier face fixture"
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "id": "b",
+          "modes": [
+            "eth100"
+          ]
+        }
+      ]
+    },
+    {
+      "facts": {},
+      "id": "fixture.carrier8.v1",
+      "interfaces": {
+        "f0": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "t0",
+              "t1",
+              "t2",
+              "t3",
+              "t4",
+              "t5",
+              "t6",
+              "t7"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": false
+        }
+      },
+      "kind": "board",
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "t0",
+            "t1",
+            "t2",
+            "t3",
+            "t4",
+            "t5",
+            "t6",
+            "t7"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "revision": "1",
+      "source": {
+        "reference": "fixture",
+        "revision": "1",
+        "title": "Illustrative carrier face fixture"
+      },
+      "terminals": [
+        {
+          "connector": "Mpo16",
+          "export": {
+            "bit": 0,
+            "instance": [
+              "h0"
+            ],
+            "interface": "p"
+          },
+          "id": "t0",
+          "lane_group": "face0",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "export": {
+            "bit": 1,
+            "instance": [
+              "h0"
+            ],
+            "interface": "p"
+          },
+          "id": "t1",
+          "lane_group": "face0",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "export": {
+            "bit": 2,
+            "instance": [
+              "h0"
+            ],
+            "interface": "p"
+          },
+          "id": "t2",
+          "lane_group": "face0",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "export": {
+            "bit": 3,
+            "instance": [
+              "h0"
+            ],
+            "interface": "p"
+          },
+          "id": "t3",
+          "lane_group": "face0",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "export": {
+            "bit": 0,
+            "instance": [
+              "h1"
+            ],
+            "interface": "p"
+          },
+          "id": "t4",
+          "lane_group": "face0",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "export": {
+            "bit": 1,
+            "instance": [
+              "h1"
+            ],
+            "interface": "p"
+          },
+          "id": "t5",
+          "lane_group": "face0",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "export": {
+            "bit": 2,
+            "instance": [
+              "h1"
+            ],
+            "interface": "p"
+          },
+          "id": "t6",
+          "lane_group": "face0",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "export": {
+            "bit": 3,
+            "instance": [
+              "h1"
+            ],
+            "interface": "p"
+          },
+          "id": "t7",
+          "lane_group": "face0",
+          "modes": [
+            "eth100"
+          ]
+        }
+      ]
+    },
+    {
+      "facts": {
+        "rack_units": {
+          "unit": "rack_units",
+          "value": {
+            "literal": 1
+          }
+        }
+      },
+      "id": "fixture.spine16.v1",
+      "interfaces": {
+        "f0": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "l0",
+              "l1",
+              "l2",
+              "l3",
+              "l4",
+              "l5",
+              "l6",
+              "l7"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": false
+        }
+      },
+      "kind": "switch",
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "l0",
+            "l1",
+            "l2",
+            "l3",
+            "l4",
+            "l5",
+            "l6",
+            "l7"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "port_capacity_partitions": [
+        {
+          "capacity_bps": 800000000000,
+          "form_factor": "OSFP",
+          "id": "cage0",
+          "lane_mapping_unknown": "fixture electrical lane map is not modeled",
+          "slices": [
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l0"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l1"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l2"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l3"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l4"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l5"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l6"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l7"
+            }
+          ]
+        }
+      ],
+      "revision": "1",
+      "source": {
+        "reference": "fixture",
+        "revision": "1",
+        "title": "Illustrative carrier face fixture"
+      },
+      "switch_tier": "spine",
+      "terminals": [
+        {
+          "connector": "Mpo16",
+          "id": "l0",
+          "lane_group": "face0",
+          "logical_index": 0,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "l1",
+          "lane_group": "face0",
+          "logical_index": 1,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "l2",
+          "lane_group": "face0",
+          "logical_index": 2,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "l3",
+          "lane_group": "face0",
+          "logical_index": 3,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "l4",
+          "lane_group": "face0",
+          "logical_index": 4,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "l5",
+          "lane_group": "face0",
+          "logical_index": 5,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "l6",
+          "lane_group": "face0",
+          "logical_index": 6,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "l7",
+          "lane_group": "face0",
+          "logical_index": 7,
+          "modes": [
+            "eth100"
+          ]
+        }
+      ],
+      "transceivers": [
+        {
+          "catalog_ref": "fixture_8x100g",
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0
+        }
+      ]
+    },
+    {
+      "facts": {
+        "rack_units": {
+          "unit": "rack_units",
+          "value": {
+            "literal": 1
+          }
+        }
+      },
+      "id": "fixture.leaf8.v1",
+      "interfaces": {
+        "f0": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "l0",
+              "l1",
+              "l2",
+              "l3"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": false
+        }
+      },
+      "kind": "switch",
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "l0",
+            "l1",
+            "l2",
+            "l3"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "port_capacity_partitions": [
+        {
+          "capacity_bps": 400000000000,
+          "form_factor": "QSFP-DD",
+          "id": "cage0",
+          "lane_mapping_unknown": "fixture electrical lane map is not modeled",
+          "slices": [
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l0"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l1"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l2"
+            },
+            {
+              "capacity_bps": 100000000000,
+              "terminal": "l3"
+            }
+          ]
+        }
+      ],
+      "revision": "1",
+      "source": {
+        "reference": "fixture",
+        "revision": "1",
+        "title": "Illustrative carrier face fixture"
+      },
+      "switch_tier": "leaf",
+      "terminals": [
+        {
+          "connector": "Mpo8",
+          "id": "l0",
+          "lane_group": "face0",
+          "logical_index": 0,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "l1",
+          "lane_group": "face0",
+          "logical_index": 1,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "l2",
+          "lane_group": "face0",
+          "logical_index": 2,
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "l3",
+          "lane_group": "face0",
+          "logical_index": 3,
+          "modes": [
+            "eth100"
+          ]
+        }
+      ],
+      "transceivers": [
+        {
+          "catalog_ref": "fixture_4x100g",
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0
+        }
+      ]
+    },
+    {
+      "breakouts": [
+        {
+          "downstream": [
+            "b0"
+          ],
+          "id": "leg0",
+          "upstream": "a0"
+        },
+        {
+          "downstream": [
+            "b1"
+          ],
+          "id": "leg1",
+          "upstream": "a1"
+        },
+        {
+          "downstream": [
+            "b2"
+          ],
+          "id": "leg2",
+          "upstream": "a2"
+        },
+        {
+          "downstream": [
+            "b3"
+          ],
+          "id": "leg3",
+          "upstream": "a3"
+        },
+        {
+          "downstream": [
+            "c0"
+          ],
+          "id": "leg4",
+          "upstream": "a4"
+        },
+        {
+          "downstream": [
+            "c1"
+          ],
+          "id": "leg5",
+          "upstream": "a5"
+        },
+        {
+          "downstream": [
+            "c2"
+          ],
+          "id": "leg6",
+          "upstream": "a6"
+        },
+        {
+          "downstream": [
+            "c3"
+          ],
+          "id": "leg7",
+          "upstream": "a7"
+        }
+      ],
+      "cable": {
+        "assembly": {
+          "strands": [
+            {
+              "a": {
+                "position": 0,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 0,
+                "terminal": "b"
+              }
+            },
+            {
+              "a": {
+                "position": 8,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 4,
+                "terminal": "b"
+              }
+            },
+            {
+              "a": {
+                "position": 1,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 1,
+                "terminal": "b"
+              }
+            },
+            {
+              "a": {
+                "position": 9,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 5,
+                "terminal": "b"
+              }
+            },
+            {
+              "a": {
+                "position": 2,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 2,
+                "terminal": "b"
+              }
+            },
+            {
+              "a": {
+                "position": 10,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 6,
+                "terminal": "b"
+              }
+            },
+            {
+              "a": {
+                "position": 3,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 3,
+                "terminal": "b"
+              }
+            },
+            {
+              "a": {
+                "position": 11,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 7,
+                "terminal": "b"
+              }
+            },
+            {
+              "a": {
+                "position": 4,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 0,
+                "terminal": "c"
+              }
+            },
+            {
+              "a": {
+                "position": 12,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 4,
+                "terminal": "c"
+              }
+            },
+            {
+              "a": {
+                "position": 5,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 1,
+                "terminal": "c"
+              }
+            },
+            {
+              "a": {
+                "position": 13,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 5,
+                "terminal": "c"
+              }
+            },
+            {
+              "a": {
+                "position": 6,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 2,
+                "terminal": "c"
+              }
+            },
+            {
+              "a": {
+                "position": 14,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 6,
+                "terminal": "c"
+              }
+            },
+            {
+              "a": {
+                "position": 7,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 3,
+                "terminal": "c"
+              }
+            },
+            {
+              "a": {
+                "position": 15,
+                "terminal": "a"
+              },
+              "b": {
+                "position": 7,
+                "terminal": "c"
+              }
+            }
+          ]
+        },
+        "fiber_strands": {
+          "literal": 16
+        },
+        "medium": "fiber",
+        "positions": {
+          "literal": 16
+        }
+      },
+      "facts": {
+        "length": {
+          "unit": "millimeters",
+          "value": {
+            "literal": 5000
+          }
+        }
+      },
+      "id": "fixture.mpo16_2xmpo8.v1",
+      "interfaces": {
+        "a": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a0",
+              "a1",
+              "a2",
+              "a3",
+              "a4",
+              "a5",
+              "a6",
+              "a7"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": true
+        },
+        "b": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b0",
+              "b1",
+              "b2",
+              "b3"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": true
+        },
+        "c": {
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "c0",
+              "c1",
+              "c2",
+              "c3"
+            ]
+          },
+          "direction": "inout",
+          "granularity": "lane",
+          "required": false
+        }
+      },
+      "kind": "cable",
+      "lane_groups": [
+        {
+          "id": "a",
+          "terminals": [
+            "a0",
+            "a1",
+            "a2",
+            "a3",
+            "a4",
+            "a5",
+            "a6",
+            "a7"
+          ]
+        },
+        {
+          "id": "b",
+          "terminals": [
+            "b0",
+            "b1",
+            "b2",
+            "b3"
+          ]
+        },
+        {
+          "id": "c",
+          "terminals": [
+            "c0",
+            "c1",
+            "c2",
+            "c3"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "lanes": {
+            "literal": 1
+          },
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          }
+        }
+      ],
+      "part_number": "FIXTURE-MPO16-2XMPO8",
+      "revision": "1",
+      "source": {
+        "reference": "fixture",
+        "revision": "1",
+        "title": "Illustrative carrier face fixture"
+      },
+      "terminals": [
+        {
+          "connector": "Mpo16",
+          "id": "a0",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "a1",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "a2",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "a3",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "a4",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "a5",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "a6",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo16",
+          "id": "a7",
+          "lane_group": "a",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "b0",
+          "lane_group": "b",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "b1",
+          "lane_group": "b",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "b2",
+          "lane_group": "b",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "b3",
+          "lane_group": "b",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "c0",
+          "lane_group": "c",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "c1",
+          "lane_group": "c",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "c2",
+          "lane_group": "c",
+          "modes": [
+            "eth100"
+          ]
+        },
+        {
+          "connector": "Mpo8",
+          "id": "c3",
+          "lane_group": "c",
+          "modes": [
+            "eth100"
+          ]
+        }
+      ]
+    }
+  ],
+  "format": "computwin.specifications.v1"
+}

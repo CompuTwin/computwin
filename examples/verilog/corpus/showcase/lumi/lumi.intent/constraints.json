@@ -1,0 +1,343 @@
+{
+  "format": "racktwin-verilog-modules-v1",
+  "document": {
+    "pathways": [],
+    "wiring_domains": []
+  },
+  "nodes": {
+    "node_1dc478b3d8d7": {},
+    "node_836fcbcce55f": {},
+    "node_55656835f42a": {},
+    "node_d3964e2ccd09": {},
+    "node_b2b94b8af347": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_ce4c88d51fe1": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_0be1e3705d03": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_720cbe118b7f": {
+      "grid": null,
+      "layout": "linear",
+      "position": null,
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_25f7153316d7": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        9.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_bcf7ffcf316d": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        9.6,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": [
+        0.6,
+        0.0,
+        0.0
+      ]
+    },
+    "node_349a5d414a76": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_b0b2e6061ed6": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_ee174a13ab2d": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        9.0,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_a66ef5bc3c91": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        0.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_8e64d8fafc37": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_590c81871aed": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_cc44c59cfcc2": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_ee659b2c8b16": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        2.4
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_fca8375e27e1": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_c2ff86a74a7f": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_539920060b7b": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_b984a825277f": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        4.8
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_caf2368aab23": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_fc7f63f3e65a": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_3ca0e5a3e7d5": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_41614a75df49": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        7.199999999999999
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_7fbe2bbdf7ed": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_b15586541a74": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_5135fb674a14": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_cb2fc981c6a1": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        9.6
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_862b236ddaef": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        0.0,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_05e86c67dd75": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        29.4,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_95f3317860cf": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        58.8,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    },
+    "node_889f7b77baeb": {
+      "grid": null,
+      "layout": "linear",
+      "position": [
+        88.19999999999999,
+        0.0,
+        12.0
+      ],
+      "row_spacing": null,
+      "spacing": null
+    }
+  }
+}

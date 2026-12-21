@@ -1,0 +1,373 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "fixture.binary_face.v1",
+      "revision": "1",
+      "kind": "switch",
+      "switch_tier": "leaf",
+      "source": {
+        "title": "Illustrative MPO8 configured face",
+        "reference": "fixture; no vendor product assertion",
+        "revision": "1"
+      },
+      "interfaces": {
+        "f0": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "l0",
+              "l1",
+              "l2",
+              "l3"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "l0",
+          "logical_index": 0,
+          "modes": [
+            "eth100"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        },
+        {
+          "id": "l1",
+          "logical_index": 1,
+          "modes": [
+            "eth100"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        },
+        {
+          "id": "l2",
+          "logical_index": 2,
+          "modes": [
+            "eth100"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        },
+        {
+          "id": "l3",
+          "logical_index": 3,
+          "modes": [
+            "eth100"
+          ],
+          "connector": "Mpo8",
+          "lane_group": "face0"
+        }
+      ],
+      "lane_groups": [
+        {
+          "id": "face0",
+          "terminals": [
+            "l0",
+            "l1",
+            "l2",
+            "l3"
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "port_capacity_partitions": [
+        {
+          "id": "cage0",
+          "form_factor": "QSFP-DD",
+          "capacity_bps": 400000000000,
+          "slices": [
+            {
+              "terminal": "l0",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "l1",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "l2",
+              "capacity_bps": 100000000000
+            },
+            {
+              "terminal": "l3",
+              "capacity_bps": 100000000000
+            }
+          ],
+          "lane_mapping_unknown": "fixture electrical lane map is not modeled"
+        }
+      ],
+      "transceivers": [
+        {
+          "id": "xcvr0",
+          "partition": "cage0",
+          "port_index": 0,
+          "catalog_ref": "fixture_400g_4x100g"
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "fixture.binary_cycle.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Illustrative cable",
+        "reference": "fixture",
+        "revision": "1"
+      },
+      "interfaces": {
+        "zeta": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "zeta0",
+              "zeta1",
+              "zeta2",
+              "zeta3"
+            ]
+          },
+          "required": true
+        },
+        "alpha": {
+          "direction": "inout",
+          "granularity": "lane",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "alpha0",
+              "alpha1",
+              "alpha2",
+              "alpha3"
+            ]
+          },
+          "required": true
+        }
+      },
+      "terminals": [
+        {
+          "id": "zeta0",
+          "connector": "Mpo8",
+          "modes": [
+            "eth100"
+          ],
+          "lane_group": "zeta"
+        },
+        {
+          "id": "zeta1",
+          "connector": "Mpo8",
+          "modes": [
+            "eth100"
+          ],
+          "lane_group": "zeta"
+        },
+        {
+          "id": "zeta2",
+          "connector": "Mpo8",
+          "modes": [
+            "eth100"
+          ],
+          "lane_group": "zeta"
+        },
+        {
+          "id": "zeta3",
+          "connector": "Mpo8",
+          "modes": [
+            "eth100"
+          ],
+          "lane_group": "zeta"
+        },
+        {
+          "id": "alpha0",
+          "connector": "Mpo8",
+          "modes": [
+            "eth100"
+          ],
+          "lane_group": "alpha"
+        },
+        {
+          "id": "alpha1",
+          "connector": "Mpo8",
+          "modes": [
+            "eth100"
+          ],
+          "lane_group": "alpha"
+        },
+        {
+          "id": "alpha2",
+          "connector": "Mpo8",
+          "modes": [
+            "eth100"
+          ],
+          "lane_group": "alpha"
+        },
+        {
+          "id": "alpha3",
+          "connector": "Mpo8",
+          "modes": [
+            "eth100"
+          ],
+          "lane_group": "alpha"
+        }
+      ],
+      "modes": [
+        {
+          "id": "eth100",
+          "protocol": "ethernet",
+          "rate_bps": {
+            "literal": 100000000000
+          },
+          "lanes": {
+            "literal": 1
+          }
+        }
+      ],
+      "cable": {"fiber_strands": {"literal": 8},
+        "medium": "fiber",
+        "positions": {
+          "literal": 8
+        },
+        "position_map": {
+          "schema_version": 1,
+          "strands": [
+            {
+              "a": {
+                "terminal": "zeta",
+                "position": 0
+              },
+              "b": {
+                "terminal": "alpha",
+                "position": 1
+              }
+            },
+            {
+              "a": {
+                "terminal": "zeta",
+                "position": 1
+              },
+              "b": {
+                "terminal": "alpha",
+                "position": 2
+              }
+            },
+            {
+              "a": {
+                "terminal": "zeta",
+                "position": 2
+              },
+              "b": {
+                "terminal": "alpha",
+                "position": 0
+              }
+            },
+            {
+              "a": {
+                "terminal": "zeta",
+                "position": 3
+              },
+              "b": {
+                "terminal": "alpha",
+                "position": 3
+              }
+            },
+            {
+              "a": {
+                "terminal": "zeta",
+                "position": 4
+              },
+              "b": {
+                "terminal": "alpha",
+                "position": 5
+              }
+            },
+            {
+              "a": {
+                "terminal": "zeta",
+                "position": 5
+              },
+              "b": {
+                "terminal": "alpha",
+                "position": 6
+              }
+            },
+            {
+              "a": {
+                "terminal": "zeta",
+                "position": 6
+              },
+              "b": {
+                "terminal": "alpha",
+                "position": 4
+              }
+            },
+            {
+              "a": {
+                "terminal": "zeta",
+                "position": 7
+              },
+              "b": {
+                "terminal": "alpha",
+                "position": 7
+              }
+            }
+          ]
+        }
+      },
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 1000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "part_number": "CONFIGURED-MPO8-CYCLE-1",
+      "lane_groups": [
+        {
+          "id": "zeta",
+          "terminals": [
+            "zeta0",
+            "zeta1",
+            "zeta2",
+            "zeta3"
+          ]
+        },
+        {
+          "id": "alpha",
+          "terminals": [
+            "alpha0",
+            "alpha1",
+            "alpha2",
+            "alpha3"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[package]
+name = "fabric-design"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Tool-free structural design contracts and explicit refinement coverage"
+autotests = false
+
+[[test]]
+name = "integration"
+path = "tests/integration.rs"
+
+[[test]]
+name = "structural_root"
+path = "tests/structural_root.rs"
+
+[dependencies]
+fabric-model = { path = "../fabric-model", version = "0.1.0" }
+# Reuse existing language-independent physical fact types; no Starlark evaluator.
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_ignored = "0.1"
+sha2 = "0.10"

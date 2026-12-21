@@ -1,0 +1,175 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "lumig.cabinet.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "LUMI training, assembling a GPU cabinet with eight paired compute and switch chassis positions",
+        "reference": "https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20261109/101-Architecture/",
+        "revision": "2026-11-09 training (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "lumig.chassis.v1",
+      "revision": "1",
+      "kind": "tray",
+      "source": {
+        "title": "LUMI training, assembling a GPU cabinet with eight paired compute and switch chassis positions",
+        "reference": "https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20261109/101-Architecture/",
+        "revision": "2026-11-09 training (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "lumig.rosetta.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "LUMI training, 64-port Rosetta with 16 node-facing ports. Port order and connector labels are configured.",
+        "reference": "https://lumi-supercomputer.github.io/LUMI-training-materials/2day-20261109/101-Architecture/",
+        "revision": "2026-11-09 training (retrieved 2026-12-13)"
+      },
+      "switch_tier": "compute",
+      "interfaces": {
+        "p": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0", "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9",
+              "p10", "p11", "p12", "p13", "p14", "p15", "p16", "p17", "p18", "p19",
+              "p20", "p21", "p22", "p23", "p24", "p25", "p26", "p27", "p28", "p29",
+              "p30", "p31", "p32", "p33", "p34", "p35", "p36", "p37", "p38", "p39",
+              "p40", "p41", "p42", "p43", "p44", "p45", "p46", "p47", "p48", "p49",
+              "p50", "p51", "p52", "p53", "p54", "p55", "p56", "p57", "p58", "p59",
+              "p60", "p61", "p62", "p63"
+            ]
+          }
+        }
+      },
+      "terminals": [
+        {"id": "p0", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 0, "topology_direction": "fabric"},
+        {"id": "p1", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 1, "topology_direction": "fabric"},
+        {"id": "p2", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 2, "topology_direction": "fabric"},
+        {"id": "p3", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 3, "topology_direction": "fabric"},
+        {"id": "p4", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 4, "topology_direction": "fabric"},
+        {"id": "p5", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 5, "topology_direction": "fabric"},
+        {"id": "p6", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 6, "topology_direction": "fabric"},
+        {"id": "p7", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 7, "topology_direction": "fabric"},
+        {"id": "p8", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 8, "topology_direction": "fabric"},
+        {"id": "p9", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 9, "topology_direction": "fabric"},
+        {"id": "p10", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 10, "topology_direction": "fabric"},
+        {"id": "p11", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 11, "topology_direction": "fabric"},
+        {"id": "p12", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 12, "topology_direction": "fabric"},
+        {"id": "p13", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 13, "topology_direction": "fabric"},
+        {"id": "p14", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 14, "topology_direction": "fabric"},
+        {"id": "p15", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 15, "topology_direction": "fabric"},
+        {"id": "p16", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 16, "topology_direction": "fabric"},
+        {"id": "p17", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 17, "topology_direction": "fabric"},
+        {"id": "p18", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 18, "topology_direction": "fabric"},
+        {"id": "p19", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 19, "topology_direction": "fabric"},
+        {"id": "p20", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 20, "topology_direction": "fabric"},
+        {"id": "p21", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 21, "topology_direction": "fabric"},
+        {"id": "p22", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 22, "topology_direction": "fabric"},
+        {"id": "p23", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 23, "topology_direction": "fabric"},
+        {"id": "p24", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 24, "topology_direction": "fabric"},
+        {"id": "p25", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 25, "topology_direction": "fabric"},
+        {"id": "p26", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 26, "topology_direction": "fabric"},
+        {"id": "p27", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 27, "topology_direction": "fabric"},
+        {"id": "p28", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 28, "topology_direction": "fabric"},
+        {"id": "p29", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 29, "topology_direction": "fabric"},
+        {"id": "p30", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 30, "topology_direction": "fabric"},
+        {"id": "p31", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 31, "topology_direction": "down"},
+        {"id": "p32", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 32, "topology_direction": "down"},
+        {"id": "p33", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 33, "topology_direction": "down"},
+        {"id": "p34", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 34, "topology_direction": "down"},
+        {"id": "p35", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 35, "topology_direction": "down"},
+        {"id": "p36", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 36, "topology_direction": "down"},
+        {"id": "p37", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 37, "topology_direction": "down"},
+        {"id": "p38", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 38, "topology_direction": "down"},
+        {"id": "p39", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 39, "topology_direction": "down"},
+        {"id": "p40", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 40, "topology_direction": "down"},
+        {"id": "p41", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 41, "topology_direction": "down"},
+        {"id": "p42", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 42, "topology_direction": "down"},
+        {"id": "p43", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 43, "topology_direction": "down"},
+        {"id": "p44", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 44, "topology_direction": "down"},
+        {"id": "p45", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 45, "topology_direction": "down"},
+        {"id": "p46", "modes": ["group"], "connector": "LumiStudyJack", "logical_index": 46, "topology_direction": "down"},
+        {"id": "p47", "modes": ["external"], "logical_index": 47, "topology_direction": "fabric"},
+        {"id": "p48", "modes": ["external"], "logical_index": 48, "topology_direction": "fabric"},
+        {"id": "p49", "modes": ["external"], "logical_index": 49, "topology_direction": "fabric"},
+        {"id": "p50", "modes": ["external"], "logical_index": 50, "topology_direction": "fabric"},
+        {"id": "p51", "modes": ["external"], "logical_index": 51, "topology_direction": "fabric"},
+        {"id": "p52", "modes": ["external"], "logical_index": 52, "topology_direction": "fabric"},
+        {"id": "p53", "modes": ["external"], "logical_index": 53, "topology_direction": "fabric"},
+        {"id": "p54", "modes": ["external"], "logical_index": 54, "topology_direction": "fabric"},
+        {"id": "p55", "modes": ["external"], "logical_index": 55, "topology_direction": "fabric"},
+        {"id": "p56", "modes": ["external"], "logical_index": 56, "topology_direction": "fabric"},
+        {"id": "p57", "modes": ["external"], "logical_index": 57, "topology_direction": "fabric"},
+        {"id": "p58", "modes": ["external"], "logical_index": 58, "topology_direction": "fabric"},
+        {"id": "p59", "modes": ["external"], "logical_index": 59, "topology_direction": "fabric"},
+        {"id": "p60", "modes": ["external"], "logical_index": 60, "topology_direction": "fabric"},
+        {"id": "p61", "modes": ["external"], "logical_index": 61, "topology_direction": "fabric"},
+        {"id": "p62", "modes": ["external"], "logical_index": 62, "topology_direction": "fabric"},
+        {"id": "p63", "modes": ["external"], "logical_index": 63, "topology_direction": "fabric"}
+      ],
+      "modes": [
+        {
+          "id": "group",
+          "protocol": "electrical",
+          "rate_bps": {"literal": 200000000000},
+          "lanes": {"unknown": "One modeled circuit. No lane map available."}
+        },
+        {
+          "id": "external",
+          "protocol": "optical",
+          "lanes": {"unknown": "No external cabling in this study"}
+        }
+      ],
+      "stand_ins": [
+        {
+          "fact": "/modes[id=group]/protocol",
+          "actual": "HPE Slingshot 11",
+          "reason": "The local mode describes an electrical circuit and its rate. It omits protocol details."
+        }
+      ]
+    },
+    {
+      "id": "lumig.circuit.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "LUMI network guide, one 200 Gb/s interface per GPU module. Circuit lengths and contacts are configured.",
+        "reference": "https://docs.lumi-supercomputer.eu/hardware/network/#lumi-g",
+        "revision": "Online guide (retrieved 2026-12-13)"
+      },
+      "interfaces": {
+        "a": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["a"]}},
+        "b": {"direction": "inout", "granularity": "link", "binding": {"kind": "fixed", "terminals": ["b"]}}
+      },
+      "terminals": [
+        {"id": "a", "modes": ["group"], "connector": "LumiStudyPlug"},
+        {"id": "b", "modes": ["group"], "connector": "LumiStudyPlug"}
+      ],
+      "modes": [
+        {
+          "id": "group",
+          "protocol": "electrical",
+          "rate_bps": {"literal": 200000000000},
+          "lanes": {"unknown": "One modeled circuit. No lane map available."}
+        }
+      ],
+      "facts": {"length": {"value": {"parameter": "LENGTH_MM"}, "unit": "millimeters"}},
+      "cable": {"medium": "copper", "positions": {"literal": 1}, "copper_lanes": {"literal": 1}},
+      "stand_ins": [
+        {
+          "fact": "/cable/positions",
+          "actual": "One Slingshot circuit. Physical contact count unknown.",
+          "reason": "One modeled position per connection preserves logical capacity without specifying a pinout."
+        }
+      ]
+    }
+  ]
+}

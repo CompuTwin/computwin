@@ -1,0 +1,11 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v",
+    "../../../libraries/devices/machine_templates.v"
+  ],
+  "specifications": [
+    "../../../specifications/configured/machine-templates.json"
+  ]
+}

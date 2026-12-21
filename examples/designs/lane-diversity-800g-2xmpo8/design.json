@@ -1,0 +1,17 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/lane-diversity-800g-2xmpo8.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "strategy": "rack",
+  "source": {
+    "uri": "authored-demo:two-gpu-node"
+  },
+  "snapshot": {},
+  "coverage": {
+    "runtime": "not_observed"
+  },
+  "details": [
+    {
+      "entity": {
+        "path": "rack.gpu0",
+        "kind": "device"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "rack"
+        },
+        "configured_gpu_count": {
+          "state": "known",
+          "value": 1
+        },
+        "configured_hostname": {
+          "state": "known",
+          "value": "gpu-a"
+        }
+      }
+    },
+    {
+      "entity": {
+        "path": "rack.gpu1",
+        "kind": "device"
+      },
+      "properties": {
+        "node_kind": {
+          "state": "known",
+          "value": "compute"
+        },
+        "rack_id": {
+          "state": "known",
+          "value": "rack"
+        },
+        "configured_gpu_count": {
+          "state": "known",
+          "value": 1
+        },
+        "configured_hostname": {
+          "state": "known",
+          "value": "gpu-a"
+        }
+      }
+    }
+  ],
+  "connections": [
+    {
+      "kind": "fabric_binding",
+      "owner_path": "rack.gpu0",
+      "internal": {
+        "kind": "internal_port",
+        "owner_path": "rack.gpu0",
+        "component_id": "gpu",
+        "port": "nvlink"
+      },
+      "fabric_port": {
+        "kind": "fabric_port",
+        "device_path": "rack.gpu0",
+        "path": "rack.gpu0/nvlink",
+        "bank": "nvlink_ports"
+      },
+      "direction": "association",
+      "resources": []
+    },
+    {
+      "kind": "fabric_binding",
+      "owner_path": "rack.gpu1",
+      "internal": {
+        "kind": "internal_port",
+        "owner_path": "rack.gpu1",
+        "component_id": "gpu",
+        "port": "nvlink"
+      },
+      "fabric_port": {
+        "kind": "fabric_port",
+        "device_path": "rack.gpu1",
+        "path": "rack.gpu1/nvlink",
+        "bank": "nvlink_ports"
+      },
+      "direction": "association",
+      "resources": []
+    },
+    {
+      "kind": "logical_internal_link",
+      "id": "nvlink-0",
+      "owner_path": "rack",
+      "from": {
+        "kind": "fabric_port",
+        "device_path": "rack.gpu0",
+        "path": "rack.gpu0/nvlink",
+        "bank": "nvlink_ports"
+      },
+      "to": {
+        "kind": "fabric_port",
+        "device_path": "rack.gpu1",
+        "path": "rack.gpu1/nvlink",
+        "bank": "nvlink_ports"
+      },
+      "direction": "bidirectional",
+      "mode": {
+        "protocol": "nvlink"
+      },
+      "physical_realization": "unknown",
+      "resources": []
+    }
+  ],
+  "scope": {
+    "owner": "rack"
+  },
+  "components": [
+    {
+      "entity": {
+        "kind": "internal_component",
+        "owner_path": "rack.gpu0",
+        "component_id": "gpu"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "gpu_package"
+        },
+        "logical_forwarding": {
+          "state": "unknown",
+          "reason": "not_modeled"
+        },
+        "configured_cuda_ordinal": {
+          "state": "known",
+          "value": 0
+        },
+        "capacity_bytes": {
+          "state": "known",
+          "value": 80000000000
+        }
+      }
+    },
+    {
+      "entity": {
+        "kind": "internal_component",
+        "owner_path": "rack.gpu1",
+        "component_id": "gpu"
+      },
+      "properties": {
+        "component_kind": {
+          "state": "known",
+          "value": "gpu_package"
+        },
+        "logical_forwarding": {
+          "state": "unknown",
+          "reason": "not_modeled"
+        },
+        "configured_cuda_ordinal": {
+          "state": "known",
+          "value": 1
+        },
+        "capacity_bytes": {
+          "state": "known",
+          "value": 40000000000
+        }
+      }
+    }
+  ]
+}

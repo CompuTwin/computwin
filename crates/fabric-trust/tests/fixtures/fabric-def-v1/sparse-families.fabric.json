@@ -1,0 +1,602 @@
+{
+  "format": "computwin.fabric-def.v1",
+  "required_reachability_domains": {
+    "domain0": [
+      "g0.host0"
+    ]
+  },
+  "source_origins": {
+    "attribution": "producer",
+    "documents": [],
+    "locations": []
+  },
+  "device_hardware_facts": {
+    "g0.host0": {
+      "specification_id": "fixture.host",
+      "inventory_complete": true,
+      "source": {
+        "title": "fixture",
+        "reference": "fixture",
+        "revision": "1"
+      }
+    }
+  },
+  "component_stand_ins": {
+    "g0.host0": [
+      {
+        "specification_id": "fixture.host",
+        "selector": "nic0",
+        "fact": "speed",
+        "display": "speed",
+        "authored": 1.5,
+        "actual": "1",
+        "reason": "fixture"
+      }
+    ]
+  },
+  "component_omissions": {
+    "g0.host0": [
+      {
+        "specification_id": "fixture.host",
+        "part": "fixture.part",
+        "quantity": 2,
+        "reason": "fixture"
+      }
+    ]
+  },
+  "device_rack_placements": {
+    "g0.leaf0": {
+      "rack_path": "rack0",
+      "start_u": 1,
+      "height_u": 2
+    }
+  },
+  "rack_elevation_absences": {
+    "rack1": {
+      "format": "computwin.rack-elevation-absence/v1",
+      "rack_path": "rack1",
+      "reason": "no_authored_rack_type"
+    }
+  },
+  "internal_topology": {
+    "instances": [],
+    "fabric_links": [],
+    "fabric": {
+      "resources": [],
+      "transits": [],
+      "links": []
+    },
+    "hierarchy": []
+  },
+  "power_network": {
+    "psu": {
+      "terminals": {
+        "ac": {
+          "direction": "input",
+          "modes": [
+            {
+              "voltage_min_mv": 207000,
+              "voltage_max_mv": 253000
+            }
+          ]
+        }
+      }
+    }
+  },
+  "end_faces": [
+    {
+      "conductor": "cable0",
+      "end": "a",
+      "at": "tor/p0",
+      "own": "LcDuplex",
+      "face": "Mpo12"
+    }
+  ],
+  "device_geometry": {
+    "g0.leaf0": {
+      "width_m": 0.5,
+      "height_m": 0.25,
+      "depth_m": 0.75,
+      "connector_z_offset_m": 0.125,
+      "port_span_m": 0.375,
+      "port_count": 1,
+      "port_rows": 1,
+      "port_columns": 1,
+      "port_row_pitch_m": 0.0625,
+      "port_top_m": 0.03125
+    }
+  },
+  "name": "sparse-families",
+  "groups": [
+    {
+      "name": "g0",
+      "switches": [
+        {
+          "name": "leaf0",
+          "path": "g0.leaf0",
+          "tier": "leaf",
+          "num_ports": 1,
+          "ports": [
+            {
+              "index": 0,
+              "path": "g0.leaf0.p0",
+              "direction": "Down"
+            }
+          ],
+          "location": {
+            "building": 1,
+            "room": 2,
+            "row": 3,
+            "rack": 4,
+            "slot": 5
+          },
+          "position_3d": {
+            "x": 0.375,
+            "y": 1.8259999999999998,
+            "z": -0.0
+          },
+          "part": null,
+          "height_u": 2
+        }
+      ],
+      "computes": [
+        {
+          "name": "host0",
+          "path": "g0.host0",
+          "num_nics": 1,
+          "ports": [
+            {
+              "index": 0,
+              "path": "g0.host0.nic0",
+              "direction": "Up"
+            }
+          ],
+          "num_nvlink_ports": 1,
+          "nvlink_ports": [
+            {
+              "index": 1,
+              "path": "g0.host0.nv0",
+              "direction": "Fabric"
+            }
+          ],
+          "location": null,
+          "position_3d": null,
+          "part": null,
+          "height_u": 4
+        }
+      ]
+    }
+  ],
+  "switches": [],
+  "computes": [],
+  "connections": [
+    {
+      "src_path": "g0.leaf0.p0",
+      "dst_path": "g0.host0.nic0",
+      "positions": 2,
+      "length_nm": 1230000000,
+      "cable_name": "cable0",
+      "segment_cable_ids": [
+        "segment0"
+      ],
+      "bundle_name": "bundle0",
+      "medium": "fiber",
+      "mate_key": "mate0",
+      "polarity": "TypeB"
+    }
+  ],
+  "bundles": [
+    {
+      "name": "bundle0",
+      "bundle_type": "CableTray",
+      "description": "bundle",
+      "location": "row0"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "connector0",
+      "connector_type": "Mpo8",
+      "bind_port": "g0.leaf0.p0",
+      "parent": "optic0",
+      "parent_index": 0,
+      "position": {
+        "x": 1.0,
+        "y": 2.0,
+        "z": 3.0
+      },
+      "mate_key": "mate0",
+      "bundle_name": "bundle0",
+      "label": "A",
+      "label_positions": "{pos}",
+      "length_m": 1.8259999999999998,
+      "part": null,
+      "medium": "fiber"
+    }
+  ],
+  "cable_assemblies": [
+    {
+      "schema_version": 1,
+      "id": "assembly0",
+      "medium": "fiber",
+      "length_nm": 1000000000,
+      "terminals": [
+        {
+          "id": "a",
+          "role": "common",
+          "connector_type": "Mpo8",
+          "positions": 1,
+          "termination": {
+            "state": "unmated"
+          }
+        },
+        {
+          "id": "b",
+          "role": "branch",
+          "positions": 1,
+          "termination": {
+            "state": "unterminated"
+          }
+        }
+      ],
+      "strands": [
+        {
+          "a": {
+            "terminal": "a",
+            "position": 0
+          },
+          "b": {
+            "terminal": "b",
+            "position": 0
+          }
+        }
+      ]
+    }
+  ],
+  "binary_cable_position_maps": {
+    "map0": {
+      "schema_version": 1,
+      "specification_id": "fixture.map",
+      "specification_revision": "1",
+      "connector_a": "zeta",
+      "connector_b": "alpha",
+      "strands": [
+        {
+          "a": {
+            "terminal": "zeta",
+            "position": 0
+          },
+          "b": {
+            "terminal": "alpha",
+            "position": 1
+          }
+        }
+      ]
+    }
+  },
+  "racks": [
+    {
+      "id": "rack0",
+      "row": "row0",
+      "position": 1,
+      "position_3d": {
+        "x": 1.0,
+        "y": 2.0,
+        "z": 3.0
+      },
+      "rack_type": "42U",
+      "template": "rack-template",
+      "part": null
+    }
+  ],
+  "rack_equipment": [
+    {
+      "path": "rack0.pdu",
+      "rack_path": "rack0",
+      "role": "power",
+      "height_u": 1,
+      "part": null
+    }
+  ],
+  "panels": [
+    {
+      "id": "panel0",
+      "rack_id": "rack0",
+      "positions": 2,
+      "connector_type": "Mpo8",
+      "panel_type": "test",
+      "label": "P",
+      "position_3d": {
+        "x": 1.0,
+        "y": 2.0,
+        "z": 3.0
+      },
+      "height_u": 1,
+      "part": null,
+      "modules": [
+        {
+          "manufacturer": "m",
+          "part_number": "pn",
+          "sku": "s",
+          "vendor": "v",
+          "model": "model",
+          "description": "d",
+          "uom": "ea",
+          "qty": 1,
+          "tags": [
+            "tag"
+          ],
+          "unit_price": 1.8259999999999998,
+          "currency": "USD"
+        }
+      ],
+      "accessories": [],
+      "template": "panel-template",
+      "wiring": {
+        "type": "shuffle",
+        "mapping": [
+          1,
+          0
+        ]
+      },
+      "front_connector": "Mpo8",
+      "back_connector": "LcDuplex",
+      "back_positions": 2
+    }
+  ],
+  "transceivers": [
+    {
+      "id": "optic0",
+      "catalog_ref": "catalog.optic",
+      "form_factor": "OSFP",
+      "capacity_bps": 800000000000,
+      "bind_port": "g0.leaf0.p0",
+      "connector_ids": [
+        "connector0"
+      ],
+      "connector_types": [
+        "Mpo8"
+      ],
+      "connector_lane_ports": [
+        [
+          "g0.leaf0.p0"
+        ]
+      ],
+      "device_path": "g0.leaf0",
+      "port_index": 0,
+      "port_label": "0",
+      "part": null
+    }
+  ],
+  "auxiliary_switch_kinds": {
+    "g0.gpu0": "gpu"
+  },
+  "topology_scopes": {
+    "g0": "dragonfly_group"
+  },
+  "dedicated_leaf_row_ordinals": {
+    "g0.leaf0": 0
+  },
+  "switch_tiers": [
+    {
+      "name": "leaf",
+      "role": "leaf"
+    }
+  ],
+  "facility": {
+    "units": "m",
+    "rooms": [
+      {
+        "id": "room0",
+        "name": "Room",
+        "bounds": {
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            10.0,
+            20.0,
+            5.0
+          ]
+        },
+        "height_m": 4.5
+      }
+    ],
+    "obstacles": [
+      {
+        "id": "circle",
+        "room": "room0",
+        "kind": "column",
+        "shape": {
+          "type": "circle",
+          "center": [
+            1.0,
+            2.0
+          ],
+          "radius_m": 0.5
+        },
+        "keepout_m": 0.1,
+        "blocks_pathways": true,
+        "description": "c",
+        "source": "s"
+      },
+      {
+        "id": "rect",
+        "kind": "wall",
+        "shape": {
+          "type": "rect",
+          "min": [
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            2.0
+          ]
+        },
+        "blocks_pathways": false
+      },
+      {
+        "id": "poly",
+        "kind": "keepout",
+        "shape": {
+          "type": "polygon",
+          "points": [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              1.0
+            ]
+          ]
+        },
+        "blocks_pathways": true
+      },
+      {
+        "id": "box",
+        "kind": "equipment",
+        "shape": {
+          "type": "box",
+          "min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "max": [
+            1.0,
+            2.0,
+            3.0
+          ]
+        },
+        "blocks_pathways": true
+      }
+    ],
+    "imports": [
+      {
+        "id": "cad",
+        "type": "dxf",
+        "path": "room.dxf",
+        "layer": "L1",
+        "source": "authored"
+      }
+    ]
+  },
+  "pathways": [
+    {
+      "id": "path0",
+      "name": "tray0",
+      "type": "tray",
+      "description": "main",
+      "room": "room0",
+      "max_kg_per_m": 10.5,
+      "max_fill_ratio": 0.5,
+      "segments": [
+        {
+          "id": "seg0",
+          "from": "a",
+          "to": "b",
+          "polyline": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1.0,
+              2.0,
+              3.0
+            ]
+          ],
+          "max_kg_per_m": 9.0,
+          "max_bundle_kg_per_m": 4.0,
+          "max_fill_ratio": 0.4,
+          "split_policy": "manual",
+          "blocked": true,
+          "blocked_by": [
+            "box"
+          ],
+          "allowed_cable_classes": [
+            "fiber"
+          ],
+          "route_cost": 2.5
+        }
+      ]
+    }
+  ],
+  "power_domains": [
+    {
+      "id": "power0",
+      "name": "Power",
+      "max_kw": 42.5,
+      "selector": "rack0",
+      "members": [
+        "g0.host0"
+      ],
+      "source": "authored"
+    }
+  ],
+  "route_policies": [
+    {
+      "id": "route0",
+      "objective": "lowest_load",
+      "avoid_obstacles": true,
+      "avoid_blocked_segments": false,
+      "max_length_m": 100.0,
+      "preferred_pathways": [
+        "path0"
+      ],
+      "prohibited_pathways": [
+        "path1"
+      ]
+    }
+  ],
+  "cable_route_assignments": [
+    {
+      "cable_id": "cable0",
+      "policy": "route0",
+      "pathway_segments": [
+        "seg0"
+      ]
+    }
+  ],
+  "cable_classes": {
+    "fiber": {
+      "strands": 2,
+      "connector_type": "Mpo8",
+      "media": "fiber",
+      "weight_kg_per_m": 0.1,
+      "diameter_mm": 3.0,
+      "bend_radius_m": 0.03,
+      "source": "manufacturer"
+    }
+  },
+  "cable_overrides": [
+    {
+      "selector": "cable0",
+      "cable_class": "fiber",
+      "weight_kg_per_m": 0.2,
+      "source": "measured"
+    }
+  ],
+  "trunk_overrides": [
+    {
+      "selector": "bundle0",
+      "weight_kg_per_m": 1.0,
+      "source": "measured"
+    }
+  ],
+  "graph_hierarchy": [
+    {
+      "local_id": "rack0",
+      "path": "rack0",
+      "parent_path": null,
+      "kind": "rack",
+      "sibling_order": 0,
+      "traversal_order": 0
+    }
+  ]
+}

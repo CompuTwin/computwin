@@ -1,0 +1,24 @@
+{
+  "format": "computwin.cutsheet-bindings/v1",
+  "specifications": [
+    "bundled:specifications/configured/hardware-reference.json"
+  ],
+  "devices": [
+    {
+      "names": [
+        "leaf-1",
+        "leaf-2",
+        "leaf-3",
+        "leaf-4"
+      ],
+      "specification": "configured.hardware.nvidia-sn5600.leaf.v1"
+    },
+    {
+      "names": [
+        "spine-1",
+        "spine-2"
+      ],
+      "specification": "configured.hardware.nvidia-sn5600.spine.v1"
+    }
+  ]
+}

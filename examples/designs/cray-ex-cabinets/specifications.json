@@ -1,0 +1,124 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "ex.site.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Configured scope for the selected compute population",
+        "reference": "examples/designs/cray-ex-cabinets/README.md",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "ex.alps.row.v1",
+      "revision": "1",
+      "kind": "row",
+      "source": {
+        "title": "CSCS Alps hardware, NVIDIA GH200 GPU Nodes",
+        "reference": "https://docs.cscs.ch/alps/hardware/",
+        "revision": "Online guide, GH200 section under construction (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "ex.cabinet.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Cray EX compute cabinet, population selected by SYSTEM. See the source table for each site.",
+        "reference": "examples/designs/cray-ex-cabinets/README.md",
+        "revision": "1"
+      }
+    },
+    {
+      "id": "ex.frontier.chassis.v1",
+      "revision": "1",
+      "kind": "tray",
+      "source": {
+        "title": "HPE, Frontier System Architecture, EX4000 cabinet and EX235A blades",
+        "reference": "https://www.olcf.ornl.gov/wp-content/uploads/2-15-23-Frontier-System-Architecture-public-v7.pdf#page=4",
+        "revision": "2023-02-15 public v7, slide 4 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "ex.aurora.chassis.v1",
+      "revision": "1",
+      "kind": "tray",
+      "source": {
+        "title": "ALCF, Aurora Exascale Compute Blade, compute and switch blades per chassis",
+        "reference": "https://www.alcf.anl.gov/sites/default/files/2024-07/Aurora-DataFlow-28Feb24.pdf#page=3",
+        "revision": "2024-02-28, slide 3 (retrieved 2026-12-13)"
+      },
+      "omissions": [
+        {"part": "Slingshot switch blade", "quantity": 4, "reason": "Fabric wiring is outside this compute and storage inventory."}
+      ]
+    },
+    {
+      "id": "ex.elcapitan.chassis.v1",
+      "revision": "1",
+      "kind": "tray",
+      "source": {
+        "title": "LLNL hardware overview, El Capitan. Chassis grouping derived using one Rabbit and eight two-node blades.",
+        "reference": "https://hpc.llnl.gov/documentation/user-guides/using-el-capitan-systems/hardware-overview",
+        "revision": "Online table with 720 Rabbits and 90 compute cabinets (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "ex.alps.chassis.v1",
+      "revision": "1",
+      "kind": "tray",
+      "source": {
+        "title": "CSCS Alps hardware, populated GH200 blades and board naming",
+        "reference": "https://docs.cscs.ch/alps/hardware/",
+        "revision": "Online guide, GH200 section under construction (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "ex.rabbit.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "LLNL, Scaling El Capitan, Rabbit near-node storage module",
+        "reference": "https://extremecomputingtraining.anl.gov/wp-content/uploads/sites/96/2025/07/Scaling-El-Capitan_ATPESC-2025.pdf#page=16",
+        "revision": "LLNL-PRES-2009126, ATPESC 2025 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "ex.rabbit.cpu.v1",
+      "revision": "1",
+      "kind": "cpu_package",
+      "source": {
+        "title": "LLNL, Scaling El Capitan, Rabbit-P EPYC storage processor",
+        "reference": "https://extremecomputingtraining.anl.gov/wp-content/uploads/sites/96/2025/07/Scaling-El-Capitan_ATPESC-2025.pdf#page=16",
+        "revision": "LLNL-PRES-2009126, ATPESC 2025 (retrieved 2026-12-13)"
+      }
+    },
+    {
+      "id": "ex.rabbit.nvme.v1",
+      "revision": "1",
+      "kind": "storage_device",
+      "source": {
+        "title": "LLNL ElMerFold paper, 16 active NVMe SR-IOV drives at 2 TiB each",
+        "reference": "https://computing.llnl.gov/sites/default/files/2026-11/ElMerFold-Finalist-SC26.pdf#page=7",
+        "revision": "SC26, page 7 (retrieved 2026-12-13)"
+      },
+      "facts": {
+        "capacity": {
+          "value": {"literal": 2199023255552},
+          "unit": "bytes"
+        }
+      }
+    },
+    {
+      "id": "ex.rabbit.spare.v1",
+      "revision": "1",
+      "kind": "storage_device",
+      "source": {
+        "title": "LLNL, Scaling El Capitan, two spare SSDs in each Rabbit-S",
+        "reference": "https://extremecomputingtraining.anl.gov/wp-content/uploads/sites/96/2025/07/Scaling-El-Capitan_ATPESC-2025.pdf#page=16",
+        "revision": "LLNL-PRES-2009126, ATPESC 2025 (retrieved 2026-12-13)"
+      }
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+# Preserve the exact CRLF bytes used by the coordinate and digest oracle.
+coordinates.py -text

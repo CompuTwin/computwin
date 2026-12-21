@@ -1,0 +1,9 @@
+cable_id,a_device,a_port,b_device,b_port,connector_a,connector_b,strands,length_m,status
+CLOS-001,spine-01,ports/spine-01/p1,leaf-01,ports/leaf-01/p48,Mpo12,Mpo12,12,18.0,active
+CLOS-002,spine-01,ports/spine-01/p2,leaf-02,ports/leaf-02/p48,Mpo12,Mpo12,12,18.0,active
+CLOS-003,spine-02,ports/spine-02/p1,leaf-01,ports/leaf-01/p49,Mpo12,Mpo12,12,18.0,active
+CLOS-004,spine-02,ports/spine-02/p2,leaf-02,ports/leaf-02/p49,Mpo12,Mpo12,12,18.0,active
+CLOS-005,leaf-01,ports/leaf-01/p1,gpu-01,ports/gpu-01/nic0,LcDuplex,LcDuplex,2,3.0,active
+CLOS-006,leaf-01,ports/leaf-01/p2,gpu-02,ports/gpu-02/nic0,LcDuplex,LcDuplex,2,3.0,active
+CLOS-007,leaf-02,ports/leaf-02/p1,gpu-03,ports/gpu-03/nic0,LcDuplex,LcDuplex,2,3.0,active
+CLOS-008,leaf-02,ports/leaf-02/p2,gpu-04,ports/gpu-04/nic0,LcDuplex,LcDuplex,2,3.0,active

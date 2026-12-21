@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://computwin.invalid/contracts/memdev/v1/code-context.request.schema.json",
+  "title": "memdev_get_code_context input",
+  "type": "object",
+  "properties": {
+    "contract_version": {"type": "integer", "const": 1},
+    "source_uri": {"$ref": "common.schema.json#/$defs/FileUri"},
+    "expected_source_sha256": {"$ref": "common.schema.json#/$defs/Sha256"},
+    "profile": {"$ref": "common.schema.json#/$defs/Identifier"},
+    "range": {"$ref": "common.schema.json#/$defs/InputSpan"},
+    "page_size": {"$ref": "common.schema.json#/$defs/SafeCount", "minimum": 1},
+    "cursor": {"$ref": "common.schema.json#/$defs/Identifier"}
+  },
+  "required": ["contract_version", "source_uri"],
+  "additionalProperties": false
+}

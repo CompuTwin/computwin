@@ -1,0 +1,163 @@
+{
+  "source": {
+    "path": "tests/fixtures/diag/facility/02-ideal-weighted.intent.yaml",
+    "git_blob": "2069f2b9c1a512d5efbf6aba7c16b64db7865196",
+    "verbatim": "kind: intent\nversion: '1'\nname: facility-constraints-02-ideal-weighted\ntransceivers:\n  osfp_400g_mpo8:\n    form_factor: OSFP\n    capacity_gbps: 400\n    breakout:\n    - connector: Mpo8\ncomponents:\n  compute_tray:\n    type: compute\n    height_u: 2\n    nics: 1\n    nic_speed_gbps: 400\n    connector_type: Mpo8\n  leaf_switch:\n    type: switch\n    height_u: 1\n  spine_switch:\n    type: switch\n    height_u: 1\n  patch_panel:\n    type: panel\n    height_u: 1\nrack_elevations:\n  compute_rack:\n    rack_units: 42\n    layout:\n    - u: 34\n      h: 2\n      c: compute_tray\n      n: 4\n    - u: 42\n      h: 1\n      c: patch_panel\n      n: 1\n  leaf_rack:\n    rack_units: 42\n    layout:\n    - u: 41\n      h: 1\n      c: leaf_switch\n      n: 1\n    - u: 42\n      h: 1\n      c: patch_panel\n      n: 1\n  spine_rack:\n    rack_units: 42\n    layout:\n    - u: 42\n      h: 1\n      c: spine_switch\n      n: 1\nfabric:\n  family: clos\n  switches:\n    switches_per_rack: 1\n  tiers:\n  - name: leaf\n    switch:\n      ports: 16\n      transceiver: osfp_400g_mpo8\n  - name: spine\n    switch:\n      ports: 32\n      transceiver: osfp_400g_mpo8\nendpoints:\n  rack_type: compute_rack\n  count: 32\n  nics: 1\nplacement:\n  nodes_per_rack: 4\n  rack_units: 42\n  racks_per_row: 8\n  rows_per_hall: 1\n  spacing_m:\n    rack: 0.8\n    row: 2.4\n    hall:\n    - 60.0\n    - 0.0\n    - 0.0\n    hall_row:\n    - 0.0\n    - 0.0\n    - 45.0\n    floor: 5.0\n  leaf_racks:\n    mode: dedicated_row\ncabling:\n  medium: fiber\n  patch_panels:\n    positions_per_row: 24\n    row_height_u: 1\n  endpoint_to_leaf:\n    through_panels: true\n    patch_length_m: 1.0\n    trunk_length_m: 6.0\n  leaf_to_spine:\n    through_panels: false\n    length_m: 6.0\nfacility:\n  units: m\n  rooms:\n  - id: hall_a\n    name: Diagnostic Hall A\n    bounds:\n      min:\n      - -1.2\n      - 0.0\n      - -0.6\n      max:\n      - 7.2\n      - 6.6\n      - 4.2\n    height_m: 4.2\npathways:\n- id: compute-to-leaf-trunks\n  name: Ideal straight compute-to-leaf corridor\n  type: tray\n  room: hall_a\n  max_kg_per_m: 52.0\n  max_fill_ratio: 0.45\n  segments:\n  - id: straight-compute-to-leaf\n    from: compute-row-drop\n    to: leaf-row-drop\n    polyline:\n    - - 2.8\n      - 2.175\n      - 0.8\n    - - 2.8\n      - 2.175\n      - 3.2\n    max_kg_per_m: 52.0\n    max_fill_ratio: 0.42\n    route_cost: 1.0\n- id: leaf-to-spine-uplinks\n  name: Leaf-to-spine uplink corridor\n  type: tray\n  room: hall_a\n  max_kg_per_m: 40.0\n  max_fill_ratio: 0.4\n  segments:\n  - id: leaf-row-to-spine-row\n    from: leaf-row-uplink-drop\n    to: spine-row-uplink-drop\n    polyline:\n    - - 1.2\n      - 2.175\n      - 3.2\n    - - 1.2\n      - 2.175\n      - 5.6\n    - - 0.0\n      - 2.175\n      - 5.6\n    max_kg_per_m: 40.0\n    max_fill_ratio: 0.35\n    route_cost: 1.0\nroute_policies:\n- id: ideal-shortest\n  objective: shortest_valid\n  avoid_obstacles: true\n  avoid_blocked_segments: true\n  preferred_pathways:\n  - compute-to-leaf-trunks\n  - leaf-to-spine-uplinks\n  max_length_m: 22.0\npower_domains:\n- id: pdu-a\n  name: Diagnostic PDU A\n  max_kw: 120.0\n  selector: DC/HALL/ROW_*\ncable_classes:\n  mpo8_400g_fiber:\n    strands: 8\n    connector_type: Mpo8\n    media: fiber\n    weight_kg_per_m: 0.38\n    diameter_mm: 8.0\n    bend_radius_m: 0.08\n    source: diag-vendor-trunk-spec\ncable_overrides:\n- selector: trunk.*\n  cable_class: mpo8_400g_fiber\n  source: default-compute-fabric-trunk\n"
+  },
+  "validator": {
+    "path": "tests/fixtures/diag/validate.py",
+    "git_blob": "18ddac1d715d1eafad2edf02c7a8823623ab6250",
+    "verbatim": "def _validate_facility_case(path):\n    source = yaml.safe_load(path.read_text())\n    materialized, error = _expand_materialized(path)\n    if error:\n        return False, error\n\n    failures = []\n    source_facility = source.get(\"facility\")\n    materialized_facility = materialized.get(\"facility\")\n    if source_facility and not materialized_facility:\n        failures.append(\"materialized view dropped facility\")\n\n    if source.get(\"pathways\") and not materialized.get(\"pathways\"):\n        failures.append(\"materialized view dropped pathways\")\n\n    if source.get(\"route_policies\") and not materialized.get(\"route_policies\"):\n        failures.append(\"materialized view dropped route policies\")\n\n    materialized_blocked = {}\n    for _pathway_id, segment_id, segment in _pathway_segments(materialized):\n        materialized_blocked[segment_id] = (segment.get(\"blocked\"), segment.get(\"blocked_by\") or [])\n\n    for _pathway_id, segment_id, segment in _pathway_segments(source):\n        if segment.get(\"blocked\") or segment.get(\"blocked_by\"):\n            blocked, blocked_by = materialized_blocked.get(segment_id, (None, []))\n            if blocked is not True:\n                failures.append(f\"blocked segment {segment_id} lost blocked=true\")\n            missing = set(segment.get(\"blocked_by\") or []) - set(blocked_by)\n            if missing:\n                failures.append(f\"blocked segment {segment_id} lost blocked_by={sorted(missing)}\")\n\n    obstacles = (source_facility or {}).get(\"obstacles\", []) or []\n    for _pathway_id, segment_id, segment in _pathway_segments(source):\n        if segment.get(\"blocked\") or segment.get(\"blocked_by\"):\n            continue\n        for obstacle in obstacles:\n            if _pathway_segment_intersects_obstacle(segment, obstacle):\n                failures.append(f\"nonblocked segment {segment_id} intersects obstacle {obstacle.get('id')}\")\n\n    if source.get(\"cable_classes\"):\n        if not materialized.get(\"cable_classes\"):\n            failures.append(\"materialized view dropped cable classes\")\n        weighted_cables = [\n            cable\n            for cable in materialized.get(\"cables\", []) or []\n            if cable.get(\"weight_kg_per_m\") is not None\n        ]\n        if not weighted_cables:\n            failures.append(\"cable class/override case produced no weighted cables\")\n\n    if source.get(\"trunk_overrides\"):\n        trunk_groups = materialized.get(\"trunk_groups\", []) or []\n        if not any(group.get(\"weight_source\") == \"trunk_override\" for group in trunk_groups):\n            failures.append(\"trunk override did not produce trunk_override weight source\")\n\n    has_segment_bundle_limit = any(\n        segment.get(\"max_bundle_kg_per_m\") is not None\n        for _pathway_id, _segment_id, segment in _pathway_segments(source)\n    )\n    if has_segment_bundle_limit:\n        trunk_groups = materialized.get(\"trunk_groups\", []) or []\n        split_groups = [group for group in trunk_groups if group.get(\"split_count\", 1) > 1]\n        if not split_groups:\n            failures.append(\"segment bundle limit did not split any trunk groups\")\n        for group in trunk_groups:\n            limit = group.get(\"max_bundle_kg_per_m\")\n            weight = group.get(\"weight_kg_per_m\")\n            if limit is not None and weight is not None and float(weight) > float(limit) + 1e-9:\n                failures.append(\n                    f\"trunk group {group.get('id')} exceeds max_bundle_kg_per_m: {weight} > {limit}\"\n                )\n            if group.get(\"violations\"):\n                failures.append(f\"trunk group {group.get('id')} has violations: {group.get('violations')}\")\n\n    if failures:\n        return False, \"\\n\".join(failures)\n    return True, \"facility constraints materialized\"\n\n"
+  },
+  "expected": {
+    "facility": {
+      "units": "m",
+      "rooms": [
+        {
+          "id": "hall_a",
+          "name": "Diagnostic Hall A",
+          "bounds": {
+            "min": [
+              -1.2,
+              0.0,
+              -0.6
+            ],
+            "max": [
+              7.2,
+              6.6,
+              4.2
+            ]
+          },
+          "height_m": 4.2
+        }
+      ]
+    },
+    "pathways": [
+      {
+        "id": "compute-to-leaf-trunks",
+        "name": "Ideal straight compute-to-leaf corridor",
+        "type": "tray",
+        "room": "hall_a",
+        "max_kg_per_m": 52.0,
+        "max_fill_ratio": 0.45,
+        "segments": [
+          {
+            "id": "straight-compute-to-leaf",
+            "from": "compute-row-drop",
+            "to": "leaf-row-drop",
+            "polyline": [
+              [
+                2.8,
+                2.175,
+                0.8
+              ],
+              [
+                2.8,
+                2.175,
+                3.2
+              ]
+            ],
+            "max_kg_per_m": 52.0,
+            "max_fill_ratio": 0.42,
+            "route_cost": 1.0
+          }
+        ]
+      },
+      {
+        "id": "leaf-to-spine-uplinks",
+        "name": "Leaf-to-spine uplink corridor",
+        "type": "tray",
+        "room": "hall_a",
+        "max_kg_per_m": 40.0,
+        "max_fill_ratio": 0.4,
+        "segments": [
+          {
+            "id": "leaf-row-to-spine-row",
+            "from": "leaf-row-uplink-drop",
+            "to": "spine-row-uplink-drop",
+            "polyline": [
+              [
+                1.2,
+                2.175,
+                3.2
+              ],
+              [
+                1.2,
+                2.175,
+                5.6
+              ],
+              [
+                0.0,
+                2.175,
+                5.6
+              ]
+            ],
+            "max_kg_per_m": 40.0,
+            "max_fill_ratio": 0.35,
+            "route_cost": 1.0
+          }
+        ]
+      }
+    ],
+    "route_policies": [
+      {
+        "id": "ideal-shortest",
+        "objective": "shortest_valid",
+        "avoid_obstacles": true,
+        "avoid_blocked_segments": true,
+        "preferred_pathways": [
+          "compute-to-leaf-trunks",
+          "leaf-to-spine-uplinks"
+        ],
+        "max_length_m": 22.0
+      }
+    ],
+    "cable_classes": {
+      "mpo8_400g_fiber": {
+        "strands": 8,
+        "connector_type": "Mpo8",
+        "media": "fiber",
+        "weight_kg_per_m": 0.38,
+        "diameter_mm": 8.0,
+        "bend_radius_m": 0.08,
+        "source": "diag-vendor-trunk-spec"
+      }
+    },
+    "cable_overrides": [
+      {
+        "selector": "trunk.*",
+        "cable_class": "mpo8_400g_fiber",
+        "source": "default-compute-fabric-trunk"
+      }
+    ],
+    "power_domains": [
+      {
+        "id": "pdu-a",
+        "name": "Diagnostic PDU A",
+        "max_kw": 120.0,
+        "selector": "DC/HALL/ROW_*"
+      }
+    ]
+  },
+  "inventory": {
+    "computes": 32,
+    "switches": 5,
+    "racks": 13,
+    "panels": 12,
+    "connections": 64,
+    "connectors": 256,
+    "transceivers": 128,
+    "cables": 128
+  },
+  "native_mapping": {
+    "library_source": "libraries/devices/facility_evolution.v",
+    "library_git_blob": "7fdf58bd555dadbaa67edece74233cd3d13d7563",
+    "trunk_length": "Diagnostic trunk stock is 6 m; local copy changes the evolution library 3 m trunk parameter to 6 m.",
+    "cable_override": "trunk.* selects the sole compatible mpo8_400g_fiber class, with no mass override. Native unique-class inference gives the same class, mass and cable_class weight source for every cable. Selector/source provenance is retained here, not lowered.",
+    "unported": [
+      "power_domains: no native physical-context representation in this port",
+      "cable_overrides selector/source provenance is recorded here; only effective class selection is represented"
+    ],
+    "unknowns": "No vendor model, connector positions, electrical lane mapping, power consumption, or assigned cable routes are inferred."
+  }
+}

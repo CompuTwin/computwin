@@ -1,0 +1,25 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/showcase-colossus.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ],
+  "resource_budgets": {
+    "elaboration_seconds": 500,
+    "constraint_seconds": 720,
+    "constraint_commands": 4000000,
+    "constraint_memory_bytes": 5368709120,
+    "constraint_output_bytes": 67108864,
+    "resolution_seconds": 15000
+  }
+}

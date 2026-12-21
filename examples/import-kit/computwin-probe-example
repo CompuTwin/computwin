@@ -1,0 +1,6 @@
+#!/usr/bin/env python3
+"""Replay the recorded observations as a provider, from any working directory."""
+from pathlib import Path
+import sys
+
+sys.stdout.buffer.write(Path(__file__).with_name("hosts.json").read_bytes())

@@ -1,0 +1,18 @@
+{
+  "format": "computwin.design.v1",
+  "top": "design",
+  "sources": [
+    "design.v"
+  ],
+  "library_dirs": [
+    "../../../libraries/devices",
+    "../../../libraries/topologies"
+  ],
+  "specifications": [
+    "../../../specifications/configured/meta-f16-inspired.json",
+    "../../../specifications/configured/meta-f16-inspired-plane-intent.json"
+  ],
+  "constraints": [
+    "constraints.tcl"
+  ]
+}

@@ -1,0 +1,1531 @@
+{
+  "format": "computwin.specifications.v1",
+  "components": [
+    {
+      "id": "configured.hdd-stream.component.hdd.v1",
+      "revision": "1",
+      "kind": "hdd",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "media": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "media"
+            ]
+          },
+          "required": false
+        },
+        "sata": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "sata"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "media",
+          "modes": []
+        },
+        {
+          "id": "sata",
+          "modes": []
+        }
+      ],
+      "modes": []
+    },
+    {
+      "id": "configured.hdd-stream.component.controller.v1",
+      "revision": "1",
+      "kind": "storage_controller",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "sata": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "sata"
+            ]
+          },
+          "required": false
+        },
+        "pcie": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "pcie"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "sata",
+          "modes": []
+        },
+        {
+          "id": "pcie",
+          "modes": []
+        }
+      ],
+      "modes": []
+    },
+    {
+      "id": "configured.hdd-stream.component.root.v1",
+      "revision": "1",
+      "kind": "pcie_root_complex",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "storage": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "storage"
+            ]
+          },
+          "required": false
+        },
+        "bridge": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "bridge"
+            ]
+          },
+          "required": false
+        },
+        "memory": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "memory"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "storage",
+          "modes": []
+        },
+        {
+          "id": "bridge",
+          "modes": []
+        },
+        {
+          "id": "memory",
+          "modes": []
+        }
+      ],
+      "modes": []
+    },
+    {
+      "id": "configured.hdd-stream.component.bridge.v1",
+      "revision": "1",
+      "kind": "pcie_bridge",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "upstream": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "upstream"
+            ]
+          },
+          "required": false
+        },
+        "downstream": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "downstream"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "upstream",
+          "modes": []
+        },
+        {
+          "id": "downstream",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "pcie": {
+        "generation": 4,
+        "lanes": 8
+      }
+    },
+    {
+      "id": "configured.hdd-stream.component.memory_controller.v1",
+      "revision": "1",
+      "kind": "memory_controller",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "io": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "io"
+            ]
+          },
+          "required": false
+        },
+        "dram": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "dram"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "io",
+          "modes": []
+        },
+        {
+          "id": "dram",
+          "modes": []
+        }
+      ],
+      "modes": []
+    },
+    {
+      "id": "configured.hdd-stream.component.dram.v1",
+      "revision": "1",
+      "kind": "memory",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "bank": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "bank"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "bank",
+          "modes": []
+        }
+      ],
+      "modes": []
+    },
+    {
+      "id": "configured.hdd-stream.component.nic.v1",
+      "revision": "1",
+      "kind": "nic",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "pcie": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "pcie"
+            ]
+          },
+          "required": false
+        },
+        "fabric": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "fabric"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "pcie",
+          "modes": []
+        },
+        {
+          "id": "fabric",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ]
+    },
+    {
+      "id": "configured.hdd-stream.stage.disk_service.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "disk_service",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "internal",
+        "bidirectional": true,
+        "resources": [
+          "disk"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.sata.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "sata",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "sata",
+        "bidirectional": true,
+        "resources": [
+          "link_sata"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.controller.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "controller",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "internal",
+        "bidirectional": true,
+        "resources": [
+          "link_controller"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.storage_pcie.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "storage_pcie",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "pcie",
+        "bidirectional": true,
+        "resources": [
+          "link_storage_pcie"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.root_storage.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "root_storage",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "internal",
+        "bidirectional": true,
+        "resources": [
+          "host_io"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.host_memory.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "host_memory",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "host_io",
+        "bidirectional": true,
+        "resources": [
+          "link_host_memory"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.memory_controller.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "memory_controller",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "internal",
+        "bidirectional": true,
+        "resources": [
+          "link_memory_controller"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.memory.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "memory",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "memory",
+        "bidirectional": true,
+        "resources": [
+          "memory"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.root_nic.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "root_nic",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "internal",
+        "bidirectional": true,
+        "resources": [
+          "host_io"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.bridge_up.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "bridge_up",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "pcie",
+        "bidirectional": true,
+        "resources": [
+          "link_bridge_up"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.bridge.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "bridge",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "internal",
+        "bidirectional": true,
+        "resources": [
+          "link_bridge"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.bridge_down.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "bridge_down",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "pcie",
+        "bidirectional": true,
+        "resources": [
+          "link_bridge_down"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.stage.nic.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "nic",
+        "scope": "device",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "medium": "internal",
+        "bidirectional": true,
+        "resources": [
+          "nic"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.host.v1",
+      "revision": "1",
+      "kind": "computer",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "nic0": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "nic0"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "nic0",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "logical_index": 0,
+          "topology_direction": "up",
+          "export": {
+            "instance": [
+              "nic"
+            ],
+            "interface": "fabric",
+            "bit": 0
+          },
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      },
+      "service_resources": [
+        {
+          "id": "disk",
+          "capacity": {
+            "value": {
+              "literal": 200000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "host_io",
+          "capacity": {
+            "value": {
+              "literal": 300000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "memory",
+          "capacity": {
+            "value": {
+              "literal": 800000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "nic",
+          "capacity": {
+            "value": {
+              "literal": 1000000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "link_sata",
+          "capacity": {
+            "value": {
+              "literal": 2000000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "link_controller",
+          "capacity": {
+            "value": {
+              "literal": 2000000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "link_storage_pcie",
+          "capacity": {
+            "value": {
+              "literal": 2000000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "link_host_memory",
+          "capacity": {
+            "value": {
+              "literal": 2000000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "link_memory_controller",
+          "capacity": {
+            "value": {
+              "literal": 2000000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "link_bridge_up",
+          "capacity": {
+            "value": {
+              "literal": 2000000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "link_bridge",
+          "capacity": {
+            "value": {
+              "literal": 2000000000
+            },
+            "unit": "bytes_per_second"
+          }
+        },
+        {
+          "id": "link_bridge_down",
+          "capacity": {
+            "value": {
+              "literal": 2000000000
+            },
+            "unit": "bytes_per_second"
+          }
+        }
+      ]
+    },
+    {
+      "id": "configured.hdd-stream.tray.v1",
+      "revision": "1",
+      "kind": "tray",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": []
+    },
+    {
+      "id": "configured.hdd-stream.compute_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 10
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "configured.hdd-stream.leaf.v1",
+      "revision": "1",
+      "kind": "switch",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "p0": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p0"
+            ]
+          },
+          "required": false
+        },
+        "p1": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "p1"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "p0",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "logical_index": 0,
+          "topology_direction": "fabric",
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "p1",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "logical_index": 1,
+          "topology_direction": "fabric",
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ],
+      "switch_tier": "leaf",
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 1
+          },
+          "unit": "rack_units"
+        }
+      }
+    },
+    {
+      "id": "configured.hdd-stream.network_rack.v1",
+      "revision": "1",
+      "kind": "rack",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ],
+      "facts": {
+        "rack_units": {
+          "value": {
+            "literal": 10
+          },
+          "unit": "rack_units"
+        },
+        "width": {
+          "value": {
+            "literal": 600
+          },
+          "unit": "millimeters"
+        }
+      }
+    },
+    {
+      "id": "configured.hdd-stream.fiber.v1",
+      "revision": "1",
+      "kind": "cable",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "connector": "LcDuplex"
+        },
+        {
+          "id": "b",
+          "modes": [
+            "configured-ethernet"
+          ],
+          "connector": "LcDuplex"
+        }
+      ],
+      "modes": [
+        {
+          "id": "configured-ethernet",
+          "protocol": "ethernet",
+          "rate_bps": null,
+          "lanes": null
+        }
+      ],
+      "facts": {
+        "length": {
+          "value": {
+            "literal": 10000
+          },
+          "unit": "millimeters"
+        }
+      },
+      "cable": {"fiber_strands": {"literal": 2},
+        "medium": "fiber",
+        "positions": {
+          "literal": 2
+        }
+      },
+      "fabric_service_resources": [
+        "fabric_shared"
+      ]
+    },
+    {
+      "id": "configured.hdd-stream.fabric_transit.v1",
+      "revision": "1",
+      "kind": "service_link",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {
+        "a": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "a"
+            ]
+          },
+          "required": false
+        },
+        "b": {
+          "direction": "inout",
+          "granularity": "link",
+          "binding": {
+            "kind": "fixed",
+            "terminals": [
+              "b"
+            ]
+          },
+          "required": false
+        }
+      },
+      "terminals": [
+        {
+          "id": "a",
+          "modes": []
+        },
+        {
+          "id": "b",
+          "modes": []
+        }
+      ],
+      "modes": [],
+      "service_link": {
+        "id": "leaf_forwarding",
+        "scope": "fabric_transit",
+        "from_terminal": "a",
+        "to_terminal": "b",
+        "bidirectional": true,
+        "resources": [
+          "fabric_shared"
+        ]
+      }
+    },
+    {
+      "id": "configured.hdd-stream.datacenter.v1",
+      "revision": "1",
+      "kind": "datacenter",
+      "source": {
+        "title": "Configured synthetic service model; not measured hardware",
+        "reference": "examples/simulation/hdd-stream.structure.yaml",
+        "revision": "original source checked by independent native parity regression"
+      },
+      "interfaces": {},
+      "terminals": [],
+      "modes": [],
+      "service_resources": [
+        {
+          "id": "fabric_shared",
+          "capacity": {
+            "value": {
+              "literal": 500000000
+            },
+            "unit": "bytes_per_second"
+          }
+        }
+      ]
+    }
+  ]
+}
