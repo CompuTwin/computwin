@@ -25,17 +25,33 @@ The executable is not notarized by Apple.
 
 ## Publish a reviewed revision
 
-Choose an unused `vMAJOR.MINOR.PATCH-preview.N` or `vMAJOR.MINOR.PATCH`.
-Use a personal GitHub session with permission to create tags. Verify the SHA
-on the public repository before creating the tag. For example, with `TAG`
-set to the chosen tag and `SHA` to the full reviewed public commit ID, run
+From the public checkout, sign in with `gh auth login` as a maintainer
+with write access to both repositories. Set `TAG` to an unused
+`vMAJOR.MINOR.PATCH-preview.N` or `vMAJOR.MINOR.PATCH` and `SHA` to the
+full reviewed commit ID on public `main`. Check access and the revision
+without creating a tag.
 
 ```sh
-gh api repos/CompuTwin/computwin/git/refs --method POST \
-  -f ref="refs/tags/$TAG" -f sha="$SHA"
+bash scripts/distribution/publish.sh --check "$TAG" "$SHA"
 ```
 
-This starts publication. Do not also create a release through the GitHub UI.
+To publish the release and update Homebrew in one command, run
+
+```sh
+bash scripts/distribution/publish.sh --publish "$TAG" "$SHA"
+```
+
+Keep the terminal open. The command creates the tag, follows its release
+run, verifies the published tag and starts the tap workflow immediately.
+It waits for that run and checks the version in the public formula. Only
+your local `gh` session coordinates the two workflows. No credential needs
+to be copied between repositories.
+
+A direct tag push also starts publication. If you push a tag directly or
+close the terminal after tag creation, the scheduled tap check can still
+pick up the published version. To avoid a scheduling delay, use the
+manual tap command below once publication finishes. Never recreate a tag.
+
 Only the publishing job has write access. It stages the tested CLI tarball,
 examples ZIP and both SHA-256 files as a draft. It verifies the uploaded
 digests and tag before making the draft public. A preview is marked as a
@@ -44,7 +60,7 @@ prerelease.
 ## Homebrew
 
 The [tap workflow](https://github.com/CompuTwin/homebrew-tap/actions/workflows/update.yml)
-checks public releases at minutes 17 and 47 each hour, including previews.
+is scheduled at minutes 17 and 47 each hour and checks previews too.
 The release notes include the SHA-256 of the tested formula with its final
 download URL in an HTML comment. The tap verifies the archive, its checksum
 file and the complete proposed formula. It reuses the test result only when
