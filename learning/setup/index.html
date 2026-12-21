@@ -123,7 +123,10 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="set-up-the-cli">Set up the CLI<a class="headerlink" href="#set-up-the-cli" title="Permanent link">&para;</a></h1>
-<p>Use the CLI, examples and Python client from one revision. These steps assume
+<p><strong>Already have a matching CLI and a saved model?</strong>
+<a href="../coding-agent/#use-your-own-target">Query that target directly</a>. Keep
+<code>model.sqlite</code> and its trust files together.</p>
+<p>Use the CLI and examples from one revision. These steps assume
 a <a href="https://github.com/CompuTwin/computwin">CompuTwin checkout</a> on Linux x86-64
 or macOS arm64. Open a terminal at the repository root. Run the commands in
 the same shell so the tools stay on <code>PATH</code>.</p>
@@ -137,8 +140,10 @@ download dependencies and verified sources, plus these local tools.</p>
   flex and bison ahead of the system versions. See the
   <a href="https://github.com/CompuTwin/computwin/blob/main/tools/verilog/README.md">toolchain notes</a>
   for tested versions.</li>
-<li>Python 3.12 or later as <code>python3</code> for the example client and tool setup.</li>
 </ul>
+<p>The <a href="../coding-agent/#trace-a-byte-on-a-circuit-board">first board trace</a>
+uses only the CLI. For Python client examples and development tool setup,
+use Python 3.12 or later as <code>python3</code> and the client from this checkout.</p>
 <pre><code class="language-sh">rustup show active-toolchain
 cargo build --locked -p fabric-cli --bin computwin
 export PATH=&quot;${CARGO_TARGET_DIR:-$PWD/target}/debug:$PATH&quot;
@@ -151,8 +156,7 @@ You can leave the hardware design sources and authoring tools on the machine
 that produced the model.</p>
 <h2 id="run-the-examples">Run the examples<a class="headerlink" href="#run-the-examples" title="Permanent link">&para;</a></h2>
 <p>The CLI can build the starter designs with its embedded tools. Leave
-<code>COMPUTWIN_YOSYS</code> unset to use the embedded fallback for Verilog elaboration.
-The examples use the Python client directly from this checkout.</p>
+<code>COMPUTWIN_YOSYS</code> unset to use the embedded fallback for Verilog elaboration.</p>
 <ul>
 <li><a href="../coding-agent/">Write code with your agent</a> using the connections in a saved target.</li>
 <li><a href="../getting-started/">Build and inspect a system</a> starting with a small fabric.</li>

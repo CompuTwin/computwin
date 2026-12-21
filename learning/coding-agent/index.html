@@ -142,20 +142,33 @@ socket 1. Find the channel that does, trace the reply and tell me which
 receive and transmit pins to use in firmware. Show the evidence for each
 choice. Leave unmodeled details unknown.</p>
 </blockquote>
-<p>Run these commands from the repository root to check the answer. Use a new
-output directory for each build.</p>
-<pre><code class="language-sh">computwin build examples/designs/xiao-uart-cluster/design.v \
-  --require-checked -o /tmp/carrier.graph
-computwin target brief /tmp/carrier.graph
-computwin ports /tmp/carrier.graph 'carrier/sockets[1]/node'
-computwin trace /tmp/carrier.graph \
-  --from carrier/host/tx1 --to 'carrier/sockets[1]/node/D7'
-computwin trace /tmp/carrier.graph \
-  --from 'carrier/sockets[1]/node/D6' --to carrier/host/rx1
+<p><a href="../setup/#build-the-current-cli">Build the CLI</a> and stay in that shell at
+the repository root. The first trace follows the host’s request. The second
+follows the reply. Quote the paths so the shell leaves the brackets intact.</p>
+<pre><code class="language-sh">graph=&quot;$(mktemp -d)/carrier.graph&quot;
+computwin build examples/designs/xiao-uart-cluster/design.v --require-checked -o &quot;$graph&quot;
+computwin trace &quot;$graph&quot; --from carrier/host/tx1 --to 'carrier/sockets[1]/node/D7'
+computwin trace &quot;$graph&quot; --from 'carrier/sockets[1]/node/D6' --to carrier/host/rx1
+computwin ports &quot;$graph&quot; 'carrier/sockets[1]/node'
 </code></pre>
-<p>Try changing <code>tx1</code> to <code>tx0</code> in the first trace. CompuTwin reports no path.
-Channel 0 goes to socket 0. Channel 1 reaches socket 1 on D7, and D6 carries
-the reply. The <a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#hardware-overview">Seeed pin map</a>
+<p>Look for the <code>rx_trace</code> and <code>tx_trace</code> conductors. Host channel 1 reaches D7
+on socket 1. D6 carries the reply back to the host. The length is unknown.
+The CLI excludes unknown lengths from its total, so a zero subtotal does
+not establish a physical distance.</p>
+<p>Now try the other channel against the same pin. This check expects the
+specific “no path” diagnostic. A missing model or a typo must fail the check.</p>
+<pre><code class="language-sh">if computwin trace &quot;$graph&quot; --from carrier/host/tx0 --to 'carrier/sockets[1]/node/D7' &gt; &quot;$graph.control&quot; 2&gt;&amp;1
+then
+    echo &quot;Unexpected connection from channel 0&quot; &gt;&amp;2
+    false
+else
+    grep -F 'no path between carrier/host/tx0 and carrier/sockets[1]/node/D7' &quot;$graph.control&quot;
+fi
+</code></pre>
+<p>For an overview of the same model, run <code>computwin target brief "$graph"</code>.
+Expect six hardware groups and an unknown runtime. The model describes
+wiring. It supplies no runtime contract or baud rate.</p>
+<p>The <a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#hardware-overview">Seeed pin map</a>
 identifies D7 as GPIO44 and D6 as GPIO43.</p>
 <p>For example, if both ends use 115200 baud and 8N1, an Arduino ESP32 sketch
 can initialize the serial port in <code>setup()</code> with the receive pin first, as
