@@ -57,6 +57,8 @@
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#upgrade-the-preview">Upgrade the preview</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#check-which-cli-runs">Check which CLI runs</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#build-the-current-cli">Build the current CLI</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#run-the-examples">Run the examples</a>
@@ -138,7 +140,7 @@
 <code>model.sqlite</code> and its trust files together.</p>
 <h2 id="install-the-apple-silicon-preview">Install the Apple Silicon preview<a class="headerlink" href="#install-the-apple-silicon-preview" title="Permanent link">&para;</a></h2>
 <p>On macOS 14 or later with <a href="https://brew.sh/">Homebrew</a>, install the
-<a href="https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.3">prebuilt CLI</a>.
+<a href="https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.4">prebuilt CLI</a>.
 Local and cable-sheet imports need only the CLI. Kubernetes discovery uses
 your configured <code>kubectl</code> context.</p>
 <pre><code class="language-sh">brew install computwin/tap/computwin
@@ -151,13 +153,20 @@ computwin import local
 brew upgrade computwin/tap/computwin
 computwin --version
 </code></pre>
-<p>Look for <code>0.2.0-preview.3</code> or later. If the shell reports an older version,
-put the Homebrew installation first for this terminal session.</p>
+<p>Look for <code>0.2.0-preview.4</code> or later.</p>
+<h2 id="check-which-cli-runs">Check which CLI runs<a class="headerlink" href="#check-which-cli-runs" title="Permanent link">&para;</a></h2>
+<p>If Homebrew says CompuTwin is up to date but <code>import</code> is missing, an older
+executable may come first on your shell's search path. Compare the commands.</p>
+<pre><code class="language-sh">command -v computwin
+computwin --version
+&quot;$(brew --prefix computwin)/bin/computwin&quot; --version
+</code></pre>
+<p>If the versions differ, put Homebrew first for this terminal session.</p>
 <pre><code class="language-sh">export PATH=&quot;$(brew --prefix computwin)/bin:$PATH&quot;
 computwin --version
 </code></pre>
-<p>Keep your original CLI for any saved models that need it. Give your agent
-the matching executable and the full graph path.</p>
+<p>Keep older versions for saved models that need them. Give your agent
+the matching executable and the full path to the model.</p>
 <h2 id="build-the-current-cli">Build the current CLI<a class="headerlink" href="#build-the-current-cli" title="Permanent link">&para;</a></h2>
 <p>Use the CLI and examples from one revision. These steps assume
 a <a href="https://github.com/CompuTwin/computwin">CompuTwin checkout</a> on Linux x86-64

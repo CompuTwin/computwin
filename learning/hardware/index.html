@@ -46,6 +46,12 @@
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Import your hardware</a>
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#this-computer">This computer</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#ask-your-coding-agent">Ask your coding agent</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#inspect-the-model">Inspect the model</a>
+    </li>
+        </ul>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#kubernetes">Kubernetes</a>
     </li>
@@ -135,27 +141,35 @@
                 <h1 id="import-your-hardware">Import your hardware<a class="headerlink" href="#import-your-hardware" title="Permanent link">&para;</a></h1>
 <p><a href="../setup/">Install CompuTwin</a> and open a terminal in your project folder.
 These commands are built into the Rust CLI starting with 0.2.0-preview.3.
-If you see only provider options in <code>computwin import --help</code>,
-<a href="../setup/#upgrade-the-preview">check which CLI is on your path</a>.</p>
+If your shell does not recognize <code>import</code> or <code>local</code>,
+<a href="../setup/#check-which-cli-runs">check which CLI is on your path</a>.</p>
 <h2 id="this-computer">This computer<a class="headerlink" href="#this-computer" title="Permanent link">&para;</a></h2>
-<p>On Apple silicon or Linux, run this once for the current machine.</p>
+<p>On Apple silicon or Linux, run this once in your project folder.</p>
 <pre><code class="language-sh">computwin import local
 </code></pre>
-<p>The CLI prints the CPU, memory and available cache line sizes. It writes
-observations, an editable design and the checked model under <code>my-computer/</code>.
-The import stays local. Review the files before sharing them, especially
-machine names and allocation details on Linux.</p>
-<p>Try this prompt with your coding agent.</p>
-<pre><code class="language-text">Read my-computer/design/host.json and check the cache line size.
-Find two frequently updated fields that different workers in this
-project might write on the same line. Check their layout. If you
-find a candidate, propose a benchmark comparing throughput and
-memory use before and after padding.
+<p>If you already have <code>my-computer/host.graph</code>, reuse it. Keep the whole
+<code>my-computer/</code> directory together. To capture a later snapshot, give it
+a new name with <code>computwin import local after-upgrade</code>.</p>
+<h3 id="ask-your-coding-agent">Ask your coding agent<a class="headerlink" href="#ask-your-coding-agent" title="Permanent link">&para;</a></h3>
+<pre><code class="language-text">Find a performance bottleneck in this project.
+Run computwin target brief my-computer/host.graph and use a hardware fact to
+guide an optimization.
+Benchmark before and after. Verify that the results still match.
 </code></pre>
-<p>The capture records what the OS reports. It cannot establish runtime contention.
-Query the checked model again with <code>computwin target brief my-computer/host.graph</code>.
-Keep the whole directory together. For a later snapshot, choose a new name
-with <code>computwin import local after-upgrade</code>.</p>
+<p>Start with a representative input and a correctness check. For example,
+a loop that visits a matrix by column may skip most of each cache line.
+Measure the same workload with a row traversal before keeping the change.
+The model describes hardware. A benchmark measures how your code uses it.</p>
+<h3 id="inspect-the-model">Inspect the model<a class="headerlink" href="#inspect-the-model" title="Permanent link">&para;</a></h3>
+<pre><code class="language-sh">computwin target brief my-computer/host.graph
+</code></pre>
+<p>Preview 4 includes cache capacity, line size and sharing when available.
+Different cache sizes appear separately. Add <code>--json</code> for the detailed
+specifications and CPU membership. An unknown runtime means the model
+does not confirm which resources this process may use.</p>
+<p>The raw operating system observations stay in <code>my-computer/design/host.json</code>.
+Review the files before sharing them, especially machine names and
+allocation details on Linux.</p>
 <h2 id="kubernetes">Kubernetes<a class="headerlink" href="#kubernetes" title="Permanent link">&para;</a></h2>
 <p>Check your current kubectl context. You need access to read the kube-system
 namespace and list nodes. Replace the selector with the labels for your pool.</p>
