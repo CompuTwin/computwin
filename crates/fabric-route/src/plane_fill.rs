@@ -128,10 +128,21 @@ impl PlaneFill {
         for obstacle in obstacles {
             mark(obstacle, &mut blocked);
         }
-        // An untouched cell that meets the polygon lies wholly inside it.
-        let fill: Vec<bool> = (0..cols * rows)
-            .map(|i| !blocked[i] && overlaps(&plane, &square(i % cols, i / cols)))
-            .collect();
+        // Every cell touched by the outline is blocked. A horizontal run
+        // of unblocked cells cannot cross that outline, so one exact test
+        // classifies the whole run. Reuse the obstacle mask for the fill.
+        let mut fill = blocked;
+        for (r, row) in fill.chunks_mut(cols.max(1)).enumerate() {
+            let mut inside = None;
+            for (c, cell) in row.iter_mut().enumerate() {
+                if *cell {
+                    *cell = false;
+                    inside = None;
+                } else {
+                    *cell = *inside.get_or_insert_with(|| overlaps(&plane, &square(c, r)));
+                }
+            }
+        }
 
         // Keep cells whose nearest non-fill cell is at least ceil(r / cell) + 2
         // cells away: r for the neck, sqrt(2)/2 for the non-fill cell's extent
@@ -139,7 +150,11 @@ impl PlaneFill {
         let radius = model.min_width / 2;
         let k = i64::try_from(radius.div_ceil(cell as u64)).unwrap_or(i64::MAX / 4) + 2;
         let d2 = squared_distance_to_empty(&fill, cols, rows);
-        let keep: Vec<bool> = d2.iter().map(|&d| d >= k * k).collect();
+        // Reuse the fill mask and release the distances before allocating labels.
+        let mut keep = fill;
+        for (cell, distance) in keep.iter_mut().zip(d2) {
+            *cell = distance >= k * k;
+        }
 
         let mut labels = vec![0u32; cols * rows];
         let mut components = 0u32;
@@ -217,37 +232,32 @@ impl PlaneFill {
 /// everything outside the grid counting as non-fill (Felzenszwalb and
 /// Huttenlocher's separable transform, exact on integers).
 fn squared_distance_to_empty(fill: &[bool], cols: usize, rows: usize) -> Vec<i64> {
-    // Pad by one ring of empty cells.
-    let (w, h) = (cols + 2, rows + 2);
-    let inf = i64::MAX / 4;
-    let mut grid = vec![0i64; w * h];
-    for r in 0..rows {
-        for c in 0..cols {
-            if fill[r * cols + c] {
-                grid[(r + 1) * w + c + 1] = inf;
-            }
-        }
+    if cols == 0 || rows == 0 {
+        return Vec::new();
     }
-    let mut line = Vec::new();
-    for c in 0..w {
-        line.clear();
-        line.extend((0..h).map(|r| grid[r * w + c]));
+    // The input is binary. Scan contiguous rows in both directions to find
+    // the nearest empty cell in each column. A zero initial distance puts
+    // an empty row immediately above and below the plane.
+    let mut vertical = vec![0i64; cols];
+    let mut distances = Vec::with_capacity(cols * rows);
+    for row in fill.chunks_exact(cols) {
+        for (height, &filled) in vertical.iter_mut().zip(row) {
+            *height = if filled { *height + 1 } else { 0 };
+        }
+        distances.extend_from_slice(&vertical);
+    }
+    vertical.fill(0);
+    let mut line = vec![0; cols + 2];
+    for row in distances.chunks_exact_mut(cols).rev() {
+        for c in 0..cols {
+            vertical[c] = row[c].min(vertical[c] + 1);
+            // Zero end cells account for empty space to the left and right.
+            line[c + 1] = vertical[c] * vertical[c];
+        }
         let out = transform_1d(&line);
-        for r in 0..h {
-            grid[r * w + c] = out[r];
-        }
+        row.copy_from_slice(&out[1..=cols]);
     }
-    for r in 0..h {
-        let out = transform_1d(&grid[r * w..(r + 1) * w]);
-        grid[r * w..(r + 1) * w].copy_from_slice(&out);
-    }
-    let mut d = vec![0i64; cols * rows];
-    for r in 0..rows {
-        for c in 0..cols {
-            d[r * cols + c] = grid[(r + 1) * w + c + 1];
-        }
-    }
-    d
+    distances
 }
 
 /// One-dimensional squared distance transform of sampled function `f`.
@@ -323,7 +333,18 @@ mod tests {
     fn distance_transform_matches_brute_force() {
         let (cols, rows) = (9, 7);
         let fill: Vec<bool> = (0..cols * rows).map(|i| i % 11 != 3).collect();
-        let d = squared_distance_to_empty(&fill, cols, rows);
+        check_distances(&fill, cols, rows);
+        check_distances(&[true; 9], 1, 9);
+        check_distances(&[true; 9], 9, 1);
+        check_distances(&[true; 63], 9, 7);
+        for mask in 0..512 {
+            let cells: [bool; 9] = std::array::from_fn(|i| mask & (1 << i) != 0);
+            check_distances(&cells, 3, 3);
+        }
+    }
+
+    fn check_distances(fill: &[bool], cols: usize, rows: usize) {
+        let d = squared_distance_to_empty(fill, cols, rows);
         for r in 0..rows as i64 {
             for c in 0..cols as i64 {
                 let mut best = i64::MAX;
@@ -335,7 +356,11 @@ mod tests {
                         }
                     }
                 }
-                assert_eq!(d[(r * cols as i64 + c) as usize], best, "({c}, {r})");
+                assert_eq!(
+                    d[(r * cols as i64 + c) as usize],
+                    best,
+                    "({c}, {r}) in {fill:?}"
+                );
             }
         }
     }
@@ -348,6 +373,26 @@ mod tests {
             &PlaneModel::default(),
         );
         assert_eq!(fill.components, 1);
+    }
+
+    #[test]
+    fn a_row_across_a_notch_has_copper_on_both_sides_only() {
+        let outline = [
+            (0, 0),
+            (4, 0),
+            (4, 4),
+            (3, 4),
+            (3, 1),
+            (1, 1),
+            (1, 4),
+            (0, 4),
+        ]
+        .map(|(x, y)| Point::new(x * 1_000_000, y * 1_000_000));
+        let fill = PlaneFill::compute(&outline, &[], &PlaneModel::default());
+        let at = |x| fill.joined_by(&Shape::circle(Point::new(x, 3_000_000), 100_000));
+        assert_eq!(at(500_000), [1]);
+        assert!(at(2_000_000).is_empty());
+        assert_eq!(at(3_500_000), [1]);
     }
 
     #[test]
