@@ -16,6 +16,8 @@ jobs:
     if: github.repository == 'CompuTwin/computwin' && (github.event_name == 'push' || github.ref == 'refs/heads/main')
     runs-on: macos-15
     timeout-minutes: 60
+    outputs:
+      formula: ${{ steps.brew.outputs.formula }}
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
       HOMEBREW_NO_INSTALL_CLEANUP: '1'
@@ -48,6 +50,11 @@ jobs:
           rustup show active-toolchain
       - name: Build, sign and test the packaged CLI
         run: bash scripts/distribution/build-macos.sh "$VERSION"
+      - name: Install and test the candidate with Homebrew
+        id: brew
+        run: |
+          brew tap computwin/tap
+          python3 scripts/distribution/check_homebrew.py "$VERSION"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: macos-arm64-${{ github.run_id }}
@@ -73,6 +80,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          FORMULA: ${{ needs.build.outputs.formula }}
         shell: bash
         run: |
           set -euo pipefail
@@ -94,10 +102,13 @@ jobs:
           done
           flags=(--verify-tag --draft)
           if [[ "$version" == *-preview.* ]]; then flags+=(--prerelease); fi
+          [[ "$FORMULA" =~ ^[0-9a-f]{64}$ ]] || { echo "Missing formula digest"; exit 1; }
+          notes='Apple silicon, macOS 14+. The CLI is ad hoc signed without Apple notarization. [Installation guide](https://computwin.org/computwin/learning/setup/).'
+          printf -v notes '%s\n\n<!-- homebrew-formula-sha256: %s -->' "$notes" "$FORMULA"
           # Never replace an existing release or an interrupted upload.
           gh release create "$tag" "${flags[@]}" \
             --title "CompuTwin $version" --generate-notes \
-            --notes 'Apple silicon, macOS 14+. The CLI is ad hoc signed without Apple notarization. [Installation guide](https://computwin.org/computwin/learning/setup/).' \
+            --notes "$notes" \
             "$cli" "$cli.sha256" "$examples" "$examples.sha256"
           uploaded=$(gh release view "$tag" --json assets,isDraft)
           jq -e '.isDraft and (.assets | length == 4)' <<< "$uploaded" >/dev/null

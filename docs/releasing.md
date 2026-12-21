@@ -18,8 +18,10 @@ gh workflow run release.yml -R CompuTwin/computwin --ref main
 On Apple silicon, the workflow builds with the pinned Rust toolchain and
 locked dependencies. It embeds the tag version, packages the selected examples
 and licenses, and ad hoc signs the arm64 executable. It checks the macOS 14
-deployment target, linkage, build paths and a fresh extraction. The executable
-is not notarized by Apple.
+deployment target, linkage, build paths and a fresh extraction. The same Mac
+installs the archive through Homebrew and runs the tap's formula tests. The
+only temporary change to the candidate formula is a local download URL.
+The executable is not notarized by Apple.
 
 ## Publish a reviewed revision
 
@@ -43,9 +45,13 @@ prerelease.
 
 The [tap workflow](https://github.com/CompuTwin/homebrew-tap/actions/workflows/update.yml)
 checks public releases at minutes 17 and 47 each hour, including previews.
-It verifies the download and checksum, installs the proposed formula on
-Apple silicon, runs `brew test` and commits only the formula. Each repository
-uses its own job token. No personal token or deploy key is stored.
+The release notes include the SHA-256 of the tested formula with its final
+download URL in an HTML comment. The tap verifies the archive, its checksum
+file and the complete proposed formula. It reuses the test result only when
+the formula matches exactly and GitHub Actions published the release. For
+other releases a separate Mac must install and test the new formula first.
+The tap commits only the formula. Each repository uses its own job token.
+No personal token or deploy key is stored.
 
 To request an immediate check after publication, run
 
@@ -53,7 +59,8 @@ To request an immediate check after publication, run
 gh workflow run update.yml -R CompuTwin/homebrew-tap --ref main -f apply=true
 ```
 
-Omit `-f apply=true` to test without writing. GitHub may delay scheduled jobs
+Omit `-f apply=true` to check without writing. Add `-f install=true` to run
+the installation again on another Mac. GitHub may delay scheduled jobs
 or disable them [after 60 days without repository activity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
 Check that **Update CompuTwin** is active after a long pause.
 
