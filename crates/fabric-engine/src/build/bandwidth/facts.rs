@@ -115,7 +115,10 @@ impl Facts {
         }
     }
 
-    pub(crate) fn make_portable(&mut self, root: &Path) -> Result<()> {
+    pub(crate) fn make_portable(
+        &mut self,
+        labels: &fabric_verilog::project::SourceLabels<'_>,
+    ) -> Result<()> {
         for capture in self.0.values_mut() {
             if !capture.membership.cells.is_empty() {
                 capture.membership.encoding = Some(MEMBERSHIP_ENCODING.to_owned());
@@ -125,10 +128,9 @@ impl Facts {
                     .source
                     .rsplit_once(':')
                     .context("aggregate member source has no location range")?;
-                let label = fabric_verilog::project::project_relative(root, Path::new(document))
-                    .context(
-                        "aggregate member source cannot be represented as a project-relative path",
-                    )?;
+                let label = labels.label(Path::new(document)).context(
+                    "aggregate member source cannot be represented as a project-relative path",
+                )?;
                 cell.source = format!("{label}:{range}");
             }
         }

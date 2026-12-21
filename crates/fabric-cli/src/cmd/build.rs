@@ -1038,6 +1038,7 @@ mod term_model_output_tests {
             1,
             RoutingPolicy::Any,
             false,
+            false,
         )
         .unwrap();
         assert_eq!(

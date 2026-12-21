@@ -57,7 +57,7 @@ impl HistoricalPanels {
 
 pub(super) struct Unit<'a> {
     pub name: &'a str,
-    pub devices: usize,
+    pub owners: BTreeSet<String>,
     pub passive_parts: usize,
     pub cables: usize,
 }
@@ -86,12 +86,12 @@ pub(super) fn select<'a>(
                         .iter()
                         .map(|name| Unit {
                             name,
-                            devices: 0,
+                            owners: BTreeSet::new(),
                             passive_parts: 0,
                             cables: 1,
                         })
                         .collect(),
-                    cable_count: names.len(),
+                    cable_names: names,
                     edges,
                     failed_parts: Vec::new(),
                 },
@@ -175,18 +175,14 @@ pub(super) fn select<'a>(
         }
         units.push(Unit {
             name: requested,
-            devices: owners.len(),
+            owners,
             passive_parts,
             cables: cables.len(),
         });
         all_cables.extend(cables);
     }
-    let cable_count = all_cables.len();
-    let (mut cuts, mut failures) = connection_cuts(
-        graphs,
-        &stored.model,
-        &all_cables.into_iter().collect::<Vec<_>>(),
-    )?;
+    let cable_names: Vec<_> = all_cables.into_iter().collect();
+    let (mut cuts, mut failures) = connection_cuts(graphs, &stored.model, &cable_names)?;
     let edges = connection_edge_count(graphs, stored, &cuts)?;
     for terminal in &failed_vertices {
         failures.remove_vertex(&topology, terminal);
@@ -201,7 +197,7 @@ pub(super) fn select<'a>(
         Some(failures),
         CutOutput::Scopes {
             units,
-            cable_count,
+            cable_names,
             edges,
             failed_parts,
         },

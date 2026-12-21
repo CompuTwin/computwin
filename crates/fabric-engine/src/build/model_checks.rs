@@ -522,7 +522,14 @@ pub fn persisted_checks(
     constraints: &Evaluated,
     inputs: &Inputs<'_>,
 ) -> Result<PersistedReport> {
-    persisted_checks_with_bandwidth(cx, model, constraints, inputs, None)
+    persisted_checks_with_bandwidth(
+        cx,
+        model,
+        constraints,
+        inputs,
+        None,
+        &fabric_verilog::project::SourceLabels::relative_to(inputs.root),
+    )
 }
 
 pub(crate) fn persisted_checks_with_bandwidth(
@@ -531,6 +538,7 @@ pub(crate) fn persisted_checks_with_bandwidth(
     constraints: &Evaluated,
     inputs: &Inputs<'_>,
     bandwidth: Option<&super::bandwidth::Facts>,
+    labels: &fabric_verilog::project::SourceLabels<'_>,
 ) -> Result<PersistedReport> {
     fabric_model::stage_timing::mark("persisted_checks begin");
     let a = applicability(cx, constraints)?;
@@ -546,7 +554,7 @@ pub(crate) fn persisted_checks_with_bandwidth(
         }};
     }
     // 1: the labels of the captured sources (M-fact).
-    source_labels(cx, inputs)?;
+    source_labels(cx, inputs, labels)?;
     row!(1, "validate_native_source_labels", Outcome::Passed);
     // 2, 3: the binary cable position maps.
     let maps = if a.position_map {
@@ -840,7 +848,7 @@ pub(crate) fn persisted_checks_with_bandwidth(
 /// source of a device or cable cell. Per term, never per placement.
 fn source_origins(
     cx: &BuildCx<'_>,
-    root: &Path,
+    labels: &fabric_verilog::project::SourceLabels<'_>,
 ) -> Result<fabric_model::source_origins::SourceOrigins> {
     let mut origins = fabric_model::source_origins::SourceOrigins::default();
     let mut seen = HashSet::new();
@@ -853,9 +861,9 @@ fn source_origins(
                 continue;
             }
             if seen.insert(cell.source.clone()) {
-                crate::verilog_origins::location(
+                crate::verilog_origins::location_with_labels(
                     &cx.design().evidence,
-                    root,
+                    labels,
                     &cell.source,
                     &mut origins,
                 )?;
@@ -865,8 +873,12 @@ fn source_origins(
     Ok(origins)
 }
 
-fn source_labels(cx: &BuildCx<'_>, inputs: &Inputs<'_>) -> Result<()> {
-    let origins = source_origins(cx, inputs.root)?;
+fn source_labels(
+    cx: &BuildCx<'_>,
+    inputs: &Inputs<'_>,
+    labels: &fabric_verilog::project::SourceLabels<'_>,
+) -> Result<()> {
+    let origins = source_origins(cx, labels)?;
     crate::verilog_persistence::validate_native_source_labels_of(
         inputs.evidence,
         Some(&origins),

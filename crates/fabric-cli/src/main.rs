@@ -249,6 +249,7 @@ fn run() -> Result<()> {
             fail_cable,
             fail_vertex,
             fail_scope,
+            json,
             find_critical,
             max_critical,
             routing,
@@ -262,6 +263,7 @@ fn run() -> Result<()> {
             max_critical,
             routing.policy(),
             cli.verbose,
+            json,
         ),
         Commands::Reach { graph, from, to } => cmd_reach(&graph, &from, &to),
         Commands::Trace {

@@ -12,6 +12,7 @@ pub(crate) fn cmd_simulate(
     max_critical: usize,
     routing: fabric_analysis::RoutingPolicy,
     verbose: bool,
+    json: bool,
 ) -> Result<()> {
     anyhow::ensure!(
         graph_path.is_none() || workspace_path.is_none(),
@@ -22,6 +23,10 @@ pub(crate) fn cmd_simulate(
         .map(term_model_input_dir)
         .transpose()?
         .flatten();
+    anyhow::ensure!(
+        !json || sealed.is_some(),
+        "--json requires a sealed model directory or its model.sqlite"
+    );
     let graph_path = sealed.or(graph_path.as_deref());
     let mut normalized_model = None;
     let mut view = ContractView::default();
@@ -36,9 +41,10 @@ pub(crate) fn cmd_simulate(
         // forwarding. Check its wiring before using the normalized model's directions.
         let graph = match graph {
             Some(graph)
-                if fabric_engine::term_graph::local_graph::has_declared_directions(
-                    &stored.model,
-                )? =>
+                if json
+                    || fabric_engine::term_graph::local_graph::has_declared_directions(
+                        &stored.model,
+                    )? =>
             {
                 crate::term_view::check_companion(&graph, stored.clone())?;
                 None
@@ -65,6 +71,7 @@ pub(crate) fn cmd_simulate(
                     fail_vertex.as_deref(),
                     routing,
                     verbose,
+                    json.then_some(seal.model_id.as_str()),
                 )?;
             }
             if let Some(print) = ranked {

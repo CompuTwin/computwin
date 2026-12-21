@@ -26,6 +26,7 @@ nav:
       - Read the first design: dsl/walkthrough.md
       - Compare observed cabling: samples/cutsheets.md
   - Example Walkthroughs:
+      - Run the nine examples: learning/runnable-examples.md
       - Choose a Sample: samples/index.md
       - Place work on Ironwood: learning/rank-placement.md
       - Customer Eval Scenarios: samples/customer-evals.md

@@ -5,6 +5,13 @@ a chip you designed in Verilog, a workstation or a data center. Engineers and
 coding agents can query the same saved model to see which parts are present,
 how they connect and what remains unknown.
 
+## [Run an example](learning/runnable-examples.md)
+
+[Install the CLI with Homebrew](learning/setup.md#install-the-apple-silicon-preview)
+and choose from nine projects with ready-to-copy agent prompts. Try
+[reducing traffic between CPU sockets](learning/runnable-examples.md#cpu-sockets)
+or [replanning a job after a rack failure](learning/runnable-examples.md#rack-failure).
+
 ## [Use CompuTwin with your coding agent](learning/coding-agent.md)
 
 Ask your agent [which pin receives a byte](learning/coding-agent.md#trace-a-byte-on-a-circuit-board)

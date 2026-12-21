@@ -199,7 +199,64 @@ pub struct Project {
     pub generation_lock_inputs: Vec<InputDigest>,
 }
 
+/// Map only explicitly bundled inputs to their manifest namespace. Resolving each
+/// declared root also covers packages that install their libraries via symlinks.
+pub struct SourceLabels<'a> {
+    root: &'a Path,
+    bundled: Vec<(PathBuf, &'a str)>,
+}
+
+impl<'a> SourceLabels<'a> {
+    pub fn relative_to(root: &'a Path) -> Self {
+        Self {
+            root,
+            bundled: Vec::new(),
+        }
+    }
+
+    pub fn label(&self, input: &Path) -> Option<String> {
+        for (root, name) in &self.bundled {
+            if let Ok(suffix) = input.strip_prefix(root) {
+                return Path::new(name)
+                    .join(suffix)
+                    .to_str()
+                    .map(|s| s.trim_end_matches('/').to_owned());
+            }
+        }
+        project_relative(self.root, input)
+    }
+}
+
 impl Project {
+    /// Preserve the spelling of declared bundled inputs when serializing evidence.
+    /// Continue using absolute paths for I/O and digest validation.
+    pub fn source_labels(&self) -> Result<SourceLabels<'_>> {
+        let mut bundled = Vec::new();
+        for name in self
+            .manifest
+            .library_dirs
+            .iter()
+            .chain(&self.manifest.include_dirs)
+            .chain(&self.manifest.specifications)
+            .filter(|name| name.starts_with(BUNDLED_PREFIX))
+        {
+            let path = declared_path(&self.root, name, true)?.canonicalize()?;
+            bundled.push((path, name.as_str()));
+        }
+        // A more specific declaration wins, independent of manifest ordering.
+        bundled.sort_by(|(a, x), (b, y)| {
+            b.components()
+                .count()
+                .cmp(&a.components().count())
+                .then(x.cmp(y))
+        });
+        bundled.dedup();
+        Ok(SourceLabels {
+            root: &self.root,
+            bundled,
+        })
+    }
+
     /// Bind both parsed configuration and resolved roots to the declared manifest.
     /// Callers choose authored domains separately; they cannot edit this loaded
     /// configuration while retaining evidence for a different manifest.

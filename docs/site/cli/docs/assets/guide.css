@@ -89,3 +89,11 @@
   background: #075864;
   color: white;
 }
+
+@media (max-width: 680px) {
+  .rst-content pre code.language-sh,
+  .rst-content pre code.language-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}

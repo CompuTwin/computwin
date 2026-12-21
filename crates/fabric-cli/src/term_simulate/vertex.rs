@@ -220,6 +220,15 @@ impl<'a> Selector<'a> {
                     .is_some_and(|index| index.node(name).is_ok_and(|node| node.is_some())))
     }
 
+    /// Read the same qualified hierarchy used to resolve scope ownership.
+    pub(super) fn owner_kind(&self, name: &str) -> Option<&str> {
+        self.enclosing(name)
+            .iter()
+            .filter_map(|(_, term, tail)| self.names[term].nodes.get(*tail))
+            .max_by_key(|node| node.physical)
+            .map(|node| node.kind.as_str())
+    }
+
     /// Match the hierarchy owner used by the public whole-device report.
     pub(super) fn owner_of_vertex<'n>(&self, name: &'n str) -> Option<&'n str> {
         let base = name.split_once('#').map_or(name, |(base, _)| base);

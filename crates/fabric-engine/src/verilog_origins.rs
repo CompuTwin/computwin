@@ -13,6 +13,20 @@ pub(crate) fn location(
     source: &str,
     origins: &mut SourceOrigins,
 ) -> Result<Option<u32>> {
+    location_with_labels(
+        evidence,
+        &fabric_verilog::project::SourceLabels::relative_to(root),
+        source,
+        origins,
+    )
+}
+
+pub(crate) fn location_with_labels(
+    evidence: &fabric_verilog::elaborate::Evidence,
+    labels: &fabric_verilog::project::SourceLabels<'_>,
+    source: &str,
+    origins: &mut SourceOrigins,
+) -> Result<Option<u32>> {
     location_in(source, origins, |path| {
         let input = evidence
             .inputs
@@ -22,7 +36,8 @@ pub(crate) fn location(
                 format!("source origin document is outside captured producer inputs: {path}")
             })?;
         Ok(SourceDocument {
-            path: fabric_verilog::project::project_relative(root, &input.path)
+            path: labels
+                .label(&input.path)
                 .context("source origin cannot be represented as a project-relative path")?,
             sha256: input.sha256.clone(),
         })

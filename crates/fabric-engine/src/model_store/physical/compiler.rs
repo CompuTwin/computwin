@@ -82,10 +82,8 @@ pub fn build_archive_with(
         &mut |checked| {
             requires_proof = checked.requires_proof();
             if emit_evidence {
-                let evidence = build::term_build::relative_evidence(
-                    &project.root,
-                    &checked.cx.design().evidence,
-                )?;
+                let evidence =
+                    build::term_build::project_evidence(&project, &checked.cx.design().evidence)?;
                 std::fs::write(
                     directory.join("elaboration-evidence.json"),
                     serde_json::to_vec_pretty(&evidence)?,

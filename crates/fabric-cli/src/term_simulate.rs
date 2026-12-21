@@ -9,6 +9,7 @@
 //! queries and named cable cuts on term-only artifacts.
 mod critical;
 mod leaf_cut;
+mod report;
 mod scope;
 pub(crate) use scope::HistoricalPanels;
 mod valley;
@@ -283,9 +284,12 @@ pub(crate) fn simulate_physical_cuts(
     vertex: Option<&str>,
     routing: RoutingPolicy,
     verbose: bool,
+    json_model_id: Option<&str>,
 ) -> Result<()> {
     use fabric_model::stage_timing::mark;
 
+    // Never emit a partial document if a later action fails.
+    let mut reports = json_model_id.map(|_| Vec::new());
     mark("simulate_verify_model");
     let CableCutIndex {
         mut graphs,
@@ -357,7 +361,7 @@ pub(crate) fn simulate_physical_cuts(
             !suppliers.has_explicit_sources(),
         )?;
         if let Some(ValleyCut::Leaf(lost, devices)) = &valley {
-            if !verbose && selected_scopes.is_none() && vertex.is_none() {
+            if reports.is_none() && !verbose && selected_scopes.is_none() && vertex.is_none() {
                 drop(graphs);
                 valley::prove_intact_coverage(stored)?;
                 mark("simulate_valley_leaf_coverage");
@@ -373,6 +377,7 @@ pub(crate) fn simulate_physical_cuts(
             CutOutput::Cables { names: cables },
             valley,
             verbose,
+            reports.as_mut(),
         )?;
     }
     if let Some((cuts, failures, output)) = selected_scopes {
@@ -401,6 +406,7 @@ pub(crate) fn simulate_physical_cuts(
             output,
             valley,
             verbose,
+            reports.as_mut(),
         )?;
     }
     if let Some(name) = vertex {
@@ -450,7 +456,14 @@ pub(crate) fn simulate_physical_cuts(
             },
             valley,
             verbose,
+            reports.as_mut(),
         )?;
+    }
+    if let (Some(model_id), Some(scenarios)) = (json_model_id, reports) {
+        let report = serde_json::json!({
+            "format": "computwin.simulation.v1", "model_id": model_id, "scenarios": scenarios
+        });
+        println!("{}", serde_json::to_string(&report)?);
     }
     Ok(())
 }
@@ -563,7 +576,7 @@ enum CutOutput<'a> {
     },
     Scopes {
         units: Vec<scope::Unit<'a>>,
-        cable_count: usize,
+        cable_names: Vec<String>,
         edges: u128,
         failed_parts: Vec<String>,
     },
@@ -583,12 +596,17 @@ fn print_physical_cut(
     output: CutOutput<'_>,
     valley: Option<ValleyCut<'_>>,
     verbose: bool,
+    reports: Option<&mut Vec<serde_json::Value>>,
 ) -> Result<()> {
     use fabric_model::stage_timing::mark;
     let start = std::time::Instant::now();
     mark("simulate_resolve_cuts");
     if let (CutOutput::Cables { names: cables }, None) = (&output, &valley) {
-        if !verbose && inferred_nics.is_none() && !suppliers.has_explicit_sources() {
+        if reports.is_none()
+            && !verbose
+            && inferred_nics.is_none()
+            && !suppliers.has_explicit_sources()
+        {
             if let Some((lost, devices)) = leaf_cut::isolate_leaves(graphs, cuts)? {
                 return print_leaf_cut(stored, cables, RoutingPolicy::Any, lost, &devices);
             }
@@ -638,7 +656,7 @@ fn print_physical_cut(
         _ => &[],
     };
     let show_failed_members = matches!(output, CutOutput::Vertex { .. })
-        || matches!(&output, CutOutput::Scopes { units, .. } if units.iter().any(|unit| unit.devices != 0));
+        || matches!(&output, CutOutput::Scopes { units, .. } if units.iter().any(|unit| !unit.owners.is_empty()));
     let directed = named
         .as_ref()
         .map(|cut| cut.forwarding_loss(suppliers))
@@ -707,18 +725,63 @@ fn print_physical_cut(
         }
         None => (RoutingPolicy::Any, lost),
     };
+    let mut isolated = None;
+    let mut device_impact = None;
+    if let Some(impact) = &named {
+        let original = probe(graphs, terms, &mut engine, &[], &impact.adjacent);
+        mark("simulate_probe_cut_neighbors");
+        let mut impact_result = affected_devices(
+            impact,
+            &mut engine,
+            &before,
+            &after,
+            &original,
+            suppliers,
+            &removed,
+            directed.as_ref(),
+        )?;
+        {
+            let (DeviceImpact::Complete(devices) | DeviceImpact::Partial { devices, .. }) =
+                &mut impact_result;
+            devices.failed = failed_parts.to_vec();
+            for part in failed_parts {
+                devices.cut_off.remove(part);
+                devices.degraded.remove(part);
+            }
+        }
+        device_impact = Some(impact_result);
+        if verbose {
+            isolated = Some(impact.newly_isolated(&mut engine, &original));
+        }
+    }
+    if let Some(reports) = reports {
+        reports.push(report::scenario(
+            stored,
+            graphs,
+            &output,
+            device_impact,
+            &removed,
+            routing,
+            lost,
+            failed_pairs,
+        )?);
+        return Ok(());
+    }
     match &output {
         CutOutput::Cables { names, .. } => println!("Failing cable(s) {}:", names.join(", ")),
         CutOutput::Scopes {
             units,
-            cable_count,
+            cable_names,
             edges,
             ..
         } => {
             for unit in units {
                 println!(
                     "Failing scope {}: {} device(s), {} passive part(s), {} cable(s)",
-                    unit.name, unit.devices, unit.passive_parts, unit.cables
+                    unit.name,
+                    unit.owners.len(),
+                    unit.passive_parts,
+                    unit.cables
                 );
             }
             let names = units
@@ -726,7 +789,8 @@ fn print_physical_cut(
                 .map(|unit| unit.name)
                 .collect::<Vec<_>>()
                 .join(", ");
-            let devices: usize = units.iter().map(|unit| unit.devices).sum();
+            let cable_count = cable_names.len();
+            let devices: usize = units.iter().map(|unit| unit.owners.len()).sum();
             let passive_parts: usize = units.iter().map(|unit| unit.passive_parts).sum();
             println!(
                 "Failed unit(s) {names}: {devices} device(s) ({} graph vertices), {passive_parts} passive part(s), {cable_count} cable(s) ({edges} graph edges).",
@@ -744,26 +808,9 @@ fn print_physical_cut(
             println!("  Global graph components after: {}", components(&after));
         }
     } else {
-        let mut isolated = None;
-        if let Some(impact) = &named {
-            let original = probe(graphs, terms, &mut engine, &[], &impact.adjacent);
-            mark("simulate_probe_cut_neighbors");
-            match affected_devices(
-                impact,
-                &mut engine,
-                &before,
-                &after,
-                &original,
-                suppliers,
-                &removed,
-                directed.as_ref(),
-            )? {
-                DeviceImpact::Complete(mut devices) => {
-                    devices.failed = failed_parts.to_vec();
-                    for part in failed_parts {
-                        devices.cut_off.remove(part);
-                        devices.degraded.remove(part);
-                    }
+        if let Some(device_impact) = device_impact {
+            match device_impact {
+                DeviceImpact::Complete(devices) => {
                     crate::cmd::print_device_impact(&devices);
                 }
                 DeviceImpact::Partial {
@@ -783,9 +830,6 @@ fn print_physical_cut(
                         );
                     }
                 }
-            }
-            if verbose {
-                isolated = Some(impact.newly_isolated(&mut engine, &original));
             }
         } else {
             println!("  Device impact is partial: the cut includes a stored conductor or an unresolved physical endpoint.");

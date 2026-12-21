@@ -14,7 +14,17 @@ connections and the limits of what’s known.
 ## Follow one byte
 
 **Apple Silicon Mac?** [Install the CLI preview and trace the included board](https://computwin.org/#get-started)
-with `brew install computwin/tap/computwin`. No checkout is needed for that path.
+with `brew install computwin/tap/computwin`. The preview includes
+[nine runnable examples and agent prompts](https://computwin.org/computwin/learning/runnable-examples/).
+Try a rack failure in a temporary directory with Python 3.9 or later.
+
+```sh
+ct="$(brew --prefix computwin)"
+python3 "$ct/share/computwin/examples/quickstart/run.py" outage
+```
+
+The [example runner](examples/quickstart/) prints the checked graph path
+and the model ID. It proposes placements without contacting a scheduler.
 
 Two identical boards plug into a carrier. Which host channel reaches the
 second board, and which pin carries its reply?

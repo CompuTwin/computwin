@@ -1486,3 +1486,117 @@ fn validation_lists_the_ordered_failing_pairs_of_a_crossed_composite_fabric() {
         text(&built)
     );
 }
+
+#[test]
+fn shared_model_identity_ignores_install_and_design_depth_but_tracks_inputs() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
+    let bin = installed_binary(dir);
+    let deeper = dir.join("nested/project");
+    std::fs::create_dir_all(&deeper).unwrap();
+    let build = |cwd: &Path, name: &str| {
+        let out = run(
+            &bin,
+            cwd,
+            &["build", "mine/design.v", "--require-checked", "-o", name],
+        );
+        assert!(out.status.success(), "{}", text(&out));
+        let out = run(&bin, cwd, &["target", "describe", name, "--json"]);
+        assert!(out.status.success(), "{}", text(&out));
+        let data: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+        data["source"]["sha256"].as_str().unwrap().to_owned()
+    };
+    for cwd in [dir, deeper.as_path()] {
+        assert!(run(&bin, cwd, &["init", "mine"]).status.success());
+    }
+    let first = build(dir, "original.graph");
+    assert_eq!(first, build(&deeper, "nested.graph"));
+    let design = deeper.join("mine/design.v");
+    let body = std::fs::read_to_string(&design).unwrap();
+    let changed = body.replace("LENGTH_MM(2000)", "LENGTH_MM(2100)");
+    assert_ne!(body, changed);
+    std::fs::write(design, changed).unwrap();
+    assert_ne!(first, build(&deeper, "changed.graph"));
+}
+
+#[test]
+fn validation_names_its_checks_and_failure_reports_are_machine_readable() {
+    let tmp = tempfile::tempdir().unwrap();
+    let dir = tmp.path();
+    let bin = installed_binary(dir);
+    let graph = built_starter(&bin, dir);
+    let checks = run(
+        &bin,
+        dir,
+        &[
+            "target",
+            "query",
+            graph,
+            "--operation",
+            "validate",
+            "--arguments",
+            r#"{"policy":"require_checked"}"#,
+        ],
+    );
+    assert!(checks.status.success(), "{}", text(&checks));
+    assert!(
+        text(&checks).contains("graph.full_mesh_reachability"),
+        "{}",
+        text(&checks)
+    );
+    assert!(!text(&checks).contains("  null  "));
+    let model = run(&bin, dir, &["target", "describe", graph, "--json"]);
+    let model: serde_json::Value = serde_json::from_slice(&model.stdout).unwrap();
+    let path = "hosts[0]/server";
+    let result = run(
+        &bin,
+        dir,
+        &[
+            "simulate",
+            graph,
+            "--json",
+            "--fail-scope",
+            path,
+            "--fail-scope",
+            path,
+            "--fail-cable",
+            "hosts[0]/cable_a",
+            "--fail-vertex",
+            "leaf_a",
+        ],
+    );
+    assert!(result.status.success(), "{}", text(&result));
+    let data: serde_json::Value = serde_json::from_slice(&result.stdout).unwrap();
+    assert_eq!(data["format"], "computwin.simulation.v1");
+    assert_eq!(data["model_id"], model["source"]["sha256"]);
+    let cases = data["scenarios"].as_array().unwrap();
+    assert_eq!(cases.len(), 3);
+    assert_eq!(cases[0]["action"], "cable");
+    assert_eq!(cases[0]["paths"][0], "hosts[0]/cable_a");
+    assert_eq!(cases[1]["action"], "scope");
+    assert_eq!(cases[1]["paths"], serde_json::json!([path]));
+    assert_eq!(cases[1]["failed_parts"][0]["path"], path);
+    assert!(cases[1]["failed_parts"][0]["kind"].is_string());
+    assert_eq!(cases[1]["survivors"]["complete"], true);
+    assert!(cases[1]["survivors"]["cut_off"].get(path).is_none());
+    assert_eq!(cases[2]["action"], "vertex");
+    assert_eq!(cases[2]["paths"][0], "leaf_a");
+    let invalid = run(
+        &bin,
+        dir,
+        &[
+            "simulate",
+            graph,
+            "--json",
+            "--fail-scope",
+            path,
+            "--fail-vertex",
+            "missing-device",
+        ],
+    );
+    assert!(!invalid.status.success());
+    assert!(
+        invalid.stdout.is_empty(),
+        "a failed request returned a partial plan"
+    );
+}

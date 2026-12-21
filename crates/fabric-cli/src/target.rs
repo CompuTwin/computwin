@@ -2275,7 +2275,9 @@ const QUERY_HELP: &str = r#"Operations and their --arguments (one JSON object; u
                               internal_port, cable, service_resource, panel, panel_port,
                               rack_equipment, rack, reachability_domain (default: device)
                 owner_path    optional exact path of the owning device
-                hierarchy_scope  optional exact facility or rack identity
+                hierarchy_scope  optional exact facility or rack identity for device, panel,
+                                 rack_equipment and rack. For internal_component and
+                                 internal_port, provide the device's owner_path instead.
                 no_connect    optional boolean: true lists only the terminals declared
                               intentionally unconnected (RT_NO_CONNECT), as internal_port
                               entities (kinds, if given, must be internal_port)
@@ -2966,7 +2968,7 @@ fn compact_reply(session: &TargetSession, operation: &str, reply: &Value) -> Str
                 };
                 out.push_str(&format!(
                     "  {status}  {}  {}\n",
-                    scalar(&item["code"]),
+                    scalar(&item["check_name"]),
                     scalar(&item["message"])
                 ));
             }

@@ -322,6 +322,12 @@ pub enum Commands {
         #[arg(long, value_name = "PATH")]
         fail_scope: Vec<String>,
 
+        /// Print one JSON document for physical failures on a sealed model.
+        /// Repeated scopes or cables form a union. Each action is a separate
+        /// scenario against the original model. Check survivors.complete.
+        #[arg(long, conflicts_with_all = ["workspace", "find_critical"])]
+        json: bool,
+
         /// Find critical vertices in a tier: compute, leaf, spine or core
         #[arg(long, value_name = "TIER", value_parser = ["compute", "leaf", "spine", "core"])]
         find_critical: Option<String>,

@@ -76,6 +76,7 @@ fn mixed_simulation_validates_the_tier_without_materializing_the_model() {
         1,
         RoutingPolicy::Any,
         false,
+        false,
     )
     .unwrap_err();
     assert!(format!("{error:#}").contains("Invalid tier"), "{error:#}");
@@ -235,6 +236,7 @@ fn law_child() {
                 _ => RoutingPolicy::Any,
             },
             spec["verbose"].as_bool().unwrap_or(false),
+            false,
         ),
         "simulate_oracle" => crate::cmd::cmd_simulate_graph_oracle(
             &dir,
@@ -874,6 +876,7 @@ fn simulate_in_process(dir: &Path, cable: Option<&str>, vertex: Option<&str>) ->
         1,
         RoutingPolicy::Any,
         false,
+        false,
     )
 }
 
@@ -1341,6 +1344,7 @@ fn source_free_valley_free_cable_failures_match_the_independent_graphir() {
             None,
             RoutingPolicy::ValleyFree,
             false,
+            None,
         )
         .unwrap_err()
     );
@@ -3026,6 +3030,7 @@ fn saved_ranking_refusals_use_no_whole_model_expansion() {
             Some("leaf".into()),
             10,
             fabric_analysis::RoutingPolicy::ValleyFree,
+            false,
             false,
         )
         .unwrap_err();

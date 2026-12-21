@@ -7,8 +7,10 @@
 ## Install the Apple Silicon preview
 
 On macOS 14 or later with [Homebrew](https://brew.sh/), install the
-[prebuilt CLI](https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.1).
-The preview includes the board design, libraries and specifications.
+[prebuilt CLI](https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.2).
+The preview includes the CLI, designs, libraries and specifications.
+The [nine runnable examples](runnable-examples.md) use Python 3.9 or later
+with its standard library. You can also use the CLI directly without Python.
 
 ```sh
 brew install computwin/tap/computwin
@@ -18,7 +20,31 @@ computwin --version
 
 [Trace the first connection](https://computwin.org/#get-started) or
 [follow the request and reply](coding-agent.md#trace-a-byte-on-a-circuit-board).
-The remaining setup instructions are for building from source.
+
+## Upgrade the preview
+
+If you already installed the preview, update the tap and upgrade the formula.
+
+```sh
+brew update
+brew upgrade computwin/tap/computwin
+"$(brew --prefix computwin)/bin/computwin" --version
+```
+
+Expect `0.2.0-preview.2` or later for the example runner and JSON failure
+reports. If a valid new model looks incomplete or the shell asks for
+`system-model.json`, check for an older executable.
+
+```sh
+command -v computwin
+computwin --version
+"$(brew --prefix computwin)/bin/computwin" --version
+```
+
+Use the explicit path from the last line or put the Homebrew directory first
+in this shell with `export PATH="$(brew --prefix computwin)/bin:$PATH"`.
+Give your agent the same executable and the full graph path. No other
+installation needs to be removed.
 
 ## Build the current CLI
 

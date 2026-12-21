@@ -369,11 +369,26 @@ pub struct ResolvedStructure {
     pub pools: std::collections::BTreeMap<String, std::collections::BTreeMap<String, Vec<String>>>,
 }
 
-/// `evidence` with every input path made project-relative.
+/// Evidence for projects using only relative source paths.
 pub fn relative_evidence(root: &Path, evidence: &Evidence) -> Result<Evidence> {
+    label_evidence(evidence, |path| {
+        fabric_verilog::project::project_relative(root, path)
+    })
+}
+
+/// Project-local files stay relative. Shared inputs keep their bundled names.
+pub(crate) fn project_evidence(project: &Project, evidence: &Evidence) -> Result<Evidence> {
+    let labels = project.source_labels()?;
+    label_evidence(evidence, |path| labels.label(path))
+}
+
+fn label_evidence(
+    evidence: &Evidence,
+    label: impl Fn(&Path) -> Option<String>,
+) -> Result<Evidence> {
     let mut evidence = evidence.clone();
     for input in &mut evidence.inputs {
-        input.path = fabric_verilog::project::project_relative(root, &input.path)
+        input.path = label(&input.path)
             .context("captured input cannot be represented as a project-relative path")?
             .into();
     }

@@ -74,7 +74,7 @@ impl<'a> Publisher<'a> {
                 fabric_verilog::tcl_tool::TCL_PROFILE
             ],
         )?;
-        let relative = crate::build::term_build::relative_evidence(&self.project.root, evidence)?;
+        let relative = crate::build::term_build::project_evidence(self.project, evidence)?;
         let sources = crate::build::term_build::sources(self.project, evidence, &relative);
         super::write_sources(db, &sources, self.saved_sources)?;
         let mut documents = HashMap::new();

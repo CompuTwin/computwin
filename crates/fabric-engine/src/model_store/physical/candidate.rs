@@ -1341,8 +1341,7 @@ pub(crate) fn lower_installation_candidate(
             });
             let retained = retained_buf.as_ref().or(retained);
             if !source_clauses.root.source_documents.is_empty() {
-                let relative =
-                    build::term_build::relative_evidence(&project.root, &blocks.evidence)?;
+                let relative = build::term_build::project_evidence(project, &blocks.evidence)?;
                 let sources = build::term_build::sources(project, &blocks.evidence, &relative);
                 let capture = build::scoped::evaluation_capture::from_evaluation(
                     source_blocks,

@@ -32,7 +32,7 @@
 //! `validate_cable_lengths` and `validate_required_reachability_domains` that the ladder decided).
 use super::model_checks::{self, Decided, Inputs};
 use super::outcome::Outcome;
-use super::term_build::{relative_evidence, Checks};
+use super::term_build::{project_evidence, Checks};
 use super::{bandwidth, parts, path_classes, paths, root_checks, BuildCx};
 use anyhow::{bail, ensure, Result};
 use fabric_model::normalized::Model;
@@ -716,8 +716,9 @@ pub(crate) fn checks_for_model(
     fabric_model::stage_timing::mark("lower_root");
     refuse_first(root.obligations.iter().map(|(_, o)| o), instances)?;
     // P: the 33 persisted rows.
-    let evidence = relative_evidence(&project.root, &cx.design().evidence)?;
-    bandwidth_facts.make_portable(&project.root)?;
+    let evidence = project_evidence(project, &cx.design().evidence)?;
+    let labels = project.source_labels()?;
+    bandwidth_facts.make_portable(&labels)?;
     let inputs = Inputs {
         evidence: &evidence,
         root: &project.root,
@@ -732,6 +733,7 @@ pub(crate) fn checks_for_model(
         constraints,
         &inputs,
         cell_bandwidth.then_some(&bandwidth_facts),
+        &labels,
     )?;
     fabric_model::stage_timing::mark("lower_persisted");
     refuse_first(persisted.rows.iter().map(|(_, _, o)| o), instances)?;
