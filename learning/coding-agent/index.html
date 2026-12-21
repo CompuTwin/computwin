@@ -135,15 +135,21 @@ Start with a <a href="#trace-a-byte-on-a-circuit-board">circuit board</a>, a
 <h2 id="trace-a-byte-on-a-circuit-board">Trace a byte on a circuit board<a class="headerlink" href="#trace-a-byte-on-a-circuit-board" title="Permanent link">&para;</a></h2>
 <p>Two XIAO ESP32-S3 boards plug into the same carrier. The host needs a reply
 from the board in socket 1. A scan of the host alone can miss which serial
-channel reaches that socket. Give your agent this task in the source tree.</p>
+channel reaches that socket. Give your agent this task.</p>
 <blockquote>
 <p>Build the XIAO UART carrier. Check whether host channel 0 can reach
 socket 1. Find the channel that does, trace the reply and tell me which
 receive and transmit pins to use in firmware. Show the evidence for each
 choice. Leave unmodeled details unknown.</p>
 </blockquote>
-<p><a href="../setup/#build-the-current-cli">Build the CLI</a> and stay in that shell at
-the repository root. The first trace follows the host’s request. The second
+<p>If you <a href="../setup/#install-the-apple-silicon-preview">installed the Homebrew preview</a>,
+use these commands to select the installed CLI and its examples. The
+commands below write their output to a temporary directory.</p>
+<pre><code class="language-sh">export PATH=&quot;$(brew --prefix computwin)/bin:$PATH&quot;
+cd &quot;$(brew --prefix computwin)/share/computwin&quot;
+</code></pre>
+<p>If you <a href="../setup/#build-the-current-cli">built from source</a>, stay at the
+repository root instead. The first trace follows the host’s request. The second
 follows the reply. Quote the paths so the shell leaves the brackets intact.</p>
 <pre><code class="language-sh">graph=&quot;$(mktemp -d)/carrier.graph&quot;
 computwin build examples/designs/xiao-uart-cluster/design.v --require-checked -o &quot;$graph&quot;

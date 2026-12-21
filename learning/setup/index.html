@@ -49,6 +49,8 @@
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Set up the CLI</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#install-the-apple-silicon-preview">Install the Apple Silicon preview</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#build-the-current-cli">Build the current CLI</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#run-the-examples">Run the examples</a>
@@ -126,11 +128,22 @@
 <p><strong>Already have a matching CLI and a saved model?</strong>
 <a href="../coding-agent/#use-your-own-target">Query that target directly</a>. Keep
 <code>model.sqlite</code> and its trust files together.</p>
+<h2 id="install-the-apple-silicon-preview">Install the Apple Silicon preview<a class="headerlink" href="#install-the-apple-silicon-preview" title="Permanent link">&para;</a></h2>
+<p>On macOS 14 or later with <a href="https://brew.sh/">Homebrew</a>, install the
+<a href="https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.1">prebuilt CLI</a>.
+The preview includes the board design, libraries and specifications.</p>
+<pre><code class="language-sh">brew install computwin/tap/computwin
+export PATH=&quot;$(brew --prefix computwin)/bin:$PATH&quot;
+computwin --version
+</code></pre>
+<p><a href="https://computwin.org/#get-started">Trace the first connection</a> or
+<a href="../coding-agent/#trace-a-byte-on-a-circuit-board">follow the request and reply</a>.
+The remaining setup instructions are for building from source.</p>
+<h2 id="build-the-current-cli">Build the current CLI<a class="headerlink" href="#build-the-current-cli" title="Permanent link">&para;</a></h2>
 <p>Use the CLI and examples from one revision. These steps assume
 a <a href="https://github.com/CompuTwin/computwin">CompuTwin checkout</a> on Linux x86-64
 or macOS arm64. Open a terminal at the repository root. Run the commands in
 the same shell so the tools stay on <code>PATH</code>.</p>
-<h2 id="build-the-current-cli">Build the current CLI<a class="headerlink" href="#build-the-current-cli" title="Permanent link">&para;</a></h2>
 <p>The checkout pins Rust in <code>rust-toolchain.toml</code>. Use rustup to select it.
 The CLI embeds Yosys and Tcl. The first build needs network access to
 download dependencies and verified sources, plus these local tools.</p>
