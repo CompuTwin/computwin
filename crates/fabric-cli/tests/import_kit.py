@@ -44,6 +44,8 @@ class InventoryKit(unittest.TestCase):
             self.assertEqual(proc.returncode, 0, proc.stderr)
             target = self.root / "my-computer"
             self.assertTrue((target / "design/host.json").is_file())
+            self.assertIn("bottleneck", proc.stdout)
+            self.assertIn("Benchmark before and after", proc.stdout)
             self.assertIn(b"host", subprocess.check_output(
                 [CLI, "target", "brief", target / "host.graph"]))
 
@@ -94,6 +96,13 @@ echo '{"format":"computwin.inventory.v1","source":"example","hosts":[],"interfac
         line = int(subprocess.check_output(["/usr/sbin/sysctl", "-n", "hw.cachelinesize"]))
         self.assertEqual(host["cachelinesize"], line)
         self.assertIn(b"host", subprocess.check_output([CLI, "target", "brief", out / "host.graph"]))
+        for command in ("brief", "guide"):
+            text = subprocess.check_output([CLI, "target", command, out / "host.graph"], text=True)
+            self.assertIn("L1 data", text)
+            self.assertIn(f"{line}-byte lines", text)
+            for level in host["perflevels"]:
+                if level.get("l1dcachesize"):
+                    self.assertIn(f'{level["l1dcachesize"] // 1024} KiB', text)
 
     def review(self, source):
         return json.loads(self.invoke([*source, "--design", self.design]))

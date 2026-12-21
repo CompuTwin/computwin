@@ -2595,6 +2595,65 @@ fn short_value(value: &Value) -> String {
     }
 }
 
+/// Group caches within one device specification. Keep different sizes and
+/// sharing arrangements separate, including unknown and known line sizes.
+fn cache_summary(specification: &Value) -> Vec<String> {
+    let Some(caches) = specification["definition"]["numa"]["caches"].as_array() else {
+        return Vec::new();
+    };
+    let mut counts = std::collections::BTreeMap::new();
+    for cache in caches {
+        let (Some(level), Some(kind)) = (cache["level"].as_u64(), cache["kind"].as_str()) else {
+            continue;
+        };
+        let capacity = cache["capacity_bytes"].as_u64();
+        let line = cache["line_bytes"].as_u64();
+        let sharing = cache["cpu"].as_array().map(Vec::len).unwrap_or(0);
+        *counts
+            .entry((level, kind, capacity, line, sharing))
+            .or_insert(0usize) += 1;
+    }
+    counts
+        .into_iter()
+        .map(|((level, kind, bytes, line, cpus), count)| {
+            let size = match bytes {
+                Some(b) if b % (1 << 20) == 0 => format!("{} MiB", b >> 20),
+                Some(b) if b % 1024 == 0 => format!("{} KiB", b >> 10),
+                Some(b) => format!("{b} bytes"),
+                None => "capacity unknown".to_owned(),
+            };
+            let mut detail = format!("L{level} {kind}  {count} × {size}");
+            if let Some(line) = line {
+                detail.push_str(&format!(", {line}-byte lines"));
+            }
+            if cpus > 1 {
+                detail.push_str(&format!(", {cpus} CPUs per cache"));
+            }
+            detail
+        })
+        .collect()
+}
+
+#[test]
+fn compact_cache_summary_preserves_geometry_and_unknowns() {
+    let data = json!({"level": 1, "kind": "data", "capacity_bytes": 65536, "line_bytes": 128});
+    let spec = json!({"definition": {"numa": {"caches": [
+        data, data, {"level":1, "kind":"data", "capacity_bytes":131072},
+        {"level":2, "kind":"unified", "capacity_bytes":4194304, "cpu":[["a"],["b"]]},
+        {"level":3, "kind":"unified", "line_bytes":64}
+    ]}}});
+    assert_eq!(
+        cache_summary(&spec),
+        [
+            "L1 data  2 × 64 KiB, 128-byte lines",
+            "L1 data  1 × 128 KiB",
+            "L2 unified  1 × 4 MiB, 2 CPUs per cache",
+            "L3 unified  1 × capacity unknown, 64-byte lines",
+        ]
+    );
+    assert!(cache_summary(&Value::Null).is_empty());
+}
+
 /// The compact text of a programming brief or guide: what an agent needs to pick the next
 /// command. Null facts, specifications and evidence references are in the `--json` document, which
 /// holds the same content (RT-ARCH-808).
@@ -2657,6 +2716,13 @@ fn print_compact_programming(document: &Value, command: &str, model: &Path) -> R
         match group["example"]["label"].as_str() {
             Some(label) => println!("; for example {label}"),
             None => println!(),
+        }
+        let caches = cache_summary(&group["specification"]);
+        if !caches.is_empty() {
+            println!("    Caches per device");
+            for detail in caches {
+                println!("      {detail}");
+            }
         }
     }
     if let Some(context) = document["caller_context"].as_object() {

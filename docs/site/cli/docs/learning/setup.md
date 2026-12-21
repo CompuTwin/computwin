@@ -7,7 +7,7 @@
 ## Install the Apple Silicon preview
 
 On macOS 14 or later with [Homebrew](https://brew.sh/), install the
-[prebuilt CLI](https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.3).
+[prebuilt CLI](https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.4).
 Local and cable-sheet imports need only the CLI. Kubernetes discovery uses
 your configured `kubectl` context.
 
@@ -27,16 +27,28 @@ brew upgrade computwin/tap/computwin
 computwin --version
 ```
 
-Look for `0.2.0-preview.3` or later. If the shell reports an older version,
-put the Homebrew installation first for this terminal session.
+Look for `0.2.0-preview.4` or later.
+
+## Check which CLI runs
+
+If Homebrew says CompuTwin is up to date but `import` is missing, an older
+executable may come first on your shell's search path. Compare the commands.
+
+```sh
+command -v computwin
+computwin --version
+"$(brew --prefix computwin)/bin/computwin" --version
+```
+
+If the versions differ, put Homebrew first for this terminal session.
 
 ```sh
 export PATH="$(brew --prefix computwin)/bin:$PATH"
 computwin --version
 ```
 
-Keep your original CLI for any saved models that need it. Give your agent
-the matching executable and the full graph path.
+Keep older versions for saved models that need them. Give your agent
+the matching executable and the full path to the model.
 
 ## Build the current CLI
 

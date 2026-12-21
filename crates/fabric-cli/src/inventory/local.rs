@@ -154,9 +154,6 @@ pub(super) fn run(root: &Path) -> Result<()> {
     }) {
         println!("Inspect again: computwin target brief {name}");
     }
-    if model.line_sizes.len() == 1 {
-        let line = model.line_sizes.first().unwrap();
-        println!("Ask your agent: Could two workers update data on the same {line}-byte cache line? Check their layout and suggest a benchmark.");
-    }
+    println!("Ask your agent to find a performance bottleneck in this project and use the hardware model to guide a change. Benchmark before and after. Verify that the results still match.");
     Ok(())
 }

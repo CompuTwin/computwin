@@ -2,36 +2,49 @@
 
 [Install CompuTwin](setup.md) and open a terminal in your project folder.
 These commands are built into the Rust CLI starting with 0.2.0-preview.3.
-If you see only provider options in `computwin import --help`,
-[check which CLI is on your path](setup.md#upgrade-the-preview).
+If your shell does not recognize `import` or `local`,
+[check which CLI is on your path](setup.md#check-which-cli-runs).
 
 ## This computer
 
-On Apple silicon or Linux, run this once for the current machine.
+On Apple silicon or Linux, run this once in your project folder.
 
 ```sh
 computwin import local
 ```
 
-The CLI prints the CPU, memory and available cache line sizes. It writes
-observations, an editable design and the checked model under `my-computer/`.
-The import stays local. Review the files before sharing them, especially
-machine names and allocation details on Linux.
+If you already have `my-computer/host.graph`, reuse it. Keep the whole
+`my-computer/` directory together. To capture a later snapshot, give it
+a new name with `computwin import local after-upgrade`.
 
-Try this prompt with your coding agent.
+### Ask your coding agent
 
 ```text
-Read my-computer/design/host.json and check the cache line size.
-Find two frequently updated fields that different workers in this
-project might write on the same line. Check their layout. If you
-find a candidate, propose a benchmark comparing throughput and
-memory use before and after padding.
+Find a performance bottleneck in this project.
+Run computwin target brief my-computer/host.graph and use a hardware fact to
+guide an optimization.
+Benchmark before and after. Verify that the results still match.
 ```
 
-The capture records what the OS reports. It cannot establish runtime contention.
-Query the checked model again with `computwin target brief my-computer/host.graph`.
-Keep the whole directory together. For a later snapshot, choose a new name
-with `computwin import local after-upgrade`.
+Start with a representative input and a correctness check. For example,
+a loop that visits a matrix by column may skip most of each cache line.
+Measure the same workload with a row traversal before keeping the change.
+The model describes hardware. A benchmark measures how your code uses it.
+
+### Inspect the model
+
+```sh
+computwin target brief my-computer/host.graph
+```
+
+Preview 4 includes cache capacity, line size and sharing when available.
+Different cache sizes appear separately. Add `--json` for the detailed
+specifications and CPU membership. An unknown runtime means the model
+does not confirm which resources this process may use.
+
+The raw operating system observations stay in `my-computer/design/host.json`.
+Review the files before sharing them, especially machine names and
+allocation details on Linux.
 
 ## Kubernetes
 

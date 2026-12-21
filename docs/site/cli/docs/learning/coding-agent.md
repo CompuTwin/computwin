@@ -6,7 +6,7 @@ the same snapshot. Any coding agent with permission to run local commands can
 do this through the CLI. An editor extension is optional.
 
 **Start with your computer.** Run `computwin import local` in your project folder.
-[Ask your agent to check for cache line sharing](hardware.md#this-computer)
+[Ask your agent to optimize a real workload](hardware.md#this-computer)
 or [import a cluster](hardware.md#kubernetes).
 
 [Run one of nine examples with a ready-to-copy prompt](runnable-examples.md).

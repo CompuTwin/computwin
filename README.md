@@ -21,8 +21,9 @@ computwin import local
 ```
 
 The CLI saves the observations and checked model in `my-computer/`.
-Ask your agent to read `my-computer/design/host.json` and check whether
-two workers could write to the same cache line.
+Ask your agent to find a bottleneck in your project, use
+`computwin target brief my-computer/host.graph` to guide a change,
+benchmark before and after, and verify the results.
 
 [Import a machine, Kubernetes node pool or cable sheet](docs/site/cli/docs/learning/hardware.md)
 · [Build from source](docs/site/cli/docs/learning/setup.md#build-the-current-cli)
