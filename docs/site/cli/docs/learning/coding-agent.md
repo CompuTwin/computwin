@@ -20,23 +20,41 @@ channel reaches that socket. Give your agent this task in the source tree.
 > receive and transmit pins to use in firmware. Show the evidence for each
 > choice. Leave unmodeled details unknown.
 
-Run these commands from the repository root to check the answer. Use a new
-output directory for each build.
+[Build the CLI](setup.md#build-the-current-cli) and stay in that shell at
+the repository root. The first trace follows the host’s request. The second
+follows the reply. Quote the paths so the shell leaves the brackets intact.
 
 ```sh
-computwin build examples/designs/xiao-uart-cluster/design.v \
-  --require-checked -o /tmp/carrier.graph
-computwin target brief /tmp/carrier.graph
-computwin ports /tmp/carrier.graph 'carrier/sockets[1]/node'
-computwin trace /tmp/carrier.graph \
-  --from carrier/host/tx1 --to 'carrier/sockets[1]/node/D7'
-computwin trace /tmp/carrier.graph \
-  --from 'carrier/sockets[1]/node/D6' --to carrier/host/rx1
+graph="$(mktemp -d)/carrier.graph"
+computwin build examples/designs/xiao-uart-cluster/design.v --require-checked -o "$graph"
+computwin trace "$graph" --from carrier/host/tx1 --to 'carrier/sockets[1]/node/D7'
+computwin trace "$graph" --from 'carrier/sockets[1]/node/D6' --to carrier/host/rx1
+computwin ports "$graph" 'carrier/sockets[1]/node'
 ```
 
-Try changing `tx1` to `tx0` in the first trace. CompuTwin reports no path.
-Channel 0 goes to socket 0. Channel 1 reaches socket 1 on D7, and D6 carries
-the reply. The [Seeed pin map](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#hardware-overview)
+Look for the `rx_trace` and `tx_trace` conductors. Host channel 1 reaches D7
+on socket 1. D6 carries the reply back to the host. The length is unknown.
+The CLI excludes unknown lengths from its total, so a zero subtotal does
+not establish a physical distance.
+
+Now try the other channel against the same pin. This check expects the
+specific “no path” diagnostic. A missing model or a typo must fail the check.
+
+```sh
+if computwin trace "$graph" --from carrier/host/tx0 --to 'carrier/sockets[1]/node/D7' > "$graph.control" 2>&1
+then
+    echo "Unexpected connection from channel 0" >&2
+    false
+else
+    grep -F 'no path between carrier/host/tx0 and carrier/sockets[1]/node/D7' "$graph.control"
+fi
+```
+
+For an overview of the same model, run `computwin target brief "$graph"`.
+Expect six hardware groups and an unknown runtime. The model describes
+wiring. It supplies no runtime contract or baud rate.
+
+The [Seeed pin map](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#hardware-overview)
 identifies D7 as GPIO44 and D6 as GPIO43.
 
 For example, if both ends use 115200 baud and 8N1, an Arduino ESP32 sketch

@@ -1,6 +1,10 @@
 # Set up the CLI
 
-Use the CLI, examples and Python client from one revision. These steps assume
+**Already have a matching CLI and a saved model?**
+[Query that target directly](coding-agent.md#use-your-own-target). Keep
+`model.sqlite` and its trust files together.
+
+Use the CLI and examples from one revision. These steps assume
 a [CompuTwin checkout](https://github.com/CompuTwin/computwin) on Linux x86-64
 or macOS arm64. Open a terminal at the repository root. Run the commands in
 the same shell so the tools stay on `PATH`.
@@ -16,7 +20,10 @@ download dependencies and verified sources, plus these local tools.
   flex and bison ahead of the system versions. See the
   [toolchain notes](https://github.com/CompuTwin/computwin/blob/main/tools/verilog/README.md)
   for tested versions.
-- Python 3.12 or later as `python3` for the example client and tool setup.
+
+The [first board trace](coding-agent.md#trace-a-byte-on-a-circuit-board)
+uses only the CLI. For Python client examples and development tool setup,
+use Python 3.12 or later as `python3` and the client from this checkout.
 
 ```sh
 rustup show active-toolchain
@@ -35,7 +42,6 @@ that produced the model.
 
 The CLI can build the starter designs with its embedded tools. Leave
 `COMPUTWIN_YOSYS` unset to use the embedded fallback for Verilog elaboration.
-The examples use the Python client directly from this checkout.
 
 - [Write code with your agent](coding-agent.md) using the connections in a saved target.
 - [Build and inspect a system](getting-started.md) starting with a small fabric.

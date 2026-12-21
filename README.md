@@ -13,23 +13,29 @@ connections and the limits of what’s known.
 
 ## Follow one byte
 
-Two identical boards plug into a carrier. Before writing firmware, ask which
-serial channel reaches the second board. You can check the answer directly
-from the saved hardware model.
+Two identical boards plug into a carrier. Which host channel reaches the
+second board, and which pin carries its reply?
 
-[Set up the toolchain](docs/site/cli/docs/learning/setup.md), then run these
-commands from the project root with a fresh output directory.
+Check the [build prerequisites](docs/site/cli/docs/learning/setup.md), then
+run this from the repository root. The CLI includes the tools for this design.
 
 ```sh
 cargo build --locked -p fabric-cli --bin computwin
 export PATH="${CARGO_TARGET_DIR:-$PWD/target}/debug:$PATH"
-computwin build examples/designs/xiao-uart-cluster/design.v --require-checked -o /tmp/carrier.graph
-computwin target brief /tmp/carrier.graph
-computwin trace /tmp/carrier.graph --from carrier/host/tx1 --to 'carrier/sockets[1]/node/D7'
+command -v computwin
+graph="$(mktemp -d)/carrier.graph"
+computwin build examples/designs/xiao-uart-cluster/design.v --require-checked -o "$graph"
+computwin trace "$graph" --from carrier/host/tx1 --to 'carrier/sockets[1]/node/D7'
+computwin trace "$graph" --from 'carrier/sockets[1]/node/D6' --to carrier/host/rx1
 ```
 
-Try changing `tx1` to `tx0`. Only channel 1 reaches the second board.
-[Trace the reply and select the firmware pins](docs/site/cli/docs/learning/coding-agent.md#trace-a-byte-on-a-circuit-board).
+Look for `rx_trace` and `tx_trace`. The board receives on D7 and replies on
+D6 over channel 1. [Rule out channel 0 and choose firmware pins](docs/site/cli/docs/learning/coding-agent.md#trace-a-byte-on-a-circuit-board).
+For a hardware overview, run `computwin target brief "$graph"`.
+
+Already have a compatible CLI and a saved model?
+[Query your own target](docs/site/cli/docs/learning/coding-agent.md#use-your-own-target)
+without rebuilding the design.
 
 ## Choose a target
 

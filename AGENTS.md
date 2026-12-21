@@ -63,18 +63,27 @@ not retired scope.
 | `tests/fixtures/verilog/` | Native regression fixtures, distinct from curated examples |
 
 ## Commands
-Run from the repository root. Write generated output under `/tmp`.
 
-```bash
-cargo run -p fabric-cli -- validate examples/designs/minimal-leaf-spine/design.v
-cargo run -p fabric-cli -- build examples/designs/rack-to-chip/design.v -o /tmp/rack.graph
-cargo run -p fabric-cli -- inspect /tmp/rack.graph
-cargo run -p fabric-cli -- view examples/designs/rack-to-chip/design.v
+Start with [Follow one byte](README.md#follow-one-byte) from the repository
+root. Use the CLI built from this checkout. The first two traces should show
+host TX1 reaching D7 and D6 returning to RX1. [Check the wrong channel](docs/site/cli/docs/learning/coding-agent.md#trace-a-byte-on-a-circuit-board)
+before suggesting firmware pins. Report missing evidence, including unknown
+trace lengths. For a [saved target](docs/site/cli/docs/learning/coding-agent.md#use-your-own-target),
+use its matching CLI and keep the trust files with the model.
+
+The CLI embeds Yosys and Tcl for these examples. Install the
+[pinned Verilog toolchain](tools/verilog/README.md) for native development
+checks. For a fabric or rack, use a fresh directory for each build.
+
+```sh
+rack="$(mktemp -d)/rack.graph"
+computwin validate examples/designs/minimal-leaf-spine/design.v
+computwin build examples/designs/rack-to-chip/design.v -o "$rack"
+computwin inspect "$rack"
+computwin view examples/designs/rack-to-chip/design.v
 ```
 
-Install the [pinned Verilog toolchain](tools/verilog/README.md) before running
-native checks. The [agent CLI guide](docs/agent-cli-guide.md) covers the rest of
-the CLI.
+The [agent CLI guide](docs/agent-cli-guide.md) covers the rest of the CLI.
 The [learning path](docs/wiki/learning-path.html) provides scoped agent tasks
 from a first design through the custom RISC-V hall and Game of Life.
 

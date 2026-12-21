@@ -119,6 +119,16 @@ tempfile = "3.9"
 rand = "0.8"
 criterion = "0.5"
 
+# Keep debug symbols available to the debugger but outside the executable
+# on Linux, as Cargo already does on macOS.
+[profile.dev]
+split-debuginfo = "unpacked"
+
+# Target queries hash the entire CLI for the engine build ID, even on tiny models.
+# Keep the full identity check fast without optimizing the application under debug.
+[profile.dev.package.sha2]
+opt-level = 3
+
 [profile.release]
 lto = true
 codegen-units = 1
