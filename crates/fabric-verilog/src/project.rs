@@ -29,8 +29,8 @@ fn holds_bundled_tree(dir: &Path) -> bool {
 
 /// Where the bundled tree is, by one rule (RT-ARCH-808 finding 8): the directory named by
 /// `COMPUTWIN_SHARE` when it is set; otherwise `share/computwin` beside the `bin` directory
-/// the binary runs from (the installed package); otherwise the checkout the binary was built
-/// in, which serves a binary run on the machine that built it, copied or not. A set
+/// the binary runs from (the installed package). Developer builds also check their
+/// source checkout if those locations are unavailable. A set
 /// `COMPUTWIN_SHARE` that is not a bundled tree is an error, never skipped. The error lists
 /// every place looked at and how to fix it.
 pub fn bundled_root() -> Result<PathBuf> {
@@ -895,6 +895,27 @@ mod bundled_tests {
         tree(&share);
         let (_, source) =
             locate_bundled_tree(Some(share.into_os_string()), Some(exe), checkout).unwrap();
+        assert_eq!(source, BundledSource::Env);
+    }
+
+    #[test]
+    fn a_packaged_binary_only_checks_installed_and_explicit_roots() {
+        let dir = tempfile::tempdir().unwrap();
+        let exe = dir.path().join("bin/computwin");
+        fs::create_dir(exe.parent().unwrap()).unwrap();
+        fs::write(&exe, "").unwrap();
+
+        let error = find_bundled_tree(None, Some(exe.clone()), None).unwrap_err();
+        assert!(error.contains("share/computwin"));
+        assert!(!error.contains("the checkout this binary was built in"));
+
+        tree(&dir.path().join("share/computwin"));
+        let (_, source) = find_bundled_tree(None, Some(exe.clone()), None).unwrap();
+        assert_eq!(source, BundledSource::InstalledShare);
+        let override_dir = dir.path().join("override");
+        tree(&override_dir);
+        let (_, source) =
+            find_bundled_tree(Some(override_dir.into_os_string()), Some(exe), None).unwrap();
         assert_eq!(source, BundledSource::Env);
     }
 

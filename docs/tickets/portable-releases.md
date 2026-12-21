@@ -3,7 +3,9 @@
 Status: Open
 
 The desktop project and bundled libraries fall back to the build machine's
-checkout. The preview.4 binary contains both absolute paths.
+checkout. Tcl also embeds the native build directory in its configured paths
+and source locations. The preview.4 binary contains all three paths.
 
-- [ ] Keep the checkout fallback for developer builds only.
+- [x] Keep the checkout fallback for developer builds only.
+- [x] Keep the native cache path out of the static Tcl archive.
 - [ ] Check release archives for build paths and verify installed libraries.

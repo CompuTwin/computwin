@@ -262,11 +262,17 @@ fn main() {
         let obj_dir = stage.join("build");
         fs::create_dir_all(&obj_dir).expect("create Tcl objdir");
 
-        let stage_prefix = stage.join("install");
+        // We build just the static library. Tcl records its configured install
+        // directories and __FILE__ in the library, so use a stable, unused prefix
+        // and keep the build machine's cache path out of the shipped executable.
+        let cflags = format!(
+            "-O2 -fPIC -ffile-prefix-map={}=/computwin-build",
+            stage.display()
+        );
         let configure_status = Command::new(unix_dir.join("configure"))
             .current_dir(&obj_dir)
             .args([
-                &format!("--prefix={}", stage_prefix.display()),
+                "--prefix=/computwin-build/tcl",
                 "--disable-shared",
                 "--enable-threads",
                 "--disable-load",
@@ -275,7 +281,7 @@ fn main() {
                 "--disable-corefoundation",
                 "--without-tzdata",
             ])
-            .env("CFLAGS", "-O2 -fPIC")
+            .env("CFLAGS", cflags)
             .status()
             .expect("run Tcl configure");
         assert!(configure_status.success(), "Tcl configure failed");

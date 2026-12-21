@@ -1,0 +1,76 @@
+# Publishing the CompuTwin CLI
+
+A push of a new version tag to `CompuTwin/computwin` starts
+[Release CLI](https://github.com/CompuTwin/computwin/actions/workflows/release.yml).
+The commit must be on the public repository's `main` history. A push to
+`main` alone does not publish anything.
+
+## Rehearse a release
+
+In Actions, select **Release CLI → Run workflow → main**. The manual run
+uses a test version and produces a short-lived artifact. It cannot publish
+a GitHub release, create a tag or update Homebrew. The equivalent CLI command is
+
+```sh
+gh workflow run release.yml -R CompuTwin/computwin --ref main
+```
+
+On Apple silicon, the workflow builds with the pinned Rust toolchain and
+locked dependencies. It embeds the tag version, packages the selected examples
+and licenses, and ad hoc signs the arm64 executable. It checks the macOS 14
+deployment target, linkage, build paths and a fresh extraction. The executable
+is not notarized by Apple.
+
+## Publish a reviewed revision
+
+Choose an unused `vMAJOR.MINOR.PATCH-preview.N` or `vMAJOR.MINOR.PATCH`.
+Use a personal GitHub session with permission to create tags. Verify the SHA
+on the public repository before creating the tag. For example, with `TAG`
+set to the chosen tag and `SHA` to the full reviewed public commit ID, run
+
+```sh
+gh api repos/CompuTwin/computwin/git/refs --method POST \
+  -f ref="refs/tags/$TAG" -f sha="$SHA"
+```
+
+This starts publication. Do not also create a release through the GitHub UI.
+Only the publishing job has write access. It stages the tested CLI tarball,
+examples ZIP and both SHA-256 files as a draft. It verifies the uploaded
+digests and tag before making the draft public. A preview is marked as a
+prerelease.
+
+## Homebrew
+
+The [tap workflow](https://github.com/CompuTwin/homebrew-tap/actions/workflows/update.yml)
+checks public releases at minutes 17 and 47 each hour, including previews.
+It verifies the download and checksum, installs the proposed formula on
+Apple silicon, runs `brew test` and commits only the formula. Each repository
+uses its own job token. No personal token or deploy key is stored.
+
+To request an immediate check after publication, run
+
+```sh
+gh workflow run update.yml -R CompuTwin/homebrew-tap --ref main -f apply=true
+```
+
+Omit `-f apply=true` to test without writing. GitHub may delay scheduled jobs
+or disable them [after 60 days without repository activity](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule).
+Check that **Update CompuTwin** is active after a long pause.
+
+## Recovery
+
+- On a transient build failure, rerun the original tag run. A manual run is
+  always a rehearsal. A source change needs a new tag.
+- On an interrupted upload, inspect the unpublished draft and its assets.
+  The publisher stops on an existing draft or release. Resolve a failed draft
+  before rerunning. Never replace published files or move a published tag.
+- If the tap fails, the previous formula remains available. Inspect the run,
+  fix the problem and retry the tap workflow. A different binary needs a new
+  version. Check installation with `brew update`, `brew upgrade computwin/tap/computwin`
+  and `computwin --version`.
+
+The package collects normal Rust dependencies from Cargo and native notices
+from the verified Yosys and Tcl archives. Supplemental license texts in
+`scripts/distribution/notices/` come from the corresponding upstream notices
+shipped with [preview.4](https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.4).
+Review new dependency versions that lack bundled notices before releasing.

@@ -161,7 +161,7 @@ def prepare_cli(binary, dest, version):
     for dep in output("otool", "-L", dest).splitlines()[1:]:
         check(dep.strip().startswith(("/System/Library/", "/usr/lib/")), f"Unexpected dependency {dep}")
     data = dest.read_bytes()
-    for path in (b"/Users/", b"/opt/homebrew/", os.fsencode(Path.cwd())):
+    for path in (b"/Users/", b"/opt/homebrew/", b"/work/tcl-nocf-", os.fsencode(Path.cwd())):
         check(path not in data, f"Nonportable build path {path!r}")
 
 

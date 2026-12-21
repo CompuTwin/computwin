@@ -44,6 +44,7 @@ jobs:
         run: |
           brew install bison flex ninja
           cmake --version
+          rustup toolchain install
           rustup show active-toolchain
       - name: Build, sign and test the packaged CLI
         run: bash scripts/distribution/build-macos.sh "$VERSION"
@@ -77,17 +78,34 @@ jobs:
           set -euo pipefail
           tag="$GITHUB_REF_NAME"
           version="${tag#v}"
-          test "$(gh api "repos/$GH_REPO/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          check_tag() {
+            test "$(gh api "repos/$GH_REPO/commits/refs/tags/$tag" --jq .sha)" = "$GITHUB_SHA"
+          }
+          check_tag
+          tags=$(gh api --paginate "repos/$GH_REPO/releases?per_page=100" --jq '.[].tag_name')
+          if grep -Fxq "$tag" <<< "$tags"; then
+            echo "An existing release or draft needs review. No files were replaced."
+            exit 1
+          fi
           cli="computwin-$version-aarch64-apple-darwin.tar.gz"
           examples="computwin-examples-$version.zip"
           for asset in "$cli" "$examples"; do
             test "$(sha256sum "$asset")" = "$(cat "$asset.sha256")"
           done
-          flags=()
+          flags=(--verify-tag --draft)
           if [[ "$version" == *-preview.* ]]; then flags+=(--prerelease); fi
           # Never replace an existing release or an interrupted upload.
-          gh release create "$tag" --verify-tag --draft "${flags[@]}" \
+          gh release create "$tag" "${flags[@]}" \
             --title "CompuTwin $version" --generate-notes \
             --notes 'Apple silicon, macOS 14+. The CLI is ad hoc signed without Apple notarization. [Installation guide](https://computwin.org/computwin/learning/setup/).' \
             "$cli" "$cli.sha256" "$examples" "$examples.sha256"
+          uploaded=$(gh release view "$tag" --json assets,isDraft)
+          jq -e '.isDraft and (.assets | length == 4)' <<< "$uploaded" >/dev/null
+          for file in "$cli" "$cli.sha256" "$examples" "$examples.sha256"; do
+            hash=$(sha256sum "$file" | cut -d' ' -f1)
+            jq -e --arg file "$file" --arg hash "sha256:$hash" \
+              'any(.assets[]; .name == $file and .state == "uploaded" and .digest == $hash)' \
+              <<< "$uploaded" >/dev/null
+          done
+          check_tag
           gh release edit "$tag" --draft=false
