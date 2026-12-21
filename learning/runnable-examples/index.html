@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://computwin.org/computwin/learning/runnable-examples/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Run the nine examples - CompuTwin</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../assets/guide.css" rel="stylesheet" />
+
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Run the nine examples";
+        var mkdocs_page_input_path = "learning/runnable-examples.md";
+        var mkdocs_page_url = "/computwin/learning/runnable-examples/";
+      </script>
+
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> CompuTwin
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../coding-agent/">Use with a coding agent</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../setup/">Set up the CLI</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Build a system</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/">Build and inspect</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/">Concepts and Formats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/walkthrough/">Read the first design</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/cutsheets/">Compare observed cabling</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Run the nine examples</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#choose-an-installation">Choose an installation</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#circuit-board">Circuit board</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#risc-v-mesh">RISC-V mesh</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#gpu-kernel">GPU kernel</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cpu-sockets">CPU sockets</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#power-delivery">Power delivery</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#shared-model">Shared model</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#llm-inference">LLM inference</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#llm-training">LLM training</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rack-failure">Rack failure</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#inspect-a-rack-failure-as-json">Inspect a rack failure as JSON</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/">Choose a Sample</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rank-placement/">Place work on Ironwood</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/customer-evals/">Customer Eval Scenarios</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/ai-gpu/">AI and GPU Fabrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/datacenter-scale/">Datacenter Scale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/topologies-wiring/">Topology and Wiring Patterns</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/verilog/">Verilog Composition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/engine/">Engine Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/constraints/">Tcl Constraints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/system-model/">Saved System Model</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../reference-map/">Deep Reference Map</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">CompuTwin</a>
+
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="https://github.com/CompuTwin/computwin">Source</a></div><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Example Walkthroughs</li>
+      <li class="breadcrumb-item active">Run the nine examples</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+
+                <h1 id="run-the-nine-examples">Run the nine examples<a class="headerlink" href="#run-the-nine-examples" title="Permanent link">&para;</a></h1>
+<p>Each <a href="https://computwin.org/examples/">browser demo</a> has a matching local
+exercise and a prompt you can give a coding agent. The page shows saved results.
+The commands below build checked hardware models in new temporary directories,
+query them and print the paths. They do not contact a scheduler or a live device.</p>
+<h2 id="choose-an-installation">Choose an installation<a class="headerlink" href="#choose-an-installation" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Apple Silicon</strong> — <a href="../setup/#install-the-apple-silicon-preview">install or upgrade with Homebrew</a>.
+  Use <code>computwin</code> 0.2.0-preview.2 or newer and Python 3.9 or later. Copy any
+  command below into Terminal. The examples use only the Python standard library.</li>
+<li><strong>Linux or a source checkout</strong> — <a href="../setup/#build-the-current-cli">build the CLI</a>.
+  At the checkout root use <code>python3 examples/quickstart/run.py outage</code>.
+  Replace <code>outage</code> with any case and its options below. Give your agent that
+  command and the path to your CLI.</li>
+<li><strong>Already have a matching CLI?</strong> <a href="https://github.com/CompuTwin/computwin/releases/download/v0.2.0-preview.2/computwin-examples-0.2.0-preview.2.zip">Download the examples ZIP</a>.
+  Unzip it, enter <code>computwin-examples</code> and put <code>computwin</code> on your PATH
+  or set <code>COMPUTWIN_BIN</code> to the executable. Use the same commands as a source
+  checkout. The ZIP contains the designs, libraries and Python code.</li>
+</ul>
+<p>Add <code>--json</code> after the case for the evidence and model IDs. The helper
+keeps each graph for <a href="../coding-agent/#share-a-model-across-agents">follow-up queries</a>.
+Remove the temporary directory once you are done. A failed check stops the
+example. <a href="https://github.com/CompuTwin/computwin/tree/v0.2.0-preview.2/examples/quickstart">Read the example code</a>.</p>
+<h2 id="circuit-board">Circuit board<a class="headerlink" href="#circuit-board" title="Permanent link">&para;</a></h2>
+<p><a href="https://computwin.org/examples/#board">Open the demo</a> · Design <code>xiao-uart-cluster</code></p>
+<pre><code class="language-sh">ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; board \
+  --socket 1
+</code></pre>
+<p>Host TX1 reaches D7. The reply travels from D6 to RX1. Channel 0 has no path to this socket. Try --socket 0 to move the firmware to the other board.</p>
+<p><strong>Give this to your coding agent</strong></p>
+<pre><code class="language-text">Choose UART pins for firmware on the second board. Trace the request and reply, name both conductors and show why channel 0 fails. Try socket 0 as a control. Which settings still need a datasheet or a measurement?
+
+Use the installed CompuTwin example on this Mac.
+ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; board \
+  --socket 1 --json
+
+Use &quot;$ct/bin/computwin&quot; for follow-up queries. Cite the checked model ID, graph path and any warnings. If a check fails, explain it and stop. Leave installed files unchanged.
+</code></pre>
+<h2 id="risc-v-mesh">RISC-V mesh<a class="headerlink" href="#risc-v-mesh" title="Permanent link">&para;</a></h2>
+<p><a href="https://computwin.org/examples/#mesh">Open the demo</a> · Design <code>riscv-datacenter</code></p>
+<pre><code class="language-sh">ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; mesh \
+  --bank 65
+</code></pre>
+<p>Core 0 reaches bank 65 in five mesh hops. The same word offset in its own bank takes zero hops. Try --bank 0 to check the local address.</p>
+<p><strong>Give this to your coding agent</strong></p>
+<pre><code class="language-text">Place a private word for core 0. Compare bank 65 with bank 0 at the same offset. Show both addresses, the bank size and every hop. Explain when moving the word would be unsafe. Do not infer latency from hop count.
+
+Use the installed CompuTwin example on this Mac.
+ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; mesh \
+  --bank 65 --json
+
+Use &quot;$ct/bin/computwin&quot; for follow-up queries. Cite the checked model ID, graph path and any warnings. If a check fails, explain it and stop. Leave installed files unchanged.
+</code></pre>
+<p>The exercise selects one chip and checks the modeled links along the route.
+The browser illustrates an RTL request. The local test checks connectivity
+and makes no claim about cycles.</p>
+<h2 id="gpu-kernel">GPU kernel<a class="headerlink" href="#gpu-kernel" title="Permanent link">&para;</a></h2>
+<p><a href="https://computwin.org/examples/#kernel">Open the demo</a> · Design <code>rack-to-chip-illustrative-gpu</code></p>
+<pre><code class="language-sh">ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; kernel \
+  --stride 34
+</code></pre>
+<p>For 32 lanes, strides of 32, 33 and 34 words need an estimated 32, 1 and 2 rounds of bank accesses. Try --stride 64 to check another multiple of the bank count.</p>
+<p><strong>Give this to your coding agent</strong></p>
+<pre><code class="language-text">Choose a row stride for a GPU tile read down a column. Compare strides of 32, 33, 34 and 64 words. Show the bank mapping and extra storage per row. Identify assumptions from gpu_memory_model.json and propose a benchmark before claiming a speedup.
+
+Use the installed CompuTwin example on this Mac.
+ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; kernel \
+  --stride 34 --json
+
+Use &quot;$ct/bin/computwin&quot; for follow-up queries. Cite the checked model ID, graph path and any warnings. If a check fails, explain it and stop. Leave installed files unchanged.
+</code></pre>
+<p>The bank geometry comes from <code>examples/case_studies/gpu_memory_model.json</code>.
+The calculation estimates bank contention for the configured access pattern.</p>
+<h2 id="cpu-sockets">CPU sockets<a class="headerlink" href="#cpu-sockets" title="Permanent link">&para;</a></h2>
+<p><a href="https://computwin.org/examples/#numa">Open the demo</a> · Design <code>numa</code></p>
+<pre><code class="language-sh">ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; numa
+</code></pre>
+<p>Of 70 balanced placements, the best cuts modeled cross-socket traffic from 37,440 to 5,184 bytes per step. Add --interleaved to test a different ordering of the memory domains.</p>
+<p><strong>Give this to your coding agent</strong></p>
+<pre><code class="language-text">Place eight simulation blocks on two CPU sockets. Keep four blocks per socket. Compare directed bytes per step before and after, then repeat with --interleaved. Explain how you mapped memory domains to sockets and how you would check runtime affinity.
+
+Use the installed CompuTwin example on this Mac.
+ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; numa --json
+
+Use &quot;$ct/bin/computwin&quot; for follow-up queries. Cite the checked model ID, graph path and any warnings. If a check fails, explain it and stop. Leave installed files unchanged.
+</code></pre>
+<p>The alternative design is <code>numa-interleaved</code>. Byte counts describe the
+modeled exchange per step. CPU pinning and measured latency require a runtime.</p>
+<h2 id="power-delivery">Power delivery<a class="headerlink" href="#power-delivery" title="Permanent link">&para;</a></h2>
+<p><a href="https://computwin.org/examples/#signal">Open the demo</a> · Design <code>site-to-die</code></p>
+<pre><code class="language-sh">ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; signal
+</code></pre>
+<p>A rack power strip failure takes two dies offline. Losing one voltage regulator affects just one die. Compare the two failure paths and choose a backup outside their shared power supply.</p>
+<p><strong>Give this to your coding agent</strong></p>
+<pre><code class="language-text">Choose a backup for the first board. Compare the power strip and regulator failures as independent events. Name the power paths and affected dies. Justify the backup location and identify any remaining common power dependencies.
+
+Use the installed CompuTwin example on this Mac.
+ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; signal --json
+
+Use &quot;$ct/bin/computwin&quot; for follow-up queries. Cite the checked model ID, graph path and any warnings. If a check fails, explain it and stop. Leave installed files unchanged.
+</code></pre>
+<h2 id="shared-model">Shared model<a class="headerlink" href="#shared-model" title="Permanent link">&para;</a></h2>
+<p><a href="https://computwin.org/examples/#shared">Open the demo</a> · Design <code>site-to-die</code></p>
+<pre><code class="language-sh">ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; shared \
+  --cable-mm 7000
+</code></pre>
+<p>Changing a 6 m cable to 7 m makes the fiber path 10 m instead of 9 m. The receive pin and power failure results stay the same. Try --cable-mm 8000 to test a second edit in a temporary copy.</p>
+<p><strong>Give this to your coding agent</strong></p>
+<pre><code class="language-text">Report what a firmware developer, network engineer and reliability engineer need to know after one cable edit. Compare the two model IDs, receive pin, total fiber length and unpowered dies. Identify the complete graph directory to share with another agent.
+
+Use the installed CompuTwin example on this Mac.
+ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; shared \
+  --cable-mm 7000 --json
+
+Use &quot;$ct/bin/computwin&quot; for follow-up queries. Cite the checked model ID, graph path and any warnings. If a check fails, explain it and stop. Leave installed files unchanged.
+</code></pre>
+<h2 id="llm-inference">LLM inference<a class="headerlink" href="#llm-inference" title="Permanent link">&para;</a></h2>
+<p><a href="https://computwin.org/examples/#inference">Open the demo</a> · Design <code>vera-rubin-nvl72</code></p>
+<pre><code class="language-sh">ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; inference \
+  --tokens 8192
+</code></pre>
+<p>For this 405B workload, four GPUs are the smallest tested configuration that fits. Each needs about 221 GB of the modeled 288 GB. Try --tokens 32768 to see how a longer context changes memory use.</p>
+<p><strong>Give this to your coding agent</strong></p>
+<pre><code class="language-text">Size a 405B inference workload for eight concurrent sequences. Compare 8,192 and 32,768 tokens at 1, 2, 4 and 8 GPUs. Report bytes per GPU, modeled capacity and the smallest tested configuration that fits. Distinguish GPU packages from dies and list the live checks needed before launch.
+
+Use the installed CompuTwin example on this Mac.
+ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; inference \
+  --tokens 8192 --json
+
+Use &quot;$ct/bin/computwin&quot; for follow-up queries. Cite the checked model ID, graph path and any warnings. If a check fails, explain it and stop. Leave installed files unchanged.
+</code></pre>
+<p>The estimate uses <code>examples/llm-topology/model-405b.json</code> and the capacity of
+GPU packages on one modeled rack. Some reachability checks for this design
+require the original sources. The runner replays them against the graph and
+reports <code>checked source replay</code>. Free memory and serving overhead still need
+to be checked on the target.</p>
+<h2 id="llm-training">LLM training<a class="headerlink" href="#llm-training" title="Permanent link">&para;</a></h2>
+<p><a href="https://computwin.org/examples/#training">Open the demo</a> · Design <code>nvl72-two-racks</code></p>
+<pre><code class="language-sh">ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; training \
+  --group-size 8
+</code></pre>
+<p>Each rack has 72 GPUs in its own NVLink domain. Nine groups of eight fit per rack, for 18 groups across both racks. Try --group-size 16 and count the unused GPUs in each rack.</p>
+<p><strong>Give this to your coding agent</strong></p>
+<pre><code class="language-text">Place tensor-parallel training groups within rack-scale NVLink domains. Compare groups of 8 and 16. Show the logical GPU-to-switch connections checked per rack, intact groups and unused GPUs. Explain which traffic could still cross racks.
+
+Use the installed CompuTwin example on this Mac.
+ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; training \
+  --group-size 8 --json
+
+Use &quot;$ct/bin/computwin&quot; for follow-up queries. Cite the checked model ID, graph path and any warnings. If a check fails, explain it and stop. Leave installed files unchanged.
+</code></pre>
+<h2 id="rack-failure">Rack failure<a class="headerlink" href="#rack-failure" title="Permanent link">&para;</a></h2>
+<p><a href="https://computwin.org/examples/#outage">Open the demo</a> · Design <code>gb200-16rack</code></p>
+<pre><code class="language-sh">ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; outage \
+  --row 0 --free03 32 --free05 32
+</code></pre>
+<p>Rack 04 in row 0 is DC/HALL/rows[0]/row/racks[3]/unit. The failure takes 72 GPUs offline. Racks 03 and 05 each take four intact groups of eight. Change the free counts to 31 and 33. Only seven whole groups fit, so the planner declines to assign the job.</p>
+<p><strong>Give this to your coding agent</strong></p>
+<pre><code class="language-text">Replan a 64-GPU job after Rack 04 in row 0 fails. Verify the physical scope and affected trays against the graph. Keep each group of eight in one NVLink domain and assign ranks 0 through 63 once each. Show why 31 and 33 free slots cannot fit all eight groups. Separate supplied availability from inventory. Do not reserve or migrate anything.
+
+Use the installed CompuTwin example on this Mac.
+ct=&quot;$(brew --prefix computwin)&quot;
+ex=&quot;$ct/share/computwin/examples&quot;
+demo=&quot;$ex/quickstart/run.py&quot;
+python3 &quot;$demo&quot; outage \
+  --row 0 --free03 32 --free05 32 --json
+
+Use &quot;$ct/bin/computwin&quot; for follow-up queries. Cite the checked model ID, graph path and any warnings. If a check fails, explain it and stop. Leave installed files unchanged.
+</code></pre>
+<h2 id="inspect-a-rack-failure-as-json">Inspect a rack failure as JSON<a class="headerlink" href="#inspect-a-rack-failure-as-json" title="Permanent link">&para;</a></h2>
+<p>The GB200 example models 16 compute racks. For Rack 04, the display counts
+from one and the design counts from zero.
+Row 0 and row 1 each have a fourth compute rack. Use the complete scope to
+select one. You can use the graph printed above or build the same model
+directly with the installed CLI.</p>
+<pre><code class="language-sh">ct=&quot;$(brew --prefix computwin)&quot;
+cli=&quot;$ct/bin/computwin&quot;
+design=&quot;$ct/share/computwin/examples/designs/gb200-16rack/design.v&quot;
+graph=&quot;$(mktemp -d)/gb200.graph&quot;
+&quot;$cli&quot; build &quot;$design&quot; --require-checked -o &quot;$graph&quot;
+&quot;$cli&quot; simulate &quot;$graph&quot; --fail-scope 'DC/HALL/rows[0]/row/racks[3]/unit' --json
+</code></pre>
+<p>Read <code>format</code> (<code>computwin.simulation.v1</code>), compare <code>model_id</code> with the
+<code>source.sha256</code> from <code>target describe --json</code> and inspect each entry in
+<code>scenarios</code>. For this rack, check these fields.</p>
+<table>
+<thead>
+<tr>
+<th>Field</th>
+<th>What to look for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scopes[0].owners_by_kind</code></td>
+<td>72 GPUs, 18 compute owners and 18 switch ASICs. These 108 owners include internal components.</td>
+</tr>
+<tr>
+<td><code>failed_parts</code></td>
+<td>Paths and kinds of the 27 directly failed trays, 18 compute and nine switch trays.</td>
+</tr>
+<tr>
+<td><code>survivors.complete</code></td>
+<td>Require <code>true</code> before treating the impact on surviving devices as complete.</td>
+</tr>
+<tr>
+<td><code>survivors.cut_off</code> and <code>survivors.degraded</code></td>
+<td>Inspect the disconnected pins and the lost and retained paths on surviving devices. Empty lists of affected survivors can coexist with direct failures.</td>
+</tr>
+</tbody>
+</table>
+<p>Named cable, scope and vertex failures support <code>--json</code> on sealed models.
+Repeated scopes or cables form a union within that action. Different actions
+produce separate scenarios against the original model. Pair counts are
+decimal strings so a client can preserve large values. Check the exit status
+before parsing. Use text mode for workspace observations or criticality rankings.</p>
+<p>To check the rack inventory independently, use <code>target query --operation list</code>
+with <code>hierarchy_scope</code> for devices, panels, racks or rack equipment. Query
+<code>internal_component</code> or <code>internal_port</code> with each device's <code>owner_path</code>.
+Use <code>target session</code> for paged results. The example verifies all 1,296 logical
+GPU-to-switch associations per rack. Free slots are a scenario input. They
+do not establish available runtime device IDs or guarantee a reservation.</p>
+
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../samples/cutsheets/" class="btn btn-neutral float-left" title="Compare observed cabling"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../samples/" class="btn btn-neutral float-right" title="Choose a Sample">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+
+        <span>
+          <a href="https://github.com/CompuTwin/computwin" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+
+
+      <span><a href="../../samples/cutsheets/" style="color: #fcfcfc">&laquo; Previous</a></span>
+
+
+      <span><a href="../../samples/" style="color: #fcfcfc">Next &raquo;</a></span>
+
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../assets/copy.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

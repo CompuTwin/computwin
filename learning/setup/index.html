@@ -51,6 +51,8 @@
     <ul class="current">
     <li class="toctree-l2"><a class="reference internal" href="#install-the-apple-silicon-preview">Install the Apple Silicon preview</a>
     </li>
+    <li class="toctree-l2"><a class="reference internal" href="#upgrade-the-preview">Upgrade the preview</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#build-the-current-cli">Build the current CLI</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#run-the-examples">Run the examples</a>
@@ -75,6 +77,8 @@
               </ul>
               <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
               <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../runnable-examples/">Run the nine examples</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../samples/">Choose a Sample</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rank-placement/">Place work on Ironwood</a>
@@ -130,15 +134,33 @@
 <code>model.sqlite</code> and its trust files together.</p>
 <h2 id="install-the-apple-silicon-preview">Install the Apple Silicon preview<a class="headerlink" href="#install-the-apple-silicon-preview" title="Permanent link">&para;</a></h2>
 <p>On macOS 14 or later with <a href="https://brew.sh/">Homebrew</a>, install the
-<a href="https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.1">prebuilt CLI</a>.
-The preview includes the board design, libraries and specifications.</p>
+<a href="https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.2">prebuilt CLI</a>.
+The preview includes the CLI, designs, libraries and specifications.
+The <a href="../runnable-examples/">nine runnable examples</a> use Python 3.9 or later
+with its standard library. You can also use the CLI directly without Python.</p>
 <pre><code class="language-sh">brew install computwin/tap/computwin
 export PATH=&quot;$(brew --prefix computwin)/bin:$PATH&quot;
 computwin --version
 </code></pre>
 <p><a href="https://computwin.org/#get-started">Trace the first connection</a> or
-<a href="../coding-agent/#trace-a-byte-on-a-circuit-board">follow the request and reply</a>.
-The remaining setup instructions are for building from source.</p>
+<a href="../coding-agent/#trace-a-byte-on-a-circuit-board">follow the request and reply</a>.</p>
+<h2 id="upgrade-the-preview">Upgrade the preview<a class="headerlink" href="#upgrade-the-preview" title="Permanent link">&para;</a></h2>
+<p>If you already installed the preview, update the tap and upgrade the formula.</p>
+<pre><code class="language-sh">brew update
+brew upgrade computwin/tap/computwin
+&quot;$(brew --prefix computwin)/bin/computwin&quot; --version
+</code></pre>
+<p>Expect <code>0.2.0-preview.2</code> or later for the example runner and JSON failure
+reports. If a valid new model looks incomplete or the shell asks for
+<code>system-model.json</code>, check for an older executable.</p>
+<pre><code class="language-sh">command -v computwin
+computwin --version
+&quot;$(brew --prefix computwin)/bin/computwin&quot; --version
+</code></pre>
+<p>Use the explicit path from the last line or put the Homebrew directory first
+in this shell with <code>export PATH="$(brew --prefix computwin)/bin:$PATH"</code>.
+Give your agent the same executable and the full graph path. No other
+installation needs to be removed.</p>
 <h2 id="build-the-current-cli">Build the current CLI<a class="headerlink" href="#build-the-current-cli" title="Permanent link">&para;</a></h2>
 <p>Use the CLI and examples from one revision. These steps assume
 a <a href="https://github.com/CompuTwin/computwin">CompuTwin checkout</a> on Linux x86-64

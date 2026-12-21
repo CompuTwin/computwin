@@ -90,6 +90,14 @@
   color: white;
 }
 
+@media (max-width: 680px) {
+  .rst-content pre code.language-sh,
+  .rst-content pre code.language-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
 .site-note{display:flex;gap:9px 20px;flex-wrap:wrap;align-items:center;margin:0 0 18px;padding:11px 0 14px;border-bottom:1px solid #d2e1e5;font-size:14px}
 .site-note a,.site-note a:visited{color:#00635a;text-decoration:underline;text-underline-offset:3px}
 .wy-side-nav-search{background:#0d3140}
