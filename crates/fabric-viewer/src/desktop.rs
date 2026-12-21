@@ -131,7 +131,11 @@ impl DesktopLaunch {
         }
         let project = std::env::var_os("COMPUTWIN_DESKTOP_PROJECT")
             .map(PathBuf::from)
-            .unwrap_or_else(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../../apps/desktop"));
+            .or_else(|| {
+                option_env!("COMPUTWIN_RELEASE_VERSION")
+                    .is_none()
+                    .then(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../../apps/desktop"))
+            });
         let runtime = std::env::var_os("COMPUTWIN_GODOT")
             .map(PathBuf::from)
             .or_else(|| {
@@ -149,7 +153,7 @@ impl DesktopLaunch {
                     )])
                     .find(|path| path.is_file())
             });
-        if let Some(runtime) = runtime {
+        if let (Some(runtime), Some(project)) = (runtime, project) {
             return Self::executable(runtime, Some(project));
         }
         bail!("CompuTwin desktop runtime was not found. Install the CompuTwin desktop app or set COMPUTWIN_DESKTOP_BIN. Developers can set COMPUTWIN_GODOT and COMPUTWIN_DESKTOP_PROJECT. Use --no-open for the local API only.")

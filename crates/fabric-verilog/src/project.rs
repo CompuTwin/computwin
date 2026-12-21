@@ -67,15 +67,15 @@ impl BundledSource {
 
 /// [`bundled_root`] with the rule that found the tree.
 ///
-/// Decision (trial 4, finding 8): the build checkout stays the last fallback, because a binary
-/// built and run on one machine (every developer and the test suites) has no other tree. The
-/// fix is that the fallback is never silent: `library list` and `--verbose` print the tree and
-/// the rule, and the top-level help names it.
+/// Developer builds may use the build checkout as a final fallback. Published
+/// binaries ship their own data and must never embed a path to the CI checkout.
 pub fn bundled_root_with_source() -> Result<(PathBuf, BundledSource)> {
-    locate_bundled_tree(
+    find_bundled_tree(
         std::env::var_os(SHARE_ENV),
         std::env::current_exe().ok(),
-        Path::new(env!("CARGO_MANIFEST_DIR")).join("../.."),
+        option_env!("COMPUTWIN_RELEASE_VERSION")
+            .is_none()
+            .then(|| Path::new(env!("CARGO_MANIFEST_DIR")).join("../..")),
     )
     .map_err(anyhow::Error::msg)
 }
@@ -95,6 +95,14 @@ pub fn locate_bundled_tree(
     share: Option<std::ffi::OsString>,
     exe: Option<PathBuf>,
     checkout: PathBuf,
+) -> std::result::Result<(PathBuf, BundledSource), String> {
+    find_bundled_tree(share, exe, Some(checkout))
+}
+
+fn find_bundled_tree(
+    share: Option<std::ffi::OsString>,
+    exe: Option<PathBuf>,
+    checkout: Option<PathBuf>,
 ) -> std::result::Result<(PathBuf, BundledSource), String> {
     const FIX: &str = "the installed package keeps them in share/computwin beside bin; for a binary \
                        copied elsewhere, set COMPUTWIN_SHARE to a directory that holds libraries/ \
@@ -126,12 +134,18 @@ pub fn locate_bundled_tree(
         )),
         None => looked.push("share/computwin beside this binary (its path is unknown)".into()),
     }
-    match checkout.canonicalize().ok().filter(|dir| holds_bundled_tree(dir)) {
-        Some(checkout) => return Ok((checkout, BundledSource::BuildCheckout)),
-        None => looked.push(format!(
+    if let Some(checkout) = checkout {
+        if let Some(root) = checkout
+            .canonicalize()
+            .ok()
+            .filter(|dir| holds_bundled_tree(dir))
+        {
+            return Ok((root, BundledSource::BuildCheckout));
+        }
+        looked.push(format!(
             "{} (the checkout this binary was built in; absent or without libraries/ and specifications/)",
             checkout.display()
-        )),
+        ));
     }
     Err(format!(
         "the bundled libraries and specifications are not found. Looked in: {}. To fix: {FIX}",
