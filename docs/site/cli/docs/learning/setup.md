@@ -4,12 +4,28 @@
 [Query that target directly](coding-agent.md#use-your-own-target). Keep
 `model.sqlite` and its trust files together.
 
+## Install the Apple Silicon preview
+
+On macOS 14 or later with [Homebrew](https://brew.sh/), install the
+[prebuilt CLI](https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.1).
+The preview includes the board design, libraries and specifications.
+
+```sh
+brew install computwin/tap/computwin
+export PATH="$(brew --prefix computwin)/bin:$PATH"
+computwin --version
+```
+
+[Trace the first connection](https://computwin.org/#get-started) or
+[follow the request and reply](coding-agent.md#trace-a-byte-on-a-circuit-board).
+The remaining setup instructions are for building from source.
+
+## Build the current CLI
+
 Use the CLI and examples from one revision. These steps assume
 a [CompuTwin checkout](https://github.com/CompuTwin/computwin) on Linux x86-64
 or macOS arm64. Open a terminal at the repository root. Run the commands in
 the same shell so the tools stay on `PATH`.
-
-## Build the current CLI
 
 The checkout pins Rust in `rust-toolchain.toml`. Use rustup to select it.
 The CLI embeds Yosys and Tcl. The first build needs network access to

@@ -13,15 +13,24 @@ Start with a [circuit board](#trace-a-byte-on-a-circuit-board), a
 
 Two XIAO ESP32-S3 boards plug into the same carrier. The host needs a reply
 from the board in socket 1. A scan of the host alone can miss which serial
-channel reaches that socket. Give your agent this task in the source tree.
+channel reaches that socket. Give your agent this task.
 
 > Build the XIAO UART carrier. Check whether host channel 0 can reach
 > socket 1. Find the channel that does, trace the reply and tell me which
 > receive and transmit pins to use in firmware. Show the evidence for each
 > choice. Leave unmodeled details unknown.
 
-[Build the CLI](setup.md#build-the-current-cli) and stay in that shell at
-the repository root. The first trace follows the host’s request. The second
+If you [installed the Homebrew preview](setup.md#install-the-apple-silicon-preview),
+use these commands to select the installed CLI and its examples. The
+commands below write their output to a temporary directory.
+
+```sh
+export PATH="$(brew --prefix computwin)/bin:$PATH"
+cd "$(brew --prefix computwin)/share/computwin"
+```
+
+If you [built from source](setup.md#build-the-current-cli), stay at the
+repository root instead. The first trace follows the host’s request. The second
 follows the reply. Quote the paths so the shell leaves the brackets intact.
 
 ```sh

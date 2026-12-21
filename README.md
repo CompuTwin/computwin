@@ -13,6 +13,9 @@ connections and the limits of what’s known.
 
 ## Follow one byte
 
+**Apple Silicon Mac?** [Install the CLI preview and trace the included board](https://computwin.org/#get-started)
+with `brew install computwin/tap/computwin`. No checkout is needed for that path.
+
 Two identical boards plug into a carrier. Which host channel reaches the
 second board, and which pin carries its reply?
 
