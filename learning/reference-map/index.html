@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://computwin.org/computwin/learning/reference-map/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Deep Reference Map - CompuTwin</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../assets/guide.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Deep Reference Map";
+        var mkdocs_page_input_path = "learning/reference-map.md";
+        var mkdocs_page_url = "/computwin/learning/reference-map/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> CompuTwin
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../coding-agent/">Use with a coding agent</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../setup/">Set up the CLI</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Build a system</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/">Build and inspect</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/">Concepts and Formats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/walkthrough/">Read the first design</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/cutsheets/">Compare observed cabling</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/">Choose a Sample</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rank-placement/">Place work on Ironwood</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/customer-evals/">Customer Eval Scenarios</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/ai-gpu/">AI and GPU Fabrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/datacenter-scale/">Datacenter Scale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/topologies-wiring/">Topology and Wiring Patterns</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/verilog/">Verilog Composition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/engine/">Engine Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/constraints/">Tcl Constraints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/system-model/">Saved System Model</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Deep Reference Map</a>
+    <ul class="current">
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">CompuTwin</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="https://github.com/CompuTwin/computwin">Source</a></div><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Reference</li>
+      <li class="breadcrumb-item active">Deep Reference Map</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="native-reference-map">Native reference map<a class="headerlink" href="#native-reference-map" title="Permanent link">&para;</a></h1>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Reference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How can my coding agent use a model?</td>
+<td><a href="../coding-agent/">First coding task</a></td>
+</tr>
+<tr>
+<td>How do I point the agent at my own machine?</td>
+<td><a href="../coding-agent/#use-your-own-target">Use your own target</a></td>
+</tr>
+<tr>
+<td>How do I get a matching CLI?</td>
+<td><a href="../setup/">Set up the CLI</a></td>
+</tr>
+<tr>
+<td>How do I build and open a design?</td>
+<td><a href="../getting-started/">Getting started</a></td>
+</tr>
+<tr>
+<td>What does each project file do?</td>
+<td><a href="../../dsl/">Project formats</a></td>
+</tr>
+<tr>
+<td>How do modules compose hardware?</td>
+<td><a href="../../dsl/verilog/">Verilog composition</a></td>
+</tr>
+<tr>
+<td>How do I constrain placement and pins?</td>
+<td><a href="../../dsl/constraints/">Tcl constraints</a></td>
+</tr>
+<tr>
+<td>What does the engine persist?</td>
+<td><a href="../../dsl/system-model/">System model</a></td>
+</tr>
+<tr>
+<td>How do I compare installed cabling?</td>
+<td><a href="../../samples/cutsheets/">Observations</a></td>
+</tr>
+<tr>
+<td>Which example should I use?</td>
+<td><a href="../../samples/">Examples</a></td>
+</tr>
+</tbody>
+</table>
+<p>Repository references:</p>
+<ul>
+<li><a href="https://github.com/CompuTwin/computwin/blob/main/tools/verilog/README.md">Pinned authoring toolchain</a></li>
+<li><a href="https://github.com/CompuTwin/computwin/blob/main/docs/contracts/verilog-design-conventions.md">Language conventions</a></li>
+<li><a href="https://github.com/CompuTwin/computwin/blob/main/docs/agent-cli-guide.md">CLI guide</a></li>
+<li><a href="https://github.com/CompuTwin/computwin/blob/main/crates/fabric-cli/src/cli.rs">CLI argument definitions</a></li>
+<li><a href="https://github.com/CompuTwin/computwin/blob/main/apps/desktop/README.md">Godot desktop setup</a></li>
+</ul>
+<p>Use the checked-in examples' exact manifest and specification format identifiers.
+Do not guess hardware facts or treat illustrative specifications as vendor evidence.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../dsl/system-model/" class="btn btn-neutral float-left" title="Saved System Model"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CompuTwin/computwin" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../../dsl/system-model/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../assets/copy.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

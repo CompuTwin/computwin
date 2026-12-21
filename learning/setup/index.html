@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://computwin.org/computwin/learning/setup/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Set up the CLI - CompuTwin</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../assets/guide.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Set up the CLI";
+        var mkdocs_page_input_path = "learning/setup.md";
+        var mkdocs_page_url = "/computwin/learning/setup/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> CompuTwin
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../coding-agent/">Use with a coding agent</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Set up the CLI</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#build-the-current-cli">Build the current CLI</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#run-the-examples">Run the examples</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#run-native-development-checks">Run native development checks</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#if-the-manifest-is-rejected">If the manifest is rejected</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Build a system</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/">Build and inspect</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/">Concepts and Formats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/walkthrough/">Read the first design</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/cutsheets/">Compare observed cabling</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/">Choose a Sample</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rank-placement/">Place work on Ironwood</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/customer-evals/">Customer Eval Scenarios</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/ai-gpu/">AI and GPU Fabrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/datacenter-scale/">Datacenter Scale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/topologies-wiring/">Topology and Wiring Patterns</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/verilog/">Verilog Composition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/engine/">Engine Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/constraints/">Tcl Constraints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/system-model/">Saved System Model</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../reference-map/">Deep Reference Map</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">CompuTwin</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="https://github.com/CompuTwin/computwin">Source</a></div><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Set up the CLI</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="set-up-the-cli">Set up the CLI<a class="headerlink" href="#set-up-the-cli" title="Permanent link">&para;</a></h1>
+<p>Use the CLI, examples and Python client from one revision. These steps assume
+a <a href="https://github.com/CompuTwin/computwin">CompuTwin checkout</a> on Linux x86-64
+or macOS arm64. Open a terminal at the repository root. Run the commands in
+the same shell so the tools stay on <code>PATH</code>.</p>
+<h2 id="build-the-current-cli">Build the current CLI<a class="headerlink" href="#build-the-current-cli" title="Permanent link">&para;</a></h2>
+<p>The checkout pins Rust in <code>rust-toolchain.toml</code>. Use rustup to select it.
+The CLI embeds Yosys and Tcl. The first build needs network access to
+download dependencies and verified sources, plus these local tools.</p>
+<ul>
+<li>A C++20 compiler, Make, Clang and libclang, Z3 development files and <code>curl</code>.</li>
+<li>CMake 3.28+, Ninja, bison 3.6+ and upstream flex 2.6+. On macOS put upstream
+  flex and bison ahead of the system versions. See the
+  <a href="https://github.com/CompuTwin/computwin/blob/main/tools/verilog/README.md">toolchain notes</a>
+  for tested versions.</li>
+<li>Python 3.12 or later as <code>python3</code> for the example client and tool setup.</li>
+</ul>
+<pre><code class="language-sh">rustup show active-toolchain
+cargo build --locked -p fabric-cli --bin computwin
+export PATH=&quot;${CARGO_TARGET_DIR:-$PWD/target}/debug:$PATH&quot;
+command -v computwin
+computwin target --help
+</code></pre>
+<p>Check that the printed path names the binary you just built. If you already
+have a compatible saved model, you can now <a href="../coding-agent/#use-your-own-target">query it with your coding agent</a>.
+You can leave the hardware design sources and authoring tools on the machine
+that produced the model.</p>
+<h2 id="run-the-examples">Run the examples<a class="headerlink" href="#run-the-examples" title="Permanent link">&para;</a></h2>
+<p>The CLI can build the starter designs with its embedded tools. Leave
+<code>COMPUTWIN_YOSYS</code> unset to use the embedded fallback for Verilog elaboration.
+The examples use the Python client directly from this checkout.</p>
+<ul>
+<li><a href="../coding-agent/">Write code with your agent</a> using the connections in a saved target.</li>
+<li><a href="../getting-started/">Build and inspect a system</a> starting with a small fabric.</li>
+</ul>
+<h2 id="run-native-development-checks">Run native development checks<a class="headerlink" href="#run-native-development-checks" title="Permanent link">&para;</a></h2>
+<p>The repository's HDL checks also require a separate pinned toolchain.
+The installer downloads verified sources and compiles Yosys. Use a fresh
+directory or point <code>PATH</code> at a matching installation and run only the check.</p>
+<pre><code class="language-sh">python3 --version
+tools_dir=$(mktemp -d /tmp/computwin-tools.XXXXXX)
+python3 tools/verilog/install.py --output &quot;$tools_dir/hdl&quot;
+export PATH=&quot;$tools_dir/hdl/bin:$PATH&quot;
+python3 tools/verilog/check_toolchain.py
+</code></pre>
+<p>The check prints a JSON record with the selected platform, tool directory and
+Yosys version. The temporary installation lasts until that directory is
+removed. In a new terminal, restore both <code>PATH</code> entries. If an agent opens its
+own shell, give it the absolute CLI path from <code>command -v computwin</code>.</p>
+<h2 id="if-the-manifest-is-rejected">If the manifest is rejected<a class="headerlink" href="#if-the-manifest-is-rejected" title="Permanent link">&para;</a></h2>
+<p>An <code>unsupported design manifest format</code> error often means the executable and
+design come from different revisions. Check <code>command -v computwin</code> and rebuild
+from this checkout. Keep format identifiers intact. For a historical
+<a href="https://github.com/CompuTwin/computwin/blob/main/docs/install.md#development-prereleases-from-github-releases">prerelease</a>,
+use the examples inside its own <code>share/computwin</code> directory. Older packages
+can produce a different saved model format.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../coding-agent/" class="btn btn-neutral float-left" title="Use with a coding agent"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../getting-started/" class="btn btn-neutral float-right" title="Build and inspect">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CompuTwin/computwin" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../coding-agent/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../getting-started/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../assets/copy.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

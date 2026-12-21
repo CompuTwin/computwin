@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://computwin.org/computwin/samples/cutsheets/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Compare observed cabling - CompuTwin</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../assets/guide.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Compare observed cabling";
+        var mkdocs_page_input_path = "samples/cutsheets.md";
+        var mkdocs_page_url = "/computwin/samples/cutsheets/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> CompuTwin
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../learning/coding-agent/">Use with a coding agent</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../learning/setup/">Set up the CLI</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Build a system</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../learning/getting-started/">Build and inspect</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/">Concepts and Formats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/walkthrough/">Read the first design</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Compare observed cabling</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#try-a-local-cable-survey">Try a local cable survey</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#export-the-reviewed-example">Export the reviewed example</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../">Choose a Sample</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../learning/rank-placement/">Place work on Ironwood</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../customer-evals/">Customer Eval Scenarios</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../ai-gpu/">AI and GPU Fabrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../datacenter-scale/">Datacenter Scale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../topologies-wiring/">Topology and Wiring Patterns</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/verilog/">Verilog Composition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/engine/">Engine Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/constraints/">Tcl Constraints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/system-model/">Saved System Model</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../learning/reference-map/">Deep Reference Map</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">CompuTwin</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="https://github.com/CompuTwin/computwin">Source</a></div><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Build a system</li>
+      <li class="breadcrumb-item active">Compare observed cabling</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="observe-csv-or-netbox-data">Observe CSV or NetBox data<a class="headerlink" href="#observe-csv-or-netbox-data" title="Permanent link">&para;</a></h1>
+<p>Try <a href="#try-a-local-cable-survey">a local cable survey</a> to see how a missing
+observation appears in the plan. Only the CLI and Python are needed.</p>
+<p>Save a native desired design with <code>design</code> before gathering observations into
+its workspace. Workspace metadata lives in <code>workspace.json</code>. Desired models
+and observed snapshots remain separate.</p>
+<p><code>gather</code> accepts a CSV cut sheet or the NetBox provider. Every CSV row needs a
+physical medium: from a <code>medium</code> column (<code>fiber</code> or <code>copper</code>), or from
+<code>--medium</code> for rows without one; the two must agree. A JSON field map translates custom column headers
+to canonical fields; inline mappings can override entries. A row names the connector of each
+end of its cable in the columns <code>connector_a</code> and <code>connector_b</code> (RT-ARCH-974); a sheet with
+the single column <code>connector_type</code> is refused, and a row whose two ends differ is refused
+by name because the importer builds one connector per cable segment. Map actual device
+and port identities, never classifications guessed from names. Known desired
+owners can provide exact classification; other devices require explicit metadata.
+Missing dimensions remain unknown.</p>
+<p>NetBox gathering uses the configured service URL and credentials, with optional
+site filtering. Only gather from a service you are authorized to read. An
+observation describes the collected data; it is not a deployment action.</p>
+<p><code>plan</code> compares the external cable projection of desired and observed states.
+Review the differences before recording plan approval. Work-order exports
+require a current approved plan bound to both input states. Changing either
+state requires a fresh plan. <code>diff</code> compares two inputs directly without saving
+a workspace plan.</p>
+<p><code>artifacts</code> exports schedules and BOMs. <code>costed-bom</code> uses JSON or CSV part prices;
+unknown prices remain unpriced. <code>render-artifacts</code> writes files and work orders,
+while <code>verify-artifacts --workspace &lt;ws&gt;</code> checks the resulting artifact set and
+rejects it when it is stale for the workspace's current design, approved plan
+or HEAD-desired change. The physical <code>apply</code>
+entry point is unavailable; rendering files does not change installed hardware.</p>
+<p>See the <a href="https://github.com/CompuTwin/computwin/blob/main/docs/agent-cli-guide.md">agent CLI guide</a>
+for runnable workspace commands and the command help for provider arguments.
+The sample cut sheets and device metadata are described in
+<a href="https://github.com/CompuTwin/computwin/blob/main/examples/cutsheets/README.md">examples/cutsheets</a>.</p>
+<h2 id="try-a-local-cable-survey">Try a local cable survey<a class="headerlink" href="#try-a-local-cable-survey" title="Permanent link">&para;</a></h2>
+<p>After <a href="../../learning/setup/">setting up the CLI</a>, run from the repository
+root. Save a desired design and export its 16-cable schedule. The exercise
+uses a <strong>synthetic observation</strong> and a fresh workspace under <code>/tmp</code>.</p>
+<pre><code class="language-sh">work=$(mktemp -d /tmp/computwin-survey.XXXXXX)
+ws=&quot;$work/workspace&quot;
+computwin design examples/designs/minimal-leaf-spine/design.v -w &quot;$ws&quot;
+computwin artifacts -w &quot;$ws&quot; -o &quot;$work/export&quot;
+</code></pre>
+<p>Imagine the survey is missing its last row and calls each cable a
+<code>circuit</code>. Copy the other 15 rows and provide a field map for that header.
+The schedule already supplies a <code>medium</code> for each cable.</p>
+<pre><code class="language-sh">python3 - &quot;$work&quot; &lt;&lt;'PYTHON'
+import csv
+import json
+from pathlib import Path
+import sys
+
+root = Path(sys.argv[1])
+with (root / 'export/cable_schedule.csv').open() as source:
+    rows = list(csv.reader(source))
+rows[0][0] = 'circuit'
+with (root / 'observed.csv').open('w', newline='') as target:
+    csv.writer(target).writerows(rows[:-1])
+with (root / 'fields.json').open('w') as target:
+    json.dump({'field_map': {'circuit': 'cable_id'}}, target)
+PYTHON
+computwin gather &quot;$work/observed.csv&quot; --provider csv --field-map-file &quot;$work/fields.json&quot; -w &quot;$ws&quot;
+computwin plan -w &quot;$ws&quot;
+</code></pre>
+<p>Expect <strong>15 matched, one missing</strong>. For this example the missing link runs
+from <code>hosts[7]/server/nic0</code> to <code>leaf_b/p3</code>. That tells you what the survey
+failed to record. An incomplete survey and a physically absent cable could
+produce the same difference. Check the installation before acting.</p>
+<p>Now import the complete schedule as a second synthetic observation.</p>
+<pre><code class="language-sh">computwin gather &quot;$work/export/cable_schedule.csv&quot; --provider csv -w &quot;$ws&quot;
+computwin plan -w &quot;$ws&quot;
+computwin change log -w &quot;$ws&quot; --format json
+</code></pre>
+<p>Expect <strong>16 matched, zero missing</strong>. Both observations compare against the
+same desired revision. The change log describes desired history. Gathering
+an observation does not rewrite the design or the snapshot your agent used.
+If an as-built difference is confirmed, review the design change, rebuild
+and <a href="../../learning/coding-agent/#use-your-own-target">give the new target to your agent</a>.</p>
+<h2 id="export-the-reviewed-example">Export the reviewed example<a class="headerlink" href="#export-the-reviewed-example" title="Permanent link">&para;</a></h2>
+<p>Only for this disposable workspace, after reviewing the second plan, record
+local approval and check the rendered files.</p>
+<pre><code class="language-sh">computwin plan -w &quot;$ws&quot; --approve
+computwin render-artifacts -w &quot;$ws&quot; -o &quot;$work/rendered&quot;
+computwin verify-artifacts --workspace &quot;$ws&quot; &quot;$work/rendered&quot;
+</code></pre>
+<p>For real reconciliation, use independently collected observations and your
+organization's approval process. An exported schedule is never evidence
+that a technician installed those cables.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../dsl/walkthrough/" class="btn btn-neutral float-left" title="Read the first design"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../" class="btn btn-neutral float-right" title="Choose a Sample">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CompuTwin/computwin" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../../dsl/walkthrough/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../assets/copy.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

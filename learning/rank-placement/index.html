@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://computwin.org/computwin/learning/rank-placement/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Place work on Ironwood - CompuTwin</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../assets/guide.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Place work on Ironwood";
+        var mkdocs_page_input_path = "learning/rank-placement.md";
+        var mkdocs_page_url = "/computwin/learning/rank-placement/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> CompuTwin
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../coding-agent/">Use with a coding agent</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../setup/">Set up the CLI</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Build a system</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/">Build and inspect</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/">Concepts and Formats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/walkthrough/">Read the first design</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/cutsheets/">Compare observed cabling</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/">Choose a Sample</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Place work on Ironwood</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#ask-for-code">Ask for code</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#check-the-result">Check the result</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/customer-evals/">Customer Eval Scenarios</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/ai-gpu/">AI and GPU Fabrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/datacenter-scale/">Datacenter Scale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/topologies-wiring/">Topology and Wiring Patterns</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/verilog/">Verilog Composition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/engine/">Engine Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/constraints/">Tcl Constraints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/system-model/">Saved System Model</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../reference-map/">Deep Reference Map</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">CompuTwin</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="https://github.com/CompuTwin/computwin">Source</a></div><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Example Walkthroughs</li>
+      <li class="breadcrumb-item active">Place work on Ironwood</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="place-work-on-ironwood-with-your-coding-agent">Place work on Ironwood with your coding agent<a class="headerlink" href="#place-work-on-ironwood-with-your-coding-agent" title="Permanent link">&para;</a></h1>
+<p><a href="../setup/">Set up the CLI</a> and open the repository root in your agent.
+You need Python 3.12+ and the Python client from this checkout.
+For a shorter exercise, <a href="../coding-agent/">start with a pair of servers</a>.</p>
+<p>Imagine dividing a simulation into 64 blocks. Each worker, or <em>rank</em>, sends
+data to its six neighbors on every step. Opposite faces of the grid meet.
+Should you number the workers in host order? The answer depends on the links.</p>
+<p>Build the example <a href="https://github.com/CompuTwin/computwin/blob/main/examples/designs/ironwood-tpu7x/README.md">Ironwood slice</a>.
+Keep this shell open for the checks below.</p>
+<pre><code class="language-sh">work=$(mktemp -d /tmp/computwin-agent.XXXXXX)
+model=&quot;$work/ironwood.graph&quot;
+computwin build examples/designs/ironwood-tpu7x/design.v -o &quot;$model&quot;
+computwin target describe &quot;$model&quot;
+computwin target brief &quot;$model&quot; --json &gt; &quot;$work/brief.json&quot;
+printf 'Work directory: %s\nCLI: %s\n' &quot;$work&quot; &quot;$(command -v computwin)&quot;
+</code></pre>
+<p>Look for <code>diagnostic_only</code>, an unknown runtime and a list of stand-ins.
+The model has 64 compute packages and 64 logical routers. The two chiplets
+in each package share a network endpoint. We will assign one rank per
+package. This is a choice for the simulation, independent of how many
+devices a runtime might expose.</p>
+<h2 id="ask-for-code">Ask for code<a class="headerlink" href="#ask-for-code" title="Permanent link">&para;</a></h2>
+<p>Paste the two printed paths into your agent's chat, then copy this prompt.
+The agent can work entirely in the temporary directory. Keep private models
+and raw outputs within your approved environment.</p>
+<pre><code class="language-text">Use the work directory and CLI I supplied. Run from the CompuTwin repo root.
+Treat ironwood.graph in the work directory as the target. Read its target
+brief and describe output. Report the snapshot fingerprint and one unknown.
+
+For a periodic seven-point stencil, compare host order with placement derived
+from the links. Set PYTHONPATH=python/computwin_topology/src and run python3
+examples/showcase/torus_halo.py on the graph with --executable pointing to
+the supplied CLI. Save stdout as placement.json in the work directory.
+
+Write lookup.py beside placement.json. Take a rank argument and print only
+its device path. Read the ranks from placement.json, check its snapshot
+against brief.json's snapshot.fingerprint and fail for a mismatch or a
+missing rank. Test it. Keep the checkout and the model unchanged.
+
+Which placement would you use and why? Show the send counts by hop count,
+total link traversals and the evidence for your choice. Do not predict speed.
+</code></pre>
+<h2 id="check-the-result">Check the result<a class="headerlink" href="#check-the-result" title="Permanent link">&para;</a></h2>
+<p>You can reproduce the agent's input independently. The
+<a href="https://github.com/CompuTwin/computwin/blob/main/examples/showcase/torus_halo.py">placement example</a>
+opens a frozen target session, follows the links and verifies the neighboring
+pairs. Save a separate copy for comparison.</p>
+<pre><code class="language-sh">PYTHONPATH=python/computwin_topology/src python3 examples/showcase/torus_halo.py \
+  &quot;$model&quot; --executable &quot;$(command -v computwin)&quot; &gt; &quot;$work/check.json&quot;
+python3 - &quot;$work&quot; &lt;&lt;'PY'
+import json, pathlib, sys
+root = pathlib.Path(sys.argv[1])
+def read(name):
+    return json.loads((root / name).read_text())
+plan = read(&quot;check.json&quot;)
+assert plan[&quot;snapshot&quot;] == read(&quot;brief.json&quot;)[&quot;snapshot&quot;][&quot;fingerprint&quot;]
+assert plan == read(&quot;placement.json&quot;)
+assert len({r[&quot;device&quot;] for r in plan[&quot;ranks&quot;]}) == 64
+print(plan[&quot;snapshot&quot;])
+for order, counts in plan[&quot;messages_by_hops&quot;].items():
+    print(order, counts, sum(int(h) * n for h, n in counts.items()))
+PY
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Rank order</th>
+<th style="text-align: right;">One hop</th>
+<th style="text-align: right;">Two hops</th>
+<th style="text-align: right;">Four hops</th>
+<th style="text-align: right;">Total link traversals</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host then chip (<code>numeric_order</code>)</td>
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">704</td>
+</tr>
+<tr>
+<td>From the links (<code>torus_order</code>)</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">384</td>
+</tr>
+</tbody>
+</table>
+<p>Both placements send 64 × 6 = 384 messages. The second keeps every message
+one hop away. The totals count shortest paths between routers. Timing also
+depends on contention, scheduling and other facts outside this model.</p>
+<p>Review the agent's code before running it. Check one assignment against the
+CLI and try a rank outside the grid.</p>
+<pre><code class="language-sh">python3 &quot;$work/lookup.py&quot; 4
+computwin target inspect &quot;$model&quot; --entity '{&quot;kind&quot;:&quot;device&quot;,&quot;path&quot;:&quot;hosts[0]/chips[2]/node&quot;}'
+python3 &quot;$work/lookup.py&quot; 64
+</code></pre>
+<p>Rank 4 should print <code>hosts[0]/chips[2]/node</code>. The last command <strong>should fail</strong>
+because ranks run from 0 to 63. Ask the agent to test a mismatched
+fingerprint on copies of the two JSON files as well.</p>
+<p><strong>Try a second machine.</strong> Repeat the build and placement steps in a fresh
+directory with <code>examples/designs/cray-t3e-torus/design.v</code>. Both orders now
+take 384 traversals. The <a href="https://github.com/CompuTwin/computwin/blob/main/examples/showcase/README.md#map-a-periodic-stencil">worked comparison</a>
+shows why the same numbering rule has different consequences.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../samples/" class="btn btn-neutral float-left" title="Choose a Sample"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../samples/customer-evals/" class="btn btn-neutral float-right" title="Customer Eval Scenarios">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CompuTwin/computwin" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../../samples/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../samples/customer-evals/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../assets/copy.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://computwin.org/computwin/learning/coding-agent/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Use with a coding agent - CompuTwin</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../assets/guide.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Use with a coding agent";
+        var mkdocs_page_input_path = "learning/coding-agent.md";
+        var mkdocs_page_url = "/computwin/learning/coding-agent/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> CompuTwin
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Use with a coding agent</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#trace-a-byte-on-a-circuit-board">Trace a byte on a circuit board</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#try-one-prompt">Try one prompt</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#check-the-answer">Check the answer</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ask-for-code">Ask for code</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#use-your-own-target">Use your own target</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../setup/">Set up the CLI</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Build a system</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../getting-started/">Build and inspect</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/">Concepts and Formats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/walkthrough/">Read the first design</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/cutsheets/">Compare observed cabling</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/">Choose a Sample</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rank-placement/">Place work on Ironwood</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/customer-evals/">Customer Eval Scenarios</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/ai-gpu/">AI and GPU Fabrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/datacenter-scale/">Datacenter Scale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/topologies-wiring/">Topology and Wiring Patterns</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/verilog/">Verilog Composition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/engine/">Engine Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/constraints/">Tcl Constraints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/system-model/">Saved System Model</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../reference-map/">Deep Reference Map</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">CompuTwin</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="https://github.com/CompuTwin/computwin">Source</a></div><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Use with a coding agent</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="use-computwin-with-your-coding-agent">Use CompuTwin with your coding agent<a class="headerlink" href="#use-computwin-with-your-coding-agent" title="Permanent link">&para;</a></h1>
+<p>Give your agent a path to the machine model. It can look up a device, follow
+its connections and use those facts in code. You can check its answer against
+the same snapshot. Any coding agent with permission to run local commands can
+do this through the CLI. An editor extension is optional.</p>
+<p><strong>Have a model already?</strong> <a href="#use-your-own-target">Use your own target</a>.
+Start with a <a href="#trace-a-byte-on-a-circuit-board">circuit board</a>, a
+<a href="#try-one-prompt">server pair</a> or a <a href="../rank-placement/">simulation on the Ironwood network</a>.</p>
+<h2 id="trace-a-byte-on-a-circuit-board">Trace a byte on a circuit board<a class="headerlink" href="#trace-a-byte-on-a-circuit-board" title="Permanent link">&para;</a></h2>
+<p>Two XIAO ESP32-S3 boards plug into the same carrier. The host needs a reply
+from the board in socket 1. A scan of the host alone can miss which serial
+channel reaches that socket. Give your agent this task in the source tree.</p>
+<blockquote>
+<p>Build the XIAO UART carrier. Check whether host channel 0 can reach
+socket 1. Find the channel that does, trace the reply and tell me which
+receive and transmit pins to use in firmware. Show the evidence for each
+choice. Leave unmodeled details unknown.</p>
+</blockquote>
+<p>Run these commands from the repository root to check the answer. Use a new
+output directory for each build.</p>
+<pre><code class="language-sh">computwin build examples/designs/xiao-uart-cluster/design.v \
+  --require-checked -o /tmp/carrier.graph
+computwin target brief /tmp/carrier.graph
+computwin ports /tmp/carrier.graph 'carrier/sockets[1]/node'
+computwin trace /tmp/carrier.graph \
+  --from carrier/host/tx1 --to 'carrier/sockets[1]/node/D7'
+computwin trace /tmp/carrier.graph \
+  --from 'carrier/sockets[1]/node/D6' --to carrier/host/rx1
+</code></pre>
+<p>Try changing <code>tx1</code> to <code>tx0</code> in the first trace. CompuTwin reports no path.
+Channel 0 goes to socket 0. Channel 1 reaches socket 1 on D7, and D6 carries
+the reply. The <a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#hardware-overview">Seeed pin map</a>
+identifies D7 as GPIO44 and D6 as GPIO43.</p>
+<p>For example, if both ends use 115200 baud and 8N1, an Arduino ESP32 sketch
+can initialize the serial port in <code>setup()</code> with the receive pin first, as
+specified by the <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/serial.html">Espressif serial API</a>.</p>
+<pre><code class="language-cpp">constexpr int rxPin = 44;
+constexpr int txPin = 43;
+Serial1.begin(115200, SERIAL_8N1, rxPin, txPin);
+</code></pre>
+<p>The hardware model establishes connectivity. This example chooses the baud
+rate and framing. The trace length, power delivery and behavior of a physical
+board still need independent evidence.</p>
+<h2 id="try-one-prompt">Try one prompt<a class="headerlink" href="#try-one-prompt" title="Permanent link">&para;</a></h2>
+<p><a href="../setup/">Set up the CLI</a> and open your CompuTwin checkout in your agent.
+Give it the path from <code>command -v computwin</code> if it runs in a different shell.
+Paste this request.</p>
+<pre><code class="language-text">I need to place two workers that exchange data often. One is on host 0.
+Would you put its peer on host 1 or host 7 to cross fewer cables?
+
+Use the local computwin CLI from this checkout. Build
+examples/designs/minimal-leaf-spine/design.v into a new temporary directory
+under /tmp. Use target describe and target brief to identify the machine.
+Use ports and trace to compare the two paths. Leave the checkout unchanged.
+
+Show the graph directory, snapshot fingerprint, endpoints and number of
+cable segments on each path. Explain which worker placement you would test
+first and one thing you cannot infer about application performance.
+</code></pre>
+<h2 id="check-the-answer">Check the answer<a class="headerlink" href="#check-the-answer" title="Permanent link">&para;</a></h2>
+<p>Your agent should choose <strong>host 1</strong> for this criterion. Both workers attach
+to <code>leaf_a</code>. Host 7 attaches to <code>leaf_b</code>, so the path also crosses the spine.
+The topology alone cannot tell you which worker finishes first.</p>
+<table>
+<thead>
+<tr>
+<th>From host 0 to</th>
+<th>Switches on the path</th>
+<th style="text-align: right;">Cable segments</th>
+<th style="text-align: right;">Modeled cable length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Host 1</td>
+<td><code>leaf_a</code></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">4 m</td>
+</tr>
+<tr>
+<td>Host 7</td>
+<td><code>leaf_a</code>, <code>spine</code>, <code>leaf_b</code></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">20 m</td>
+</tr>
+</tbody>
+</table>
+<p>Replace the path below with the graph directory the agent returned. Check
+the fingerprint in the first line of <code>target describe</code>. The trace reports
+internal hops separately. Count the cables for this question.</p>
+<pre><code class="language-sh">model=/path/from/your/agent.graph
+computwin target describe &quot;$model&quot;
+computwin ports &quot;$model&quot; 'hosts[0]/server'
+computwin trace &quot;$model&quot; --from 'hosts[0]/server/nic0' --to 'hosts[1]/server/nic0'
+computwin trace &quot;$model&quot; --from 'hosts[0]/server/nic0' --to 'hosts[7]/server/nic0'
+</code></pre>
+<h2 id="ask-for-code">Ask for code<a class="headerlink" href="#ask-for-code" title="Permanent link">&para;</a></h2>
+<p><a href="../rank-placement/">Have your agent write a rank lookup</a>. The next exercise
+uses the Python client to read the links between 64 compute packages, then
+checks the agent's placement against the same snapshot. Run it on a second
+machine to see when the original ordering is already good.</p>
+<h2 id="use-your-own-target">Use your own target<a class="headerlink" href="#use-your-own-target" title="Permanent link">&para;</a></h2>
+<p>Keep the <a href="../../dsl/system-model/">saved model</a> together, including
+<code>model.sqlite</code> and <code>trust/model.sqlite.json</code>. Give the agent read access to
+the directory and the matching CLI. From your application repository, point
+<code>model</code> at that directory. Start with a small query.</p>
+<pre><code class="language-sh">model=/absolute/path/to/your.graph
+computwin target describe &quot;$model&quot;
+computwin target brief &quot;$model&quot;
+</code></pre>
+<p>Pick an example device path from the output and use it with <code>target inspect</code>
+as in the <a href="../rank-placement/#check-the-result">rank check</a>. A one-shot <code>target query</code> must fit on one page.
+For larger results, narrow the query or use <code>target session</code> to follow the
+cursor. Put a short instruction like this in your project's agent instructions,
+replacing the path and adding your normal test command. Share only the
+queries and results your agent is authorized to see.</p>
+<pre><code class="language-text">Use /absolute/path/to/your.graph as the target. Start with computwin target
+describe and target brief. Query only the devices and connections relevant
+to the change. Cite the fingerprint, paths and facts behind your decision.
+Keep configured values, stand-ins and runtime observations separate. If a
+required fact is missing, say what to measure or choose a safe fallback.
+Test the change with the project's tests. Recheck the fingerprint before
+reporting results. If it changed, repeat the queries and revisit the code.
+</code></pre>
+<p>For repeated queries, use <a href="https://github.com/CompuTwin/computwin/blob/main/python/computwin_topology/README.md">the Python client</a>
+or <a href="https://github.com/CompuTwin/computwin/blob/main/docs/agent-cli-guide.md#query-a-target-for-code-development">a CLI session</a>.
+The <a href="https://github.com/CompuTwin/computwin/blob/main/docs/agent-workflow.md">editor workflow</a>
+also connects source code to a target. For other tasks, try
+<a href="https://github.com/CompuTwin/computwin/blob/main/examples/showcase/README.md">assigning decoder replicas or checking memory access patterns</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../.." class="btn btn-neutral float-left" title="Home"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../setup/" class="btn btn-neutral float-right" title="Set up the CLI">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CompuTwin/computwin" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../.." style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../setup/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../assets/copy.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

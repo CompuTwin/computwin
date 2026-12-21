@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://computwin.org/computwin/learning/getting-started/" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Build and inspect - CompuTwin</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link href="../../assets/guide.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Build and inspect";
+        var mkdocs_page_input_path = "learning/getting-started.md";
+        var mkdocs_page_url = "/computwin/learning/getting-started/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]--> 
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> CompuTwin
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../coding-agent/">Use with a coding agent</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../setup/">Set up the CLI</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Build a system</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Build and inspect</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#read-the-minimal-fabric">Read the minimal fabric</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#validate-build-inspect-and-analyze">Validate, build, inspect and analyze</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#follow-the-rack-down-to-its-chips">Follow the rack down to its chips</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#follow-it-from-the-site-down-to-the-die">Follow it from the site down to the die</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#check-a-routed-board">Check a routed board</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#open-the-desktop-viewer">Open the desktop viewer</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/">Concepts and Formats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/walkthrough/">Read the first design</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/cutsheets/">Compare observed cabling</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/">Choose a Sample</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../rank-placement/">Place work on Ironwood</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/customer-evals/">Customer Eval Scenarios</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/ai-gpu/">AI and GPU Fabrics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/datacenter-scale/">Datacenter Scale</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../samples/topologies-wiring/">Topology and Wiring Patterns</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/verilog/">Verilog Composition</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/engine/">Engine Pipeline</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/constraints/">Tcl Constraints</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../../dsl/system-model/">Saved System Model</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../reference-map/">Deep Reference Map</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">CompuTwin</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="https://github.com/CompuTwin/computwin">Source</a></div><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Build a system</li>
+      <li class="breadcrumb-item active">Build and inspect</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="build-and-inspect-a-native-design">Build and inspect a native design<a class="headerlink" href="#build-and-inspect-a-native-design" title="Permanent link">&para;</a></h1>
+<p><a href="../setup/">Set up the CLI</a> from the same checkout as these examples.
+Run the commands below from the repository root in that shell.
+Already have a built model? <a href="../coding-agent/#use-your-own-target">Give it to your coding agent</a>.</p>
+<h2 id="read-the-minimal-fabric">Read the minimal fabric<a class="headerlink" href="#read-the-minimal-fabric" title="Permanent link">&para;</a></h2>
+<p>Open <code>examples/designs/minimal-leaf-spine/design.v</code> and its adjacent
+<code>design.json</code> and <code>constraints.tcl</code>. The manifest names the top module <code>design</code>,
+the source file, <code>libraries/devices</code>, <code>libraries/topologies</code>, and
+<code>specifications/illustrative.json</code>. Paths in the manifest are relative to it.</p>
+<p>This example has eight single-port computers, two 16-port leaves and one
+16-port spine. Each leaf serves four computers and has four parallel links to
+the spine. The source specifies eight 2,000 mm server cables and eight 8,000 mm
+fabric cables: 16 external physical cables in total. The Tcl constraint binds
+the first server's uplink to its specification's <code>nic0</code> physical port.</p>
+<p>The specifications describe configured illustrative hardware, not a vendor
+product. Their port modes, connector types and dimensions are authored example
+facts. Do not use them as procurement specifications.</p>
+<h2 id="validate-build-inspect-and-analyze">Validate, build, inspect and analyze<a class="headerlink" href="#validate-build-inspect-and-analyze" title="Permanent link">&para;</a></h2>
+<pre><code class="language-sh">computwin validate examples/designs/minimal-leaf-spine/design.v
+computwin build examples/designs/minimal-leaf-spine/design.v -o /tmp/computwin-minimal.graph
+computwin inspect /tmp/computwin-minimal.graph
+computwin analyze /tmp/computwin-minimal.graph --reachability
+computwin target brief /tmp/computwin-minimal.graph
+</code></pre>
+<p><code>validate</code> reports checks. <code>build</code> writes the normalized <code>model.sqlite</code> in the
+output directory. <code>inspect</code> prints the same model summary as JSON from the
+project, output directory, or SQLite file. <code>analyze</code> evaluates compute reachability in the built graph. Review warnings even
+when a command succeeds: the minimal example does not author endpoint geometry
+sufficient to assess cable reach.
+The brief shows the machine facts an agent can read. A successful build here
+provides diagnostic evidence. Construction approval requires further checks.</p>
+<p>Keep the graph directory together, including <code>trust/model.sqlite.json</code>, which
+binds the persisted model's bytes. Inspecting a built model does not require
+its HDL sources or the authoring tools.</p>
+<h2 id="follow-the-rack-down-to-its-chips">Follow the rack down to its chips<a class="headerlink" href="#follow-the-rack-down-to-its-chips" title="Permanent link">&para;</a></h2>
+<p>Read <code>examples/designs/rack-to-chip/design.v</code>, <code>design.json</code> and
+<code>constraints.tcl</code>. This manifest uses the same libraries and illustrative
+specifications as the minimal example. The <code>rt_computer_rack</code> module in
+<code>libraries/topologies/rack.v</code> composes eight computers and two ToR switches.
+Two spines are outside the rack. Each computer has two fabric connections;
+each ToR has two links to each spine, giving 24 external cables.</p>
+<p>The default four GPU-equipped computers each contain two GPU packages.
+<code>libraries/devices/rack_components.v</code> models sockets, CPU packages and cores,
+DIMMs and DRAM packages, NICs, storage and internal connections. GPU and DRAM
+package capacities remain unknown where the specifications say so.</p>
+<p>The Tcl file places the eight 2U computers at U1, U3, U5, U7, U9, U11, U13 and
+U15, and the two 1U ToR switches at U39 and U40 in the illustrative 42U rack.
+It also pins the first computer's first uplink to <code>nic0</code>. These are explicit
+placements, not a packing result.</p>
+<pre><code class="language-sh">computwin validate examples/designs/rack-to-chip/design.v
+computwin build examples/designs/rack-to-chip/design.v -o /tmp/computwin-rack.graph
+computwin inspect /tmp/computwin-rack.graph
+computwin analyze /tmp/computwin-rack.graph --reachability
+</code></pre>
+<h2 id="follow-it-from-the-site-down-to-the-die">Follow it from the site down to the die<a class="headerlink" href="#follow-it-from-the-site-down-to-the-die" title="Permanent link">&para;</a></h2>
+<p><code>examples/designs/site-to-die/design.json</code> is one physical model at every scale:
+a site, a hall, two racks, each node a chassis with a PSU and a board, the
+board's package, and the die, whose terminals are the ports of its own RTL
+module (<code>rtl/st_core.v</code>). Containment is the module hierarchy, cables, cords,
+and board traces are two-port modules between terminals, and power is a medium
+on those connections.</p>
+<pre><code class="language-sh">computwin validate examples/designs/site-to-die/design.json
+computwin build examples/designs/site-to-die/design.json --require-checked -o /tmp/computwin-s2d.graph
+computwin validate /tmp/computwin-s2d.graph/model.sqlite --require-checked --format json
+computwin ports /tmp/computwin-s2d.graph 'SITE/hall/row/racks[0]/rack/nodes[0]/node/board/pkg/die'
+computwin trace /tmp/computwin-s2d.graph \
+  --from 'SITE/hall/row/racks[0]/rack/nodes[0]/node/board/pkg/die/tx' \
+  --to 'SITE/hall/row/racks[1]/rack/nodes[0]/node/board/pkg/die/rx'
+computwin target describe /tmp/computwin-s2d.graph/model.sqlite
+computwin target session /tmp/computwin-s2d.graph
+</code></pre>
+<p><code>target session</code> prints a <code>ready</code> record and waits for JSON requests.
+Press Ctrl+D on an empty line to end the session before continuing.</p>
+<p><code>validate</code> passes with three warnings. Power cords and the rack-to-rack cable
+are single points of failure. Cable reach and rack placement are partly
+unassessed. The die-to-die trace crosses three cable segments and 28
+internal hops. The checked validation command reports the evidence level
+for that validation. The default <code>target describe</code> reports diagnostic
+authority and an unknown runtime for the programming view.</p>
+<p><a href="../coding-agent/#use-your-own-target">Use this same model with your agent</a>
+or try
+<a href="https://github.com/CompuTwin/computwin/blob/main/examples/designs/site-to-die-fursoy/README.md">Fursoy</a>,
+<a href="https://github.com/CompuTwin/computwin/blob/main/examples/designs/xiao-uart-cluster/README.md">XIAO UART</a>,
+and <a href="https://github.com/CompuTwin/computwin/blob/main/examples/designs/nanodc-mixed-media/README.md">NanoDC mixed-media</a>.</p>
+<h2 id="check-a-routed-board">Check a routed board<a class="headerlink" href="#check-a-routed-board" title="Permanent link">&para;</a></h2>
+<p>CompuTwin checks routing; it does not bundle a router. The <code>site-to-die</code>
+example carries a Specctra DSN board for the node. Write a route job from it,
+then check the board's own copper against the job and the built system model:</p>
+<pre><code class="language-sh">computwin route job examples/designs/site-to-die/board/st-board.dsn -o /tmp/computwin-st-job.json
+computwin route check /tmp/computwin-st-job.json examples/designs/site-to-die/board/st-board.dsn \
+  --design /tmp/computwin-s2d.graph/model.sqlite
+</code></pre>
+<p>Expect four matched links. Also read the <code>Not assessed</code> lines. The board
+file omits drill sizes, a clearance rule and width rules for four nets.
+Check those constraints in the board design tool before relying on the
+physical layout.</p>
+<p><code>computwin route run JOB BOARD --freerouting-jar PATH -o DIR</code> invokes a user-installed
+Freerouting jar as a separate process and checks its output the same way; see the
+<a href="https://github.com/CompuTwin/computwin/blob/main/docs/contracts/routing-harness.md">routing harness contract</a>.</p>
+<h2 id="open-the-desktop-viewer">Open the desktop viewer<a class="headerlink" href="#open-the-desktop-viewer" title="Permanent link">&para;</a></h2>
+<p>Install the desktop bundle or configure Godot 4 as described in
+<a href="https://github.com/CompuTwin/computwin/blob/main/apps/desktop/README.md">desktop setup</a>. For source development,
+<code>COMPUTWIN_GODOT</code> selects the Godot executable and <code>COMPUTWIN_DESKTOP_PROJECT</code>
+selects this checkout's <code>apps/desktop</code> directory.</p>
+<pre><code class="language-sh">computwin view examples/designs/minimal-leaf-spine/design.v
+computwin view examples/designs/rack-to-chip/design.v
+</code></pre>
+<p>Run one viewer session at a time and close it before starting the next.
+<code>view</code> starts a loopback backend and launches the Godot desktop viewer.
+Closing the app stops its backend. To run only the API for another client:</p>
+<pre><code class="language-sh">computwin view /tmp/computwin-minimal.graph --no-open --port 3001
+</code></pre>
+<p>Stop an API-only session with Ctrl-C. Edit Verilog, specifications or Tcl in
+an external editor, validate again, and choose <strong>Open design…</strong> to rebuild from
+disk. <strong>Refresh</strong> reloads the current session; it does not rebuild edited HDL.</p>
+<p>Continue with the <a href="https://github.com/CompuTwin/computwin/blob/main/docs/agent-cli-guide.md">agent CLI guide</a> for saved workspaces,
+observations and review artifacts.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../setup/" class="btn btn-neutral float-left" title="Set up the CLI"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../../dsl/" class="btn btn-neutral float-right" title="Concepts and Formats">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CompuTwin/computwin" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="../setup/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../../dsl/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../assets/copy.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
