@@ -5,10 +5,9 @@ cut-sheet, and inventory data. Treat customer datasets as confidential.
 
 ## Reporting A Vulnerability
 
-Please do not open a public issue for a suspected vulnerability. Use GitHub
-private vulnerability reporting if it is enabled for the repository. If it is
-not enabled, contact the maintainers through the private channel listed by the
-project owner with:
+Please do not open a public issue or discussion for a suspected vulnerability.
+[Report it privately on GitHub](https://github.com/CompuTwin/computwin/security/advisories/new)
+and include:
 
 - affected component or command;
 - reproduction steps;

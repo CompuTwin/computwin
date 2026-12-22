@@ -111,6 +111,10 @@ Prebuilt binaries are available for Apple silicon; Linux x86-64 builds from
 source. See the [releases](https://github.com/CompuTwin/computwin/releases)
 and [known limitations](docs/known-limitations.md).
 
+Tried it on your own hardware? Tell us what your agent got right or wrong in
+[Discussions](https://github.com/CompuTwin/computwin/discussions).
+Report reproducible bugs in [Issues](https://github.com/CompuTwin/computwin/issues).
+
 ## Learn more
 
 - [Use CompuTwin with your coding agent](docs/site/cli/docs/learning/coding-agent.md)

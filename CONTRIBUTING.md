@@ -2,10 +2,13 @@
 
 ## Questions and feedback
 
-We plan to start with GitHub Discussions for questions, examples and ideas.
-When Discussions opens, please start there. Maintainers will turn selected
-reports into issues and handle the code changes. We won't accept external
-pull requests during this initial phase.
+- **Questions, ideas and things you built** go in [Discussions](https://github.com/CompuTwin/computwin/discussions).
+- **Bugs you can reproduce** go in [Issues](https://github.com/CompuTwin/computwin/issues).
+- **Security concerns** go in a [private report](https://github.com/CompuTwin/computwin/security/advisories/new).
+
+If you aren't sure whether something is a bug, start a discussion. Maintainers
+handle the code changes. We won't accept external pull requests during this
+initial phase.
 
 For a reproducible report, include the CompuTwin revision, platform, a small
 public example, the command you ran and the expected and actual results.
